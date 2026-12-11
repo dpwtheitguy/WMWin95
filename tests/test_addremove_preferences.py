@@ -43,6 +43,21 @@ class AddRemoveTests(unittest.TestCase):
   self.assertEqual([p.id for p in state.programmes],['desktop-enhancements','demo']);self.assertTrue(state.programmes[1].installed);self.assertNotIn('libc6',str(state.programmes));self.assertIsNone(state.feature('desktop.patterns'))
  def test_partial_managed_package_set_is_not_reported_installed(self):
   catalogue=Catalogue((),(Programme('demo','Demo',('one','two')),));run=Mock(return_value=SimpleNamespace(returncode=1,stdout='one\t1\tinstalled\n'));state=ReadOnlyPackages(run).snapshot(catalogue);self.assertFalse(state.programmes[0].installed)
+ def test_malformed_inventory_is_an_error_not_an_empty_programme_list(self):
+  for output in ('win95lx-demo\t1\n','win95lx-demo\t\tinstalled\n'):
+   with self.subTest(output=output):
+    run=Mock(return_value=SimpleNamespace(returncode=0,stdout=output))
+    with self.assertRaises(SetupError):ReadOnlyPackages(run).snapshot(fixture())
+ def test_foreign_architecture_conflicting_version_is_not_last_row_wins(self):
+  rows=['win95lx-demo:amd64\t1\tinstalled','win95lx-demo:i386\t2\tinstalled']
+  for ordered in (rows,list(reversed(rows))):
+   run=Mock(return_value=SimpleNamespace(returncode=0,stdout='\n'.join(ordered)))
+   with self.assertRaisesRegex(SetupError,'architectures'):ReadOnlyPackages(run).snapshot(fixture())
+ def test_matching_multiarch_inventory_keeps_a_single_programme(self):
+  run=Mock(return_value=SimpleNamespace(returncode=0,stdout='win95lx-demo:amd64\t1\tinstalled\nwin95lx-demo:i386\t1\tinstalled\n'))
+  state=ReadOnlyPackages(run).snapshot(fixture())
+  self.assertTrue(state.programmes[1].installed)
+  self.assertEqual(state.programmes[1].versions,(('win95lx-demo','1'),))
  def test_builtin_only_inventory_avoids_any_subprocess(self):
   run=Mock();state=ReadOnlyPackages(run).snapshot(Catalogue(()));run.assert_not_called();self.assertTrue(state.programmes[0].builtin and state.programmes[0].installed)
  def test_bad_ids_package_names_duplicates_and_schema_are_rejected(self):

@@ -126,7 +126,16 @@ class ReadOnlyPackages:
    if result.returncode not in (0,1):raise SetupError('Installed software information could not be read.')
    for line in result.stdout.splitlines():
     fields=line.split('\t')
-    if len(fields)==3 and fields[2]=='installed' and fields[0].split(':')[0] in names:installed[fields[0].split(':')[0]]=fields[1]
+    if len(fields)!=3 or not fields[0] or not fields[1]:
+     raise SetupError('Installed software information was incomplete. Refresh and try again.')
+    name=fields[0].split(':')[0]
+    if name not in names:continue
+    if fields[2]=='installed':
+     # A base-name query can return both native and foreign architectures.
+     # Do not silently pick whichever version dpkg happened to print last.
+     if name in installed and installed[name]!=fields[1]:
+      raise SetupError('Multiple installed architectures have different versions. Software details require an architecture-specific registration.')
+     installed[name]=fields[1]
   apps=tuple(InstalledProgramme(p.id,p.label,p.builtin or all(name in installed for name in p.packages),tuple((name,installed[name]) for name in p.packages if name in installed),p.builtin) for p in catalogue.programmes)
   # No guessed global profile values: unbound settings have unknown state.
   return snapshot(apps,tuple((c.id,None) for c in catalogue.components),shutil.disk_usage('/').free)
