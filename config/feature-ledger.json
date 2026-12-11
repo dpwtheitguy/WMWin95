@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-10",
+  "updated_local_date": "2026-12-11",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -504,6 +504,32 @@
       ],
       "next_action": "Expand file-type inventory and native-state icon comparisons",
       "variants": {}
+    },
+    {
+      "id": "MENU-INPUT-TIMING",
+      "title": "Explorer hover and held menu gestures before repaint",
+      "owner": "root",
+      "implementation": "implemented",
+      "validation": "bounded input regression; existing IE4 regions unchanged",
+      "delivery": "guest:1a61e9315994609c",
+      "next_action": "Qualify classic/Plus native timing separately; retain Taskbar Properties work",
+      "source_files": [
+        "src/win95lx/shell/app.py",
+        "dev/check_menu_pointer.py"
+      ],
+      "evidence": [
+        "reports/MENU_GESTURE_TIMING_2026-12-11.md"
+      ],
+      "blockers": [],
+      "variants": {
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Existing native visual regions and actual guest input; no fresh native timing capture",
+          "evidence": [
+            "reports/MENU_GESTURE_TIMING_2026-12-11.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {

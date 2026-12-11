@@ -31,9 +31,21 @@ with tempfile.TemporaryDirectory()as home,patch('pathlib.Path.home',return_value
  move(*heading('File'));button(1);move(*heading('View'));assert shell.popup[2][1]=='View'
  target=next(h for h in shell.hits[shell.popup_hit_start:]if h[4][0]=='computer-view-toggle'and h[4][2]=='toolbar')
  before=win.toolbar;move(target[0]+8,target[1]+8);assert win.toolbar==before;button(0);assert win.toolbar!=before;assert shell.popup is None
+ # Event queues can deliver a complete held gesture before the next frame.
+ # Exercise handlers without pumping GTK to expose stale popup hit geometry.
+ from types import SimpleNamespace
+ def event(px,py):return SimpleNamespace(x=px*a.dpi/96,y=py*a.dpi/96,button=1,type=Gdk.EventType.BUTTON_PRESS,time=Gdk.CURRENT_TIME,state=Gdk.ModifierType.BUTTON1_MASK)
+ shell.press(shell.area,event(*heading('File')))
+ shell.motion(shell.area,event(*heading('View')))
+ assert shell.popup[2][1]=='View'
+ before=win.toolbar
+ shell.release(shell.area,event(shell.popup[0]+8,shell.popup[1]+8))
+ assert win.toolbar!=before,'Held release before redraw lost the selected command'
+ assert shell.popup is None
+ flush_draws(Gtk)
  # Disabled commands and separators remain inert; outside release cancels.
  move(*heading('File'));button(1);button(0);move(shell.popup[0]+8,shell.popup[1]+7);button(1);button(0);assert shell.popup is not None;move(700,450);button(1);button(0);assert shell.popup is None
  move(600,shell.height-15);button(1,3);button(0,3);assert shell.start_context is not None,'Taskbar right-click missing'
  Gdk.pixbuf_get_from_window(shell.get_window(),0,0,shell.width,shell.height).savev(str(a.output/'menus.png'),'png',[],[])
- report={'status':'pass','hover_switches':6,'held_drag_single_command_on_release':True,'same_heading_click_closes':True,'outside_click_dismisses':True,'viewport':[shell.width,shell.height],'dpi':a.dpi,'scope':'Explorer/My Computer physical input, not all native menu pixels'}
+ report={'status':'pass','hover_switches':6,'held_drag_single_command_on_release':True,'release_before_redraw':True,'same_heading_click_closes':True,'outside_click_dismisses':True,'viewport':[shell.width,shell.height],'dpi':a.dpi,'scope':'Explorer/My Computer physical input, not all native menu pixels'}
  (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));shell.destroy()

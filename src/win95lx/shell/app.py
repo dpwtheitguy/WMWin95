@@ -1710,7 +1710,6 @@ class Shell(Gtk.Window):
             if pressed and self.popup and isinstance(self.popup[2],tuple) and self.popup[2][0] is win and self.popup[2][1]==(action[2]if kind=='window-menu'else'File'):
                 self.popup=None;self.menu_pointer_down=False;self.area.queue_draw();return
             if pressed:self.menu_pointer_down=True
-            self.popup_hover_action=None;self.popup_hit_start=len(self.hits)
             self.state.windows.remove(win)
             self.state.windows.append(win)
             menu,offset=action[2:] if kind=='window-menu' else ('File',7)
@@ -1718,6 +1717,11 @@ class Shell(Gtk.Window):
             left = offset-8 if win.kind == 'drive' and menu == 'Edit' else offset-9 if menu == 'File' else offset-5
             dx,dy=(-4,-5) if win.kind in ('computer','control','printers') and win.restored_bounds is not None else (0,0)
             self.popup=(win.x+left+dx,win.y+explorer_chrome.POPUP_TOP+dy,(win,menu))
+            # Reuse the renderer's geometry on a clipped scratch target. This
+            # makes press/motion/release in one event batch work before repaint,
+            # without duplicating menu measurements or repainting the desktop.
+            scratch=cairo.ImageSurface(cairo.FORMAT_ARGB32,1,1)
+            self.context(Painter(cairo.Context(scratch),self.font),*self.popup)
             play_event(self.assets,'MenuPopup')
         elif kind=='namespace-view':
             win,mode=action[1:];win.namespace_view=mode;win.namespace_scroll=(0,0);win.namespace_positions=();self.popup=None

@@ -200,3 +200,11 @@ regressions pass. Taskbar Properties has working Show Clock/Auto hide, persisten
 clock double-click, Advanced and Clear Documents. Full context/drag behavior,
 Always on top, small icons, shortcut Add/Remove and full-sheet visual gates remain
 incomplete. See reports/TASKBAR_MENU_PROGRESS_2026-12-10.md for actual evidence.
+
+## 11 December: Explorer menu gesture timing
+
+See [menu timing regression](MENU_GESTURE_TIMING_2026-12-11.md). A reproduced
+release-before-repaint race is fixed and deployed in guest `1a61e9315994609c`.
+Physical menu checks pass at two sizes and 120 dpi; 12 sealed IE4 pixel regions
+remain unchanged. Classic/Plus timing parity and whole-suite acceptance are not
+claimed.
