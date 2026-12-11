@@ -511,7 +511,7 @@
       "owner": "root",
       "implementation": "implemented",
       "validation": "bounded input regression; existing IE4 regions unchanged",
-      "delivery": "guest:1a61e9315994609c",
+      "delivery": "guest:1a1576b59e47281a",
       "next_action": "Qualify classic/Plus native timing separately; retain Taskbar Properties work",
       "source_files": [
         "src/win95lx/shell/app.py",

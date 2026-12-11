@@ -204,7 +204,7 @@ incomplete. See reports/TASKBAR_MENU_PROGRESS_2026-12-10.md for actual evidence.
 ## 11 December: Explorer menu gesture timing
 
 See [menu timing regression](MENU_GESTURE_TIMING_2026-12-11.md). A reproduced
-release-before-repaint race is fixed and deployed in guest `1a61e9315994609c`.
+release-before-repaint race is fixed and deployed in guest `1a1576b59e47281a`.
 Physical menu checks pass at two sizes and 120 dpi; 12 sealed IE4 pixel regions
 remain unchanged. Classic/Plus timing parity and whole-suite acceptance are not
 claimed.

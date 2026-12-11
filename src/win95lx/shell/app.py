@@ -1710,6 +1710,11 @@ class Shell(Gtk.Window):
             if pressed and self.popup and isinstance(self.popup[2],tuple) and self.popup[2][0] is win and self.popup[2][1]==(action[2]if kind=='window-menu'else'File'):
                 self.popup=None;self.menu_pointer_down=False;self.area.queue_draw();return
             if pressed:self.menu_pointer_down=True
+            # Input must not depend on GTK having painted the preceding menu.
+            # Drop the old popup targets before installing the new geometry.
+            if self.popup:
+                del self.hits[self.popup_hit_start:]
+            self.popup_hover_action=None;self.popup_hit_start=len(self.hits)
             self.state.windows.remove(win)
             self.state.windows.append(win)
             menu,offset=action[2:] if kind=='window-menu' else ('File',7)
