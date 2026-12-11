@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-11-28",
+  "updated_local_date": "2026-12-10",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -398,6 +398,62 @@
         "reference conditions"
       ],
       "variants": {}
+    },
+    {
+      "id": "APPWIZ-INSTALL",
+      "title": "Add/Remove Programs incremental delivery",
+      "owner": "root",
+      "implementation": "Install/Uninstall implemented; Windows Setup/Have Disk/Startup Disk incomplete",
+      "validation": "49 applet/service unit tests; 11 native full-sheet exact cases; 13 UI scenarios at two sizes; actual active-desktop install/remove and cancelled job with unchanged full dpkg inventory",
+      "delivery": "deployed:02684156b8f1e859; Control Panel icon and native Run alias",
+      "next_action": "Bind one Windows Setup component end to end; expand managed program and repair workflows",
+      "source_files": [
+        "src/win95lx/apps/addremove.py",
+        "src/win95lx/apps/package_dialog.py",
+        "src/win95lx/control_panel/addremove_preferences.py",
+        "src/win95lx/control_panel/package_service.py"
+      ],
+      "evidence": [
+        "reports/ADDREMOVE_DELIVERY_2026-12-10.md",
+        "private/addremove-native-20261210/actual-component-versions.json",
+        "private/addremove-inspection/final-cancelled-evidence"
+      ],
+      "blockers": [
+        "Windows Setup runtime bindings, unregistered/local installers and boot-media creation remain incomplete"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Bounded default 96dpi/256-color native full-sheet fixtures at two resolutions. Real package behavior qualified in default IE4-style Linux guest only; whole applet/profile not accepted.",
+          "evidence": [
+            "reports/ADDREMOVE_DELIVERY_2026-12-10.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Bounded default 96dpi/256-color native full-sheet fixtures at two resolutions. Real package behavior qualified in default IE4-style Linux guest only; whole applet/profile not accepted.",
+          "evidence": [
+            "reports/ADDREMOVE_DELIVERY_2026-12-10.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Bounded default 96dpi/256-color native full-sheet fixtures at two resolutions. Real package behavior qualified in default IE4-style Linux guest only; whole applet/profile not accepted.",
+          "evidence": [
+            "reports/ADDREMOVE_DELIVERY_2026-12-10.md"
+          ]
+        },
+        "rtm-classic": {
+          "status": "not_tested",
+          "scope": "Current implementation has no complete profile acceptance."
+        },
+        "osr1-classic": {
+          "status": "not_tested",
+          "scope": "Current implementation has no complete profile acceptance."
+        }
+      },
+      "source_sha256": "7932dd89cbd496e9d68c863b1cb046802923131e45fc2ee213a1e7749c68094a",
+      "source_digest_recipe": "SHA256 of sorted path + NUL + file bytes + NUL; listed files only"
     }
   ],
   "dimensions": {

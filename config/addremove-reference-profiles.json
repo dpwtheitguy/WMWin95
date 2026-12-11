@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "scope": "Reviewed original main-page frames. Reopened interior IE4 sheet replaces screen-edge caption artifact; private rejected captures remain preserved. No RTM/OSR1 inheritance.",
+  "profiles": {
+    "classic": {
+      "windows_release": "osr2_5",
+      "configuration": "classic",
+      "dpi": 96,
+      "color_depth": 8,
+      "resolution": [
+        800,
+        600
+      ],
+      "states": {
+        "install": {
+          "source": "private/addremove-native-20261210/classic/addremove-install.png",
+          "sha256": "91e779febafa2a20e95a3937a67a0243c700d744e792d52b1b0a9bd585c814c7",
+          "rect": [
+            110,
+            110,
+            367,
+            443
+          ]
+        },
+        "windows-setup": {
+          "source": "private/addremove-native-20261210/classic/addremove-windows-setup.png",
+          "sha256": "0d7ca92d4a2a61859559a93eb115a9d51044362e4b2eb8cc96930ee1ca1cdc59",
+          "rect": [
+            110,
+            110,
+            367,
+            443
+          ]
+        },
+        "startup-disk": {
+          "source": "private/addremove-native-20261210/classic/addremove-startup-disk.png",
+          "sha256": "7a76dc7e01f0daff4352d30313ef8db779c31b9de0182f0dfdef27e54afdbc9a",
+          "rect": [
+            110,
+            110,
+            367,
+            443
+          ]
+        }
+      },
+      "inactive_caption": {
+        "source": "private/addremove-native-20261210/classic-1280-current.png",
+        "sha256": "ed20c19efc75ecd75971b87e6f219f1bd8f093deaafd8b86115fa4e2a0c816dd",
+        "rect": [
+          176,
+          192,
+          367,
+          443
+        ],
+        "resolution": [
+          1280,
+          1024
+        ]
+      },
+      "actual_components": {
+        "versions": {
+          "APPWIZ.CPL": [
+            4,
+            0,
+            0,
+            950
+          ],
+          "COMCTL32.DLL": [
+            4,
+            70,
+            0,
+            1146
+          ],
+          "SHELL32.DLL": [
+            4,
+            0,
+            0,
+            1111
+          ]
+        },
+        "appwiz_sha256": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6"
+      }
+    },
+    "ie4": {
+      "windows_release": "osr2_5",
+      "configuration": "ie4",
+      "dpi": 96,
+      "color_depth": 8,
+      "resolution": [
+        800,
+        600
+      ],
+      "states": {
+        "install": {
+          "source": "private/addremove-native-20261210/ie4-clean-final/initial.png",
+          "sha256": "ba6528dc39dea40e9829ed8fb8054aafd879ebc210d78d85b64c400d0bed10ea",
+          "rect": [
+            22,
+            22,
+            367,
+            443
+          ]
+        },
+        "windows-setup": {
+          "source": "private/addremove-native-20261210/ie4-clean-final/windows-setup.png",
+          "sha256": "2f27952e1ef79e6a98876048422ede66842e0ee16581f012e53902141afb89cf",
+          "rect": [
+            22,
+            22,
+            367,
+            443
+          ]
+        },
+        "startup-disk": {
+          "source": "private/addremove-native-20261210/ie4-clean-final/startup-disk.png",
+          "sha256": "91bbc11e62ebcdc3ea4586a7fd17b4838e4bbafa781ed201bcaa6269b594ff87",
+          "rect": [
+            22,
+            22,
+            367,
+            443
+          ]
+        }
+      },
+      "inactive_caption": {
+        "source": "private/addremove-native-20261210/ie4-1280-current.png",
+        "sha256": "60377701d89aa31d77fd67026b04f9e9fcac2aeff193bdbad2750db604df9812",
+        "rect": [
+          0,
+          0,
+          367,
+          443
+        ],
+        "resolution": [
+          1280,
+          1024
+        ]
+      },
+      "actual_components": {
+        "versions": {
+          "APPWIZ.CPL": [
+            4,
+            0,
+            0,
+            950
+          ],
+          "COMCTL32.DLL": [
+            4,
+            72,
+            2106,
+            4
+          ],
+          "SHELL32.DLL": [
+            4,
+            72,
+            2106,
+            4
+          ]
+        },
+        "appwiz_sha256": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6"
+      }
+    },
+    "plus": {
+      "windows_release": "osr2_5",
+      "configuration": "plus",
+      "dpi": 96,
+      "color_depth": 8,
+      "resolution": [
+        800,
+        600
+      ],
+      "states": {
+        "install": {
+          "source": "private/addremove-native-20261210/plus/addremove-install.png",
+          "sha256": "19ad1bc1c07b2bcf6e3f333d0540819fe7d49e0b0ba950d9403ee8e59e88e5cd",
+          "rect": [
+            0,
+            0,
+            367,
+            443
+          ]
+        },
+        "windows-setup": {
+          "source": "private/addremove-native-20261210/plus/addremove-windows-setup.png",
+          "sha256": "61ecff162e863724eebdf8b02d68af8e9f7b237a52a5a18af410d7493a663dc2",
+          "rect": [
+            0,
+            0,
+            367,
+            443
+          ]
+        },
+        "startup-disk": {
+          "source": "private/addremove-native-20261210/plus/addremove-startup-disk.png",
+          "sha256": "dd3836de69af0619588cfb7db72bdd1ae245234465c77d7dbd1ad37b79a34eab",
+          "rect": [
+            0,
+            0,
+            367,
+            443
+          ]
+        }
+      },
+      "inactive_caption": {
+        "source": "private/addremove-native-20261210/plus-1280-current.png",
+        "sha256": "0dd2c736d8f4a0e88c4d65a8333309d23de485644edf22e10537b2df2aacaff0",
+        "rect": [
+          0,
+          0,
+          367,
+          443
+        ],
+        "resolution": [
+          1280,
+          1024
+        ]
+      },
+      "actual_components": {
+        "versions": {
+          "APPWIZ.CPL": [
+            4,
+            0,
+            0,
+            950
+          ],
+          "COMCTL32.DLL": [
+            4,
+            72,
+            2106,
+            4
+          ],
+          "SHELL32.DLL": [
+            4,
+            72,
+            2106,
+            4
+          ]
+        },
+        "appwiz_sha256": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6"
+      }
+    }
+  }
+}

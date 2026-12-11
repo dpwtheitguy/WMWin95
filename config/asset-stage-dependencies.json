@@ -400,6 +400,30 @@
       "notes": [
         "Updates only Desktop Themes description in the CPL metadata."
       ]
+    },
+    "stage_addremove_assets": {
+      "private_inputs": [
+        "private/reference-tools/addremove-native-20261126",
+        "private/reference-tools/addremove-details-native-20261126",
+        "private/screenshots/cpl-20261126/ie4-run2/addremove-startup-disk.png",
+        "private/cabsets/windows95/appwiz.cpl",
+        "private/cabsets/windows95/setupx.dll",
+        "config/addremove-reference-profiles.json",
+        "config/functional-profiles.json",
+        "config/addremove-programmes.json",
+        "private/addremove-native-20261210"
+      ],
+      "upstream_outputs": [],
+      "notes": [
+        "Native profile frames are hash pinned and never inherited across release families."
+      ],
+      "conservative_code_closure": [
+        "tools/stage_addremove_assets.py",
+        "tools/resources.py",
+        "tools/pixels.py",
+        "src/win95lx/assets/dialog_template.py",
+        "tools/stage_network_assets.py"
+      ]
     }
   },
   "notes": [

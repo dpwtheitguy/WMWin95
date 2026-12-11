@@ -1,4 +1,4 @@
-"""Unregistered native Add/Remove prototype; curated/read-only by default."""
+"""Native Add/Remove sheet; registered programs work, Windows Setup is incomplete."""
 import json,weakref,cairo
 from pathlib import Path
 from threading import Thread,Event
@@ -7,14 +7,24 @@ from win95lx.apps.property_sheet import PropertySheet
 from win95lx.shell.widgets import Painter,FACE,LIGHT,SHADOW,BLACK,NAVY
 from win95lx.shell.scrollbar import VerticalScrollbar
 from win95lx.explorer.webview_details import wrapped
-from win95lx.control_panel.addremove_preferences import (Catalogue,SetupBackend,SetupController,SetupError,SetupCancelled,load_catalogue,GROUP_LABELS)
+from win95lx.control_panel.addremove_preferences import (Catalogue,SetupBackend,SetupController,SetupError,SetupCancelled,load_catalogue,GROUP_LABELS,installed_programmes)
 
 INSTALL_REASON='Installing or removing software is unavailable until the component installer service is installed.'
 DISK_REASON='Startup disk creation is unavailable until the startup-media service is installed and validated.'
 
 def default_backend():
  path=Path(__file__).resolve().parents[3]/'config/functional-profiles.json'
- return SetupBackend(load_catalogue(str(path)))
+ if not path.is_file():path=Path(__file__).resolve().parents[3]/'assets/functional-profiles.json'
+ catalogue=load_catalogue(str(path))
+ from win95lx.control_panel.package_service import PackageClient,registry
+ client=PackageClient()
+ try:
+  rows=client.request(op='catalogue')['programmes']
+  managed=registry({'schema':1,'peer_uid':1000,'programmes':rows})
+  catalogue=Catalogue(catalogue.components,catalogue.programmes+managed.programmes).validate()
+ except (SetupError,ValueError,KeyError):client=None
+ backend=SetupBackend(catalogue);backend.package_client=client
+ return backend
 
 def row_state(controller,members):
  values=[controller.pending.feature(c.id) for c in members]
@@ -33,7 +43,7 @@ class ComponentList:
    ident,label,state,enabled,reason=row;yy=y+2+offset*row_height;selected=scroll+offset==selection
    if selected:p.fill(x+2,yy,w-4-gutter,row_height,NAVY)
    color=LIGHT if selected else BLACK
-   tx=x+3
+   tx=x+3 if components else x+4
    clipped_height=max(0,min(row_height,y+h-2-yy))
    if components:
     tx=x+36;key='partial' if state=='partial' else 'checked' if state is True else 'unchecked'
@@ -44,6 +54,16 @@ class ComponentList:
     if clipped_height and enabled:self.hit((x+2,yy,16,clipped_height),('toggle',ident))
     elif clipped_height and reason:self.disabled.append(((x+2,yy,16,clipped_height),reason))
    p.text(label,tx,yy+(2 if components else 0),color)
+   if not components and selected and self.focus_action and self.focus_action[0]=='select' and self.caption_active:
+    # Measured APPWIZ ListBox focus XOR in the 8-bit OSR2.5 profiles.
+    # Keep this scoped; it is not a new global focus-ring default.
+    focus=(255,255,0)
+    p.fill(x+2,yy,w-4-gutter,1,focus);p.fill(x+2,yy+row_height-1,w-4-gutter,1,focus)
+    p.fill(x+2,yy,1,row_height,focus);p.fill(x+w-3-gutter,yy,1,row_height,focus)
+    # Native XOR turns white glyph pixels on the focus outline black.
+    p.cr.save();p.cr.rectangle(x+2,yy,w-4-gutter,1);p.cr.rectangle(x+2,yy+row_height-1,w-4-gutter,1)
+    p.cr.rectangle(x+2,yy,1,row_height);p.cr.rectangle(x+w-3-gutter,yy,1,row_height);p.cr.clip()
+    p.text(label,tx,yy,BLACK);p.cr.restore()
    clipped_height=max(0,min(row_height,y+h-2-yy))
    if clipped_height:self.hit((x+18 if components else x+2,yy,w-20-gutter if components else w-4-gutter,clipped_height),('select',scroll+offset))
   p.cr.restore()
@@ -103,8 +123,15 @@ class AddRemoveWindow(ComponentList,PropertySheet):
  tabs=('install','windows-setup','startup-disk');tab_rects=((9,29,86,23),(95,29,87,23),(182,29,70,23))
  buttons=((121,410,75,23),(202,410,75,23),(283,410,75,23))
  def __init__(self,shell,backend=None):
-  self.controller=SetupController(SetupBackend(Catalogue(())));self.loading=True;self.busy=False;self.alive=True;self.generation=0;self.load_error='';self.children=[];self.selection=0;self.scroll=0;self.cancel_event=Event();self.list_max=0;self.list_visible=1
-  super().__init__(shell);self.load_art();self.area.connect('scroll-event',self.wheel);self.connect('destroy',self.closed)
+  self.controller=SetupController(SetupBackend(Catalogue(())));self.loading=True;self.busy=False;self.alive=True;self.generation=0;self.load_error='';self.children=[];self.selection=-1;self.scroll=0;self.cancel_event=Event();self.list_max=0;self.list_visible=1
+  super().__init__(shell)
+  profile=getattr(shell,'control_panel_profile','ie4')
+  if profile not in ('classic','ie4','plus'):raise ValueError('Unknown Control Panel reference profile.')
+  paths=[self.assets/f'addremove-{profile}-{tab}-frame.png'for tab in self.tabs]
+  if all(path.is_file()for path in paths):self.frames=[cairo.ImageSurface.create_from_png(str(path))for path in paths]
+  inactive=self.assets/f'addremove-{profile}-inactive-caption.png'
+  self.inactive_caption=cairo.ImageSurface.create_from_png(str(inactive))if inactive.is_file()else None
+  self.load_art();self.area.connect('scroll-event',self.wheel);self.connect('destroy',self.closed);self.focus_action=('install',)
   owner=weakref.ref(self);generation=self.generation
   def worker():
    controller=None;error=None
@@ -121,20 +148,31 @@ class AddRemoveWindow(ComponentList,PropertySheet):
  def closed(self,*_):
   self.alive=False;self.generation+=1;self.cancel_event.set()
   for child in tuple(self.children):child.destroy()
+ def draw(self,area,cr):
+  result=super().draw(area,cr)
+  if not self.caption_active and self.inactive_caption:Painter(cr,self.shell.font).image(self.inactive_caption,0,0)
+  if self.tab==0 and self.focus_action and self.focus_action[0]=='select':
+   # APPWIZ has no default pushbutton while the program ListBox owns focus.
+   from win95lx.shell.command_button import draw_command_button
+   painter=Painter(cr,self.shell.font)
+   draw_command_button(painter,'OK',self.buttons[0],enabled=not self.busy)
+   draw_command_button(painter,'&Install...',(246,110,96,23),default=self.caption_active,enabled=bool(getattr(self.controller.backend,'package_client',None)) and not self.busy)
+  return result
  def rows(self):
   if self.loading or self.controller.pending is None:return ()
-  if self.tab==0:return tuple((p.id,p.label,None,False,'') for p in self.controller.pending.programmes if p.installed)
+  if self.tab==0:return tuple((p.id,p.label,None,False,'') for p in installed_programmes(self.controller.pending))
   catalogue=self.controller.backend.catalogue
   return tuple((g,GROUP_LABELS.get(g,g.replace('_',' ').title()),row_state(self.controller,catalogue.members(g)),False,'Choose Details to inspect available and unavailable settings.') for g in catalogue.groups)
  def button(self,p,label,rect,action,enabled=True,reason=None):
   return super().button(p,label,rect,action,enabled and (not self.busy or action==('cancel',)),reason)
  def draw_content(self,p):
-  rows=self.rows();self.selection=min(self.selection,max(0,len(rows)-1))
+  rows=self.rows();self.selection=min(self.selection,max(-1,len(rows)-1))
   if self.tab==0:
-   self.button(p,'&Install...',(246,110,96,23),('install',),False,INSTALL_REASON)
+   package_client=getattr(self.controller.backend,'package_client',None)
+   self.button(p,'&Install...',(246,110,96,23),('install',),bool(package_client) and not self.loading,INSTALL_REASON)
    self.scroll=self.draw_list(p,(24,222,318,121),rows,self.selection,self.scroll)
-   builtin=bool(rows and rows[self.selection][0]=='desktop-enhancements')
-   removable=bool(rows and self.controller.backend.writable and not builtin)
+   builtin=bool(rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements')
+   removable=bool(rows and self.selection>=0 and (self.controller.backend.writable or package_client) and not builtin)
    self.button(p,'Add/&Remove...',(246,366,96,23),('programme',),builtin or removable,INSTALL_REASON)
    if self.loading or self.load_error:self.text_block(p,'Reading installed programs...' if self.loading else 'Installed software information is unavailable.',(28,226,302,40))
   elif self.tab==1:
@@ -149,7 +187,7 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    self.button(p,'&Details...',(253,327,80,23),('details',),bool(rows))
    self.button(p,'&Have Disk...',(261,366,80,23),('have-disk',),False,'Installing unregistered components from disks is unavailable; only registered components are supported.')
   else:self.button(p,'&Create Disk...',(237,149,105,23),('create-disk',),False,DISK_REASON)
- def tab_changed(self):self.selection=self.scroll=0;self.focus_action=('select',0) if self.tab!=2 else ('ok',)
+ def tab_changed(self):self.selection=-1 if self.tab==0 else 0;self.scroll=0;self.focus_action=('install',) if self.tab==0 else ('select',0) if self.tab==1 else ('ok',)
  def action(self,action):
   kind=action[0]
   if self.busy:
@@ -158,10 +196,18 @@ class AddRemoveWindow(ComponentList,PropertySheet):
   if kind=='select':
    self.selection=action[1];self.focus_action=('select',self.selection);self.scroll=max(0,min(self.scroll,self.selection));self.scroll=max(self.scroll,self.selection-self.list_visible+1)
   elif kind=='scroll':self.scroll=max(0,min(self.list_max,self.scroll+action[1]))
+  elif kind=='install':
+   if not getattr(self.controller.backend,'package_client',None):return
+   from win95lx.apps.package_dialog import PackageDialog
+   installed={p.id for p in self.controller.applied.programmes if p.installed}
+   programmes=tuple(sorted((p for p in self.controller.backend.catalogue.programmes if not p.builtin and p.id not in installed),key=lambda p:(p.label.casefold(),p.id)))
+   if not programmes:self.error('All registered programs are already installed.');return
+   child=PackageDialog(self,programmes,lambda ident:self.package_change(ident,True));self.children.append(child);child.connect('destroy',lambda w:self.children.remove(w)if w in self.children else None);child.show_all()
   elif kind=='programme':
    rows=self.rows()
-   if rows and rows[self.selection][0]=='desktop-enhancements':self.tab=1;self.tab_changed()
-   elif rows:
+   if rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements':self.tab=1;self.tab_changed()
+   elif rows and self.selection>=0:
+    if getattr(self.controller.backend,'package_client',None):self.package_change(rows[self.selection][0],False);return
     try:self.controller.set_programme(rows[self.selection][0],False)
     except (SetupError,ValueError) as error:self.error(error)
   elif kind=='details':
@@ -191,6 +237,71 @@ class AddRemoveWindow(ComponentList,PropertySheet):
  def key(self,window,event):
   if self.key_list(event):return True
   return super().key(window,event)
+
+ def package_change(self,ident,install):
+  """Prepare off-thread, confirm the actual plan, then observe the guest job."""
+  if self.busy or self.loading:return
+  if self.controller.pending!=self.controller.applied:self.error('Apply or cancel your component changes before installing or removing a program.');return
+  from win95lx.apps.package_dialog import PackageDialog
+  from win95lx.apps.dialogs import message_box
+  import time
+  client=self.controller.backend.package_client
+  self.busy=True;self.cancel_event.clear();status=PackageDialog(self);self.children.append(status)
+  status.connect('destroy',lambda w:self.children.remove(w)if w in self.children else None)
+  status.cancel=lambda:(self.cancel_event.set(),setattr(status,'phase','cancelling'),status.area.queue_draw())
+  status.show_all();owner=weakref.ref(self)
+  def refresh(error=None):
+   window=owner()
+   if window is None or not window.alive:return False
+   if status in window.children:status.destroy()
+   window.busy=False
+   if error:window.error(error)
+   window.controller.backend.cached=None
+   window.loading=True
+   def reload():
+    failure=None
+    try:window.controller.load(True)
+    except Exception as caught:failure=caught
+    def ready():
+     if window.alive:window.loading=False;window.load_error=str(failure or '');window.area.queue_draw()
+     return False
+    GLib.idle_add(ready)
+   Thread(target=reload,daemon=True).start();return False
+  def run(plan):
+   error=None
+   try:
+    if self.cancel_event.is_set():GLib.idle_add(refresh);return
+    job=client.request(op='start',token=plan['token'])['job'];cancel_sent=False
+    while True:
+     state=client.request(op='poll',job=job)
+     def update(value=state):
+      if self.alive and status in self.children:status.phase=value['state'];status.message=value['message'];status.area.queue_draw()
+      return False
+     GLib.idle_add(update)
+     if state['state']in ('done','cancelled','failed'):
+      if state['state']=='failed':error=state['message']
+      break
+     if self.cancel_event.is_set()and not cancel_sent:client.request(op='cancel',job=job);cancel_sent=True
+     time.sleep(.15)
+   except Exception as caught:error=str(caught)
+   GLib.idle_add(refresh,error)
+  def prepared(plan,error):
+   if not self.alive:return False
+   if error:refresh(error);return False
+   if self.cancel_event.is_set():refresh();return False
+   status.hide()
+   label=next(p.label for p in self.controller.backend.catalogue.programmes if p.id==ident)
+   verb='install'if install else 'remove'
+   count=len(plan['changes']);suffix='s' if count!=1 else ''
+   response=message_box(self,self.title,f'Do you want to {verb} {label}?\n\nThis will change {count} software component{suffix}.',Gtk.MessageType.QUESTION,(('Yes',Gtk.ResponseType.YES),('No',Gtk.ResponseType.NO)),Gtk.ResponseType.NO)
+   if response!=Gtk.ResponseType.YES:refresh();return False
+   status.show_all();Thread(target=run,args=(plan,),daemon=True).start();return False
+  def prepare():
+   plan=None;error=None
+   try:plan=client.request(op='plan',programme=ident,install=install)
+   except Exception as caught:error=str(caught)
+   GLib.idle_add(prepared,plan,error)
+  Thread(target=prepare,daemon=True).start()
 
 class ComponentDetails(ComponentList,PropertySheet):
  asset_prefix='addremove';tabs=('details',);size=(347,379);buttons=((177,342,75,23),(258,342,75,23));tab_rects=()

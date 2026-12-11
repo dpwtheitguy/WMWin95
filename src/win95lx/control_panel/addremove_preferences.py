@@ -112,6 +112,10 @@ def snapshot(programmes,features,free_bytes=0):
  raw=json.dumps({'programmes':[(p.id,p.installed,p.versions,p.builtin) for p in programmes],'features':sorted(features)},sort_keys=True,separators=(',',':')).encode()
  return SetupSnapshot(tuple(programmes),tuple(features),hashlib.sha256(raw).hexdigest(),free_bytes)
 
+def installed_programmes(state):
+ """APPWIZ shows installed applications alphabetically, never dependencies."""
+ return tuple(sorted((p for p in state.programmes if p.installed),key=lambda p:(p.label.casefold(),p.id)))
+
 class ReadOnlyPackages:
  """Only query the curated package names; never show dependency inventory."""
  mutable=False
@@ -126,6 +130,7 @@ class ReadOnlyPackages:
    if result.returncode not in (0,1):raise SetupError('Installed software information could not be read.')
    for line in result.stdout.splitlines():
     fields=line.split('\t')
+    if len(fields)==3 and fields[0] and not fields[1] and fields[2]=='not-installed':continue
     if len(fields)!=3 or not fields[0] or not fields[1]:
      raise SetupError('Installed software information was incomplete. Refresh and try again.')
     name=fields[0].split(':')[0]

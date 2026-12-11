@@ -152,3 +152,7 @@ Checkpoint `applets-printer-themes-ready-20261127` exists and was verified.
 [Applet delivery](APPLET_DELIVERY_2026-11-27.md) records native regions, genuine
 findings, known photo-preview discrepancy, unsupported controls and evidence.
 This does not expand the original eight assignments into whole-OS acceptance.
+
+## 10 December: Install/Uninstall delivery
+
+Working registered-program installer and Control Panel icon deployed as `02684156b8f1e859`. 49 applet/service unit tests and 12 related route/preparation checks pass; 11 native full-sheet comparisons are exact. Real guest install/remove, cancellation with unchanged full inventory, and reopening were tested. Windows Setup/Have Disk/Startup Disk remain incomplete. Evidence, source-capture corrections and capability list: `reports/ADDREMOVE_DELIVERY_2026-12-10.md`.

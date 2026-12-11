@@ -137,3 +137,21 @@ prepare-assets:
 	$(PYTHON) tools/prepare_assets.py --report private/asset-stage-cache/reports/build-$$(date +%s%N).json
 check-asset-cache:
 	$(PYTHON) -m unittest discover -s tests -p 'test_asset*.py' -q
+
+.PHONY: check-addremove-unit check-addremove-ui
+check-ui: check-addremove-unit check-addremove-ui
+check-addremove-unit:
+	$(PYTHON) -m unittest discover -s tests -p 'test_addremove*.py' -q
+	$(PYTHON) -m unittest discover -s tests -p 'test_package_service.py' -q
+# No package writes; genuine active-desktop installation is a separate guest gate.
+check-addremove-ui:
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_addremove.py --output private/screenshots/check_addremove-$$(date +%s%N)-800x600
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_addremove_transactions.py --output private/screenshots/check_addremove_transactions-$$(date +%s%N)-800x600
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x720x24' $(PYTHON) dev/check_addremove.py --output private/screenshots/check_addremove-$$(date +%s%N)-1280x720
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x720x24' $(PYTHON) dev/check_addremove_transactions.py --output private/screenshots/check_addremove_transactions-$$(date +%s%N)-1280x720
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_addremove_dynamic.py --profile classic --output private/screenshots/addremove-native-classic-$$(date +%s%N)-800x600
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_addremove_dynamic.py --large --profile classic --output private/screenshots/addremove-native-classic-$$(date +%s%N)-1280x1024
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_addremove_dynamic.py --profile ie4 --output private/screenshots/addremove-native-ie4-$$(date +%s%N)-800x600
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_addremove_dynamic.py --large --profile ie4 --output private/screenshots/addremove-native-ie4-$$(date +%s%N)-1280x1024
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_addremove_dynamic.py --profile plus --output private/screenshots/addremove-native-plus-$$(date +%s%N)-800x600
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_addremove_dynamic.py --large --profile plus --output private/screenshots/addremove-native-plus-$$(date +%s%N)-1280x1024

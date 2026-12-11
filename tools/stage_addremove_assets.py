@@ -10,11 +10,15 @@ from stage_network_assets import parse_win16_dialog
 
 def stage(output):
  output.mkdir(parents=True,exist_ok=True);base=ROOT/'private/reference-tools/addremove-native-20261126';detail=ROOT/'private/reference-tools/addremove-details-native-20261126';records=[];layouts={}
+ profiles=json.loads((ROOT/'config/addremove-reference-profiles.json').read_text())
  for name,meta,source in [('install',base/'metadata/addrem-0.JSN',base/'install.png'),('windows-setup',base/'metadata/addrem-1.JSN',base/'windows-setup.png'),('startup-disk',base/'metadata/addrem-2.JSN',ROOT/'private/screenshots/cpl-20261126/ie4-run2/addremove-startup-disk.png'),('details',detail/'metadata/ardetail-0.JSN',detail/'details.png')]:
-  data=json.loads(meta.read_text());x,y=data['origin'];w,h=data['size'];sw,sh,p=read(source)
+  data=json.loads(meta.read_text());x,y=data['origin'];w,h=data['size']
   # Fresh startup HWND metadata is correct, but its host screenshot was occluded
   # by the Win16 Details child. Use independently archived unobscured native page.
-  if name=='startup-disk':x,y=22,22
+  if name!='details':
+   state=profiles['profiles']['ie4']['states'][name];source=ROOT/state['source'];x,y,w,h=state['rect']
+   if hashlib.sha256(source.read_bytes()).hexdigest()!=state['sha256']:raise ValueError('Native main-page reference changed.')
+  sw,sh,p=read(source)
 
   if data['dpi']!=[96,96] or x<0 or y<0 or x+w>sw or y+h>sh:raise ValueError('Unexpected native Add/Remove geometry')
   dest=output/f'addremove-{name}-frame.png';write(dest,w,h,[p[(y+yy)*sw+x+xx] for yy in range(h) for xx in range(w)])
@@ -35,6 +39,22 @@ def stage(output):
   for kind,ident,lang,data,fmt in extract(path.read_bytes()):
    if kind==5 and ident in ids:
     parsed=(parse_dialog if fmt=='PE' else parse_win16_dialog)(data);dialogs.append({'source':file,'id':ident,'format':fmt,'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'resource_sha256':hashlib.sha256(data).hexdigest(),**parsed})
+ for profile,definition in profiles['profiles'].items():
+  for tab,state in definition['states'].items():
+   source=ROOT/state['source']
+   if hashlib.sha256(source.read_bytes()).hexdigest()!=state['sha256']:raise ValueError('Native Add/Remove reference changed.')
+   sw,sh,p=read(source);x,y,w,h=state['rect']
+   if (w,h)!=(367,443) or x<0 or y<0 or x+w>sw or y+h>sh:raise ValueError('Invalid native profile frame.')
+   dest=f'addremove-{profile}-{tab}-frame.png';write(output/dest,w,h,[p[(y+yy)*sw+x+xx]for yy in range(h)for xx in range(w)])
+   records.append({'type':'NATIVE_PROFILE_FRAME','profile':profile,'source':state['source'],'source_sha256':state['sha256'],'rectangle':state['rect'],'output':dest})
+  state=definition['inactive_caption'];source=ROOT/state['source']
+  if hashlib.sha256(source.read_bytes()).hexdigest()!=state['sha256']:raise ValueError('Native inactive reference changed.')
+  sw,sh,p=read(source);x,y,w,h=state['rect'];dest=f'addremove-{profile}-inactive-caption.png'
+  write(output/dest,w,22,[p[(y+yy)*sw+x+xx]for yy in range(22)for xx in range(w)])
+  records.append({'type':'NATIVE_INACTIVE_CAPTION','profile':profile,'source':state['source'],'source_sha256':state['sha256'],'rectangle':[x,y,w,22],'output':dest})
+ for name in ('functional-profiles.json','addremove-programmes.json'):
+  data=(ROOT/'config'/name).read_bytes();(output/name).write_bytes(data)
+  records.append({'type':'CONFIGURATION','source':'config/'+name,'sha256':hashlib.sha256(data).hexdigest(),'output':name})
  (output/'addremove-native-layout.json').write_text(json.dumps(layouts,indent=2)+'\n');(output/'addremove-native-dialogs.json').write_text(json.dumps(dialogs,indent=2)+'\n');(output/'addremove-assets-provenance.json').write_text(json.dumps(records,indent=2)+'\n')
  return records
 if __name__=='__main__':print(json.dumps({'staged':len(stage(ROOT/'private/shell-assets'))}))

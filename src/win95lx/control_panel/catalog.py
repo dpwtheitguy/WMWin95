@@ -12,7 +12,7 @@ class Applet:
 CATALOG=(
     Applet('accessibility','Accessibility Options','control access.cpl','XKB AccessX and session accessibility',True),
     Applet('hardware','Add New Hardware','control sysdm.cpl add new hardware','udev device discovery and driver inventory'),
-    Applet('addremove','Add/Remove Programs','control appwiz.cpl','dpkg/APT package management'),
+    Applet('addremove','Add/Remove Programs','control appwiz.cpl','registered applications and scoped guest package management',True),
     Applet('datetime','Date/Time','control timedate.cpl','system clock and zoneinfo',True),
     Applet('themes','Desktop Themes','control themes.cpl','original Plus themes and session preferences',True),
     Applet('display','Display','control desk.cpl','RandR and session appearance',True),

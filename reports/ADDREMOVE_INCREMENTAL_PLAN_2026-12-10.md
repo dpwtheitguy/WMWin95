@@ -56,3 +56,7 @@ support needs explicit architecture-aware registrations before it can be enabled
 No native screenshots, new pixel comparisons, package transactions or performance
 measurements were produced in this iteration. Earlier visual evidence remains
 bounded to its recorded source and states. RTM/OSR1 acceptance remains not tested.
+
+## Delivery checkpoint
+
+The Install/Uninstall slice and Control Panel icon are now delivered. See `ADDREMOVE_DELIVERY_2026-12-10.md` for bounded native, input and real-package evidence; the full applet is still incomplete.

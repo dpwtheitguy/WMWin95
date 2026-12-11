@@ -58,6 +58,12 @@ class AddRemoveTests(unittest.TestCase):
   state=ReadOnlyPackages(run).snapshot(fixture())
   self.assertTrue(state.programmes[1].installed)
   self.assertEqual(state.programmes[1].versions,(('win95lx-demo','1'),))
+ def test_dpkg_known_but_not_installed_has_no_version(self):
+  run=Mock(return_value=SimpleNamespace(returncode=1,stdout='win95lx-demo\t\tnot-installed\n'))
+  self.assertFalse(ReadOnlyPackages(run).snapshot(fixture()).programmes[1].installed)
+ def test_installed_list_sorts_labels_and_excludes_absent_programmes(self):
+  state=snapshot((InstalledProgramme('z','zeta',True),InstalledProgramme('b','Beta',True),InstalledProgramme('a','alpha',True),InstalledProgramme('missing','Absent',False)),())
+  self.assertEqual([p.id for p in installed_programmes(state)],['a','b','z'])
  def test_builtin_only_inventory_avoids_any_subprocess(self):
   run=Mock();state=ReadOnlyPackages(run).snapshot(Catalogue(()));run.assert_not_called();self.assertTrue(state.programmes[0].builtin and state.programmes[0].installed)
  def test_bad_ids_package_names_duplicates_and_schema_are_rejected(self):

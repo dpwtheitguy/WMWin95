@@ -1,7 +1,7 @@
 """Guest-only, allowlisted application transactions. No import-time side effects."""
 from dataclasses import dataclass, asdict
 from pathlib import Path
-import argparse, hashlib, json, os, re, secrets, signal, socket, socketserver, stat, subprocess, threading, time
+import argparse, hashlib, json, os, re, secrets, signal, socket, socketserver, stat, subprocess, tempfile, threading, time
 from win95lx.control_panel.addremove_preferences import Programme, Catalogue, ReadOnlyPackages, SetupError, SetupCancelled
 
 SOCKET=Path('/run/win95lx-packages/control.sock')
@@ -49,7 +49,7 @@ def parse_changes(output,requested,install):
 
 class PackageEngine:
  def __init__(self,catalogue,run=None,journal=None):
-  self.catalogue=catalogue.validate();self.run=run or subprocess.run;self.journal=Path(journal)if journal else None;self.plans={};self.jobs={};self.lock=threading.Lock();self.recovery=False
+  self.catalogue=catalogue.validate();self.native_run=run is None;self.run=run or subprocess.run;self.journal=Path(journal)if journal else None;self.plans={};self.jobs={};self.lock=threading.Lock();self.recovery=False
   if self.journal and self.journal.exists():
    try:
     previous=json.loads(self.journal.read_text());self.recovery=previous.get('state')=='installing' or previous.get('recovery_required') is True
@@ -101,6 +101,25 @@ class PackageEngine:
    path=self.journal.parent/'resolver-and-transactions.log'
    with path.open('a')as stream:
     os.chmod(path,0o600);stream.write(json.dumps({'time':time.time(),'phase':phase,'returncode':result.returncode,'stdout':result.stdout,'stderr':getattr(result,'stderr','')})+'\n')
+ def download(self,packages,job):
+  args=self.command(True,packages,download=True)
+  if not self.native_run:return self.run(args,capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=600,env=ENV)
+  with tempfile.TemporaryFile()as output,tempfile.TemporaryFile()as errors:
+   process=subprocess.Popen(args,stdout=output,stderr=errors,stdin=subprocess.DEVNULL,env=ENV,start_new_session=True)
+   deadline=time.monotonic()+600
+   while process.poll()is None:
+    if job['cancel']or time.monotonic()>deadline:
+     try:os.killpg(process.pid,signal.SIGTERM)
+     except ProcessLookupError:pass
+     try:process.wait(timeout=3)
+     except subprocess.TimeoutExpired:
+      try:os.killpg(process.pid,signal.SIGKILL)
+      except ProcessLookupError:pass
+      process.wait()
+     break
+    time.sleep(.03)
+   output.seek(0);errors.seek(0)
+   return subprocess.CompletedProcess(args,process.returncode,output.read().decode('utf-8','replace'),errors.read().decode('utf-8','replace'))
  def execute(self,plan,job):
   try:
    if job['cancel']:job.update(state='cancelled',message='Installation cancelled.');return
@@ -112,10 +131,18 @@ class PackageEngine:
    if not plan.changes:job.update(state='done',message='No changes were needed.');return
    if plan.install:
     job.update(state='downloading',message='Copying installation files...');self.record(plan,job)
-    downloaded=self.run(self.command(True,packages,download=True),capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=600,env=ENV)
+    downloaded=self.download(packages,job)
     self.log('download',downloaded)
+    if job['cancel']:job.update(state='cancelled',message='Installation cancelled. No programs were changed.');return
     if downloaded.returncode:raise SetupError('Installation files could not be copied. Check the connection and software source, then try again.')
    # Cancellation never interrupts dpkg while it is modifying the package database.
+   with self.lock:
+    if job['cancel']:job.update(state='cancelled',message='Installation cancelled. No programs were changed.');return
+   if plan.install:
+    if self.inventory()!=plan.inventory:raise SetupError('Installed software changed while files were being copied. Please prepare the change again.')
+    final=self.run(self.command(True,plan.packages,True),capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=45,env=ENV)
+    self.log('pre-commit-resolver',final)
+    if final.returncode or parse_changes(final.stdout,plan.packages,True)!=plan.changes:raise SetupError('The required components changed while files were being copied. No programs were changed.')
    with self.lock:
     if job['cancel']:job.update(state='cancelled',message='Installation cancelled. No programs were changed.');return
     job.update(state='installing',message='Updating installed programs. Please wait...')
@@ -152,7 +179,7 @@ class PackageClient:
  def request(self,**value):
   try:
    with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)as sock:
-    sock.settimeout(55);sock.connect(str(self.path));sock.sendall(json.dumps(value).encode()+b'\n');data=b''
+    sock.settimeout(55 if value.get('op')=='plan' else 5);sock.connect(str(self.path));sock.sendall(json.dumps(value).encode()+b'\n');data=b''
     while not data.endswith(b'\n'):
      part=sock.recv(4096)
      if not part or len(data)+len(part)>MAX:raise SetupError('The installer service returned an incomplete response.')

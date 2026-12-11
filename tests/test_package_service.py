@@ -50,11 +50,31 @@ class PackageTests(unittest.TestCase):
  def test_preexecution_cancellation_makes_no_package_calls(self):
   e=self.engine([]);p=Plan('demo',True,('demo',),(),'db','token');j={'state':'queued','cancel':True};e.execute(p,j);self.assertEqual(j['state'],'cancelled');e.run.assert_not_called()
  def test_successful_install_downloads_then_pins_and_verifies(self):
-  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])'),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(),result(),result('demo\t1\tinstalled\n')]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False};e.execute(p,j)
-  self.assertEqual(j['state'],'done');calls=e.run.call_args_list;self.assertIn('--download-only',calls[4].args[0]);self.assertIn('demo=1',calls[5].args[0]);self.assertIn('--no-download',calls[5].args[0])
+  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])'),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(),result('demo\t1\tinstalled\n')]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False};e.execute(p,j)
+  self.assertEqual(j['state'],'done');calls=e.run.call_args_list;self.assertIn('--download-only',calls[4].args[0]);self.assertIn('demo=1',calls[7].args[0]);self.assertIn('--no-download',calls[7].args[0])
  def test_install_failure_does_not_claim_rollback(self):
-  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])'),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(),result(code=100)]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False};e.execute(p,j)
-  self.assertEqual(j['state'],'failed');self.assertIn('not been restored',j['message']);self.assertEqual(e.run.call_count,6)
+  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])'),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(code=100)]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False};e.execute(p,j)
+  self.assertEqual(j['state'],'failed');self.assertIn('not been restored',j['message']);self.assertEqual(e.run.call_count,8)
+ def test_cancel_during_download_never_runs_package_update(self):
+  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])')]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False}
+  def command(args,**kwargs):
+   if '--download-only'in args:j['cancel']=True;return result()
+   return result('db')if 'dpkg-query'in args[0]else result('Inst demo (1 Ubuntu [amd64])')
+  e.run=Mock(side_effect=command);e.execute(p,j);self.assertEqual(j['state'],'cancelled')
+  self.assertFalse(any('--no-download'in c.args[0]for c in e.run.call_args_list))
+ def test_database_changed_during_download_prevents_update(self):
+  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])'),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(),result('new-db')]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False};e.execute(p,j)
+  self.assertEqual(j['state'],'failed');self.assertIn('while files',j['message']);self.assertFalse(e.recovery)
+ def test_download_failure_never_runs_package_update(self):
+  e=self.engine([result('db'),result('Inst demo (1 Ubuntu [amd64])'),result('db'),result('Inst demo (1 Ubuntu [amd64])'),result(code=100)]);p=Plan(**e.plan('demo',True));j={'state':'queued','cancel':False};e.execute(p,j)
+  self.assertEqual(j['state'],'failed');self.assertFalse(any('--no-download'in c.args[0]for c in e.run.call_args_list));self.assertFalse(e.recovery)
+ def test_real_download_process_is_interruptible_without_running_dpkg(self):
+  import threading,time
+  e=PackageEngine(registry(policy()));e.command=lambda *args,**kwargs:[sys.executable,'-c','import time;time.sleep(20)']
+  job={'cancel':False};timer=threading.Timer(.12,lambda:job.update(cancel=True));timer.start();start=time.monotonic()
+  try:r=e.download(('demo=1',),job)
+  finally:timer.cancel()
+  self.assertNotEqual(r.returncode,0);self.assertLess(time.monotonic()-start,2)
  def test_successful_remove_does_not_autoremove_or_download(self):
   e=self.engine([result('db'),result('Remv demo [1]'),result('db'),result('Remv demo [1]'),result(),result(code=1)]);p=Plan(**e.plan('demo',False));j={'state':'queued','cancel':False};e.execute(p,j);self.assertEqual(j['state'],'done');self.assertEqual(e.run.call_args_list[4].args[0][-3:],['remove','--','demo'])
  def test_interrupted_journal_blocks_new_changes(self):

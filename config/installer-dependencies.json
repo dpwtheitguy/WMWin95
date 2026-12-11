@@ -108,6 +108,50 @@
         "Owned Xvfb test surfaces",
         "Private asset provenance and package SHA256 validation"
       ]
+    },
+    "addremove": {
+      "purpose": "Registered application inventory and scoped guest package transactions; service setup occurs before applet use",
+      "packages": [
+        "apt",
+        "dpkg",
+        "libsystemd0"
+      ],
+      "services": [
+        "win95lx-packages.service",
+        "systemd-logind.service"
+      ],
+      "architecture": "native amd64; managed program resolver records dependency architectures",
+      "checks": [
+        "Version inventory and root-owned registry validation",
+        "Active local nonadmin desktop authorization; remote peers rejected",
+        "Simulated plan, dependency/removal guards, confirmed install/remove and authoritative readback",
+        "Private resolver-and-transactions.log plus dpkg version evidence; interrupted changes block until maintenance verification"
+      ]
+    },
+    "optional-registered-programmes": {
+      "purpose": "Optional application choices, never installed merely by opening the applet",
+      "packages": [
+        "dosbox",
+        "scummvm"
+      ],
+      "checks": [
+        "Install/remove only on explicit user confirmation",
+        "Not part of the default OS or a claim of native Windows game ports"
+      ]
+    },
+    "addremove-qa": {
+      "purpose": "Developer-only isolated X11 rendering and physical input regressions",
+      "packages": [
+        "xvfb",
+        "xauth",
+        "python3-gi-cairo",
+        "libxtst6"
+      ],
+      "checks": [
+        "make check-addremove-unit",
+        "make check-addremove-ui",
+        "Native comparison requires hash-pinned private captures; no fake package checks are accepted as actual installation"
+      ]
     }
   },
   "profiles": {

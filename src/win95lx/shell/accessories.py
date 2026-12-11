@@ -191,6 +191,9 @@ def install_menu_style(screen):
 
 
 def build(kind, shell):
+    if kind=='addremove':
+        from win95lx.apps.addremove import AddRemoveWindow
+        return AddRemoveWindow(shell)
     if kind=='printer-wizard':
         from win95lx.apps.printer_wizard import PrinterWizardWindow
         return PrinterWizardWindow(shell,on_installed=shell.refresh_printers)

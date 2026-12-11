@@ -159,3 +159,28 @@ The final source, including private-path/input-overlap guards, was rechecked:
 all2622 files still match and all19 warm stages hit. That later run measured
 89.48s cold and18.54s warm; timings vary with host load. Final source fingerprints
 and scope are in `private/asset-cache-equivalence-20261128-v2/final-verification.json`.
+
+## Add/Remove Programs source-capture validity
+
+Run `make check-addremove-unit` and `make check-addremove-ui` in an isolated X11
+session with staged private assets. The dynamic fixture uses original application
+labels solely to compare the complete 367×443 sheet; these labels are not the
+product's installed-program registry. Reference hashes and per-profile origins
+are pinned in `config/addremove-dynamic-references.json`. Use `--large` with a
+1280×1024 display for the separately captured larger-reference states. Full native
+pixel equality in a fixture does not accept real package effects.
+
+Inspect a native frame away from screen edges before reusing it as product art.
+The December 10 audit found a 39-pixel blue caption-edge artifact in an older IE4
+screen-edge capture. Reusing it in both the renderer and expected capture gave a
+misleading exact match. A freshly reopened interior sheet and an independently
+redrawn larger native window exposed it. Preserve rejected inputs; use the clean
+original captures, with their actual window origins, rather than modifying an
+expected screenshot or masking its edge. Record swapped mouse buttons as well:
+the Plus reference's SM_SWAPBUTTON was 1, unlike classic and IE4.
+
+`dev/check_addremove_transactions.py` drives pointer/keyboard events through XTest
+and checks asynchronous service contracts with a fake backend. Its report states
+zero real package changes. Real installation, removal, cancellation and reopening
+must additionally run from the active nonadmin guest desktop through the installed
+root service, with resolver logs, final package versions and screenshots retained.
