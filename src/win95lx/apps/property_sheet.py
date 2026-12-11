@@ -21,7 +21,7 @@ class PropertySheet(Gtk.Window):
         self.shell=shell;self.assets=self.dialog_assets=shell.assets
         self.set_transient_for(shell);self.set_decorated(False);self.set_resizable(False)
         self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
-        self.frames=[cairo.ImageSurface.create_from_png(str(self.assets/f'{self.asset_prefix}-{tab}-frame.png')) for tab in self.tabs]
+        self.frames=self.load_frames()
         icon=self.assets/f'cpl-{self.asset_prefix}-32.png'
         if icon.exists():self.set_icon(GdkPixbuf.Pixbuf.new_from_file(str(icon)))
         self.tab=0;self.hits=[];self.disabled=[];self.button_specs=[];self.command_mnemonics={};self.command_actions={('ok',),('cancel',)};self.focus_action=None;self.pressed=None;self.press_inside=True;self.dragging=None;self.caption_drag=None;self.caption_active=True
@@ -38,6 +38,9 @@ class PropertySheet(Gtk.Window):
         self._appearance_changed()
         from win95lx.control_panel.display_preferences import install_palette_filter
         install_palette_filter(self,lambda:shell.display_preferences.palette)
+
+    def load_frames(self):
+        return [cairo.ImageSurface.create_from_png(str(self.assets/f'{self.asset_prefix}-{tab}-frame.png')) for tab in self.tabs]
 
     @property
     def body_offset(self):return max(0,appearance.metric('caption_height')-18)

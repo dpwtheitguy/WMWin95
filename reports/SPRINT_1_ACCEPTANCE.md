@@ -190,3 +190,13 @@ that defect was corrected and a command regression added. Native installer
 full-window pixel acceptance, version-changing upgrades and broader Advanced
 options remain incomplete. No RTM/OSR1/Plus profile acceptance is inferred.
 See reports/SETUP_WIZARD_DELIVERY_2026-12-10.md for evidence and limitations.
+
+## Taskbar first slice and menu tracking — 10 December
+
+DEB/shortcut icons are corrected in common file dialogs. Explorer open menus now
+switch headings on hover and execute held-pointer commands on release; physical
+XTest checks pass at800/1280 and120dpi. Existing File-menu/native Open-Save region
+regressions pass. Taskbar Properties has working Show Clock/Auto hide, persistence,
+clock double-click, Advanced and Clear Documents. Full context/drag behavior,
+Always on top, small icons, shortcut Add/Remove and full-sheet visual gates remain
+incomplete. See reports/TASKBAR_MENU_PROGRESS_2026-12-10.md for actual evidence.

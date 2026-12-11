@@ -146,3 +146,26 @@ skip a --reinstall target. Check physical input, repeated Start prevention, Back
 plan invalidation, pending Cancel intent, owner focus, actual dpkg unpack/configure,
 registry reopening and the event log. Keep profile pixel acceptance separate from
 working transactions; the current wizard is not native full-window accepted.
+
+## Taskbar and menu pointer regressions
+
+The Taskbar Properties first slice reuses `PropertySheet.load_frames` for an
+in-memory frame and native checkbox/command artwork. Show Clock and Auto hide are
+connected; the complete applet and drag/docking behavior remain unfinished. See
+`reports/TASKBAR_MENU_PROGRESS_2026-12-10.md` for capability reasons and evidence.
+
+Run `make check-menu-pointer` after menu input changes. Open a heading by click,
+hover every other heading without clicking, then hold a button across headings
+and release on one enabled command. The command must execute once on release,
+menus must close before a modal opens, disabled/separator rows stay inert and an
+outside release cancels. Exercise GDK double/triple notifications and96/120dpi;
+calling action handlers directly cannot accept this behavior.
+
+Use `shell/file_associations.py` for common-dialog, Explorer and desktop icons.
+A generic Notepad image for every file masks missing file-type integration. Check
+DEBs and shortcut targets/arrow overlays in the actual Open dialog. Retain native
+16px art where available and avoid bilinear scaling of bitmap icons.
+
+When reusing native group/preview artwork, clear complete old control outer bounds
+before replacing a baked-in button. Compare adjacent shadow pixels as well as its
+live label and bevel; the Taskbar Programs-tab check rejects stale right edges.

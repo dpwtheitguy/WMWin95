@@ -171,3 +171,17 @@ check-setup-unit:
 check-setup-ui:
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_setup_wizard.py --output private/screenshots/setup-$$(date +%s%N)-800
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_setup_wizard.py --output private/screenshots/setup-$$(date +%s%N)-1280
+
+.PHONY: check-taskbar-unit check-taskbar-ui check-menu-pointer
+check-ui: check-taskbar-unit check-taskbar-ui check-menu-pointer
+check-taskbar-unit:
+	$(PYTHON) -m unittest discover -s tests -p 'test_taskbar_preferences.py' -q
+	$(PYTHON) -m unittest discover -s tests -p 'test_file_associations.py' -q
+check-taskbar-ui:
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_taskbar.py --output private/screenshots/taskbar-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_taskbar.py --output private/screenshots/taskbar-$$(date +%s%N)-1280
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_file_associations.py --output private/screenshots/file-associations-$$(date +%s%N)-800
+check-menu-pointer:
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_menu_pointer.py --output private/screenshots/menu-pointer-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_menu_pointer.py --output private/screenshots/menu-pointer-$$(date +%s%N)-1280
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_menu_pointer.py --dpi 120 --output private/screenshots/menu-pointer-$$(date +%s%N)-120dpi

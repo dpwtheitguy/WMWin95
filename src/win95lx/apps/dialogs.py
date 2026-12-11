@@ -187,6 +187,31 @@ class FileDialog(Gtk.Dialog):
         area.show_all()
         self.set_focus(self.filename)
 
+    def file_icon_for(self,path,directory):
+        from win95lx.shell.file_associations import path_icon,icon_paths
+        ident,shortcut=path_icon(path)
+        cache=getattr(self,'association_icons',None)
+        if cache is None:self.association_icons={};cache=self.association_icons
+        key=(ident,shortcut)
+        if key in cache:return cache[key]
+        assets=getattr(self.get_transient_for(),'assets',None)
+        if assets is None:assets=getattr(self.get_transient_for(),'dialog_assets',None)
+        if assets is None:return self.file_icons.get(directory)
+        result=None
+        for candidate in icon_paths(assets,ident):
+            if candidate.is_file():
+                result=GdkPixbuf.Pixbuf.new_from_file(str(candidate))
+                if (result.get_width(),result.get_height())!=(16,16):result=result.scale_simple(16,16,GdkPixbuf.InterpType.NEAREST)
+                break
+        if result is None:result=self.file_icons.get(directory)
+        if shortcut and result is not None:
+            arrow=Path(assets)/'shell32-group-30.png'
+            if arrow.is_file():
+                result=result.copy();overlay=GdkPixbuf.Pixbuf.new_from_file(str(arrow)).scale_simple(16,16,GdkPixbuf.InterpType.NEAREST)
+                overlay.composite(result,0,0,16,16,0,0,1,1,GdkPixbuf.InterpType.NEAREST,255)
+        cache[key]=result
+        return result
+
     def build_native(self, path, name):
         assets, _, _ = self.native_art
         self.get_style_context().add_class('win95-native-file')
@@ -393,7 +418,7 @@ class FileDialog(Gtk.Dialog):
                         size = f'{max(1, (entry.stat().st_size+1023)//1024)} KB' if not directory else ''
                     except OSError:
                         size = ''
-                    self.files.append((entry.name, str(entry), directory, self.file_icons.get(directory), size))
+                    self.files.append((entry.name, str(entry), directory, self.file_icon_for(entry,directory), size))
                 else:
                     label = entry.name + ('/' if directory else '')
                     self.files.append((label, str(entry), directory))

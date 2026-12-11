@@ -474,6 +474,36 @@
       ],
       "next_action": "Original installer pixel/profile gates; version-changing upgrades and broader Advanced options remain incomplete",
       "variants": {}
+    },
+    {
+      "id": "TASKBAR-PROPERTIES",
+      "implementation": "Incomplete first slice: Show Clock/AutoHide, context Properties, clock double-click, Advanced and history clearing",
+      "validation": "Targeted model/physical-input/guest checks; see report; whole-feature pixel acceptance pending",
+      "evidence": [
+        "reports/TASKBAR_MENU_PROGRESS_2026-12-10.md"
+      ],
+      "next_action": "Implement stacking, compact Start menu, complete shortcut tab and docking/resize drags; native full-window gates",
+      "variants": {}
+    },
+    {
+      "id": "MENU-POINTER",
+      "implementation": "Explorer hover-heading switching and press-drag-release tracking",
+      "validation": "Targeted model/physical-input/guest checks; see report; whole-feature pixel acceptance pending",
+      "evidence": [
+        "reports/TASKBAR_MENU_PROGRESS_2026-12-10.md"
+      ],
+      "next_action": "Extend physical matrix to remaining shell menus, task buttons and reference profiles",
+      "variants": {}
+    },
+    {
+      "id": "FILE-ASSOCIATIONS",
+      "implementation": "Shared desktop/Explorer/common-dialog icon associations including DEBs and shortcut overlays",
+      "validation": "Targeted model/physical-input/guest checks; see report; whole-feature pixel acceptance pending",
+      "evidence": [
+        "reports/TASKBAR_MENU_PROGRESS_2026-12-10.md"
+      ],
+      "next_action": "Expand file-type inventory and native-state icon comparisons",
+      "variants": {}
     }
   ],
   "dimensions": {

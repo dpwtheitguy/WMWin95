@@ -32,6 +32,12 @@ class RecentDocuments:
             temporary.write_text(json.dumps([str(entry) for entry in entries])+'\n')
             temporary.replace(self.path)
 
+    def clear(self):
+        self.path.parent.mkdir(parents=True,exist_ok=True)
+        with self.path.with_suffix('.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            temporary=self.path.with_suffix('.tmp');temporary.write_text('[]\n');temporary.replace(self.path)
+
     def entries(self):
         paths = [path for path in self.paths() if path.is_file()]
         return sorted(paths,key=lambda path:(path.name.casefold(),str(path).casefold()))

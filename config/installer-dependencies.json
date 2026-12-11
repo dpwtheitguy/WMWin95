@@ -213,6 +213,21 @@
       "private_assets": [
         "Windows95 SETUPX.DLL ICON9 via tools/stage_setup_icon.py"
       ]
+    },
+    "taskbar-ui": {
+      "purpose": "Taskbar Properties first slice with existing GTK/Cairo runtime",
+      "packages": [],
+      "private_inputs": [
+        "private/setup-wizard-qa/classic-taskbar-interior.png",
+        "private/setup-wizard-qa/ie4-taskbar-interior.png",
+        "private/setup-wizard-qa/classic-taskbar-before.png"
+      ],
+      "checks": [
+        "Taskbar hover/double-click and real Show Clock/Auto-hide effects",
+        "Pending Apply/Cancel and restart persistence",
+        "Native preview assets staged by tools/stage_taskbar_assets.py"
+      ],
+      "scope": "Always on top, compact menu and complete shortcut/drag workflows remain unfinished"
     }
   },
   "profiles": {

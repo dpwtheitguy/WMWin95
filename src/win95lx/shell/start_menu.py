@@ -24,9 +24,11 @@ SUBMENUS = {
     1: (('My Computer', 'computer', ('open', 'computer')),
         ('Control Panel', 36, ('open', 'control'))),
     2: (('(C:)', 9, ('open', 'drive')),),
-    # Other native Settings entries remain hidden until their applets work.
+    # Folder Options and Active Desktop remain hidden until their pages work.
     # Display belongs inside Control Panel, not directly in this submenu.
-    3: (('Control Panel', 36, ('open', 'control')),),
+    3: (('Control Panel', 36, ('open', 'control')),
+        ('Printers', 'cpl-printers', ('open', 'printers')),
+        ('Taskbar & Start Menu...', 40, ('taskbar-properties',))),
     4: (('Files or Folders...', 23, ('find',)),),
 }
 FALLBACK_ICONS = {'favorites': 4, 'settings': 22, 'find': 23}

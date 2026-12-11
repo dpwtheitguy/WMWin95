@@ -133,6 +133,7 @@ def main():
     records=[];upstream=set();report=[];started=time.perf_counter()
     jobs.append(('stage_addremove_assets','stage'))
     jobs.append(('stage_setup_icon','stage'))
+    jobs.append(('stage_taskbar_assets','stage'))
     for name,entry in jobs:
         if name not in dependencies:raise ValueError('Missing stage dependency declaration: '+name)
         roots=[ROOT/p for p in dependencies[name]['private_inputs']]

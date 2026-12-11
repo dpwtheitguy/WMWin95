@@ -56,8 +56,11 @@ from win95lx.shell import explorer_menu, computer_view
 
 class Shell(Gtk.Window):
     def __init__(self,assets):
-        super().__init__(title='Win95LX Development Shell');self.set_decorated(False);self.set_default_size(800,600);self.move(0,0);self.fullscreen();self.state=DesktopState();self.assets=assets;self.font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes());self.images={};self.small_images={};self.hits=[];self.drag=None;self.clock=None;self.popup=None;self.item_selection=None;self.pending_resolution=None
+        super().__init__(title='Win95LX Development Shell');self.set_decorated(False);self.set_default_size(800,600);self.move(0,0);self.fullscreen();self.state=DesktopState();self.assets=assets;self.font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes());self.images={};self.small_images={};self.hits=[];self.drag=None;self.clock=None;self.popup=None;self.item_selection=None;self.pending_resolution=None;self.menu_pointer_down=False;self.popup_hover_action=None;self.popup_hit_start=0
         self.accessory_windows = {}
+        from win95lx.control_panel.taskbar_preferences import TaskbarPreferences,AutoHide
+        self.taskbar_preferences_path=Path.home()/'.config/win95lx/taskbar.json'
+        self.taskbar_preferences=TaskbarPreferences.load(self.taskbar_preferences_path);self.taskbar_auto=AutoHide()
         from win95lx.control_panel.audio_preferences import AudioPreferences
         self.audio_preferences=AudioPreferences();self.audio_muted=False;self.volume_popup=None
         try:
@@ -270,6 +273,8 @@ class Shell(Gtk.Window):
             except (OSError,RuntimeError,ValueError,TypeError) as error:print('Could not restore accessibility settings:',error,flush=True)
         self.connect('realize',self.cursor)
         GLib.timeout_add_seconds(1,self.tick)
+        self.taskbar_timer=GLib.timeout_add(100,self.update_taskbar_hover)
+        self.connect('destroy',lambda *_:GLib.source_remove(self.taskbar_timer))
         from win95lx.apps.screensaver_host import host_for
         GLib.idle_add(lambda:(host_for(self),False)[1])
     def resize_to_display(self, screen):
@@ -319,6 +324,23 @@ class Shell(Gtk.Window):
             if root.get_cursor()!=cursor:root.set_cursor(cursor)
         if any(len(self.pointer_library.definition(self.mouse_preferences.scheme,role)['sequence'])>1 for role in ('arrow','beam')) and self.cursor_animation_timer is None:
             self.cursor_animation_timer=GLib.timeout_add(16,self.refresh_mouse_cursors)
+
+    def apply_taskbar_preferences(self,value):
+        value.save(self.taskbar_preferences_path)
+        self.taskbar_preferences=value
+        self.taskbar_auto.visible=True;self.taskbar_auto.left_at=None
+        self.area.queue_draw()
+
+    def update_taskbar_hover(self):
+        try:
+            _,x,y=Gdk.Display.get_default().get_default_seat().get_pointer().get_position()
+            y=y/self.pointer_scale
+            from win95lx.control_panel.taskbar_preferences import pointer_button_held
+            hold=bool(self.state.start_open or self.start_context or self.popup or self.get_window()and pointer_button_held(self.get_window().get_pointer()))
+            changed=self.taskbar_auto.update(self.taskbar_preferences.auto_hide,y>=self.height-2,y>=self.height-28,hold,GLib.get_monotonic_time()/1000000)
+            if changed:self.area.queue_draw()
+        except (AttributeError,RuntimeError):pass
+        return True
 
     def tick(self):self.area.queue_draw();return True
     def hit(self,x,y,w,h,action):self.hits.append((x,y,w,h,action))
@@ -647,7 +669,8 @@ class Shell(Gtk.Window):
                 elif not large:
                     p.cr.save();p.cr.translate(*origin);p.cr.scale(.5,.5);p.drag_image(image,0,0);p.cr.restore()
                 else:p.drag_image(image,*origin)
-        bar=height-28
+        bar=height-28 if self.taskbar_auto.visible or self.state.start_open else height-2
+        tray_edge=width+(0 if self.taskbar_preferences.show_clock else 67)
         p.fill(0,bar,width,28,FACE)
         p.fill(0,bar+1,width,1,LIGHT)
         start_image=self.images.get('start-down' if self.state.start_open else 'start-up')
@@ -659,42 +682,46 @@ class Shell(Gtk.Window):
         tray = self.display_preferences.tray
         language=bool(self.keyboard_preferences and self.keyboard_preferences.indicator and len(self.keyboard_preferences.layouts)>1)
         volume=bool(self.audio_preferences.tray)
-        self.draw_tasks(p, bar, width-(95 if tray else 75)-(24 if language else 0)-(24 if volume else 0))
+        self.draw_tasks(p, bar, tray_edge-(95 if tray else 75)-(24 if language else 0)-(24 if volume else 0))
         if language:
             from win95lx.control_panel.keyboard_preferences import KeyboardGroups
             try:
                 if self.keyboard_groups is None:self.keyboard_groups=KeyboardGroups()
                 index=self.keyboard_groups.current();code=self.keyboard_preferences.layouts[min(index,len(self.keyboard_preferences.layouts)-1)]
             except RuntimeError:code=self.keyboard_preferences.layouts[0]
-            left=width-(112 if tray else 88)-(24 if volume else 0)
+            left=tray_edge-(112 if tray else 88)-(24 if volume else 0)
             p.fill(left,bar+6,19,17,NAVY);p.text({'us':'En','gb':'En','de':'De','fr':'Fr','es':'Es'}.get(code,code[:2].title()),left+2,bar+8,LIGHT)
             self.hit(left,bar+4,22,22,('keyboard-language-menu',))
         if tray:
-            p.bevel(width-88,bar+4,22,22,True)
+            p.bevel(tray_edge-88,bar+4,22,22,True)
             icon = self.small_images.get('display') or self.images.get('display')
             if icon:
                 p.cr.save()
-                p.cr.translate(width-85,bar+7)
+                p.cr.translate(tray_edge-85,bar+7)
                 p.cr.scale(16/icon.get_width(),16/icon.get_height())
                 p.image(icon,0,0)
                 p.cr.restore()
-            self.hit(width-88,bar+4,22,22,('display-tray-open',))
+            self.hit(tray_edge-88,bar+4,22,22,('display-tray-open',))
         if volume:
-            left=width-(112 if tray else 88)
+            left=tray_edge-(112 if tray else 88)
             icon=self.small_images.get('volume-muted' if self.audio_muted else 'volume')
             if icon:p.image(icon,left+3,bar+7)
             self.hit(left,bar+4,22,22,('volume-tray-open',left))
-        p.fill(width-69,bar+4,1,22,SHADOW)
-        p.fill(width-68,bar+4,1,22,LIGHT)
-        p.bevel(width-65,bar+4,63,22,True)
-        from win95lx.control_panel.regional_preferences import current as current_regional
-        clock=self.clock or current_regional().short_time(datetime.datetime.now())
-        p.text(clock,width-34-self.font.width(clock)//2,bar+8)
+        if self.taskbar_preferences.show_clock:
+            p.fill(width-69,bar+4,1,22,SHADOW)
+            p.fill(width-68,bar+4,1,22,LIGHT)
+            p.bevel(width-65,bar+4,63,22,True)
+            from win95lx.control_panel.regional_preferences import current as current_regional
+            clock=self.clock or current_regional().short_time(datetime.datetime.now())
+            p.text(clock,width-34-self.font.width(clock)//2,bar+8)
+            self.hit(width-65,bar+4,63,22,('clock',))
         self.menu_hit_start=len(self.hits)
         if self.state.start_open:self.startmenu(p)
         if self.state.start_open:
             self.submenu_draw(p)
-        if self.popup:self.context(p,*self.popup)
+        if self.popup:
+            self.popup_hit_start=len(self.hits)
+            self.context(p,*self.popup)
         if self.start_context:
             self.start_context.draw(p)
         if self.state.dialog:self.dialog(p)
@@ -958,16 +985,8 @@ class Shell(Gtk.Window):
 
     @staticmethod
     def drive_file_icon(name):
-        suffix = Path(name).suffix.casefold()
-        if suffix == '.deb':
-            return 'setup-package'
-        if suffix == '.rtf':
-            return 'wordpad'
-        if suffix=='.txt':return 152
-        if suffix=='.ini':return 151
-        if suffix in ('.conf', '.log', '.md'):
-            return 152
-        return 1
+        from win95lx.shell.file_associations import file_icon
+        return file_icon(name)
 
     def open_drive_entry(self, win, name, directory, new_window=False):
 
@@ -1202,7 +1221,9 @@ class Shell(Gtk.Window):
                          or action[0]=='namespace-auto' and action[1].namespace_auto
                          or action[0]=='computer-view-toggle' and getattr(action[1],action[2]))
                 if checked and 'menu-check' in self.images:p.image(self.images['menu-check'],x+5,row+4)
-                p.text(label, x+POPUP_GUTTER, row+1)
+                selected=self.popup_hover_action==action
+                if selected:p.fill(x+3,row,width-6,POPUP_ROW_HEIGHT,NAVY)
+                p.text(label, x+POPUP_GUTTER, row+1,LIGHT if selected else BLACK)
                 self.hit(x+3, row, width-6, POPUP_ROW_HEIGHT, action)
         else:
             p.bevel(x,y,130,len(options)*22+6)
@@ -1367,6 +1388,15 @@ class Shell(Gtk.Window):
                 self.finish_resolution_trial(action[1])
             return
         if self.state.dialog and kind not in ('exit','cancel','dialog-submit'):return
+        if kind=='taskbar-properties':
+            window=self.accessory_windows.get('taskbar-properties')
+            if window is None:
+                from win95lx.apps.taskbar import TaskbarProperties
+                window=TaskbarProperties(self);self.accessory_windows['taskbar-properties']=window;window.connect('destroy',self.accessory_closed,'taskbar-properties')
+            window.show_all();window.present();return
+        if kind=='clock':
+            if event is not None and event.type==Gdk.EventType._2BUTTON_PRESS:self.launch_accessory('datetime')
+            return
         if kind=='start':
             self.show_start()
         elif kind=='menu':
@@ -1674,7 +1704,13 @@ class Shell(Gtk.Window):
                     return
             self.destroy()
         elif kind in ('file-menu','window-menu'):
+            if event is not None and event.type in (Gdk.EventType._2BUTTON_PRESS,Gdk.EventType._3BUTTON_PRESS):return
             win=action[1]
+            pressed=bool(event and getattr(event,'button',0)==1)
+            if pressed and self.popup and isinstance(self.popup[2],tuple) and self.popup[2][0] is win and self.popup[2][1]==(action[2]if kind=='window-menu'else'File'):
+                self.popup=None;self.menu_pointer_down=False;self.area.queue_draw();return
+            if pressed:self.menu_pointer_down=True
+            self.popup_hover_action=None;self.popup_hit_start=len(self.hits)
             self.state.windows.remove(win)
             self.state.windows.append(win)
             menu,offset=action[2:] if kind=='window-menu' else ('File',7)
@@ -2172,6 +2208,12 @@ class Shell(Gtk.Window):
         if not (self.state.start_open or self.popup or self.start_context or self.state.dialog):
             front=next((w for w in reversed(self.state.windows) if not w.minimized and w.x<=event.x<w.x+w.width and w.y<=event.y<w.y+w.height),None)
             pointer_hits=[hit for hit in self.hits if not (hit[-1][0]=='item' and hit[-1][1] is not front or hit[-1][0]=='desktop' and front is not None)]
+        if event.button==1 and self.popup and isinstance(self.popup[2],tuple):
+            target=next((a for x,y,w,h,a in reversed(self.hits[self.popup_hit_start:])if x<=event.x<x+w and y<=event.y<y+h),None)
+            if target is not None:
+                self.menu_pointer_down=True;self.popup_hover_action=target;self.area.queue_draw();return True
+            header=next((a for x,y,w,h,a in reversed(self.hits[:self.popup_hit_start])if a[0]in ('window-menu','file-menu')and x<=event.x<x+w and y<=event.y<y+h),None)
+            if header is None:self.popup=None;self.menu_pointer_down=False;self.area.queue_draw();return True
         if self.suspended:
             self.suspended=False
             self.area.queue_draw()
@@ -2219,6 +2261,11 @@ class Shell(Gtk.Window):
                     return True
         if self.state.dialog and event.button==3:
             return True
+        if event.button==3 and event.y>=self.height-(28 if self.taskbar_auto.visible else 2) and not self.state.start_open:
+            rows=[]
+            if self.taskbar_preferences.show_clock and event.x>=self.width-65:rows=[('Adjust Date/Time...',('accessory','datetime')),None]
+            rows.append(('Properties',('taskbar-properties',)))
+            self.start_context=StartContext(event.x,self.height-28,rows,156,self.width,self.height-28);self.area.queue_draw();return True
         if event.button==3 and not self.state.start_open and not self.popup:
             item=next((a for x,y,w,h,a in reversed(pointer_hits) if a[0]=='item' and a[1].kind in ('computer','control') and x<=event.x<x+w and y<=event.y<y+h),None)
             if item:
@@ -2480,6 +2527,16 @@ class Shell(Gtk.Window):
         self.transfer_files(sources, folder, copy)
 
     def release(self, _area, event):
+        if self.menu_pointer_down and event.button==1:
+            self.menu_pointer_down=False
+            if self.pointer_scale!=1:event=ScaledPointer(event,self.pointer_scale)
+            header=next((a for x,y,w,h,a in reversed(self.hits[:self.popup_hit_start])if a[0]in ('window-menu','file-menu')and x<=event.x<x+w and y<=event.y<y+h),None)
+            if header is not None:self.area.queue_draw();return True
+            target=next((a for x,y,w,h,a in reversed(self.hits[self.popup_hit_start:])if x<=event.x<x+w and y<=event.y<y+h),None)if self.popup else None
+            if target is not None and target[0]=='dismiss':self.area.queue_draw();return True
+            self.popup=None;self.drive_menu_highlight=None;self.popup_hover_action=None;self.area.queue_draw()
+            if target is not None and target[0]!='dismiss':self.action(target,event)
+            return True
         if self.pointer_scale != 1 and (self.file_drag or self.shortcut_drag or self.icon_drag or self.namespace_item_drag):
             event = ScaledPointer(event, self.pointer_scale)
         if self.namespace_item_drag and event.button==getattr(self,'namespace_drag_button',1):
@@ -2579,6 +2636,16 @@ class Shell(Gtk.Window):
     def motion(self,area,event):
         if self.pointer_scale != 1:
             event = ScaledPointer(event, self.pointer_scale)
+        if self.taskbar_preferences.auto_hide and not self.taskbar_auto.visible and event.y>=self.height-2:
+            self.taskbar_auto.visible=True;self.taskbar_auto.left_at=None;self.area.queue_draw()
+        if self.popup and isinstance(self.popup[2],tuple):
+            owner,label=self.popup[2]
+            if label in ('File','Edit','View','Go','Favorites','Help'):
+                header=next((a for x,y,w,h,a in reversed(self.hits[:self.popup_hit_start])if a[0]=='window-menu'and a[1]is owner and x<=event.x<x+w and y<=event.y<y+h),None)
+                if header is not None and header[2]!=label:
+                    self.action(header);self.area.queue_draw();return True
+                self.popup_hover_action=next((a for x,y,w,h,a in reversed(self.hits[self.popup_hit_start:])if x<=event.x<x+w and y<=event.y<y+h),None)
+                self.area.queue_draw()
         if self.namespace_item_drag:
             win,label,point,start_x,start_y,initial_scroll=self.namespace_item_drag
             if self.namespace_item_point is not None or drag_started(event.x-start_x,event.y-start_y):

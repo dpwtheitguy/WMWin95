@@ -436,6 +436,21 @@
         "tools/pixels.py",
         "src/win95lx/assets/bitmap.py"
       ]
+    },
+    "stage_taskbar_assets": {
+      "private_inputs": [
+        "private/setup-wizard-qa/classic-taskbar-interior.png",
+        "private/setup-wizard-qa/ie4-taskbar-interior.png",
+        "private/setup-wizard-qa/classic-taskbar-before.png"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_taskbar_assets.py",
+        "tools/pixels.py"
+      ],
+      "notes": [
+        "Preview-only native source regions; whole-sheet pixel acceptance is separate."
+      ]
     }
   },
   "notes": [
