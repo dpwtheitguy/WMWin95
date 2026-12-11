@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "peer_uid": 1001,
+  "programmes": [
+    {"id": "dosbox", "label": "DOSBox", "packages": ["dosbox"]},
+    {"id": "scummvm", "label": "ScummVM", "packages": ["scummvm"]}
+  ]
+}
