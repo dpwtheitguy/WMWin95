@@ -454,6 +454,26 @@
       },
       "source_sha256": "7932dd89cbd496e9d68c863b1cb046802923131e45fc2ee213a1e7749c68094a",
       "source_digest_recipe": "SHA256 of sorted path + NUL + file bytes + NUL; listed files only"
+    },
+    {
+      "id": "LOG-EVENTS",
+      "implementation": "Rotating records, bounded native-log broker and severity/search Event Viewer prototype; deployed5922e787601b3571",
+      "validation": "31 event/source/route tests,23 package-service regressions; severity plus search, properties and read-failure retry UI at800/1280",
+      "evidence": [
+        "reports/EVENT_SETUP_PROGRESS_2026-12-10.md"
+      ],
+      "next_action": "Native Windows 2000 visual comparison, full-history paging and broader producer integration",
+      "variants": {}
+    },
+    {
+      "id": "SETUP-LOCAL-DEB",
+      "implementation": "Working desktop/Explorer and AddRemove DEB wizard; detects installed packages and offers Remove/Reinstall; blue-black backdrop and typed Advanced option",
+      "validation": "103 relevant unit/regression tests, two-size physical-input fixtures, real guest AddRemove install/reinstall and maintenance removal",
+      "evidence": [
+        "reports/SETUP_WIZARD_DELIVERY_2026-12-10.md"
+      ],
+      "next_action": "Original installer pixel/profile gates; version-changing upgrades and broader Advanced options remain incomplete",
+      "variants": {}
     }
   ],
   "dimensions": {

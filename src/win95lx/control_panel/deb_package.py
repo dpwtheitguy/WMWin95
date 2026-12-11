@@ -81,3 +81,23 @@ def inspect_deb(path, *, run=subprocess.run, max_bytes=MAX_BYTES):
         raise
     except (OSError, subprocess.TimeoutExpired) as error:
         raise DebError('The package could not be read. Check the file and try again.') from error
+
+
+def installed_version(package, *, run=subprocess.run):
+    """Read installed state for maintenance UI; service rechecks before committing."""
+    if not re.fullmatch(r'[a-z0-9][a-z0-9+.-]*', package):
+        raise DebError('Invalid package name.')
+    try:
+        result=run(['/usr/bin/dpkg-query','-W','-f=${Version}\t${db:Status-Status}',package],
+                   capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=8,
+                   env={'PATH':'/usr/bin:/bin','LC_ALL':'C'})
+        if result.returncode==1:
+            return None
+        if result.returncode:
+            raise DebError('Installed program information is unavailable.')
+        version,separator,status=result.stdout.strip().partition('\t')
+        if not separator:
+            raise DebError('Installed program information is incomplete.')
+        return version if status=='installed' else None
+    except (OSError,subprocess.TimeoutExpired) as error:
+        raise DebError('Installed program information could not be read.') from error

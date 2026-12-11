@@ -214,6 +214,7 @@ class Shell(Gtk.Window):
         for mapping in (self.images,self.small_images):
             if 'printer-add' in mapping:mapping['printer-wizard']=mapping['printer-add']
         for ident, filename in (
+            ('setup-package', 'setup-package-32.png'),
             ('banner', 'start-banner.png'), ('computer', 'my-computer-32.png'),
             ('favorites', 'start-favorites.png'), ('settings', 'start-settings.png'),
             ('find', 'start-find.png'), ('start-up', 'start-button-up.png'),
@@ -958,6 +959,8 @@ class Shell(Gtk.Window):
     @staticmethod
     def drive_file_icon(name):
         suffix = Path(name).suffix.casefold()
+        if suffix == '.deb':
+            return 'setup-package'
         if suffix == '.rtf':
             return 'wordpad'
         if suffix=='.txt':return 152
@@ -983,6 +986,10 @@ class Shell(Gtk.Window):
                 raise OSError('This item is not a regular file.')
         except (OSError, RuntimeError) as error:
             message_box(self, '(C:)', str(error), Gtk.MessageType.ERROR)
+            return
+        if path.suffix.casefold() == '.deb':
+            from win95lx.apps.setup import open_setup
+            open_setup(self, path)
             return
         if path.suffix.casefold()=='.desktop':
             from win95lx.explorer.namespace import resolve_shortcut

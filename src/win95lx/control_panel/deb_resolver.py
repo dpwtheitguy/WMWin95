@@ -1,5 +1,5 @@
 """Read-only APT plan for a verified service-owned DEB. Never commits changes."""
-from dataclasses import dataclass
+from dataclasses import dataclass,replace
 import re
 import subprocess
 from win95lx.control_panel.deb_package import DebError
@@ -18,6 +18,7 @@ class LocalDebPlan:
     sha256: str
     changes: tuple
     requires_download: bool
+    reinstall: bool = False
 
 
 def parse_plan(output):
@@ -37,13 +38,15 @@ def parse_plan(output):
     return tuple(changes)
 
 
-def resolve(staging, staged, *, architecture, run=subprocess.run):
+def resolve(staging, staged, *, architecture, run=subprocess.run, reinstall=False):
     """Use a fixed simulation command and verify the snapshot before and after."""
+    if type(reinstall) is not bool:
+        raise DebError('Invalid reinstall option.')
     if staged.info.architecture not in ('all',architecture):
         raise DebError('This package is for a different kind of computer.')
     path=staging.verify(staged)
     try:
-        result=run(['/usr/bin/apt-get','-s','--no-remove','--no-install-recommends','install','--',str(path)],
+        result=run(['/usr/bin/apt-get','-s','--no-remove','--no-install-recommends']+(['--reinstall'] if reinstall else [])+['install','--',str(path)],
                    capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=45,
                    env={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LC_ALL':'C','DEBIAN_FRONTEND':'noninteractive'})
     except (OSError,subprocess.TimeoutExpired) as error:
@@ -54,6 +57,8 @@ def resolve(staging, staged, *, architecture, run=subprocess.run):
     if len(result.stdout)>2*1024*1024:
         raise DebError('The dependency plan is too large.')
     changes=parse_plan(result.stdout)
+    if reinstall:
+        changes=tuple(replace(c,operation="reinstall") if c.package.split(":")[0]==staged.info.package and c.old_version==c.new_version else c for c in changes)
     # Repository components may require downloads; this is not an exact byte estimate.
     needs_download=any(c.package.split(':')[0]!=staged.info.package for c in changes)
-    return LocalDebPlan(staged.info.package,staged.info.version,staged.info.sha256,changes,needs_download)
+    return LocalDebPlan(staged.info.package,staged.info.version,staged.info.sha256,changes,needs_download,reinstall)

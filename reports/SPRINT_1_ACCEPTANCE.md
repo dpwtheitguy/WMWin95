@@ -156,3 +156,37 @@ This does not expand the original eight assignments into whole-OS acceptance.
 ## 10 December: Install/Uninstall delivery
 
 Working registered-program installer and Control Panel icon deployed as `02684156b8f1e859`. 49 applet/service unit tests and 12 related route/preparation checks pass; 11 native full-sheet comparisons are exact. Real guest install/remove, cancellation with unchanged full inventory, and reopening were tested. Windows Setup/Have Disk/Startup Disk remain incomplete. Evidence, source-capture corrections and capability list: `reports/ADDREMOVE_DELIVERY_2026-12-10.md`.
+
+## 10 December — Event Viewer retry and local Setup groundwork
+
+Event Viewer prototype release70019b7e861fcd8b is deployed; its read-only broker
+is active and Start→Run opens it. Two-size fixture checks verify search,
+properties and adapter-failure/retry;54 event/source/package-service tests pass.
+Fourteen local-DEB inspection/wizard-navigation model tests pass. A real Ubuntu
+Vim Tiny DEB is readable by the normal guest on its desktop. Local-DEB installation
+and the blue Setup UI are incomplete; native2000 visual acceptance is pending.
+See `reports/EVENT_SETUP_PROGRESS_2026-12-10.md` for exact evidence and limitations.
+
+DEB artwork follow-up: guest release3d1aeb328e8c69cc uses original staged setup
+artwork for case-insensitive DEB filenames through the shared desktop/Explorer
+association. Three unit regressions pass; raw desktop evidence is linked in
+`reports/EVENT_SETUP_PROGRESS_2026-12-10.md`. Installation association remains pending.
+
+Continued10December: Event Viewer severity/search UI passes at800/1280 and is
+deployed in5922e787601b3571. Local-DEB staging/resolver now has a real guest
+one-package Hello install simulation and a Vim no-op simulation; no software was
+installed.31 DEB/icon/navigation tests pass. The local-DEB interactive installer
+remains incomplete; see the progress report. Follow-on Display/clock/Explorer
+queue is recorded in ADDREMOVE_NEXT_STEPS_2026-12-10.md.
+
+## Local DEB Setup functional delivery — 10 December
+
+The desktop/Explorer and Add/Remove package-file routes now share a working blue
+Setup wizard. Installed packages offer Remove/Reinstall. Real guest installation,
+actual same-version unpack/configure during reinstall and maintenance removal
+passed;103 relevant unit/regression tests and two-size physical-input fixtures
+pass. The first real reinstall test exposed the conflicting APT --no-upgrade flag;
+that defect was corrected and a command regression added. Native installer
+full-window pixel acceptance, version-changing upgrades and broader Advanced
+options remain incomplete. No RTM/OSR1/Plus profile acceptance is inferred.
+See reports/SETUP_WIZARD_DELIVERY_2026-12-10.md for evidence and limitations.

@@ -19,6 +19,7 @@ p.write_text(json.dumps(data,indent=2)+'\n')
 PY
 PYTHONPATH="$root/src" /usr/bin/python3 -c 'from win95lx.control_panel.package_service import registry, protected_json; registry(protected_json("/etc/win95lx/packages.json"))'
 install -d -m 700 /var/lib/win95lx/packages
+install -d -m 700 /var/lib/win95lx/packages/local
 cat > /etc/systemd/system/win95lx-packages.service <<'UNIT'
 [Unit]
 Description=Win95LX registered program installer

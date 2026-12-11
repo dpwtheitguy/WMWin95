@@ -152,6 +152,67 @@
         "make check-addremove-ui",
         "Native comparison requires hash-pinned private captures; no fake package checks are accepted as actual installation"
       ]
+    },
+    "event-logging": {
+      "purpose": "Persistent OCSF event records, coordinated size rotation, classic viewer and read-only OS log adapters",
+      "packages": [
+        "python3",
+        "python3-gi",
+        "python3-cairo",
+        "libsystemd0"
+      ],
+      "services": [
+        "systemd-journald.service",
+        "win95lx-log-reader.service"
+      ],
+      "setup": [
+        "Create root-owned setgid win95lx-logs directory /var/log/win95lx, mode 2750; files/lock 0640",
+        "Read-only log group membership for desktop account; no sudo/adm privilege grant",
+        "Fixed-source active-desktop log reader policy; no caller-supplied paths or write operations"
+      ],
+      "checks": [
+        "Concurrent append/rotation and partial-record recovery tests",
+        "OCSF 1.3 closed producer contract and normalized-source bounds",
+        "Run alias and System Performance Diagnostics entry",
+        "Real nonadmin journal/auth/kernel/package reads; unavailable audit source reason",
+        "Log failures cannot change package operation outcomes"
+      ]
+    },
+    "event-logging-optional-sources": {
+      "purpose": "Optional OS log providers; not installed from viewer controls",
+      "packages": [
+        "rsyslog",
+        "auditd"
+      ],
+      "checks": [
+        "Discover source availability; do not silently enable audit collection",
+        "Source daemons retain ownership of their original rotation policies"
+      ]
+    },
+    "local-deb-inspection": {
+      "purpose": "Local DEB Setup inspection, service-owned staging, reviewed APT installation/reinstall/removal",
+      "packages": [
+        "dpkg",
+        "apt",
+        "python3"
+      ],
+      "checks": [
+        "Normal nonadmin desktop DEB and Add/Remove file picker open the wizard",
+        "Root-owned700 local staging; owned immutable snapshot hash checked before resolve/commit",
+        "Actual Hello install/reinstall/removal and dpkg records verified",
+        "Core/version-changing operations rejected with native reasons"
+      ],
+      "architecture": "Package architecture must be checked by the future resolver before installation",
+      "services": [
+        "win95lx-packages.service"
+      ],
+      "permissions": [
+        "/var/lib/win95lx/packages/local root:root0700",
+        "/var/lib/win95lx/packages/local-programmes.json root:root0600"
+      ],
+      "private_assets": [
+        "Windows95 SETUPX.DLL ICON9 via tools/stage_setup_icon.py"
+      ]
     }
   },
   "profiles": {

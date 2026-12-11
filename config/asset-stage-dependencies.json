@@ -424,6 +424,18 @@
         "src/win95lx/assets/dialog_template.py",
         "tools/stage_network_assets.py"
       ]
+    },
+    "stage_setup_icon": {
+      "private_inputs": [
+        "private/cabsets/windows95/setupx.dll"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_setup_icon.py",
+        "tools/resources.py",
+        "tools/pixels.py",
+        "src/win95lx/assets/bitmap.py"
+      ]
     }
   },
   "notes": [

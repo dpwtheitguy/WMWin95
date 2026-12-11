@@ -75,6 +75,9 @@ class PackageTests(unittest.TestCase):
   try:r=e.download(('demo=1',),job)
   finally:timer.cancel()
   self.assertNotEqual(r.returncode,0);self.assertLess(time.monotonic()-start,2)
+ def test_observer_failure_cannot_change_successful_removal(self):
+  e=self.engine([result('db'),result('Remv demo [1]'),result('db'),result('Remv demo [1]'),result(),result(code=1)]);e.event_sink=Mock(side_effect=RuntimeError('log unavailable'));p=Plan(**e.plan('demo',False));j={'state':'queued','cancel':False};e.execute(p,j)
+  self.assertEqual(j['state'],'done');self.assertGreater(e.logging_failures,0)
  def test_successful_remove_does_not_autoremove_or_download(self):
   e=self.engine([result('db'),result('Remv demo [1]'),result('db'),result('Remv demo [1]'),result(),result(code=1)]);p=Plan(**e.plan('demo',False));j={'state':'queued','cancel':False};e.execute(p,j);self.assertEqual(j['state'],'done');self.assertEqual(e.run.call_args_list[4].args[0][-3:],['remove','--','demo'])
  def test_interrupted_journal_blocks_new_changes(self):

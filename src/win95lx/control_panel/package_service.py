@@ -48,8 +48,9 @@ def parse_changes(output,requested,install):
  return tuple(changes)
 
 class PackageEngine:
- def __init__(self,catalogue,run=None,journal=None):
+ def __init__(self,catalogue,run=None,journal=None,event_sink=None):
   self.catalogue=catalogue.validate();self.native_run=run is None;self.run=run or subprocess.run;self.journal=Path(journal)if journal else None;self.plans={};self.jobs={};self.lock=threading.Lock();self.recovery=False
+  self.event_sink=event_sink;self.logging_failures=0
   if self.journal and self.journal.exists():
    try:
     previous=json.loads(self.journal.read_text());self.recovery=previous.get('state')=='installing' or previous.get('recovery_required') is True
@@ -95,6 +96,9 @@ class PackageEngine:
   if self.journal:
    self.journal.parent.mkdir(parents=True,exist_ok=True)
    temp=self.journal.with_suffix('.new');temp.write_text(json.dumps({'plan':asdict(plan),'state':job['state'],'message':job['message'],'recovery_required':self.recovery})+'\n');os.chmod(temp,0o600);temp.replace(self.journal)
+  if self.event_sink:
+   try:self.event_sink(plan,dict(job))
+   except Exception:self.logging_failures+=1
  def log(self,phase,result):
   if self.journal:
    self.journal.parent.mkdir(parents=True,exist_ok=True)
@@ -179,7 +183,7 @@ class PackageClient:
  def request(self,**value):
   try:
    with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)as sock:
-    sock.settimeout(55 if value.get('op')=='plan' else 5);sock.connect(str(self.path));sock.sendall(json.dumps(value).encode()+b'\n');data=b''
+    sock.settimeout(55 if value.get('op')in ('plan','local-plan','local-remove-plan') else 5);sock.connect(str(self.path));sock.sendall(json.dumps(value).encode()+b'\n');data=b''
     while not data.endswith(b'\n'):
      part=sock.recv(4096)
      if not part or len(data)+len(part)>MAX:raise SetupError('The installer service returned an incomplete response.')
@@ -193,7 +197,19 @@ def main():
  from win95lx.guest_identity import is_development_guest
  from win95lx.control_panel.network_service import active_local_peer
  if os.geteuid()!=0 or not Path('/etc/win95lx/guest-id').is_file()or not is_development_guest():raise SystemExit('Guest-only service.')
- data=protected_json(POLICY);catalogue=registry(data);uid=data['peer_uid'];engine=PackageEngine(catalogue,journal='/var/lib/win95lx/packages/last-transaction.json')
+ data=protected_json(POLICY);catalogue=registry(data);uid=data['peer_uid']
+ from win95lx.logging.events import event,emit_best_effort
+ codes={'queued':'2100','downloading':'2101','installing':'2102','done':'2103','failed':'2104','cancelled':'2105'}
+ def log_event(plan,job):
+  state=job['state'];app=next((p.label for p in engine.catalogue.programmes if p.id==plan.programme),plan.programme)
+  row=event(job['message'],source='Package Installer',severity=4 if state=='failed'else 1,status=1 if state=='done'else 2 if state=='failed'else 99 if state=='cancelled'else 0,code=codes[state],application=app,activity=1 if plan.install else 2,correlation=hashlib.sha256(plan.token.encode()).hexdigest())
+  if not emit_best_effort(row,mirror_journal=True):raise OSError('Event logging unavailable.')
+ engine=PackageEngine(catalogue,journal='/var/lib/win95lx/packages/last-transaction.json',event_sink=log_event)
+ from win95lx.control_panel.local_installer import LocalInstaller
+ local_directory=Path('/var/lib/win95lx/packages/local');local_directory.mkdir(mode=0o700,parents=True,exist_ok=True)
+ for stale in local_directory.glob('*.deb'):stale.unlink()
+ architecture=subprocess.check_output(['/usr/bin/dpkg','--print-architecture'],text=True).strip()
+ local=LocalInstaller(engine,local_directory,uid,architecture)
  class Handler(socketserver.StreamRequestHandler):
   def handle(self):
    self.request.settimeout(60)
@@ -201,8 +217,11 @@ def main():
     if not active_local_peer(self.request,uid):return
     line=self.rfile.readline(MAX+1)
     if len(line)>MAX or not line.endswith(b'\n'):return
-    try:result={'ok':True,'result':engine.operation(json.loads(line))}
-    except(SetupError,ValueError,TypeError)as error:result={'ok':False,'error':str(error)}
+    try:
+     request=json.loads(line)
+     if not isinstance(request,dict):raise ValueError('Invalid installer request.')
+     result={'ok':True,'result':local.operation(request)if str(request.get('op','')).startswith('local-')else engine.operation(request)}
+    except(SetupError,ValueError,TypeError,RuntimeError,OSError)as error:result={'ok':False,'error':str(error)}
     self.wfile.write(json.dumps(result).encode()+b'\n')
    except(OSError,ValueError):return
  SOCKET.parent.mkdir(mode=0o755,parents=True,exist_ok=True);directory=SOCKET.parent.lstat()

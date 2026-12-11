@@ -130,3 +130,19 @@ QMP event acknowledgement is not an input/paint completion barrier. Observe the
 expected state before issuing the next action and distinguish transitional
 captures from reproducible defects. For exact color claims capture the final
 framebuffer after GTK palette filtering; a direct DrawingArea render bypasses it.
+
+## Local package Setup wizard
+
+`apps/setup.py` composes bitmap text, shared command buttons, native radio/check
+artwork and the shared vertical scrollbar. `control_panel/setup_wizard.py` owns
+navigation; `local_installer.py` shares package jobs/recovery/logging with the
+registered installer. Use `open_setup(shell,path,owner=parent)` so Finish/Cancel
+restores the originating applet and destroys the blue backdrop. DEB display icons
+are staged by `tools/stage_setup_icon.py` with private provenance.
+
+Run `make check-setup-unit` and `make check-setup-ui`. Never infer actual reinstall
+from returncode0 plus unchanged installed version: APT --no-upgrade can silently
+skip a --reinstall target. Check physical input, repeated Start prevention, Back
+plan invalidation, pending Cancel intent, owner focus, actual dpkg unpack/configure,
+registry reopening and the event log. Keep profile pixel acceptance separate from
+working transactions; the current wizard is not native full-window accepted.

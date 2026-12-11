@@ -201,8 +201,16 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    from win95lx.apps.package_dialog import PackageDialog
    installed={p.id for p in self.controller.applied.programmes if p.installed}
    programmes=tuple(sorted((p for p in self.controller.backend.catalogue.programmes if not p.builtin and p.id not in installed),key=lambda p:(p.label.casefold(),p.id)))
-   if not programmes:self.error('All registered programs are already installed.');return
-   child=PackageDialog(self,programmes,lambda ident:self.package_change(ident,True));self.children.append(child);child.connect('destroy',lambda w:self.children.remove(w)if w in self.children else None);child.show_all()
+   from win95lx.control_panel.addremove_preferences import Programme
+   programmes=programmes+(Programme('local-package','From a package file...',(),True),)
+   def choose(ident):
+    if ident!='local-package':self.package_change(ident,True);return
+    from win95lx.apps.dialogs import choose_file
+    path=choose_file(self,None,(('Debian packages (*.deb)',('*.deb','*.DEB')),('All Files (*.*)',('*',))))
+    if path is not None:
+     from win95lx.apps.setup import open_setup
+     open_setup(self.shell,path,owner=self)
+   child=PackageDialog(self,programmes,choose);self.children.append(child);child.connect('destroy',lambda w:self.children.remove(w)if w in self.children else None);child.show_all()
   elif kind=='programme':
    rows=self.rows()
    if rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements':self.tab=1;self.tab_changed()

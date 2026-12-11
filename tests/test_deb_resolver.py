@@ -36,3 +36,13 @@ class ResolverTests(unittest.TestCase):
         engine,staged=self.fixture()
         plan=resolve(engine,staged,architecture='amd64',run=lambda *a,**k:subprocess.CompletedProcess([],0,'Inst dependency (1 Ubuntu [amd64])\nInst app (1 local [all])',''))
         self.assertTrue(plan.requires_download)
+    def test_reinstall_is_explicit_and_distinct_from_upgrade(self):
+        engine,staged=self.fixture()
+        def run(args,**kwargs):
+            self.assertIn('--reinstall',args)
+            return subprocess.CompletedProcess(args,0,'Inst app [1] (1 local [all])','')
+        plan=resolve(engine,staged,architecture='amd64',run=run,reinstall=True)
+        self.assertTrue(plan.reinstall);self.assertEqual(plan.changes[0].operation,'reinstall')
+    def test_arbitrary_option_rejected(self):
+        engine,staged=self.fixture()
+        with self.assertRaises(DebError):resolve(engine,staged,architecture='amd64',reinstall='--force-yes')

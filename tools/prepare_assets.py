@@ -132,6 +132,7 @@ def main():
     jobs += [('stage_screensaver_assets',savers),('theme_descriptions',descriptions),('stage_fonts_assets','stage'),('collect_font_library',fonts)]
     records=[];upstream=set();report=[];started=time.perf_counter()
     jobs.append(('stage_addremove_assets','stage'))
+    jobs.append(('stage_setup_icon','stage'))
     for name,entry in jobs:
         if name not in dependencies:raise ValueError('Missing stage dependency declaration: '+name)
         roots=[ROOT/p for p in dependencies[name]['private_inputs']]

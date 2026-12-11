@@ -155,3 +155,19 @@ check-addremove-ui:
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_addremove_dynamic.py --large --profile ie4 --output private/screenshots/addremove-native-ie4-$$(date +%s%N)-1280x1024
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_addremove_dynamic.py --profile plus --output private/screenshots/addremove-native-plus-$$(date +%s%N)-800x600
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_addremove_dynamic.py --large --profile plus --output private/screenshots/addremove-native-plus-$$(date +%s%N)-1280x1024
+
+.PHONY: check-event-viewer
+check-event-viewer:
+	$(PYTHON) -m unittest discover -s tests -p 'test_event*.py' -q
+	$(PYTHON) -m unittest discover -s tests -p 'test_log_sources.py' -q
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_event_viewer.py --output private/screenshots/event-viewer-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x720x24' $(PYTHON) dev/check_event_viewer.py --output private/screenshots/event-viewer-$$(date +%s%N)-1280
+
+.PHONY: check-setup-unit check-setup-ui
+check-setup-unit:
+	$(PYTHON) -m unittest discover -s tests -p 'test_deb*.py' -q
+	$(PYTHON) -m unittest discover -s tests -p 'test_setup_wizard.py' -q
+	$(PYTHON) -m unittest discover -s tests -p 'test_local_installer.py' -q
+check-setup-ui:
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_setup_wizard.py --output private/screenshots/setup-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_setup_wizard.py --output private/screenshots/setup-$$(date +%s%N)-1280

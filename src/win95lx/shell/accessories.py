@@ -227,9 +227,13 @@ def build(kind, shell):
     if kind=='mouse':
         from win95lx.apps.mouse import MouseWindow
         return MouseWindow(shell)
-    module, factory = APPLICATIONS[kind]
-    create = getattr(import_module(f'win95lx.apps.{module}'), factory)
-    window = create(shell.assets) if kind == 'wordpad' else create()
+    if kind=='eventvwr':
+        from win95lx.apps.event_viewer import EventViewer
+        window=EventViewer(shell)
+    else:
+        module, factory = APPLICATIONS[kind]
+        create = getattr(import_module(f'win95lx.apps.{module}'), factory)
+        window = create(shell.assets) if kind == 'wordpad' else create()
     focus = window.get_focus()
     window.set_transient_for(shell)
     window.dialog_assets = shell.assets
@@ -466,6 +470,10 @@ def build(kind, shell):
     if kind in REFERENCE_BOUNDS:
         x, y, width, height = REFERENCE_BOUNDS[kind]
         window.set_default_size(width, height)
+    elif kind=='eventvwr':
+        from win95lx.shell.window_bounds import fit_bounds
+        x,y,width,height=fit_bounds((30,50,740,440),(shell.width,shell.height),resizable=True)
+        window.set_default_size(width,height)
     else:
         x, y = 100, 65
     window.move(x, y)

@@ -39,3 +39,8 @@ class DebInspectionTests(unittest.TestCase):
             def run(args, **kwargs):
                 kwargs['stdout'].write(raw); return subprocess.CompletedProcess(args, 0)
             with self.assertRaises(DebError): inspect_deb(self.path, run=run)
+    def test_installed_version_detects_installed_and_missing(self):
+        from win95lx.control_panel.deb_package import installed_version
+        self.assertEqual(installed_version('hello',run=lambda *a,**kw:subprocess.CompletedProcess([],0,'1\tinstalled','')),'1')
+        self.assertIsNone(installed_version('hello',run=lambda *a,**kw:subprocess.CompletedProcess([],1,'','')))
+        with self.assertRaises(DebError):installed_version('--anything')
