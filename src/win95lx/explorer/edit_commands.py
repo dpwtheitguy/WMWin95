@@ -13,7 +13,7 @@ class EditContext:
 def edit_rows(context):
     selected = bool(context.selected) and context.selection_transferable
     paste = context.clipboard and context.destination_writable
-    return (('Undo','Ctrl+Z','undo',False),None,None,
+    return (('Undo','Ctrl+Z','undo',False),None,
             ('Cut','Ctrl+X','cut',selected),('Copy','Ctrl+C','copy',selected),
             ('Paste','Ctrl+V','paste',paste),('Paste Shortcut','','paste-shortcut',paste),None,
             ('Select All','Ctrl+A','select-all',bool(context.entries)),

@@ -1,4 +1,5 @@
 PYTHON ?= python3
+export PYTHONPATH := $(CURDIR)/src$(if $(PYTHONPATH),:$(PYTHONPATH))
 .PHONY: check-themes check-printer-wizard check-printer-installation-backend check-namespace-modal-ghost check-shortcut-visuals check-namespace-drop-prompt check-printers-shell check-namespace-rearrange check-dnd-feel check-popup-dismissal check-gtk-scrollbars check-accessibility check-scrollbar-tracks check-control-panel-layout check-command-buttons check test check-ui check-menu-seams check-sprint-controls check-computer-view check-mouse check-pointer-catalog check-selection-details check-control-panel check-sounds check-multimedia check-volume-popup check-fonts stage reference-plan native
 native:
 	$(PYTHON) dev/build_native.py
@@ -195,3 +196,14 @@ check-focus:
 	$(PYTHON) dev/run_focus_checks.py --python "$(PYTHON)" --output private/screenshots/focus-$$(date +%s%N)
 check-focus-extended:
 	$(PYTHON) dev/run_focus_checks.py --python "$(PYTHON)" --extended --output private/screenshots/focus-extended-$$(date +%s%N)
+
+.PHONY: check-start-customization check-taskbar-commands check-recycle-sound
+check-start-customization:
+	$(PYTHON) -m unittest discover -s tests -p 'test_start_customization.py' -q
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_start_customization.py --output private/screenshots/start-customization-$$(date +%s%N)-800
+check-taskbar-commands:
+	$(PYTHON) -m unittest discover -s tests -p 'test_taskbar_commands.py' -q
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_taskbar_commands.py --output private/screenshots/taskbar-commands-$$(date +%s%N)-800
+check-recycle-sound:
+	$(PYTHON) -m unittest discover -s tests -p 'test_recycle_sound.py' -q
+check-ui: check-start-customization check-taskbar-commands check-recycle-sound

@@ -105,6 +105,10 @@ class TaskbarLayer(Gtk.Window):
             if menu_open and not self.menu_focus:
                 self.return_focus=next((window for window in Gtk.Window.list_toplevels() if window is not self and window.is_active()),None)
                 self.menu_focus=True;self.set_accept_focus(True);self.get_window().focus(Gdk.CURRENT_TIME)
+                # Focus is requested on GDK's connection, while the authoritative
+                # query uses a separate Xlib connection. Complete that request
+                # before queued virtual focus notifications can inspect it.
+                self.get_display().sync()
             if raise_window:self.stacking.ensure_top()
             self.area.queue_draw()
         finally:self.syncing=False

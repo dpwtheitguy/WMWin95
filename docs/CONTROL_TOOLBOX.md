@@ -222,3 +222,14 @@ hashes and invalidate a run if tracked inputs change. This is taskbar plus
 Explorer-menu coverage, not an all-applet focus certification. The reusable
 skill is `skills/win95lx-focus/SKILL.md`; the bounded reviewer is
 `docs/agents/focus-reviewer.md`.
+
+
+Taskbar follow-up: `shell/taskbar_commands.py` separates native-measured geometry
+from shell effects. Skip-taskbar metadata excludes Taskbar Properties from task
+buttons without hiding ordinary applications. The fresh native initial position
+has a3px work-area gap; do not infer placement from moved asset crops. The scoped
+Taskbar context commits commands on release, supports drag-out cancellation and
+unique mnemonics. Original API geometry has independent classic/IE4/Plus records
+in `config/taskbar-arrangement-reference.json`; other metrics remain unmeasured.
+`dev/check_taskbar_commands.py` tests effects, undo, native/internal windows,
+physical input, document arguments and unsaved-editor cancellation.

@@ -78,3 +78,11 @@ The process improvement is to reproduce one sequence, gate its small state
 matrix, reuse unchanged native captures, then run dependent checks once.
 Wall times are recorded per child in the summaries; these measure test runs,
 not boot time or a universal UI latency claim.
+
+## Follow-up started after user testing
+
+User reported Properties incorrectly receiving a task button and requested
+bottom-left initial placement with a small gap above Start. The follow-up opts
+this sheet out of task enumeration via GTK skip-taskbar metadata and places its
+first map at the lower left with a measured3px work-area gap. Fresh native opening and actual guest bounds now confirm this placement; see TASKBAR_FOLLOWUP_2026-12-11.md. Taskbar command geometry/controller unit cases are
+added; real pointer, GTK effects and native comparisons remain pending.

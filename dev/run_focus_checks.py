@@ -23,12 +23,19 @@ def main():
     source=a.source_root.resolve()
     bootstrap=output/'bootstrap.py'
     bootstrap.write_text('import sys,runpy\nsys.path.insert(0,'+repr(str(source))+')\nimport win95lx.shell.app\nsys.argv=sys.argv[1:]\nrunpy.run_path(sys.argv[0],run_name="__main__")\n')
-    cases=[('tabs-800','check_taskbar_tabs.py','800x600',[]),('stacking-800','check_taskbar_stacking.py','800x600',[]),('menus-800','check_menu_pointer.py','800x600',[])]
-    if a.extended:cases += [('tabs-1280','check_taskbar_tabs.py','1280x1024',[]),('stacking-125dpi','check_taskbar_stacking.py','1280x1024',['--dpi','120']),('menus-125dpi','check_menu_pointer.py','800x600',['--dpi','120'])]
-    files=['shell/app.py','shell/start_context.py','shell/start_menu.py','shell/taskbar_layer.py','shell/dock_stacking.py','apps/taskbar.py','apps/property_sheet.py']
+    cases=[('tabs-800','check_taskbar_tabs.py','800x600',[]),('stacking-800','check_taskbar_stacking.py','800x600',[]),('menus-800','check_menu_pointer.py','800x600',[]),('commands-800','check_taskbar_commands.py','800x600',[])]
+    if a.extended:cases += [('tabs-1280','check_taskbar_tabs.py','1280x1024',[]),('stacking-125dpi','check_taskbar_stacking.py','1280x1024',['--dpi','120']),('menus-125dpi','check_menu_pointer.py','800x600',['--dpi','120']),('commands-1280','check_taskbar_commands.py','1280x1024',[])]
+    files=['shell/app.py','shell/start_context.py','shell/start_menu.py','shell/taskbar_layer.py','shell/dock_stacking.py','apps/taskbar.py','apps/property_sheet.py','shell/taskbar_commands.py','shell/start_customization.py','apps/start_customization.py']
     summary={'scope':'Taskbar focus/visual/input and Explorer menu tracking; not all applets or original-VM acceptance','source_root':str(source),'source_sha256':{f:hashlib.sha256((source/'win95lx'/f).read_bytes()).hexdigest()for f in files},'cases':[]}
     tracked={str(source/'win95lx'/f)for f in files}|{str(ROOT/'dev'/script)for _,script,_,_ in cases}|{str(Path(__file__).resolve())}
-    def fingerprints():return {path:hashlib.sha256(Path(path).read_bytes()).hexdigest()if Path(path).is_file()else None for path in sorted(tracked)}
+    def fingerprints():
+        # Track the relevant asset families too; a new/missing staged image is
+        # an input change, just like editing a handler while a gate runs.
+        assets=ROOT/'private/shell-assets'
+        paths=set(tracked)
+        for pattern in ('taskbar-*.png','start-small-*.png','start-customization-*.png','ms-sans-serif-8.fnt'):
+            paths.update(str(path)for path in assets.glob(pattern))
+        return {path:hashlib.sha256(Path(path).read_bytes()).hexdigest()if Path(path).is_file()else None for path in sorted(paths)}
     initial=fingerprints();summary['input_sha256']=initial
     env={**os.environ,'GDK_BACKEND':'x11'};env.pop('WAYLAND_DISPLAY',None)
     failed=False
@@ -50,7 +57,7 @@ def main():
         if code==0 and not evidence:record['reason']='Child exited without its evidence report'
         summary['cases'].append(record);failed|=record['status']!='pass'
         (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-    final=fingerprints();changed=[path for path in initial if initial[path]!=final[path]]
+    final=fingerprints();changed=[path for path in sorted(initial.keys()|final.keys()) if initial.get(path)!=final.get(path)]
     summary['changed_inputs']=changed
     summary['status']='invalidated'if changed else'fail'if failed else'pass'
     failed|=bool(changed)

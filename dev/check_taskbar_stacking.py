@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory()as home,patch('pathlib.Path.home',return_value
   sys.path.insert(0,str(ROOT/'tools'));from pixels import read
   rw,rh,reference=read(ROOT/'private/taskbar-context-20261211/ie4-2/screen.png')
   context=shell.start_context
-  difference=sum(pixel(context_image,context.x+dx,context.y+3+dy)!=reference[(580+dy)*rw+628+dx][:3] for dy in range(17) for dx in range(169))
+  difference=sum(pixel(context_image,context.x+dx,(context.y+context.height-20)+dy)!=reference[(580+dy)*rw+628+dx][:3] for dy in range(17) for dx in range(169))
   assert difference==0,('native taskbar Properties row',difference)
 
  pointer(300,height-70);assert shell.start_context is not None,'Pointer leaving taskbar incorrectly dismissed context'

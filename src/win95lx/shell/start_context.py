@@ -11,7 +11,7 @@ def cursor_popup_origin(x,y,width,height,screen_width,screen_height):
 
 
 class StartContext:
-    def __init__(self, x, y, rows, width, screen_width, screen_height, *, cursor_anchor=False, default_index=0, text_offset=23, mnemonics=False):
+    def __init__(self, x, y, rows, width, screen_width, screen_height, *, cursor_anchor=False, default_index=0, text_offset=23, mnemonics=False, activate_on_release=False):
         self.rows = rows
         self.width = width
         self.height = 6 + sum(9 if row is None else 17 for row in rows)
@@ -19,7 +19,7 @@ class StartContext:
         self.y = max(0, min(int(y), screen_height-self.height))
         if cursor_anchor:
             self.x,self.y=cursor_popup_origin(x,y,width,self.height,screen_width,screen_height)
-        self.text_offset=text_offset;self.mnemonics=mnemonics
+        self.text_offset=text_offset;self.mnemonics=mnemonics;self.activate_on_release=activate_on_release
         self.default_index=default_index
         self.selected = None
 

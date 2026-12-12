@@ -477,16 +477,17 @@
     },
     {
       "id": "TASKBAR-PROPERTIES",
-      "implementation": "Options slice implemented: four functioning checkboxes, native tab focus and compact menu; Programs wizard remains incomplete",
-      "validation": "Targeted physical/visual focus gates and13 unit tests pass; final guest Options normal/tab-focus match named native-matched344x400 captures exactly",
+      "implementation": "Options and Properties task-list/initial-position fixes delivered; Add/Remove Programs customization slice works; icon/Desktop/root destinations remain incomplete",
+      "validation": "Actual guest Add, inherited Calculator icon, launch, restart persistence and Remove; firstAdd442x323 zero pixels;91 source-selected unit tests across iteration",
       "evidence": [
         "reports/TASKBAR_MENU_PROGRESS_2026-12-10.md",
         "reports/TASKBAR_FOCUS_COMPACT_PROGRESS_2026-12-11.md",
-        "reports/FOCUS_WORKFLOW_2026-12-11.md"
+        "reports/FOCUS_WORKFLOW_2026-12-11.md",
+        "reports/TASKBAR_FOLLOWUP_2026-12-11.md"
       ],
-      "next_action": "Complete Programs Add/Remove shortcut workflows and remaining taskbar context commands; broader unrelated Themes failure separately tracked",
+      "next_action": "Complete optional icon selection, Desktop/root destinations and horizontal tree scrolling, then remaining taskbar toolbars/docking/resizing",
       "variants": {},
-      "delivery": "Visible VM release187535df83a6740f; verified snapshot taskbar-focus-accepted-20261212"
+      "delivery": "Visible VM9e2b2071f316e8e8; verified taskbar-shortcuts-edit-working-20261211 snapshot"
     },
     {
       "id": "MENU-POINTER",
@@ -543,6 +544,62 @@
         "reports/FOCUS_WORKFLOW_2026-12-11.md"
       ],
       "next_action": "Implement and validate remaining taskbar context commands; RTM/OSR1 evidence unavailable",
+      "variants": {}
+    },
+    {
+      "id": "TASKBAR-WINDOW-COMMANDS",
+      "implementation": "Delivered Cascade, Tile, Minimize All, context-sensitive Undo and clock Adjust Date/Time",
+      "validation": "Independent native geometry45cases; disposable internal/GTK effects and physical input; actual guest captures including no stale Undo after manually restoring all windows",
+      "evidence": [
+        "reports/TASKBAR_FOLLOWUP_2026-12-11.md",
+        "config/taskbar-arrangement-reference.json"
+      ],
+      "next_action": "Toolbars and general external-X11 management remain unfinished; additional work-area/metrics native measurements; RTM/OSR1 not_tested",
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Independent original CascadeWindows/TileWindows2\u20136 resizable-window geometry at800x600/default metrics. Not complete taskbar-click or all-resolution acceptance.",
+          "evidence": [
+            "config/taskbar-arrangement-reference.json"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Independent original CascadeWindows/TileWindows2\u20136 resizable-window geometry at800x600/default metrics. Not complete taskbar-click or all-resolution acceptance.",
+          "evidence": [
+            "config/taskbar-arrangement-reference.json"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Independent original CascadeWindows/TileWindows2\u20136 resizable-window geometry at800x600/default metrics. Not complete taskbar-click or all-resolution acceptance.",
+          "evidence": [
+            "config/taskbar-arrangement-reference.json"
+          ]
+        }
+      },
+      "delivery": "Visible VM9e2b2071f316e8e8"
+    },
+    {
+      "id": "EDIT-SEPARATOR-REGRESSION",
+      "implementation": "Delivered single bevel per Edit group; duplicate separator removed at producer;10 tests cover48 context combinations",
+      "validation": "See named evidence and limitations",
+      "evidence": [
+        "reports/EDIT_SEPARATOR_REGRESSION_2026-12-11.md",
+        "reports/TASKBAR_FOLLOWUP_2026-12-11.md"
+      ],
+      "next_action": "Continue original-state/functionality validation; no full-app acceptance implied",
+      "variants": {}
+    },
+    {
+      "id": "RECYCLE-SOUND-AUDIT",
+      "implementation": "Win95 ding.wav mapping and success-only event hook confirmed;11 outcome/routing tests, actual unmuted guest playback exit0; existing user Trash preserved",
+      "validation": "See named evidence and limitations",
+      "evidence": [
+        "reports/RECYCLE_SOUND_AUDIT_2026-12-11.md",
+        "reports/TASKBAR_FOLLOWUP_2026-12-11.md"
+      ],
+      "next_action": "Continue original-state/functionality validation; no full-app acceptance implied",
       "variants": {}
     }
   ],

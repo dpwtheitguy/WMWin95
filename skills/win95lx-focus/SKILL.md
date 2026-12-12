@@ -36,6 +36,16 @@ Change one cause at a time and keep a failed-state artifact.
 - A dock must coexist with peer docks. Test two instances with a bounded restack
   count; strict adjacency can generate an endless event storm.
 
+- Taskbar enumeration must respect each window's skip-taskbar hint. Test an
+  owned property sheet alongside ordinary apps; visual ownership and task-list
+  membership are separate facts.
+- Measure initial placement from a fresh native opening. A moved or remembered
+  capture establishes artwork dimensions, not the initial-position rule.
+- Wizard Ctrl+Tab must not bypass Next validation. Check inline editing's Enter
+  and Escape semantics against native behavior, including effects that persist
+  after Cancel. For popup commands, test held press, drag outside, and release;
+  a click-only test cannot establish the activation boundary.
+
 ## Run and report narrowly
 
 Use `dev/run_focus_checks.py --help` for the bounded taskbar focus suite. It

@@ -111,7 +111,7 @@ with tempfile.TemporaryDirectory() as home,patch('pathlib.Path.home',return_valu
  key('Tab');assert w.focus_action==('tab',0)
  key('Tab');assert w.focus_action==('check','always_on_top')
  key('space');assert not w.pending.always_on_top and shell.taskbar_preferences.always_on_top
- key('Tab',('Control_L',));assert w.tab==1 and w.focus_action==('advanced',)
+ key('Tab',('Control_L',));assert w.tab==1 and w.focus_action==('add',)
  key('Tab',('Control_L','Shift_L'));assert w.tab==0 and w.focus_action==('check','always_on_top')
  key('Tab');assert w.focus_action==('check','auto_hide')
  key('Tab',('Shift_L',));assert w.focus_action==('check','always_on_top')

@@ -465,6 +465,22 @@
       "notes": [
         "Native previews, tab/focus strips and compact icons; full-window and input acceptance remain separate."
       ]
+    },
+    "stage_start_customization_assets": {
+      "private_inputs": [
+        "private/taskbar-followup-20261211/native-create-shortcut-open.png",
+        "private/taskbar-followup-20261211/native-shortcut-folder.png",
+        "private/taskbar-followup-20261211/native-shortcut-title.png",
+        "private/taskbar-followup-20261211/native-shortcut-remove.png"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_start_customization_assets.py",
+        "tools/pixels.py"
+      ],
+      "notes": [
+        "Authorized independent native OSR2.5 IE4 wizard frames. Full dynamic tree/workflow gates separate."
+      ]
     }
   },
   "notes": [

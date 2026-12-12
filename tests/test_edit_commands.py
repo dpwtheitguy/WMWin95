@@ -8,6 +8,23 @@ from win95lx.explorer.presentation import DriveView
 
 class EditTests(unittest.TestCase):
     def rows(self,**kwargs):return {r[2]:r[3] for r in edit_rows(EditContext(**kwargs)) if r}
+    def test_separator_structure_across_selection_clipboard_and_destination_contexts(self):
+        # Availability changes must not introduce spacer rows or collapse the
+        # native command groups. Fix the row producer, not the renderer.
+        from itertools import product
+        for selected,entries,clipboard,writable,transferable in product((0,1,3),(0,5),(False,True),(False,True),(False,True)):
+            context=EditContext(selected,entries,clipboard,writable,transferable)
+            with self.subTest(context=context):
+                rows=edit_rows(context)
+                self.assertIsNotNone(rows[0]);self.assertIsNotNone(rows[-1])
+                self.assertFalse(any(a is None and b is None for a,b in zip(rows,rows[1:])))
+                self.assertEqual([i for i,row in enumerate(rows)if row is None],[1,6])
+                self.assertEqual(rows[0][2],'undo')
+                self.assertEqual(rows[2][2],'cut')
+                self.assertEqual(rows[5][2],'paste-shortcut')
+                self.assertEqual(rows[7][2],'select-all')
+                self.assertEqual(rows[8][2],'invert')
+
     def test_empty_selection_disables_cut_and_copy(self):
         for entries in (0,5):
             rows=self.rows(entries=entries);self.assertFalse(rows['cut']);self.assertFalse(rows['copy'])

@@ -18,11 +18,19 @@ class TaskbarProperties(PropertySheet):
         self.applied=self.pending=shell.taskbar_preferences
         self.controller=SimpleNamespace(pending=self.pending,applied=self.applied,cancel=lambda:None)
         super().__init__(shell)
+        self.set_skip_taskbar_hint(True)
         self.tab_art={(tab,state):cairo.ImageSurface.create_from_png(str(self.assets/f'taskbar-tabs-ie4-{tab}-{state}.png')) for tab in range(2) for state in ('normal','focus')}
         self.focus_action=('check','always_on_top')
         image=self.assets/'taskbar-preview-ie4.png';self.preview_image=cairo.ImageSurface.create_from_png(str(image))if image.is_file()else None
         self.compact_preview_image=cairo.ImageSurface.create_from_png(str(self.assets/'taskbar-preview-ie4-small.png'))
         self.checks={key:cairo.ImageSurface.create_from_png(str(self.assets/f'accessibility-check-{key}.png'))for key in ('checked','unchecked')}
+    def mapped(self,*args):
+        super().mapped(*args)
+        if not getattr(self,"initial_placement_done",False):
+            self.initial_placement_done=True
+            scale=self.shell.display_preferences.dpi/96
+            self.move(2,max(0,int((self.shell.height-28-self.size[1]-3)*scale)))
+
     def load_frames(self):
         return [cairo.ImageSurface.create_from_png(str(self.assets/f'taskbar-{page}-frame.png')) for page in self.tabs]
     def draw_content(self,p):
@@ -30,9 +38,8 @@ class TaskbarProperties(PropertySheet):
             # Source artwork includes old button bevels. Clear complete outer
             # bands before painting live controls, including old shadow pixels.
             p.fill(44,163,256,29,FACE);p.fill(207,277,97,29,FACE)
-            reason='The shortcut Add/Remove wizard is not implemented yet. Use Advanced to organize existing shortcuts.'
-            self.button(p,'&Add...',(48,166,78,23),('add',),False,reason)
-            self.button(p,'&Remove...',(132,166,80,23),('remove',),False,reason)
+            self.button(p,'&Add...',(48,166,78,23),('add',))
+            self.button(p,'&Remove...',(132,166,80,23),('remove',))
             self.button(p,'A&dvanced...',(217,166,78,23),('advanced',))
             self.button(p,'&Clear',(217,280,78,23),('clear',))
             return
@@ -72,7 +79,7 @@ class TaskbarProperties(PropertySheet):
         if event.state&Gdk.ModifierType.CONTROL_MASK and name in ('Tab','ISO_Left_Tab'):
             backwards=bool(event.state&Gdk.ModifierType.SHIFT_MASK)
             self.action(('tab',(self.tab+(-1 if backwards else 1))%len(self.tabs)))
-            self.focus_action=('advanced',) if self.tab else ('check','always_on_top')
+            self.focus_action=('add',) if self.tab else ('check','always_on_top')
             self.area.queue_draw();return True
         if self.focus_action==('tab',self.tab) and name in ('Left','Right'):
             self.action(('tab',(self.tab+(-1 if name=='Left' else 1))%len(self.tabs)))
@@ -87,6 +94,9 @@ class TaskbarProperties(PropertySheet):
             try:self.shell.apply_taskbar_preferences(self.pending);self.applied=self.pending
             except OSError as error:self.error(error);return
             if action[0]=='ok':self.destroy();return
+        elif action[0]in ('add','remove'):
+            from win95lx.apps.start_customization import show_start_customization
+            show_start_customization(self.shell,self,removing=action[0]=='remove');return
         elif action[0]=='advanced':
             self.shell.action(('start-folder',0));self.shell.present();return
         elif action[0]=='clear':

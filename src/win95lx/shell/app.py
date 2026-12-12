@@ -92,7 +92,8 @@ class Shell(Gtk.Window):
         self.browsing_path=Path.home()/'.config/win95lx/folders.json'
         self.browsing_preferences=BrowsingPreferences.load(self.browsing_path)
         self.window_operation = None
-        self.shortcut_folders = ShortcutFolders()
+        from win95lx.shell.start_customization import StartMenuEntries
+        self.shortcut_folders = StartMenuEntries()
         self.shortcut_drop = None
         self.explorer_menu_art = {}
         for part in ('left', 'middle', 'right'):
@@ -738,9 +739,71 @@ class Shell(Gtk.Window):
             p.text(clock,width-34-self.font.width(clock)//2,bar+8)
             self.hit(width-65,bar+4,63,22,('clock',))
 
+    def taskbar_windows(self):
+        from win95lx.shell.taskbar_commands import participates
+        return [*self.state.windows,*(window for window in self.accessory_windows.values() if participates(window))]
+
+    def taskbar_undo_available(self):
+        from win95lx.shell.taskbar_commands import needs_undo
+        live=self.taskbar_windows();label=getattr(self,'taskbar_undo_label',None)
+        for window,bounds,minimized,_ in getattr(self,'taskbar_undo',[]):
+            if not any(window is item for item in live):continue
+            current=(*window.get_position(),*window.get_size()) if isinstance(window,Gtk.Window) else (window.x,window.y,window.width,window.height)
+            hidden=not window.get_visible() if isinstance(window,Gtk.Window) else window.minimized
+            if needs_undo(label,bounds,minimized,current,hidden):return label
+        self.taskbar_undo=[];self.taskbar_undo_label=None
+        return None
+
+    def run_taskbar_command(self,action):
+        from win95lx.shell.taskbar_commands import arrange
+        self.start_context=None
+        if action[0]=='taskbar-undo':
+            live=self.taskbar_windows();minimize_undo=getattr(self,'taskbar_undo_label',None)=='Minimize All'
+            for window,bounds,minimized,restored_bounds in getattr(self,'taskbar_undo',[]):
+                if not any(window is item for item in live):continue
+                if minimize_undo:
+                    if not minimized:
+                        if isinstance(window,Gtk.Window):window.show_all();window.deiconify()
+                        else:window.minimized=False
+                    continue
+                if isinstance(window,Gtk.Window):
+                    window.move(*bounds[:2]);window.resize(*bounds[2:])
+                    if minimized:window.hide()
+                    else:window.show_all();window.deiconify()
+                else:window.x,window.y,window.width,window.height=bounds;window.minimized=minimized;window.restored_bounds=restored_bounds
+            self.taskbar_undo=[];self.taskbar_undo_label=None
+        else:
+            windows=self.taskbar_windows()
+            windows=[window for window in windows if (window.get_visible() if isinstance(window,Gtk.Window) else not window.minimized)]
+            if not windows:
+                self.area.queue_draw();return
+            saved=[]
+            for window in windows:
+                bounds=(*window.get_position(),*window.get_size()) if isinstance(window,Gtk.Window) else (window.x,window.y,window.width,window.height)
+                minimized=not window.get_visible() if isinstance(window,Gtk.Window) else window.minimized
+                saved.append((window,bounds,minimized,getattr(window,'restored_bounds',None)))
+            self.taskbar_undo=saved
+            self.taskbar_undo_label='Minimize All' if action[0]=='taskbar-minimize' else 'Cascade' if action[1]=='cascade' else 'Tile'
+            if action[0]=='taskbar-minimize':
+                for window in windows:
+                    visible=window.get_visible() if isinstance(window,Gtk.Window) else not window.minimized
+                    if visible:play_event(self.assets,'Minimize')
+                    if isinstance(window,Gtk.Window):window.hide()
+                    else:window.minimized=True
+            else:
+                # Fixed-size applets keep their dimensions; Explorer windows
+                # share the available work area below the desktop top edge.
+                for window,bounds in zip(windows,arrange(len(windows),(0,0,self.width,self.height-28),action[1])):
+                    if isinstance(window,Gtk.Window):
+                        window.move(*bounds[:2])
+                        if window.get_resizable():window.resize(*bounds[2:])
+                    else:window.x,window.y,window.width,window.height=bounds;window.restored_bounds=None
+        self.area.queue_draw()
+
     def draw_tasks(self, painter, bar, right_edge):
         internal = self.state.windows
-        native = {window: kind for kind, window in self.accessory_windows.items()}
+        from win95lx.shell.taskbar_commands import participates
+        native = {window: kind for kind, window in self.accessory_windows.items() if participates(window)}
         open_tasks = [*internal, *native]
         self.task_order = [window for window in self.task_order
                            if any(window is task for task in open_tasks)]
@@ -1227,7 +1290,7 @@ class Shell(Gtk.Window):
                 elif menu == 'Go' and browser.directory != Path('.'):
                     options.insert(0, ('Up One Level', ('drive-navigate', win, browser.directory.parent)))
             if menu == 'Go' and win.kind == 'start-folder' and win.folder is not None:
-                parent = {0:None, 'accessories':0, 'games':'accessories'}[win.folder]
+                parent = self.shortcut_folders.folder_parent(win.folder)
                 options.insert(0, ('Up One Level', ('start-folder', parent)))
         elif kind and kind.startswith('file:'):
             options = [('Open', ('open',kind))]
@@ -1408,6 +1471,25 @@ class Shell(Gtk.Window):
                 self.finish_resolution_trial(action[1])
             return
         if self.state.dialog and kind not in ('exit','cancel','dialog-submit'):return
+        if kind=='start-command':
+            from win95lx.shell.run_dialog import resolve_command
+            target=resolve_command(action[1])
+            if target is not None:self.action(target,event)
+            else:
+                from win95lx.shell.start_customization import command_arguments,builtin_document_command
+                try:
+                    document=builtin_document_command(action[1])
+                    if document:
+                        app,filename=document;self.launch_accessory(app);editor=self.accessory_windows.get(app)
+                        if editor is not None and editor.confirm_discard():
+                            (editor.open_path if app=='notepad' else editor.load)(Path(filename))
+                    else:subprocess.Popen(command_arguments(action[1]),start_new_session=True)
+                except (OSError,ValueError) as error:
+                    from win95lx.apps.dialogs import message_box
+                    message_box(self,'Error Starting Program',str(error),Gtk.MessageType.ERROR)
+            self.area.queue_draw();return
+        if kind in ('taskbar-arrange','taskbar-minimize','taskbar-undo'):
+            self.run_taskbar_command(action);return
         if kind=='taskbar-properties':
             window=self.accessory_windows.get('taskbar-properties')
             if window is None:
@@ -1426,7 +1508,7 @@ class Shell(Gtk.Window):
             self.item_selection = None
             folder = action[1]
             self.open('start-folder', folder)
-            self.state.active.title = FOLDER_TITLES[folder]
+            self.state.active.title = self.shortcut_folders.folder_title(folder)
         elif kind == 'documents-folder':
             folder = (Path.home()/'Documents' if is_development_guest()
                       else self._drive.view.root/'Documents')
@@ -2259,6 +2341,9 @@ class Shell(Gtk.Window):
                 self.action(('close', context.window))
                 return True
             row = self.start_context.at(event.x, event.y)
+            if row and event.button==1 and context.activate_on_release:
+                self.context_pointer_down=context;context.selected=row[0]
+                self.area.queue_draw();return True
             self.start_context = None
             if row and event.button == 1:
                 self.action(row[1][1], event)
@@ -2293,9 +2378,11 @@ class Shell(Gtk.Window):
         if event.button==3 and event.y>=self.height-(28 if self.taskbar_auto.visible else 2) and not self.state.start_open:
             rows=[]
             clock_target=self.taskbar_preferences.show_clock and event.x>=self.width-65
-            if clock_target:rows=[('&Adjust Date/Time',('accessory','datetime')),None]
-            rows.append(('P&roperties',('taskbar-properties',)))
-            self.start_context=StartContext(event.x,event.y,rows,169,self.width,self.height,cursor_anchor=True,default_index=0 if clock_target else None,text_offset=24,mnemonics=True);self.area.queue_draw();return True
+            from win95lx.shell.taskbar_commands import context_rows
+            visible=any(window.get_visible() if isinstance(window,Gtk.Window) else not window.minimized for window in self.taskbar_windows())
+            rows=context_rows(visible,self.taskbar_undo_available())
+            if clock_target:rows=[('&Adjust Date/Time',('accessory','datetime')),*rows]
+            self.start_context=StartContext(event.x,event.y,rows,169,self.width,self.height,cursor_anchor=True,default_index=0 if clock_target else None,text_offset=24,mnemonics=True,activate_on_release=True);self.area.queue_draw();return True
         if event.button==3 and not self.state.start_open and not self.popup:
             item=next((a for x,y,w,h,a in reversed(pointer_hits) if a[0]=='item' and a[1].kind in ('computer','control') and x<=event.x<x+w and y<=event.y<y+h),None)
             if item:
@@ -2557,6 +2644,14 @@ class Shell(Gtk.Window):
         self.transfer_files(sources, folder, copy)
 
     def release(self, _area, event):
+        context=getattr(self,'context_pointer_down',None)
+        if context is not None and event.button==1:
+            self.context_pointer_down=None
+            if self.pointer_scale!=1:event=ScaledPointer(event,self.pointer_scale)
+            if self.start_context is context:
+                row=context.at(event.x,event.y);self.start_context=None
+                if row:self.action(row[1][1],event)
+            self.area.queue_draw();return True
         if self.menu_pointer_down and event.button==1:
             self.menu_pointer_down=False
             if self.pointer_scale!=1:event=ScaledPointer(event,self.pointer_scale)
@@ -2840,6 +2935,13 @@ class Shell(Gtk.Window):
                 self.start_context = None
                 if row:
                     self.action(row[1][1])
+            elif self.start_context.mnemonics and name:
+                from win95lx.shell.command_button import parse_label
+                for row in self.start_context.rows:
+                    if not row or not row[1]:continue
+                    label,index=parse_label(row[0])
+                    if index is not None and label[index].casefold()==name.casefold():
+                        self.start_context=None;self.action(row[1]);break
         elif self.address_window is not None:
             if name=='Escape':
                 self.address_window=None

@@ -236,3 +236,11 @@ unit tests pass. A subsequent three-case quick gate includes expanded physical
 arrow/wrap coverage. This accepts the requested Options/focus/context placement
 slice, not the complete Programs wizard or all applets. The broader dirty
 Themes import failure remains explicitly separate.
+
+## 11 December: taskbar commands, shortcut customization and live-test fixes
+
+See `reports/TASKBAR_FOLLOWUP_2026-12-11.md` for native geometry, source-selected
+91 passing unit tests, isolated physical/visual gates, actual guest Add/launch/
+restart/Remove, command captures, stale-Undo correction, Edit single separators,
+verified snapshot and remaining incomplete capabilities. Visible release is
+9e2b2071f316e8e8. This does not accept the whole Taskbar applet or all check-ui.

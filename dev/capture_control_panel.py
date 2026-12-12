@@ -38,8 +38,8 @@ def key(q, *keys):
 def type_command(q, text):
     punctuation={' ': 'spc', '.':'dot', ',':'comma', '\n':'ret','@':'2',':':'semicolon','\\':'backslash'}
     for char in text:
-        name=char if char.isascii() and char.isalnum() else punctuation[char]
-        keys=([{'type':'qcode','data':'shift'}] if char in ('@',':') else [])+[{'type':'qcode','data':name}]
+        name=char.lower() if char.isascii() and char.isalnum() else punctuation[char]
+        keys=([{'type':'qcode','data':'shift'}] if char.isupper() or char in ('@',':') else [])+[{'type':'qcode','data':name}]
         q.call('send-key', {'keys':keys, 'hold-time':30})
         time.sleep(.07)
 

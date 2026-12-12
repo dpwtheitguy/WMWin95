@@ -239,7 +239,11 @@
         "private/taskbar-fidelity-20261211/ie4-small-selected/row-5.png",
         "private/taskbar-fidelity-20261211/ie4-small-selected/row-6.png",
         "private/taskbar-fidelity-20261211/ie4-small-selected/row-7.png",
-        "private/taskbar-fidelity-20261211/ie4-small-selected/row-8.png"
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-8.png",
+        "private/taskbar-followup-20261211/native-create-shortcut-open.png",
+        "private/taskbar-followup-20261211/native-shortcut-folder.png",
+        "private/taskbar-followup-20261211/native-shortcut-title.png",
+        "private/taskbar-followup-20261211/native-shortcut-remove.png"
       ],
       "checks": [
         "Taskbar hover/double-click and real Show Clock/Auto-hide effects",
@@ -247,7 +251,9 @@
         "Native preview assets staged by tools/stage_taskbar_assets.py",
         "xcompmgr -a starts in dedicated session without shadows/fades",
         "QMP and X11 captures retain desktop pixels with independent popup and taskbar surface",
-        "Native cursor-anchor taskbar Properties row, right-edge flip and physical125% pointer input"
+        "Native cursor-anchor taskbar Properties row, right-edge flip and physical125% pointer input",
+        "Taskbar commands and undo affect internal and GTK windows; property sheets excluded from task enumeration",
+        "Start Menu shortcut Add/Remove, atomic persistence, cancellation and malformed-document protection"
       ],
       "scope": "Options implemented locally; guest delivery and final acceptance pending, complete shortcut/drag workflows separate",
       "target_versions": {
@@ -330,6 +336,11 @@
       "kind": "taskbar-native-tabs-and-compact-menu-icons",
       "catalog": "private/shell-assets/taskbar-preview-provenance.json",
       "installation": "Prepare authorized OSR2.5 IE4 normal/focused tabs and normal/selected compact icon capture pairs via tools/stage_taskbar_assets.py before session startup; no runtime download."
+    },
+    {
+      "kind": "start-menu-shortcut-workflow-frames",
+      "catalog": "private/shell-assets/start-customization-provenance.json",
+      "installation": "Stage authorized original captures during setup using tools/stage_start_customization_assets.py; no runtime dependency installation."
     }
   ],
   "installer_requirements": [
