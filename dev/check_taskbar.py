@@ -33,9 +33,9 @@ with tempfile.TemporaryDirectory()as home,patch('pathlib.Path.home',return_value
  w.action(('advanced',));assert shell.state.active.kind=='start-folder'and shell.state.active.folder==0;w.present();flush_draws(Gtk)
  w.action(('tab',1));flush_draws(Gtk)
  image=Gdk.pixbuf_get_from_window(w.get_window(),0,0,*w.get_size());data=image.get_pixels();stride=image.get_rowstride();channels=image.get_n_channels()
- for left,top,width,height in ((288,282,13,18),(286,168,15,18)):
+ for left,top,width,height in ((296,282,7,18),(296,168,7,18)):
   for y in range(top,top+height):
    for x in range(left,left+width):assert tuple(data[y*stride+x*channels:y*stride+x*channels+3])==(192,192,192),'Stale baked-in button edge'
  Gdk.pixbuf_get_from_window(w.get_window(),0,0,*w.get_size()).savev(str(a.output/'properties.png'),'png',[],[])
- report={'status':'pass','show_clock_effect_and_persistence':True,'apply_cancel':True,'auto_hide_preference':True,'clock_single_vs_double':True,'clear_history_preserves_files':True,'incomplete':['always on top','compact Start menu','full Start Menu Programs tab','edge/size dragging','complete context commands'],'scope':'First slice, no native full-sheet pixel acceptance'}
+ report={'status':'pass','show_clock_effect_and_persistence':True,'apply_cancel':True,'auto_hide_preference':True,'clock_single_vs_double':True,'clear_history_preserves_files':True,'incomplete':['full Start Menu Programs tab','edge/size dragging','complete context commands'],'scope':'Targeted effects; complete applet and context workflows remain separate'}
  (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));w.destroy();shell.destroy()

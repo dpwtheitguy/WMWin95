@@ -2,63 +2,84 @@
 from dataclasses import replace
 from types import SimpleNamespace
 import cairo
-from gi.repository import Gtk
+from gi.repository import Gtk,Gdk
 from win95lx.apps.property_sheet import PropertySheet
+from win95lx.shell.command_button import parse_label,outline
 from win95lx.shell.widgets import Painter,FACE,LIGHT,NAVY,BLACK,SHADOW
 
-REASONS={'always_on_top':'Always on top is not available yet. Keeping the taskbar above every application is still being implemented.',
-         'small_icons':'Small Start menu icons are not available yet. The compact layout is still being validated.'}
-OPTIONS=(('always_on_top','Always on &top',226),('auto_hide','Auto &hide',257),('small_icons','Show small &icons in Start menu',288),('show_clock','Show &Clock',319))
+REASONS={}
+OPTIONS=(('always_on_top','Always on &top',226),('auto_hide','A&uto hide',257),('small_icons','Show &small icons in Start menu',288),('show_clock','Show &clock',319))
 class TaskbarProperties(PropertySheet):
-    size=(344,400);title='Taskbar Properties';tabs=('options','programs');tab_rects=((9,28,93,22),(102,28,112,22));buttons=((98,367,75,23),(179,367,75,23),(260,367,75,23))
+    size=(344,400);title='Taskbar Properties';tabs=('options','programs');buttons=((98,367,75,23),(179,367,75,23),(260,367,75,23))
+    @property
+    def tab_rects(self):
+        return ((11,31,91,20),(99,29,115,22)) if getattr(self,'tab',0) else ((9,29,94,22),(101,31,111,20))
     def __init__(self,shell):
         self.applied=self.pending=shell.taskbar_preferences
         self.controller=SimpleNamespace(pending=self.pending,applied=self.applied,cancel=lambda:None)
         super().__init__(shell)
-        body=self.assets/'taskbar-programs-body.png';self.programs_body=cairo.ImageSurface.create_from_png(str(body))if body.is_file()else None
+        self.tab_art={(tab,state):cairo.ImageSurface.create_from_png(str(self.assets/f'taskbar-tabs-ie4-{tab}-{state}.png')) for tab in range(2) for state in ('normal','focus')}
+        self.focus_action=('check','always_on_top')
         image=self.assets/'taskbar-preview-ie4.png';self.preview_image=cairo.ImageSurface.create_from_png(str(image))if image.is_file()else None
+        self.compact_preview_image=cairo.ImageSurface.create_from_png(str(self.assets/'taskbar-preview-ie4-small.png'))
         self.checks={key:cairo.ImageSurface.create_from_png(str(self.assets/f'accessibility-check-{key}.png'))for key in ('checked','unchecked')}
     def load_frames(self):
-        frames=[]
-        for tab in range(2):
-            surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,*self.size);p=Painter(cairo.Context(surface),self.shell.font);p.fill(0,0,*self.size,FACE);p.bevel(0,0,*self.size);p.fill(3,3,338,18,NAVY);p.text(self.title,5,4,LIGHT,bold=True);p.caption_button('close',323,4);p.bevel(305,4,16,14);p.text('?',309,4,BLACK,bold=True)
-            p.bevel(9,48,326,313,True)
-            for n,(x,y,w,h)in enumerate(self.tab_rects):
-                p.bevel(x,y,w,h);p.text(('Taskbar Options','Start Menu Programs')[n],x+6,y+5)
-                if n==tab:p.fill(x+1,y+h-2,w-2,3,FACE)
-            frames.append(surface)
-        return frames
+        return [cairo.ImageSurface.create_from_png(str(self.assets/f'taskbar-{page}-frame.png')) for page in self.tabs]
     def draw_content(self,p):
         if self.tab:
-            if self.programs_body is not None:p.image(self.programs_body,11,50)
-            else:
-                p.text('Customize Start Menu',24,73,bold=True)
-                p.text('Organize shortcuts with Advanced.',24,104)
             # Source artwork includes old button bevels. Clear complete outer
             # bands before painting live controls, including old shadow pixels.
             p.fill(44,163,256,29,FACE);p.fill(207,277,97,29,FACE)
             reason='The shortcut Add/Remove wizard is not implemented yet. Use Advanced to organize existing shortcuts.'
-            self.button(p,'&Add...',(47,166,75,23),('add',),False,reason)
-            self.button(p,'&Remove...',(128,166,75,23),('remove',),False,reason)
-            self.button(p,'&Advanced...',(209,166,75,23),('advanced',))
-            self.button(p,'&Clear',(212,280,75,23),('clear',))
+            self.button(p,'&Add...',(48,166,78,23),('add',),False,reason)
+            self.button(p,'&Remove...',(132,166,80,23),('remove',),False,reason)
+            self.button(p,'A&dvanced...',(217,166,78,23),('advanced',))
+            self.button(p,'&Clear',(217,280,78,23),('clear',))
             return
         if self.preview_image is not None:
-            p.image(self.preview_image,34,74)
+            p.image(self.compact_preview_image if self.pending.small_icons else self.preview_image,34,74)
             if not self.pending.show_clock:p.fill(222,180,80,20,FACE)
         else:self.preview(p)
+        p.fill(34,225,183,109,FACE)
         for key,label,y in OPTIONS:
-            p.image(self.checks['checked'if getattr(self.pending,key)else'unchecked'],34,y);p.menu_text(label.replace('&',''),52,y+1,SHADOW if key in REASONS else BLACK)
-            if key in REASONS:self.disabled.append(((34,y,288,16),REASONS[key]))
-            else:self.hit((34,y,288,16),('check',key));self.command_mnemonics[('h'if key=='auto_hide'else'c')]=('check',key)
+            text,mnemonic=parse_label(label)
+            p.image(self.checks['checked'if getattr(self.pending,key)else'unchecked'],34,y)
+            p.menu_text(text,52,y,SHADOW if key in REASONS else BLACK,mnemonic)
+            rect=(34,y-1,183,16)
+            if key in REASONS:self.disabled.append((rect,REASONS[key]))
+            else:
+                action=('check',key);self.hit(rect,action)
+                self.command_mnemonics[text[mnemonic].casefold()]=action
+                if self.caption_active and self.focus_action==action:
+                    outline(p,(51,y-1,self.shell.font.width(text)+2,16),BLACK)
     def preview(self,p):
         p.bevel(34,74,276,132,True);p.fill(36,76,272,128,(0,128,128));p.fill(37,177,270,26,FACE);p.bevel(40,180,54,20);p.text('Start',55,183,bold=True)
         if self.pending.show_clock:p.bevel(222,180,80,20,True);p.text('12:45 PM',244,183)
     def draw(self,area,cr):
         self.controller.pending=self.pending;self.controller.applied=self.applied
         result=super().draw(area,cr)
+        state='focus' if self.caption_active and self.focus_action==('tab',self.tab) else 'normal'
+        Painter(cr,self.shell.font).image(self.tab_art[self.tab,state],9,27)
         # The shared sheet has no generic controller here; disable unchanged Apply.
         return result
+    def focus_order(self):
+        # The caption Close hit uses the same action as the footer Cancel;
+        # it is not a tab stop and must not pull Cancel ahead of page controls.
+        return [('tab',self.tab),*dict.fromkeys(action for rect,action in self.hits
+                if rect[1]>=51 and action[0]not in ('caption','help','tab'))]
+    def key(self,window,event):
+        name=Gdk.keyval_name(event.keyval)
+        if event.state&Gdk.ModifierType.CONTROL_MASK and name in ('Tab','ISO_Left_Tab'):
+            backwards=bool(event.state&Gdk.ModifierType.SHIFT_MASK)
+            self.action(('tab',(self.tab+(-1 if backwards else 1))%len(self.tabs)))
+            self.focus_action=('advanced',) if self.tab else ('check','always_on_top')
+            self.area.queue_draw();return True
+        if self.focus_action==('tab',self.tab) and name in ('Left','Right'):
+            self.action(('tab',(self.tab+(-1 if name=='Left' else 1))%len(self.tabs)))
+            return True
+        return super().key(window,event)
+    def tab_changed(self):
+        self.focus_action=('tab',self.tab)
     def action(self,action):
         from win95lx.apps.dialogs import message_box
         if action[0]=='check':self.pending=replace(self.pending,**{action[1]:not getattr(self.pending,action[1])})
@@ -72,6 +93,6 @@ class TaskbarProperties(PropertySheet):
             from win95lx.recent_documents import RecentDocuments
             try:RecentDocuments().clear()
             except OSError as error:self.error(error)
-        elif action[0]=='help':message_box(self,self.title,'Clock and auto-hide work.\n\n'+ '\n\n'.join(REASONS.values())+'\n\nThe complete Start Menu Programs workflow and taskbar edge dragging remain unfinished.',Gtk.MessageType.INFO);return
+        elif action[0]=='help':message_box(self,self.title,'Taskbar stacking, clock, auto-hide and compact Start menu work.\n\n'+ '\n\n'.join(REASONS.values())+'\n\nThe complete Start Menu Programs workflow and taskbar edge dragging remain unfinished.',Gtk.MessageType.INFO);return
         else:super().action(action);return
         self.area.queue_draw()

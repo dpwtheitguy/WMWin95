@@ -3,13 +3,24 @@
 from win95lx.shell.widgets import BLACK, LIGHT, NAVY, SHADOW
 
 
+def cursor_popup_origin(x,y,width,height,screen_width,screen_height):
+    """Measured Win95 taskbar TrackPopupMenu placement at screen edges."""
+    if x+width>screen_width:x-=width
+    return (max(0,min(int(x),screen_width-width)),
+            max(0,min(int(y),screen_height-height)))
+
+
 class StartContext:
-    def __init__(self, x, y, rows, width, screen_width, screen_height):
+    def __init__(self, x, y, rows, width, screen_width, screen_height, *, cursor_anchor=False, default_index=0, text_offset=23, mnemonics=False):
         self.rows = rows
         self.width = width
         self.height = 6 + sum(9 if row is None else 17 for row in rows)
         self.x = max(0, min(int(x), screen_width-width))
         self.y = max(0, min(int(y), screen_height-self.height))
+        if cursor_anchor:
+            self.x,self.y=cursor_popup_origin(x,y,width,self.height,screen_width,screen_height)
+        self.text_offset=text_offset;self.mnemonics=mnemonics
+        self.default_index=default_index
         self.selected = None
 
     def entries(self):
@@ -36,8 +47,14 @@ class StartContext:
             selected = self.selected == y
             if selected:
                 painter.fill(self.x+3, y, self.width-6, 17, NAVY)
-            painter.text(label, self.x+23, y+1, LIGHT if selected else BLACK if action else SHADOW,
-                         bold=index == 0)
+            from win95lx.shell.command_button import parse_label
+            text,mnemonic=parse_label(label) if self.mnemonics else (label,None)
+            color=LIGHT if selected else BLACK if action else SHADOW
+            bold=index==self.default_index
+            painter.text(text,self.x+self.text_offset,y+1,color,bold=bold)
+            if mnemonic is not None:
+                prefix=painter.font.width(text[:mnemonic])+int(bold)*mnemonic
+                painter.fill(self.x+self.text_offset+prefix,y+13,painter.font.width(text[mnemonic])+int(bold),1,color)
 
 
 class SystemContext(StartContext):

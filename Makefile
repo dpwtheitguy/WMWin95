@@ -178,6 +178,10 @@ check-taskbar-unit:
 	$(PYTHON) -m unittest discover -s tests -p 'test_taskbar_preferences.py' -q
 	$(PYTHON) -m unittest discover -s tests -p 'test_file_associations.py' -q
 check-taskbar-ui:
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_taskbar_stacking.py --output private/screenshots/taskbar-stacking-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_taskbar_stacking.py --dpi 120 --output private/screenshots/taskbar-stacking-$$(date +%s%N)-120dpi
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_taskbar_tabs.py --output private/screenshots/taskbar-tabs-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_taskbar_tabs.py --output private/screenshots/taskbar-tabs-$$(date +%s%N)-1280
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_taskbar.py --output private/screenshots/taskbar-$$(date +%s%N)-800
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_taskbar.py --output private/screenshots/taskbar-$$(date +%s%N)-1280
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_file_associations.py --output private/screenshots/file-associations-$$(date +%s%N)-800
@@ -185,3 +189,9 @@ check-menu-pointer:
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_menu_pointer.py --output private/screenshots/menu-pointer-$$(date +%s%N)-800
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x1024x24' $(PYTHON) dev/check_menu_pointer.py --output private/screenshots/menu-pointer-$$(date +%s%N)-1280
 	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_menu_pointer.py --dpi 120 --output private/screenshots/menu-pointer-$$(date +%s%N)-120dpi
+
+.PHONY: check-focus check-focus-extended
+check-focus:
+	$(PYTHON) dev/run_focus_checks.py --python "$(PYTHON)" --output private/screenshots/focus-$$(date +%s%N)
+check-focus-extended:
+	$(PYTHON) dev/run_focus_checks.py --python "$(PYTHON)" --extended --output private/screenshots/focus-extended-$$(date +%s%N)

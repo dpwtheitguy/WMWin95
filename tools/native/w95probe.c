@@ -56,6 +56,10 @@ static BOOL CALLBACK child(HWND window,LPARAM unused){
         add(",\"range_max\":");number((LONG)SendMessageA(window,WM_USER+2,0,0));
         add(",\"position\":");number((LONG)SendMessageA(window,WM_USER,0,0));
     }
+    if(equal(name,"SysTabControl32")){
+        add(",\"selection\":");number((LONG)SendMessageA(window,0x130B,0,0));
+    }
+    if(equal(name,"Button")&&(style&15)==3){add(",\"checked\":");number((LONG)SendMessageA(window,BM_GETCHECK,0,0));}
     if(equal(name,"ComboBox")){
         LONG count=(LONG)SendMessageA(window,CB_GETCOUNT,0,0);
         add(",\"selection\":");number((LONG)SendMessageA(window,CB_GETCURSEL,0,0));add(",\"choices\":[");
@@ -107,7 +111,7 @@ static const struct Applet applets[]={
     {"system","System Properties","control sysdm.cpl"},{"sounds","Sounds Properties","control mmsys.cpl @1"},
     {"multimed","Multimedia Properties","control mmsys.cpl"},{"network","Network","control netcpl.cpl"},
     {"password","Passwords Properties","control password.cpl"},{"access","Accessibility Properties","control access.cpl"},
-    {"addrem","Add/Remove Programs Properties","control appwiz.cpl"},{"display","Display Properties","control desk.cpl"}
+    {"taskbar","Taskbar Properties",""},{"addrem","Add/Remove Programs Properties","control appwiz.cpl"},{"display","Display Properties","control desk.cpl"}
 };
 void entry(void){
     char alias[16],path[64],title[128];unsigned index=0;const char *command=GetCommandLineA();
@@ -122,11 +126,16 @@ void entry(void){
     CreateDirectoryA("C:\\W95PROBE",0);
     if(!applet){const char *error="{\"error\":\"Unknown applet\"}";save("C:\\W95PROBE\\ERROR.JSN",error,length(error));ExitProcess(2);}
     target=FindWindowA(0,applet->title);
-    if(!target)WinExec(applet->command,SW_SHOWNORMAL);
+    if(!target&&applet->command[0])WinExec(applet->command,SW_SHOWNORMAL);
     for(unsigned i=0;i<100&&!target;i++){Sleep(100);target=FindWindowA(0,applet->title);}
     if(!target){const char *error="{\"error\":\"Applet did not open\"}";save("C:\\W95PROBE\\ERROR.JSN",error,length(error));ExitProcess(3);}
     SetForegroundWindow(target);ShowWindow(target,SW_RESTORE);Sleep(500);
-    if(FindWindowExA(target,0,"SysTabControl32",0))SendMessageA(target,WM_USER+101,page,0);
+    /* Taskbar is an Explorer-owned dialog; select its tab physically first. */
+    if(!equal(alias,"taskbar")&&FindWindowExA(target,0,"SysTabControl32",0))SendMessageA(target,WM_USER+101,page,0);
+    if(equal(alias,"taskbar")&&command[0]&&command[1]=='f'){
+        HWND tab=FindWindowExA(target,0,"SysTabControl32",0);
+        if(tab)SendMessageA(target,WM_NEXTDLGCTL,(WPARAM)tab,TRUE);
+    }
     SetCursorPos(GetSystemMetrics(SM_CXSCREEN)-2,GetSystemMetrics(SM_CYSCREEN)-2);
     RedrawWindow(target,0,0,RDW_FRAME|RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_UPDATENOW);Sleep(200);
     GetWindowRect(target,&window_rect);GetWindowTextA(target,title,sizeof(title));OSVERSIONINFOA version;

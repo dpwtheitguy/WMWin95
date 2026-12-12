@@ -9,6 +9,8 @@ else
     test "$(hostname)" = win95lx-dev
 fi
 test "$(id -u)" = 0
+# Resolved by the installer manifest before installing this session.
+test -x /usr/bin/xcompmgr
 test -f /home/developer/win95lx-preview/src/win95lx/shell/app.py
 install -d /opt/win95lx /opt/win95lx/bin /opt/win95lx/releases
 version=$(python3 - <<'EOF'
@@ -64,6 +66,8 @@ python3 -m win95lx.display_modes "$resolution" ||
 xset s off
 xset -dpms
 # Independent desktop with an allowlisted set of built-in GTK accessories.
+# Automatic server-side compositing; no shadows, fades or animation.
+xcompmgr -a > "$HOME/.win95lx-compositor.log" 2>&1 &
 exec python3 -m win95lx.shell.app --assets "$release/assets" > "$HOME/.win95lx-shell.log" 2>&1
 EOF
 chmod 755 /opt/win95lx/bin/session

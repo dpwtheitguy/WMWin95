@@ -39,3 +39,27 @@ ROW_HEIGHT = 36
 
 def row_top(menu_top, index):
     return menu_top + 3 + index * ROW_HEIGHT + (9 if index >= 7 else 0)
+
+
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class RootLayout:
+    width:int
+    height:int
+    row_height:int
+    content_left:int
+    text_left:int
+    icon_left:int
+    separator_gap:int
+    small:bool=False
+
+    def row_top(self,top,index):
+        return top+(2 if self.small else 3)+index*self.row_height+(self.separator_gap if index>=7 else 0)
+
+# Independently captured OSR2.5 IE4 compact menu: no vertical branding,
+# 20px rows and an 8px separator band. Classic uses different metrics.
+LARGE=RootLayout(WIDTH,HEIGHT,ROW_HEIGHT,24,63,29,9)
+SMALL=RootLayout(107,194,20,3,26,8,8,True)
+
+def layout(small=False):return SMALL if small else LARGE

@@ -477,13 +477,16 @@
     },
     {
       "id": "TASKBAR-PROPERTIES",
-      "implementation": "Incomplete first slice: Show Clock/AutoHide, context Properties, clock double-click, Advanced and history clearing",
-      "validation": "Targeted model/physical-input/guest checks; see report; whole-feature pixel acceptance pending",
+      "implementation": "Options slice implemented: four functioning checkboxes, native tab focus and compact menu; Programs wizard remains incomplete",
+      "validation": "Targeted physical/visual focus gates and13 unit tests pass; final guest Options normal/tab-focus match named native-matched344x400 captures exactly",
       "evidence": [
-        "reports/TASKBAR_MENU_PROGRESS_2026-12-10.md"
+        "reports/TASKBAR_MENU_PROGRESS_2026-12-10.md",
+        "reports/TASKBAR_FOCUS_COMPACT_PROGRESS_2026-12-11.md",
+        "reports/FOCUS_WORKFLOW_2026-12-11.md"
       ],
-      "next_action": "Implement stacking, compact Start menu, complete shortcut tab and docking/resize drags; native full-window gates",
-      "variants": {}
+      "next_action": "Complete Programs Add/Remove shortcut workflows and remaining taskbar context commands; broader unrelated Themes failure separately tracked",
+      "variants": {},
+      "delivery": "Visible VM release187535df83a6740f; verified snapshot taskbar-focus-accepted-20261212"
     },
     {
       "id": "MENU-POINTER",
@@ -530,6 +533,17 @@
           ]
         }
       }
+    },
+    {
+      "id": "TASKBAR-CONTEXT-PLACEMENT",
+      "implementation": "Implemented screen-bottom anchor, right-edge flip and native Properties text metrics",
+      "validation": "Six geometry unit cases, physical96/120dpi local checks; final actual guest hover-retention and169x17 native Properties row zero differences",
+      "evidence": [
+        "reports/TASKBAR_CONTEXT_PLACEMENT_2026-12-11.md",
+        "reports/FOCUS_WORKFLOW_2026-12-11.md"
+      ],
+      "next_action": "Implement and validate remaining taskbar context commands; RTM/OSR1 evidence unavailable",
+      "variants": {}
     }
   ],
   "dimensions": {

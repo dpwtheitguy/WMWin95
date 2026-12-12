@@ -208,3 +208,31 @@ release-before-repaint race is fixed and deployed in guest `1a1576b59e47281a`.
 Physical menu checks pass at two sizes and 120 dpi; 12 sealed IE4 pixel regions
 remain unchanged. Classic/Plus timing parity and whole-suite acceptance are not
 claimed.
+
+## 11 December: Taskbar tab/compact-menu worktree progress
+
+See [bounded evidence and remaining work](TASKBAR_FOCUS_COMPACT_PROGRESS_2026-12-11.md).
+Four native IE4 tab-strip states and ten compact root-menu states compare exactly
+at two sizes. Functional small-icons Apply/Cancel/persistence and physical tab
+click tested locally. These changes are not deployed; Always on top remains
+unimplemented and the active Taskbar Properties goal remains incomplete.
+
+Taskbar follow-up: Always on top is now implemented locally through a shaped
+X11 dock, with passing native and foreign-client stacking/input tests. Complete
+checkbox region also matches IE4 exactly. Delivery and final acceptance remain
+pending; see the same taskbar progress report for failures found and corrected.
+
+Taskbar guest gate: candidate rejected after QEMU/X11 framebuffer discrepancy.
+Test VM restored to1a1576b59e47281a; experimental ShadowFB setting removed.
+Development changes retained. See taskbar progress report for failed attempts,
+independent captures, verified snapshot and next diagnostic steps.
+
+## 11 December: reusable focus gate and final taskbar Options delivery
+
+See [FOCUS_WORKFLOW_2026-12-11.md](FOCUS_WORKFLOW_2026-12-11.md) for source,
+actual guest release, exact named visual comparisons, physical input,
+snapshot and unresolved scope. Six extended focus cases and thirteen taskbar
+unit tests pass. A subsequent three-case quick gate includes expanded physical
+arrow/wrap coverage. This accepts the requested Options/focus/context placement
+slice, not the complete Programs wizard or all applets. The broader dirty
+Themes import failure remains explicitly separate.

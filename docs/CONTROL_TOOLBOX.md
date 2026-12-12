@@ -169,3 +169,56 @@ DEBs and shortcut targets/arrow overlays in the actual Open dialog. Retain nativ
 When reusing native group/preview artwork, clear complete old control outer bounds
 before replacing a baked-in button. Compare adjacent shadow pixels as well as its
 live label and bevel; the Taskbar Programs-tab check rejects stale right edges.
+
+
+## Taskbar Properties and cursor context placement
+
+Taskbar Options uses native OSR2.5 IE4 frames/tab strips with live checkboxes,
+preview choice and footer controls. `apps/taskbar.py` keeps selected tab and
+keyboard focus independent. Only controls in the page/footer band enter Tab
+order: the caption Close target shares Cancel's action and must not move footer
+Cancel ahead of checkboxes. Native checkbox HWNDs are183×16 at y225+31n;
+painting starts one pixel lower. Test full focus outlines and labels together.
+`dev/check_taskbar_tabs.py` compares full default/tab-focused Options sheets and
+all compact root-menu states, and tests physical tab input and preference effects.
+
+The independent `shell/taskbar_layer.py` surface is bounded to bar/open-menu
+extents and translates physical pointer coordinates back to shell coordinates.
+Ordinary applications stay below an enabled dock; native popups remain above it.
+`dock_stacking.py` observes root stacking changes without redirecting window
+management. The dedicated session starts `xcompmgr -a` for automatic server-side
+compositing, without effects; runtime requirements belong to setup. Do not infer
+VM scanout acceptance from an X11 pixel read alone: the QEMU framebuffer also
+needs to retain the desktop when an independent native popup/window is mapped.
+
+Taskbar popup placement opts into `StartContext(cursor_anchor=True)`: use the
+actual pointer and **full screen** bounds, not a taskbar-excluding work area.
+Overflow at the right flips left of the pointer; bottom overflow clamps to the
+screen bottom and may overlap the taskbar. A Properties-only popup still ends
+at the same row as the full native menu. The IE4 row has24px text origin,
+P&roperties mnemonic and ordinary weight. Preserve other contexts' placement
+until independently reviewed. Six geometry cases and physical stacking/placement
+regressions cover this; see `config/taskbar-context-reference-profiles.json`.
+Reject native captures that clicked a task button and opened its system menu.
+Native menu content and dimensions differ between classic and IE4; placement
+acceptance does not establish the full context command list.
+
+Native-reference review must confirm the selected page visually, not merely trust
+a filename. Prefer actual GetWindowRect over estimating a frame's outer edge:
+the classic Taskbar Properties origin was78,65, and a one-pixel assumed-origin
+error created false variant differences. Keep rejected captures/comparisons.
+For menu focus, GDK can report a virtual FocusIn without transferring keyboard
+focus; validate X11's actual focus before dismissing. Dock ordering must ignore
+peer docks and be tested with two desktop instances; strict adjacency can cause
+an infinite restack storm. Cover open-menu teardown and guard closed X handles.
+
+
+For a small focus gate, use `make check-focus PYTHON=/usr/bin/python3` with the
+optional focus-qa dependencies and private assets prepared. It runs three
+isolated fixtures and stops on failure. `check-focus-extended` adds larger and
+125% pointer cases. Each child has a deadline; the runner terminates only its
+owned process group and records timeout/unrun states. Reports pin source/test
+hashes and invalidate a run if tracked inputs change. This is taskbar plus
+Explorer-menu coverage, not an all-applet focus certification. The reusable
+skill is `skills/win95lx-focus/SKILL.md`; the bounded reviewer is
+`docs/agents/focus-reviewer.md`.

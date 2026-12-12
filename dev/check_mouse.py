@@ -179,7 +179,7 @@ def main():
    assert 'mouse' in shell.accessory_windows
    shell.accessory_windows['mouse'].action(('cancel',))
    from win95lx.explorer.namespace import create_shortcut,resolve_shortcut
-   shortcut=create_shortcut(Path(home)/'Desktop','Mouse');assert resolve_shortcut(shortcut).target=='mouse'
+   shortcut=create_shortcut(shell.desktop_folder,'Mouse');assert resolve_shortcut(shortcut).target=='mouse'
    checks.append('Control Panel Open Properties reuse Cancel and namespace shortcut')
 
    window.update(speed=10);window.controller.cancel();assert window.controller.pending.speed==6

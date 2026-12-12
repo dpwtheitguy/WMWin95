@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "scope": "Measured popup origin, dimensions and Properties-row placement; not complete context command acceptance. Prepared OSR2.5 configurations only.",
+  "records": [
+    {
+      "profile": "osr2.5-ie4",
+      "kind": "taskbar-background",
+      "screen": [
+        800,
+        600
+      ],
+      "point": [
+        200,
+        587
+      ],
+      "popup": [
+        200,
+        465,
+        169,
+        135
+      ],
+      "swapped": 0,
+      "version_code": 3221225476,
+      "capture": "private/taskbar-context-20261211/ie4-0/screen.png",
+      "capture_sha256": "251d9d310c7d59015bcbf2b6f138bb6749e0dfc01769d70502bfaecd43ab0f2f",
+      "metadata": "private/taskbar-context-20261211/ie4-0/metadata.json",
+      "metadata_sha256": "da433e10fc192c78d7483b84880d1701ca5732abafa783b09c50cf98014e0e83",
+      "probe_media": "private/taskbar-context-20261211/ie4-0/media.img",
+      "probe_media_sha256": "4af84e6f9d2e062cb29d0ba1fd27721cac79c5478e5397246eaadcc5b1bf3d4b",
+      "reviewed": true
+    },
+    {
+      "profile": "osr2.5-ie4",
+      "kind": "clock",
+      "screen": [
+        800,
+        600
+      ],
+      "point": [
+        797,
+        587
+      ],
+      "popup": [
+        628,
+        448,
+        169,
+        152
+      ],
+      "swapped": 0,
+      "version_code": 3221225476,
+      "capture": "private/taskbar-context-20261211/ie4-2/screen.png",
+      "capture_sha256": "e5921e0b6b62db286ff8edee1e477668de53fbc22a9e9b299347651a86bdc0d7",
+      "metadata": "private/taskbar-context-20261211/ie4-2/metadata.json",
+      "metadata_sha256": "23a933da3c230b2efa3499063cacdeeb364523a2929b1b4379b28ea64da9eae9",
+      "probe_media": "private/taskbar-context-20261211/ie4-2/media.img",
+      "probe_media_sha256": "1b82df51a3ef01c981a13c8b5235bae48d49cae3056c58406aa7fca95d32d640",
+      "reviewed": true
+    },
+    {
+      "profile": "osr2.5-classic",
+      "kind": "taskbar-background",
+      "screen": [
+        800,
+        600
+      ],
+      "point": [
+        400,
+        573
+      ],
+      "popup": [
+        400,
+        491,
+        149,
+        109
+      ],
+      "swapped": 0,
+      "version_code": 3221225476,
+      "capture": "private/taskbar-context-20261211/classic-1/screen.png",
+      "capture_sha256": "b49dfbad445864b82108e2347b3ac09a9f1883fd79ec904e8e8360d3bce0ae7b",
+      "metadata": "private/taskbar-context-20261211/classic-1/metadata.json",
+      "metadata_sha256": "041416c5d6fbb5ad8fa498845f6447738f465f1bafba8703e6114787e40a858b",
+      "probe_media": "private/taskbar-context-20261211/classic-1/media.img",
+      "probe_media_sha256": "84642d78697f5938dfdfd41b6766c5ae44c1206291cea4128ff9fced8d8cc803",
+      "reviewed": true
+    }
+  ],
+  "excluded": [
+    {
+      "capture": "private/taskbar-context-20261211/classic-0/screen.png",
+      "reason": "Clicked My Computer task button; measured its system menu, not blank taskbar."
+    },
+    {
+      "capture": "private/taskbar-context-20261211/classic-3/screen.png",
+      "reason": "Blank context observed, but older probe recorded requested y600 rather than actual clamped cursor point."
+    }
+  ]
+}

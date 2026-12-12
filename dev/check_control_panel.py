@@ -206,7 +206,7 @@ def main():
             actual.action(('cancel',));shell.key(shell,SimpleNamespace(keyval=Gdk.KEY_Return,state=0));assert 'keyboard' in shell.accessory_windows
             shell.accessory_windows['keyboard'].action(('cancel',))
             from win95lx.explorer.namespace import create_shortcut,resolve_shortcut
-            link=create_shortcut(Path(directory)/'Desktop','Keyboard');assert resolve_shortcut(link).target=='keyboard'
+            link=create_shortcut(shell.desktop_folder,'Keyboard');assert resolve_shortcut(link).target=='keyboard'
             assert shell.shortcut_image(link,1)=='keyboard'
             checks.append('Keyboard: Control Panel Open, Properties, Enter, single-instance reuse and shortcut')
             system=SystemWindow(shell);system.show_all();flush_draws(Gtk)

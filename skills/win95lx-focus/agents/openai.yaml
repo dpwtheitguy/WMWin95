@@ -1,0 +1,4 @@
+interface:
+  display_name: "Win95LX Focus Review"
+  short_description: "Test classic tabs, focus, menus and input ownership"
+  default_prompt: "Use $win95lx-focus to review this Win95LX tab or popup change with targeted input and visual evidence."

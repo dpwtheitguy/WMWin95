@@ -363,7 +363,14 @@ def main():
                         state=0,type=Gdk.EventType.BUTTON_PRESS))
             shell.motion(shell.area,SimpleNamespace(x=bin_x+37,y=bin_y+18,state=0))
             render('recycle-bin-drop-preview-after')
-            with patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.YES):
+            # This scenario verifies file effects; native confirmation visuals
+            # have their own regression. Support both confirmation adapters.
+            from contextlib import ExitStack
+            from importlib.util import find_spec
+            with ExitStack() as replies:
+                replies.enter_context(patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.YES))
+                if find_spec('win95lx.apps.recycle_prompt') is not None:
+                    replies.enter_context(patch('win95lx.apps.recycle_prompt.confirm_recycle',return_value=Gtk.ResponseType.YES))
                 shell.release(shell.area,SimpleNamespace(x=bin_x+37,y=bin_y+18,button=1,state=0))
             assert not (root/'Documents/CopyTest.txt').exists()
             key,original,_=next(entry for entry in shell.trash.entries() if entry[1].name=='CopyTest.txt')

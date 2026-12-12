@@ -57,6 +57,7 @@ from win95lx.shell import explorer_menu, computer_view
 class Shell(Gtk.Window):
     def __init__(self,assets):
         super().__init__(title='Win95LX Development Shell');self.set_decorated(False);self.set_default_size(800,600);self.move(0,0);self.fullscreen();self.state=DesktopState();self.assets=assets;self.font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes());self.images={};self.small_images={};self.hits=[];self.drag=None;self.clock=None;self.popup=None;self.item_selection=None;self.pending_resolution=None;self.menu_pointer_down=False;self.popup_hover_action=None;self.popup_hit_start=0
+        self.start_small_images={index:cairo.ImageSurface.create_from_png(str(assets/f'start-small-{index}.png')) for index in range(len(menu.ROWS))}
         self.accessory_windows = {}
         from win95lx.control_panel.taskbar_preferences import TaskbarPreferences,AutoHide
         self.taskbar_preferences_path=Path.home()/'.config/win95lx/taskbar.json'
@@ -275,6 +276,8 @@ class Shell(Gtk.Window):
         GLib.timeout_add_seconds(1,self.tick)
         self.taskbar_timer=GLib.timeout_add(100,self.update_taskbar_hover)
         self.connect('destroy',lambda *_:GLib.source_remove(self.taskbar_timer))
+        from win95lx.shell.taskbar_layer import TaskbarLayer
+        self.taskbar_layer=TaskbarLayer(self)
         from win95lx.apps.screensaver_host import host_for
         GLib.idle_add(lambda:(host_for(self),False)[1])
     def resize_to_display(self, screen):
@@ -329,6 +332,7 @@ class Shell(Gtk.Window):
         value.save(self.taskbar_preferences_path)
         self.taskbar_preferences=value
         self.taskbar_auto.visible=True;self.taskbar_auto.left_at=None
+        if hasattr(self,'taskbar_layer'):self.taskbar_layer.sync(raise_window=True)
         self.area.queue_draw()
 
     def update_taskbar_hover(self):
@@ -595,6 +599,8 @@ class Shell(Gtk.Window):
             cr.set_source_surface(color_surface(frame,palette),0,0)
             cr.paint()
 
+        if hasattr(self,'taskbar_layer'):self.taskbar_layer.sync()
+
     def draw_desktop(self, p, width, height):
         self.width, self.height = width, height
         self.hits = []
@@ -643,6 +649,8 @@ class Shell(Gtk.Window):
             hit_width=max(0,min(DesktopIcons.CELL_SIZE[0],width-x))
             hit_height=max(0,min(max(DesktopIcons.CELL_SIZE[1],label_metrics['rect'][1]+label_metrics['rect'][3]-y),height-28-y))
             if hit_width and hit_height:self.hit(x,y,hit_width,hit_height,('desktop',kind))
+        if not self.taskbar_preferences.always_on_top and not self.state.start_open:
+            self.draw_taskbar(p,width,height)
         for win in self.state.windows:
             if not win.minimized:self.window(p,win)
         if self.file_drag and self.file_drag_point:
@@ -669,6 +677,20 @@ class Shell(Gtk.Window):
                 elif not large:
                     p.cr.save();p.cr.translate(*origin);p.cr.scale(.5,.5);p.drag_image(image,0,0);p.cr.restore()
                 else:p.drag_image(image,*origin)
+        if self.taskbar_preferences.always_on_top or self.state.start_open:
+            self.draw_taskbar(p,width,height)
+        self.menu_hit_start=len(self.hits)
+        if self.state.start_open:self.startmenu(p)
+        if self.state.start_open:
+            self.submenu_draw(p)
+        if self.popup:
+            self.popup_hit_start=len(self.hits)
+            self.context(p,*self.popup)
+        if self.start_context:
+            self.start_context.draw(p)
+        if self.state.dialog:self.dialog(p)
+
+    def draw_taskbar(self,p,width,height):
         bar=height-28 if self.taskbar_auto.visible or self.state.start_open else height-2
         tray_edge=width+(0 if self.taskbar_preferences.show_clock else 67)
         p.fill(0,bar,width,28,FACE)
@@ -715,16 +737,6 @@ class Shell(Gtk.Window):
             clock=self.clock or current_regional().short_time(datetime.datetime.now())
             p.text(clock,width-34-self.font.width(clock)//2,bar+8)
             self.hit(width-65,bar+4,63,22,('clock',))
-        self.menu_hit_start=len(self.hits)
-        if self.state.start_open:self.startmenu(p)
-        if self.state.start_open:
-            self.submenu_draw(p)
-        if self.popup:
-            self.popup_hit_start=len(self.hits)
-            self.context(p,*self.popup)
-        if self.start_context:
-            self.start_context.draw(p)
-        if self.state.dialog:self.dialog(p)
 
     def draw_tasks(self, painter, bar, right_edge):
         internal = self.state.windows
@@ -1049,39 +1061,47 @@ class Shell(Gtk.Window):
                 return self.shortcut_drag_point
         return self.clamp_shortcut(win, *self.shortcut_icons.position(win.folder, label, default))
 
+    def start_layout(self):
+        return menu.layout(self.taskbar_preferences.small_icons)
+
     def menu_origin(self):
-        return 2, self.height - menu.HEIGHT - 24
+        return 2, self.height - self.start_layout().height - 24
 
     def startmenu(self, p):
-        x, y = self.menu_origin()
-        p.window_frame(x,y,menu.WIDTH,menu.HEIGHT)
-        p.fill(x+menu.WIDTH-1,y,1,1,BLACK)
-        p.fill(x,y+menu.HEIGHT-1,1,1,BLACK)
-        p.fill(x+3,y+3,21,menu.HEIGHT-6,SHADOW)
-        if 'banner' in self.images:
-            p.image(self.images['banner'],x+3,y+menu.HEIGHT-133)
-        separator = y+258
-        p.fill(x+26,separator,117,1,SHADOW)
-        p.fill(x+26,separator+1,117,1,LIGHT)
+        x,y=self.menu_origin();layout=self.start_layout()
+        p.window_frame(x,y,layout.width,layout.height)
+        if layout.small:
+            p.fill(x+1,y,layout.width-3,1,LIGHT)
+            p.fill(x+2,y+1,layout.width-4,1,FACE)
+            p.fill(x+layout.width-2,y,1,1,SHADOW)
+        p.fill(x+layout.width-1,y,1,1,BLACK)
+        p.fill(x,y+layout.height-1,1,1,BLACK)
+        if not layout.small:
+            p.fill(x+3,y+3,21,layout.height-6,SHADOW)
+            if 'banner' in self.images:p.image(self.images['banner'],x+3,y+layout.height-133)
+        separator=y+3+7*layout.row_height+(2 if layout.small else 3)
+        p.fill(x+layout.content_left+2,separator,layout.width-layout.content_left-7,1,SHADOW)
+        p.fill(x+layout.content_left+2,separator+1,layout.width-layout.content_left-7,1,LIGHT)
         for index,(label,icon,mnemonic,action) in enumerate(menu.ROWS):
-            row_y = menu.row_top(y,index)
-            selected = index == self.state.menu_index
-            color = LIGHT if selected else BLACK
-            if selected:
-                p.fill(x+24,row_y,121,menu.ROW_HEIGHT,NAVY)
-            image = self.images.get(icon) or self.images.get(menu.FALLBACK_ICONS.get(icon))
+            row_y=layout.row_top(y,index);selected=index==self.state.menu_index
+            color=LIGHT if selected else BLACK
+            if selected:p.fill(x+layout.content_left,row_y,layout.width-layout.content_left-3,layout.row_height,NAVY)
+            mapping=self.small_images if layout.small else self.images
+            image=self.start_small_images[index] if layout.small else mapping.get(icon) or mapping.get(menu.FALLBACK_ICONS.get(icon))
             if image:
-                p.image(image,x+29,row_y+(3 if index==2 else 2)-(1 if index>=7 else 0))
-            text_y = row_y+(11 if index>=7 else 12)
-            p.text(label,x+63,text_y,color)
-            position = label.lower().find(mnemonic)
+                icon_y=row_y+2 if layout.small else row_y+(3 if index==2 else 2)-(1 if index>=7 else 0)
+                p.image(image,x+layout.icon_left,icon_y)
+            text_y=row_y+4 if layout.small else row_y+(11 if index>=7 else 12)
+            p.text(label,x+layout.text_left,text_y,color)
+            position=label.lower().find(mnemonic)
             if position>=0:
-                underline_x=x+63+self.font.width(label[:position])
+                underline_x=x+layout.text_left+self.font.width(label[:position])
                 p.fill(underline_x,text_y+12,self.font.width(label[position]),1,color)
             if index in menu.SUBMENUS:
+                center=9 if layout.small else 17
                 for column,height in enumerate((7,5,3,1)):
-                    p.fill(x+137+column,row_y+17-height//2,1,height,color)
-            self.hit(x+24,row_y,121,menu.ROW_HEIGHT,action or ('menu',index))
+                    p.fill(x+layout.width-11+column,row_y+center-height//2,1,height,color)
+            self.hit(x+layout.content_left,row_y,layout.width-layout.content_left-3,layout.row_height,action or ('menu',index))
 
     def submenu_entries(self, key):
         if key == 2:
@@ -1094,8 +1114,8 @@ class Shell(Gtk.Window):
 
     def submenu_geometry(self):
         x, y = self.menu_origin()
-        width = menu.WIDTH
-        row_y = menu.row_top(y, self.state.menu_index)
+        layout=self.start_layout();width=layout.width
+        row_y=layout.row_top(y,self.state.menu_index)
         for key, selected in self.menu_path:
             options = self.submenu_entries(key)
             height = 6 + 20 * len(options)
@@ -2211,7 +2231,7 @@ class Shell(Gtk.Window):
         if self.pointer_scale != 1:
             event = ScaledPointer(event, self.pointer_scale)
         if hasattr(self,'screen_saver_host') and self.screen_saver_host.dismiss_idle_input():return True
-        if event.button == 1:
+        if event.button == 1 and not getattr(self,'taskbar_input',False):
             self.get_window().focus(event.time)
         pointer_hits=self.hits
         if not (self.state.start_open or self.popup or self.start_context or self.state.dialog):
@@ -2272,9 +2292,10 @@ class Shell(Gtk.Window):
             return True
         if event.button==3 and event.y>=self.height-(28 if self.taskbar_auto.visible else 2) and not self.state.start_open:
             rows=[]
-            if self.taskbar_preferences.show_clock and event.x>=self.width-65:rows=[('Adjust Date/Time...',('accessory','datetime')),None]
-            rows.append(('Properties',('taskbar-properties',)))
-            self.start_context=StartContext(event.x,self.height-28,rows,156,self.width,self.height-28);self.area.queue_draw();return True
+            clock_target=self.taskbar_preferences.show_clock and event.x>=self.width-65
+            if clock_target:rows=[('&Adjust Date/Time',('accessory','datetime')),None]
+            rows.append(('P&roperties',('taskbar-properties',)))
+            self.start_context=StartContext(event.x,event.y,rows,169,self.width,self.height,cursor_anchor=True,default_index=0 if clock_target else None,text_offset=24,mnemonics=True);self.area.queue_draw();return True
         if event.button==3 and not self.state.start_open and not self.popup:
             item=next((a for x,y,w,h,a in reversed(pointer_hits) if a[0]=='item' and a[1].kind in ('computer','control') and x<=event.x<x+w and y<=event.y<y+h),None)
             if item:
@@ -2730,10 +2751,11 @@ class Shell(Gtk.Window):
                     self.area.queue_draw()
                     return True
             x, y = self.menu_origin()
-            if x+24 <= event.x < x+145:
+            layout=self.start_layout()
+            if x+layout.content_left <= event.x < x+layout.width-3:
                 for index in range(len(menu.ROWS)):
-                    row_y = menu.row_top(y, index)
-                    if row_y <= event.y < row_y + menu.ROW_HEIGHT:
+                    row_y = layout.row_top(y,index)
+                    if row_y <= event.y < row_y + layout.row_height:
                         if index != self.state.menu_index or (index in menu.SUBMENUS and not self.menu_path):
                             self.state.menu_index = index
                             self.menu_path[:] = [(index, 0)] if index in menu.SUBMENUS else []

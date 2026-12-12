@@ -25,7 +25,8 @@
       "checks": [
         "Python imports gi and cairo",
         "GTK 3 namespace available",
-        "X11 and XScreenSaver idle APIs available"
+        "X11 and XScreenSaver idle APIs available",
+        "X11 root SubstructureNotify watch and shaped dock stacking on/off; libX11 via ctypes, no redirect or polling"
       ]
     },
     "screensavers": {
@@ -215,24 +216,67 @@
       ]
     },
     "taskbar-ui": {
-      "purpose": "Taskbar Properties first slice with existing GTK/Cairo runtime",
-      "packages": [],
+      "purpose": "Native Taskbar Properties and shaped X11 taskbar with automatic server compositing",
+      "packages": [
+        "xcompmgr",
+        "libxcomposite1",
+        "libxrender1"
+      ],
       "private_inputs": [
         "private/setup-wizard-qa/classic-taskbar-interior.png",
         "private/setup-wizard-qa/ie4-taskbar-interior.png",
-        "private/setup-wizard-qa/classic-taskbar-before.png"
+        "private/setup-wizard-qa/classic-taskbar-before.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-options-normal/window.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-options-focus/window.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-programs-normal/window.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-programs-focus/window.png",
+        "private/taskbar-fidelity-20261211/ie4-small-start-confirmed.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-0.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-1.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-2.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-3.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-4.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-5.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-6.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-7.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-8.png"
       ],
       "checks": [
         "Taskbar hover/double-click and real Show Clock/Auto-hide effects",
         "Pending Apply/Cancel and restart persistence",
-        "Native preview assets staged by tools/stage_taskbar_assets.py"
+        "Native preview assets staged by tools/stage_taskbar_assets.py",
+        "xcompmgr -a starts in dedicated session without shadows/fades",
+        "QMP and X11 captures retain desktop pixels with independent popup and taskbar surface",
+        "Native cursor-anchor taskbar Properties row, right-edge flip and physical125% pointer input"
       ],
-      "scope": "Always on top, compact menu and complete shortcut/drag workflows remain unfinished"
+      "scope": "Options implemented locally; guest delivery and final acceptance pending, complete shortcut/drag workflows separate",
+      "target_versions": {
+        "xcompmgr": "1.1.8-1",
+        "libxcomposite1": "1:0.4.5-1build3",
+        "libxrender1": "1:0.9.10-1.1ubuntu0.1"
+      },
+      "resolver_log": "private/taskbar-isolation-20261211/compositor-resolver.log"
+    },
+    "focus-qa": {
+      "purpose": "Optional development-only bounded physical focus checks; not an applet runtime dependency",
+      "packages": [
+        "xvfb",
+        "xauth",
+        "libxtst6",
+        "python3-gi-cairo"
+      ],
+      "checks": [
+        "make check-focus with a prepared Python/GTK runtime",
+        "make check-focus-extended for larger and125% input cases",
+        "Timeout case fails and stops owned process group; no VM reset"
+      ],
+      "installation": "Development setup only. Native visual inputs remain private; package presence does not accept focus behavior."
     }
   },
   "profiles": {
     "base": [
-      "desktop"
+      "desktop",
+      "taskbar-ui"
     ],
     "windows95": [
       "desktop",
@@ -256,6 +300,11 @@
     "xfce-integration": [
       "desktop",
       "xfce-saver-coordination"
+    ],
+    "focus-qa": [
+      "desktop",
+      "taskbar-ui",
+      "focus-qa"
     ]
   },
   "private_assets": [
@@ -276,6 +325,11 @@
       "kind": "original-art-sounds-cursors",
       "catalog": "private/shell-assets/manifest.json",
       "installation": "Private original-media asset preparation and validation"
+    },
+    {
+      "kind": "taskbar-native-tabs-and-compact-menu-icons",
+      "catalog": "private/shell-assets/taskbar-preview-provenance.json",
+      "installation": "Prepare authorized OSR2.5 IE4 normal/focused tabs and normal/selected compact icon capture pairs via tools/stage_taskbar_assets.py before session startup; no runtime download."
     }
   ],
   "installer_requirements": [

@@ -441,7 +441,21 @@
       "private_inputs": [
         "private/setup-wizard-qa/classic-taskbar-interior.png",
         "private/setup-wizard-qa/ie4-taskbar-interior.png",
-        "private/setup-wizard-qa/classic-taskbar-before.png"
+        "private/setup-wizard-qa/classic-taskbar-before.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-options-normal/window.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-options-focus/window.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-programs-normal/window.png",
+        "private/taskbar-fidelity-20261211/ie4/synced-programs-focus/window.png",
+        "private/taskbar-fidelity-20261211/ie4-small-start-confirmed.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-0.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-1.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-2.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-3.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-4.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-5.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-6.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-7.png",
+        "private/taskbar-fidelity-20261211/ie4-small-selected/row-8.png"
       ],
       "upstream_outputs": [],
       "conservative_code_closure": [
@@ -449,7 +463,7 @@
         "tools/pixels.py"
       ],
       "notes": [
-        "Preview-only native source regions; whole-sheet pixel acceptance is separate."
+        "Native previews, tab/focus strips and compact icons; full-window and input acceptance remain separate."
       ]
     }
   },
