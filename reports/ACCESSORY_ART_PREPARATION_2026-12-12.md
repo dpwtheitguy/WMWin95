@@ -33,3 +33,12 @@ and a Help separator; source menu inventory independently agrees.
 This report accepts preparation and bounded decoder tests only. It does not
 claim full Calculator/Minesweeper art, Scientific mode, Game workflows or native
 full-window pixel equality. Application owners retain physical and visual gates.
+
+Calculator font follow-up: the original `VGASYS.FON` FONT31 System10pt font
+matches independently measured keypad ink counts (Back133,MC94,sqrt97,7=24).
+`tools/stage_calculator_assets.py` now prepares its complete reusable glyph set
+as `calculator-system-10.fnt`, preserving16px height/13px ascent and provenance.
+Two stage/private-boundary regressions pass locally; the original-glyph case
+explicitly skips without private media. This avoids finite screenshot-derived
+key-label masks and substituted desktop fonts. Setup/cache/dependency inventory
+is updated; no new runtime package/service/architecture was introduced.

@@ -349,6 +349,14 @@
         "private/cabsets/windows95/winmine.exe"
       ],
       "installation": "Stage six original color/monochrome cells/digits/faces strips with tools/stage_minesweeper_assets.py during setup. Existing Python/Cairo runtime only; no new architecture, package or service."
+    },
+    {
+      "kind": "calculator-original-system-font",
+      "catalog": "private/shell-assets/calculator-art-provenance.json",
+      "private_inputs": [
+        "private/cabsets/windows95/vgasys.fon"
+      ],
+      "installation": "Prepare FONT31 System10 during setup via tools/stage_calculator_assets.py; existing Python/Cairo runtime, no new packages/services/architectures."
     }
   ],
   "installer_requirements": [
