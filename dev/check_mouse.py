@@ -182,6 +182,34 @@ def main():
    shortcut=create_shortcut(shell.desktop_folder,'Mouse');assert resolve_shortcut(shortcut).target=='mouse'
    checks.append('Control Panel Open Properties reuse Cancel and namespace shortcut')
 
+   # Named definitions are pending changes, with real session application.
+   window.action(('tab',1));capture('custom-scheme-before')
+   with patch('win95lx.apps.dialogs.name_dialog',return_value='My test pointers'):
+    window.focus_action=('save-scheme',)
+    window.key(window,SimpleNamespace(keyval=Gdk.KEY_Return,state=0))
+   assert window.controller.pending.custom_scheme=='My test pointers'
+   assert not MousePreferences.load(window.controller.path).custom_schemes
+   window.controller.cancel();window.refresh_schemes();assert not window.controller.pending.custom_schemes
+   window.update(overrides={'arrow':str(custom)})
+   with patch('win95lx.apps.dialogs.name_dialog',return_value='My test pointers'):window.action(('save-scheme',))
+   for state in ('focused','pressed','held-outside'):
+    window.focus_action=('delete-scheme',);window.pressed=('delete-scheme',) if state!='focused' else None;window.press_inside=state!='held-outside'
+    image=capture('custom-delete-'+state);command_exact(image,'Delete custom '+state,('delete-scheme',))
+   window.pressed=None;window.action(('apply',));saved=MousePreferences.load(window.controller.path)
+   assert saved.custom_scheme=='My test pointers' and shell.mouse_preferences.overrides['arrow']==str(custom)
+   cursor=shell.cursor_for('arrow');assert cursor is not None
+   window.select_scheme('(None)');window.select_scheme('My test pointers');assert window.controller.pending.overrides['arrow']==str(custom)
+   with patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.NO):window.action(('delete-scheme',))
+   assert 'My test pointers' in window.controller.pending.custom_schemes
+   with patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.YES):window.action(('delete-scheme',))
+   assert not window.controller.pending.custom_schemes and window.controller.pending.overrides['arrow']==str(custom)
+   window.controller.cancel();window.refresh_schemes();assert 'My test pointers' in window.controller.pending.custom_schemes
+   with patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.YES):window.action(('delete-scheme',))
+   window.action(('apply',));assert not MousePreferences.load(window.controller.path).custom_schemes
+   with patch('win95lx.apps.dialogs.message_box') as help_box:
+    window.key(window,SimpleNamespace(keyval=Gdk.KEY_F1,state=0));assert 'driver' in help_box.call_args.args[2]
+   checks.append('Custom pointer scheme Save via focused Enter, pending isolation and Cancel; native Delete focus/press/leave states; Apply actual cursor, select, No/Yes deletion, retained current combination, Cancel restoration and persisted removal; F1 capability reasons')
+
    window.update(speed=10);window.controller.cancel();assert window.controller.pending.speed==6
    window.destroy()
    # MouseWindow closes its display; use a fresh connection to restore the test X server.

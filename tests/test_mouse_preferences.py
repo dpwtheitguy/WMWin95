@@ -38,3 +38,29 @@ class MouseTests(unittest.TestCase):
  def test_boundaries_and_unknown_custom_roles(self):
   for change in ({'speed':11},{'speed':True},{'double_click_ms':99},{'double_click_ms':901},{'overrides':{'bad':'x'}}):
    with self.assertRaises(ValueError):replace(MousePreferences(),**change).validate()
+
+class CustomPointerSchemeTests(unittest.TestCase):
+ def test_save_select_delete_preserves_current_combination(self):
+  original=replace(MousePreferences(),scheme='3D Pointers',overrides={'arrow':'/tmp/custom.cur'})
+  saved=original.save_scheme('My pointers');self.assertEqual(saved.scheme_label,'My pointers');self.assertEqual(saved.scheme,'3D Pointers')
+  selected=saved.select_scheme('(None)').select_scheme('My pointers');self.assertEqual(selected.overrides,original.overrides)
+  deleted=selected.delete_scheme('My pointers');self.assertEqual(deleted.overrides,original.overrides);self.assertEqual(deleted.custom_scheme,'');self.assertFalse(deleted.custom_schemes)
+ def test_factory_and_invalid_names_rejected(self):
+  for name in ('','  ','Bad/name','Bad\\name','a\nb','x'*81,'windows standard'):
+   with self.subTest(name=name),self.assertRaises(ValueError):MousePreferences().save_scheme(name)
+  with self.assertRaises(ValueError):MousePreferences().delete_scheme('(None)')
+ def test_case_insensitive_replace_and_deep_definition_copy(self):
+  p=replace(MousePreferences(),overrides={'arrow':'/tmp/a.cur'}).save_scheme('Mine')
+  changed=replace(p,overrides={'arrow':'/tmp/b.cur'}).save_scheme('mine')
+  self.assertEqual(tuple(changed.custom_schemes),('Mine',));self.assertEqual(p.custom_schemes['Mine']['overrides']['arrow'],'/tmp/a.cur')
+ def test_apply_cancel_reopen_and_failure_preserve_saved_definitions(self):
+  with TemporaryDirectory() as folder:
+   path=Path(folder)/'mouse.json';backend=Mock();session=Mock();c=MouseController(path,backend,session)
+   c.pending=c.pending.save_scheme('Mine');c.cancel();self.assertFalse(c.pending.custom_schemes);self.assertFalse(path.exists())
+   c.pending=c.pending.save_scheme('Mine');c.apply();self.assertEqual(MousePreferences.load(path).custom_scheme,'Mine')
+   c.pending=c.pending.delete_scheme('Mine');backend.apply.side_effect=RuntimeError('failure')
+   with self.assertRaises(RuntimeError):c.apply()
+   self.assertIn('Mine',MousePreferences.load(path).custom_schemes)
+ def test_malformed_custom_definitions_rejected(self):
+  for value in ({'bad':{}},{'bad':{'scheme':'bad','overrides':{}}},{'bad':{'scheme':'(None)','overrides':{'invalid':'/x'}}}):
+   with self.assertRaises(ValueError):replace(MousePreferences(),custom_schemes=value).validate()

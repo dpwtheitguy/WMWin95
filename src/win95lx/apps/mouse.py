@@ -18,9 +18,9 @@ class MouseWindow(Gtk.Window):
         self.tab=0;self.role=0;self.scroll=0;self.hits=[];self.focus=0;self.focus_action=('hand',False);self.pressed=None;self.dragging=None;self.caption_active=True;self.caption_drag=None;self.test_open=False;self.last_test_click=None;self.animation_frame=None;self.animation_timer=None
         self.animation=[cairo.ImageSurface.create_from_png(str(self.assets/f'mouse-test-{index:02}.png')) for index in range(32)]
         self.button_specs=[];self.command_actions=set();self.command_mnemonics={};self.press_inside=True;self.default_command=None
-        self.scheme_choices=shell.pointer_library.names;self.scheme_scroll=0;self.scheme_drag=None
+        self.scheme_choices=tuple(shell.pointer_library.names)+tuple(self.controller.pending.custom_schemes);self.scheme_scroll=0;self.scheme_drag=None
         if self.controller.pending.scheme not in self.scheme_choices:self.controller.pending=replace(self.controller.pending,scheme='(None)')
-        self.combo=ComboBox(self.scheme_choices,self.scheme_choices.index(self.controller.pending.scheme));self.preview_cache={}
+        self.combo=ComboBox(self.scheme_choices,self.scheme_choices.index(self.controller.pending.scheme_label));self.preview_cache={}
         self.area=Gtk.DrawingArea();self.area.set_size_request(404,448);self.add(self.area)
         self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK|Gdk.EventMask.SCROLL_MASK)
         self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.area.connect('scroll-event',self.wheel)
@@ -75,7 +75,7 @@ class MouseWindow(Gtk.Window):
             self.preview_cache[key]=im
         return self.preview_cache[key]
     def draw(self,_widget,cr):
-        self.hits=[];self.button_specs=[];self.command_actions=set();self.command_mnemonics={};p=Painter(cr,self.shell.font);prefs=self.controller.pending;frame=self.frames[('buttons','pointers','motion','general')[self.tab]];p.image(frame,0,0)
+        self.hits=[];self.disabled=[];self.button_specs=[];self.command_actions=set();self.command_mnemonics={};p=Painter(cr,self.shell.font);prefs=self.controller.pending;frame=self.frames[('buttons','pointers','motion','general')[self.tab]];p.image(frame,0,0)
         if not self.caption_active:
             p.fill(3,3,398,17,SHADOW);p.text('Mouse Properties',5,4,LIGHT,bold=True)
             self.sprite(p,frame,(365,4,16,15),365,4);self.sprite(p,frame,(383,4,16,15),383,4)
@@ -97,7 +97,7 @@ class MouseWindow(Gtk.Window):
             self.hit((269,286,79,84),('test',))
             if self.animation_frame is not None:p.image(self.animation[self.animation_frame],284,296)
         elif self.tab==1:
-            p.fill(35,88,227,15,NAVY);p.text(prefs.scheme,37,89,LIGHT)
+            p.fill(35,88,227,15,NAVY);p.cr.save();p.cr.rectangle(35,88,227,15);p.cr.clip();p.text(prefs.scheme_label,37,89,LIGHT);p.cr.restore()
             self.hit((34,85,246,21),('scheme',))
             p.fill(301,70,77,75,FACE)
             image=self.pointer_image(ROLES[self.role][0],FACE);p.image(image,324,92)
@@ -119,16 +119,19 @@ class MouseWindow(Gtk.Window):
             self.hit((362,157,16,16),('scroll',-1));self.hit((362,346,16,16),('scroll',1))
             self.button(p,'&Browse...',(304,370,75,23),('browse',))
             self.button(p,'Use De&fault',(223,370,75,23),('default',),ROLES[self.role][0] in prefs.overrides)
-            # Custom scheme management is not yet accepted; retain disabled controls.
-            self.button(p,'Sa&ve As...',(124,114,75,23),('save-scheme',),False)
-            self.button(p,'&Delete',(205,114,75,23),('delete-scheme',),False)
+            if ROLES[self.role][0] not in prefs.overrides:self.disabled.append(((223,370,75,23),'This pointer already uses its scheme default. Browse to customize it.'))
+            self.button(p,'Sa&ve As...',(124,114,75,23),('save-scheme',))
+            self.button(p,'&Delete',(205,114,75,23),('delete-scheme',),bool(prefs.custom_scheme))
+            if not prefs.custom_scheme:self.disabled.append(((205,114,75,23),'Installed pointer schemes cannot be deleted. Save a custom scheme first.'))
         elif self.tab==2:
             self.hit((134,94,184,27),('speed',));self.slider(p,frame,(134,94,184,23),prefs.speed-1,4,(221,94,11,23),9)
             # X11 has no core pointer-trails equivalent; do not fake a global setting.
             p.fill(97,180,13,13,FACE);p.bevel(97,180,13,13,True);p.text('Show pointer trails',119,180,SHADOW)
+            self.disabled.append(((97,180,230,20),'Pointer trails are not implemented. The current X11 pointer backend does not provide trails.'))
         else:
             p.fill(26,134,269,19,FACE);p.text('System pointing device',28,135)
             self.button(p,'&Change...',(304,132,75,23),('driver',),False)
+            self.disabled.append(((304,132,75,23),'Change replaces a Windows mouse driver. Windows drivers cannot run here; Linux device-driver configuration is not implemented. Use Pointers Browse to change pointer artwork.'))
         if self.focus_action!=('hand',False):
             if self.tab==0:
                 for rect in ((50,88,69,1),(50,101,69,1),(50,88,1,14),(118,88,1,14)):p.fill(*rect,FACE)
@@ -169,6 +172,21 @@ class MouseWindow(Gtk.Window):
         elif kind=='scroll':self.scroll=max(0,min(len(ROLES)-6,self.scroll+action[1]))
         elif kind=='default':
             overrides=dict(self.controller.pending.overrides);overrides.pop(ROLES[self.role][0],None);self.update(overrides=overrides)
+        elif kind=='save-scheme':
+            from win95lx.apps.dialogs import name_dialog,message_box,YES_NO
+            name=name_dialog(self,'Save Scheme As',self.controller.pending.scheme_label)
+            if name is not None:
+                try:
+                    normalized=self.controller.pending.scheme_name(name)
+                    existing=next((n for n in self.controller.pending.custom_schemes if n.casefold()==normalized.casefold()),None)
+                    if existing and message_box(self,'Save Scheme As','Replace the existing pointer scheme?',Gtk.MessageType.QUESTION,YES_NO,Gtk.ResponseType.NO)!=Gtk.ResponseType.YES:return
+                    self.controller.pending=self.controller.pending.save_scheme(normalized,self.shell.pointer_library.names);self.refresh_schemes()
+                except ValueError as error:message_box(self,'Mouse Properties',str(error),Gtk.MessageType.ERROR)
+        elif kind=='delete-scheme':
+            from win95lx.apps.dialogs import message_box,YES_NO
+            name=self.controller.pending.custom_scheme
+            if name and message_box(self,'Delete Scheme',f'Delete the pointer scheme "{name}"?',Gtk.MessageType.QUESTION,YES_NO,Gtk.ResponseType.NO)==Gtk.ResponseType.YES:
+                self.controller.pending=self.controller.pending.delete_scheme(name);self.refresh_schemes()
         elif kind=='browse':
             from win95lx.apps.dialogs import choose_file,message_box
             path=choose_file(self,Path.home()/'pointer.cur',(('Mouse pointers',('*.cur',)),))
@@ -181,8 +199,14 @@ class MouseWindow(Gtk.Window):
                 except (OSError,ValueError,GLib.Error) as error:message_box(self,'Mouse Properties',str(error),Gtk.MessageType.ERROR)
         elif kind=='help':
             from win95lx.apps.dialogs import message_box
-            message_box(self,'Mouse Properties','Choose button configuration, double-click speed, pointer artwork, or pointer speed. Changes take effect when you choose Apply. Pointer trails, named scheme saving, and driver replacement are not available.',Gtk.MessageType.INFO)
+            message_box(self,'Mouse Properties','Choose button configuration, double-click speed, pointer artwork, or pointer speed. Save As and Delete edit custom schemes; Apply commits these changes and Cancel discards them. Installed schemes cannot be deleted. Use Default is available after customizing the selected pointer. Browse changes the selected pointer artwork. Pointer trails are unfinished. General Change replaces a Windows driver; Linux driver configuration is unfinished.',Gtk.MessageType.INFO)
         self.area.queue_draw()
+    def refresh_schemes(self):
+        self.scheme_choices=tuple(self.shell.pointer_library.names)+tuple(self.controller.pending.custom_schemes)
+        self.combo=ComboBox(self.scheme_choices,self.scheme_choices.index(self.controller.pending.scheme_label));self.scheme_scroll=0
+        self.area.queue_draw()
+    def select_scheme(self,name):
+        self.controller.pending=self.controller.pending.select_scheme(name);self.preview_epoch=GLib.get_monotonic_time();self.area.queue_draw()
     def slider_at(self,action,x):
         if action[0]=='double':self.update(double_click_ms=900-round(max(0,min(1,(x-72)/136))*800))
         elif action[0]=='speed':self.update(speed=1+round(max(0,min(1,(x-134)/183))*9))
@@ -200,7 +224,7 @@ class MouseWindow(Gtk.Window):
             index=self.combo.row_at(e.x-34,e.y-85,230)
             self.combo.expanded=False
             if index is not None and index<12:
-                self.combo.value=self.scheme_scroll+index;self.update(scheme=self.scheme_choices[self.combo.value],overrides={})
+                self.combo.value=self.scheme_scroll+index;self.select_scheme(self.scheme_choices[self.combo.value])
             self.area.queue_draw();return True
         for (x,y,w,h),action in reversed(self.hits):
             if x<=e.x<x+w and y<=e.y<y+h:
@@ -223,6 +247,7 @@ class MouseWindow(Gtk.Window):
         if action and any(a==action and x<=e.x<x+w and y<=e.y<y+h for (x,y,w,h),a in self.hits):self.action(action)
         self.area.queue_draw();return True
     def motion(self,_area,e):
+        self.area.set_tooltip_text(next((reason for (x,y,w,h),reason in getattr(self,'disabled',()) if x<=e.x<x+w and y<=e.y<y+h),None))
         if self.pressed in self.command_actions:
             inside=any(a==self.pressed and x<=e.x<x+w and y<=e.y<y+h for (x,y,w,h),a in self.hits)
             if inside!=self.press_inside:self.press_inside=inside;self.area.queue_draw()
@@ -266,13 +291,14 @@ class MouseWindow(Gtk.Window):
         self.caption_active=active;self.area.queue_draw();return False
     def key(self,_window,e):
         name=Gdk.keyval_name(e.keyval)
+        if e.keyval==Gdk.KEY_F1:self.action(('help',));return True
         if e.state&Gdk.ModifierType.MOD1_MASK and name and name.casefold() in self.command_mnemonics:
             action=self.command_mnemonics[name.casefold()];self.focus_action=action;self.action(action);return True
         if e.state&Gdk.ModifierType.CONTROL_MASK and e.keyval==Gdk.KEY_Escape:
             self.shell.key(self.shell,e);return True
         if e.state&Gdk.ModifierType.MOD1_MASK and e.keyval==Gdk.KEY_F4:self.action(('cancel',));return True
         if e.keyval==Gdk.KEY_Escape:
-            if self.combo.expanded:self.combo.expanded=False;self.combo.value=self.scheme_choices.index(self.controller.pending.scheme);self.area.queue_draw()
+            if self.combo.expanded:self.combo.expanded=False;self.combo.value=self.scheme_choices.index(self.controller.pending.scheme_label);self.area.queue_draw()
             else:self.action(('cancel',))
             return True
         if e.state&Gdk.ModifierType.CONTROL_MASK and e.keyval in (Gdk.KEY_Tab,Gdk.KEY_ISO_Left_Tab):
@@ -287,7 +313,7 @@ class MouseWindow(Gtk.Window):
         if self.tab==1 and self.focus_action[0]=='scheme' and e.keyval in (Gdk.KEY_Up,Gdk.KEY_Down):
             self.combo.step(-1 if e.keyval==Gdk.KEY_Up else 1)
             self.scheme_scroll=max(0,min(self.scheme_scroll,self.combo.value));self.scheme_scroll=max(self.scheme_scroll,self.combo.value-11)
-            if not self.combo.expanded:self.update(scheme=self.scheme_choices[self.combo.value],overrides={})
+            if not self.combo.expanded:self.select_scheme(self.scheme_choices[self.combo.value])
             self.area.queue_draw();return True
         if self.tab==1 and self.focus_action[0]=='role' and e.keyval in (Gdk.KEY_Up,Gdk.KEY_Down):
             self.role=max(0,min(len(ROLES)-1,self.role+(-1 if e.keyval==Gdk.KEY_Up else 1)));self.focus_action=('role',self.role)
@@ -303,7 +329,7 @@ class MouseWindow(Gtk.Window):
             else:self.action(self.focus_action)
             return True
         if e.keyval in (Gdk.KEY_Return,Gdk.KEY_KP_Enter):
-            if self.combo.expanded:self.combo.expanded=False;self.update(scheme=self.scheme_choices[self.combo.value],overrides={})
+            if self.combo.expanded:self.combo.expanded=False;self.select_scheme(self.scheme_choices[self.combo.value])
             else:self.action(self.focus_action if self.focus_action in self.command_actions else ('ok',))
             return True
         return False
