@@ -341,6 +341,14 @@
       "kind": "start-menu-shortcut-workflow-frames",
       "catalog": "private/shell-assets/start-customization-provenance.json",
       "installation": "Stage authorized original captures during setup using tools/stage_start_customization_assets.py; no runtime dependency installation."
+    },
+    {
+      "kind": "minesweeper-original-sprite-art",
+      "catalog": "private/shell-assets/winmine-art-provenance.json",
+      "private_inputs": [
+        "private/cabsets/windows95/winmine.exe"
+      ],
+      "installation": "Stage six original color/monochrome cells/digits/faces strips with tools/stage_minesweeper_assets.py during setup. Existing Python/Cairo runtime only; no new architecture, package or service."
     }
   ],
   "installer_requirements": [

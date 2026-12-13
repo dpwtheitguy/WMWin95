@@ -481,6 +481,20 @@
       "notes": [
         "Authorized independent native OSR2.5 IE4 wizard frames. Full dynamic tree/workflow gates separate."
       ]
+    },
+    "stage_minesweeper_assets": {
+      "private_inputs": [
+        "private/cabsets/windows95/winmine.exe"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_minesweeper_assets.py",
+        "tools/resources.py",
+        "tools/pixels.py"
+      ],
+      "notes": [
+        "Original six color/monochrome sprite strips, exact native indices and pixels; setup-only conversion, no runtime extraction."
+      ]
     }
   },
   "notes": [

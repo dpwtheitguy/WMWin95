@@ -149,6 +149,24 @@ working transactions; the current wizard is not native full-window accepted.
 
 ## Taskbar and menu pointer regressions
 
+For Calculator and Minesweeper, audit the original executable's MENU resource
+with `tools/menu_resources.py` (private output only). This supplies independent
+labels, mnemonic markers, accelerators, order and separators; runtime enabled
+and checked states still need original-VM observations. A GTK RadioMenuItem does
+not establish native indicator art: both original selected difficulty and
+Calculator Standard use a checkmark in the measured states. Reserve keyboard
+ownership while a menubar is selected so a window-level game/calculator handler
+cannot consume Escape, Enter, Space or arrows before GTK processes the menu.
+Verify click→hover switching and held-button release physically; handler-only
+tests are a preliminary gate, not physical routing acceptance.
+
+Minesweeper art is staged from original BITMAP410/411,420/421,430/431 with
+`tools/stage_minesweeper_assets.py`. Keep all six color/monochrome strips at1:1
+and confirm semantic sprite indices against native states. Visual guesses from
+a tall contact sheet can reverse digit/face indices; extracted bytes alone do
+not accept their runtime assignment. Preparation belongs to setup, not drawing
+or a click handler.
+
 The Taskbar Properties first slice reuses `PropertySheet.load_frames` for an
 in-memory frame and native checkbox/command artwork. Show Clock and Auto hide are
 connected; the complete applet and drag/docking behavior remain unfinished. See
