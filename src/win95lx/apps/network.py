@@ -1,12 +1,13 @@
 """Native-sized Network property sheets with pending, service-owned IPv4 edits.
 
-Not registered until isolated service and visual acceptance checks are complete.
+Registered for actual inventory and capability-gated existing-profile edits.
+The optional privileged service admits only installer-approved profiles.
 """
 from dataclasses import replace
 from threading import Thread
 from gi.repository import Gtk,Gdk,GLib
 from win95lx.apps.property_sheet import PropertySheet
-from win95lx.control_panel.network_preferences import NetworkManager,NetworkController,NetworkState,IPv4Entry,NetworkError
+from win95lx.control_panel.network_preferences import NetworkManager,NetworkController,NetworkState,IPv4Entry,NetworkError,ProfileCapability,NETWORK_EDITABLE_FIELDS
 from win95lx.shell.widgets import FACE,BLACK,LIGHT,NAVY,SHADOW
 
 SHARING='File and printer sharing is unavailable: the sharing service and its configuration integration are not installed.'
@@ -41,7 +42,7 @@ class NetworkWindow(PropertySheet):
     tab_rects=((10,29,76,22),(86,29,71,22),(157,29,82,22))
     buttons=((202,427,75,23),(283,427,75,23))
     def __init__(self,shell,backend=None):
-        self.loading=self.busy=True;self.closed=False;self.load_error=None;self.list_top=0;self.list_drag=None;self.selected=0
+        self.loading=self.busy=True;self.closed=False;self.load_error=None;self.list_top=0;self.list_drag=None;self.selected=0;self.capabilities=None;self.display_names={}
         super().__init__(shell)
         if backend is None:
             from win95lx.control_panel.network_service import installed_backend
@@ -51,19 +52,34 @@ class NetworkWindow(PropertySheet):
         self.connect('delete-event',lambda *_:self.busy and not self.loading)
         self.area.connect('scroll-event',self.scroll_connections)
         def load():
-            state=error=None
-            try:state=self.controller.backend.preferences().validate()
+            state=error=None;capabilities=None;names={}
+            try:
+                state=self.controller.backend.preferences().validate()
+                namer=getattr(self.controller.backend,'display_names',None)
+                if namer is not None:names=namer(state)
+                query=getattr(self.controller.backend,'capabilities',None)
+                if query is not None:
+                    try:capabilities=query(state)
+                    except (NetworkError,ValueError,OSError):
+                        capabilities={row.uuid:ProfileCapability(row.uuid,(),'The network configuration service could not be reached. Reopen Network to try again.')for row in state.connections}
             except Exception as caught:error=caught
-            GLib.idle_add(self.loaded,state,error)
+            GLib.idle_add(self.loaded,state,error,capabilities,names)
         Thread(target=load,daemon=True,name='win95lx-network-inventory').start()
-    def loaded(self,state,error):
+    def loaded(self,state,error,capabilities=None,names=None):
         if self.closed:return False
         self.loading=self.busy=False
         if error:self.load_error=str(error)if isinstance(error,(NetworkError,ValueError))else'The network connections could not be identified. Close this window and try again.'
         else:
             self.controller.applied=self.controller.pending=state
+            self.capabilities=capabilities;self.display_names=names or{}
             if state.connections:self.focus_action=('connection',0)
         self.area.queue_draw();return False
+    def profile_capability(self,connection):
+        # Explicit fake backends lacking the query retain their fixture contract.
+        # Both production backends always implement the authenticated query or
+        # report readonly service-unavailable capabilities on the worker.
+        if self.capabilities is None:return ProfileCapability(connection.uuid,tuple(sorted(NETWORK_EDITABLE_FIELDS)),'Only enabled settings can be changed.')
+        return self.capabilities.get(connection.uuid,ProfileCapability(connection.uuid))
     def button(self,p,label,rect,action,enabled=True,reason=None):
         if action==('ok',):enabled=enabled and not self.busy and not self.load_error
         if action==('cancel',):enabled=enabled and not(self.busy and not self.loading)
@@ -85,7 +101,7 @@ class NetworkWindow(PropertySheet):
             for offset,c in enumerate(rows[self.list_top:self.list_top+5]):
                 index=self.list_top+offset;y=89+offset*18;selected=index==self.selected
                 if selected:p.fill(30,y,306,17,NAVY)
-                p.text('TCP/IP -> '+c.name,48,y+2,LIGHT if selected else BLACK)
+                p.text('TCP/IP -> '+self.display_names.get(c.uuid,c.name),48,y+2,LIGHT if selected else BLACK)
                 self.hit((30,y,row_width,17),('connection',index))
             p.cr.restore()
             if len(rows)>5:
@@ -106,7 +122,7 @@ class NetworkWindow(PropertySheet):
             if rows:
                 c=rows[min(self.selected,len(rows)-1)]
                 p.cr.save();p.cr.rectangle(30,345,306,53);p.cr.clip()
-                for n,text in enumerate(('TCP/IP network connection',c.name,'Connected' if c.active else 'Not connected')):p.text(text,39,348+15*n)
+                for n,text in enumerate(('TCP/IP network connection',self.display_names.get(c.uuid,c.name),'Connected' if c.active else 'Not connected')):p.text(text,39,348+15*n)
                 p.cr.restore()
         elif self.tab==1:
             # Keep native captions and framing; replace source machine values.
@@ -119,7 +135,9 @@ class NetworkWindow(PropertySheet):
             self.disabled.append(((28,83,303,278),SHARING))
     def help(self):
         from win95lx.apps.dialogs import message_box
-        message_box(self,self.title,'Select a TCP/IP connection and choose Properties. Changes are pending until you choose OK. Cancel discards pending changes.\n\n'+COMPONENTS+'\n\n'+SHARING,Gtk.MessageType.INFO)
+        rows=self.controller.pending.connections
+        reason=self.profile_capability(rows[min(self.selected,len(rows)-1)]).reason if rows else 'No connection is available.'
+        message_box(self,self.title,'Select a TCP/IP connection and choose Properties. Changes are pending until you choose OK. Cancel discards pending changes.\n\n'+reason+'\n\n'+COMPONENTS+'\n\n'+SHARING,Gtk.MessageType.INFO)
     def action(self,action):
         kind=action[0]
         if self.load_error and kind not in('cancel','help','tab'):return
@@ -133,6 +151,7 @@ class NetworkWindow(PropertySheet):
             rows=self.controller.pending.connections
             if rows:TCPIPWindow(self,rows[min(self.selected,len(rows)-1)]).show_all()
         elif kind=='ok':
+            if self.controller.pending==self.controller.applied:self.destroy();return
             self.busy=True;self.area.set_sensitive(False)
             def worker():
                 error=None
@@ -193,6 +212,7 @@ class TCPIPWindow(PropertySheet):
     tab_rects=()
     def __init__(self,parent,connection):
         self.parent=parent;self.connection=connection
+        self.capability=parent.profile_capability(connection)if hasattr(parent,'profile_capability')else ProfileCapability(connection.uuid,tuple(sorted(NETWORK_EDITABLE_FIELDS)))
         super().__init__(parent.shell);self.set_transient_for(parent);self.set_modal(True);self.tab=6
         from win95lx.shell.text_entry import TextEntry
         self.pending=connection.ipv4;self.dns_selection=0;self.search_selection=0;self.text_entries={'host':TextEntry(text=self.pending.dhcp_hostname),'domain':TextEntry(),'suffix':TextEntry()};self.entries={'address':IPv4Entry(self.pending.address),'netmask':IPv4Entry(self.pending.netmask),'gateway':IPv4Entry(self.pending.gateway),'dns':IPv4Entry()}
@@ -201,7 +221,25 @@ class TCPIPWindow(PropertySheet):
         import cairo
         self.radio_images={state:cairo.ImageSurface.create_from_png(str(self.assets/f'network-radio-{state}.png')) for state in ('normal-unchecked','normal-checked','pressed-unchecked','pressed-checked','disabled-unchecked','disabled-checked')}
         self.focus_action=None
+    @staticmethod
+    def action_field(action):
+        kind=action[0]
+        if kind=='method':return 'method'
+        if kind=='dns-mode':return 'manual_dns'
+        if kind=='ip':return {'dns':'dns'}.get(action[1],action[1])
+        if kind=='entry':return {'host':'dhcp_hostname','suffix':'search','domain':'search'}.get(action[1])
+        if kind.startswith('gateway-'):return 'gateway'
+        if kind.startswith('dns-'):return 'dns'
+        if kind.startswith('search-'):return 'search'
+        if kind=='list':return 'dns'if action[1]=='dns'else'search'
+        return None
+    def button(self,p,label,rect,action,enabled=True,reason=None):
+        field=self.action_field(action)
+        if field and not self.capability.allows(field):enabled=False;reason=self.capability.reason
+        return super().button(p,label,rect,action,enabled,reason)
     def radio(self,p,label,rect,action,checked,enabled=True):
+        if not self.capability.allows(self.action_field(action)):
+            enabled=False;self.disabled.append((rect,self.capability.reason))
         geometry=draw_network_radio(p,label,rect,self.radio_images,checked=checked,enabled=enabled,
             focused=self.caption_active and self.focus_action==action,
             pressed=self.pressed==action and self.press_inside)
@@ -209,6 +247,7 @@ class TCPIPWindow(PropertySheet):
             self.hit(rect,action)
             if geometry['mnemonic'] is not None:self.command_mnemonics[geometry['label'][geometry['mnemonic']].casefold()]=action
     def ip_entry(self,p,name,rect,enabled=True):
+        if not self.capability.allows(name):enabled=False;self.disabled.append((rect,self.capability.reason))
         x,y,w,h=rect;p.bevel(x,y,w,h,True);p.fill(x+2,y+2,w-4,h-4,LIGHT if enabled else FACE)
         from win95lx.shell.widgets import Painter
         text_painter=Painter(p.cr,self.ip_font)
@@ -235,7 +274,7 @@ class TCPIPWindow(PropertySheet):
             self.radio(p,'&Obtain an IP address automatically',(36,173,248,16),('method','auto'),not manual)
             self.radio(p,'&Specify an IP address:',(36,197,125,16),('method','manual'),manual)
             for name,label,y in (('address','IP Address:',232),('netmask','Subnet Mask:',267)):
-                p.fill(57,y,80,20,FACE);p.text(label,58,y+1,BLACK if manual else SHADOW);self.ip_entry(p,name,(141,y,135,21),manual)
+                p.fill(57,y,80,20,FACE);p.text(label,58,y+1,BLACK if manual and self.capability.allows(name)else SHADOW);self.ip_entry(p,name,(141,y,135,21),manual)
         elif self.tab==4:
             self.ip_entry(p,'gateway',(37,191,135,21))
             self.button(p,'Add',(187,191,75,23),('gateway-add',))
@@ -243,9 +282,9 @@ class TCPIPWindow(PropertySheet):
             if self.pending.gateway:p.text(self.pending.gateway,47,259)
             self.button(p,'Remove',(187,256,75,23),('gateway-remove',),bool(self.pending.gateway),'No gateway is installed.')
         elif self.tab==3:
-            enabled=self.pending.manual_dns
-            self.radio(p,'D&isable DNS',(36,85,87,16),('dns-mode',False),not enabled)
-            self.radio(p,'&Enable DNS',(36,111,78,16),('dns-mode',True),enabled)
+            enabled=self.pending.manual_dns and any(self.capability.allows(field)for field in ('dns','search','dhcp_hostname','manual_dns'))
+            self.radio(p,'D&isable DNS',(36,85,87,16),('dns-mode',False),not self.pending.manual_dns)
+            self.radio(p,'&Enable DNS',(36,111,78,16),('dns-mode',True),self.pending.manual_dns)
             for label,x,y,w in (('Host:',36,144,27),('DNS Server Search Order',36,180,126),('Domain Suffix Search Order',37,301,132)):
                 p.fill(x,y,w,15,FACE)
                 if not enabled:p.text(label,x+1,y+1,LIGHT)
@@ -272,11 +311,14 @@ class TCPIPWindow(PropertySheet):
             for n,line in enumerate(text):p.text(line,32,90+17*n,SHADOW)
             self.disabled.append(((28,82,303,307),' '.join(text)))
     def text_entry(self,p,name,rect,enabled):
+        if not self.capability.allows({'host':'dhcp_hostname','suffix':'search','domain':'search'}[name]):enabled=False;self.disabled.append((rect,self.capability.reason))
         x,y,w,h=rect;entry=self.text_entries[name];p.bevel(x,y,w,h,True);p.fill(x+2,y+2,w-4,h-4,LIGHT if enabled else FACE)
         p.cr.save();p.cr.rectangle(x+3,y+2,w-6,h-4);p.cr.clip();p.text(entry.text,x+4,y+4,BLACK if enabled else SHADOW);p.cr.restore()
         if enabled:self.hit(rect,('entry',name))
     def action(self,action):
         kind=action[0]
+        field=self.action_field(action)
+        if field and not self.capability.allows(field):self.error(ValueError(self.capability.reason));return
         if kind=='ip':self.entries[action[1]].focus(action[2])
         elif kind=='method':
             self.pending=self.pending.set_method(action[1])
@@ -308,6 +350,7 @@ class TCPIPWindow(PropertySheet):
             except ValueError as error:self.error(error)
         elif kind=='gateway-remove':self.pending=replace(self.pending,gateway='');self.entries['gateway']=IPv4Entry()
         elif kind=='ok':
+            if not self.capability.editable:self.destroy();return
             try:
                 pending=replace(self.pending,dhcp_hostname=self.text_entries['host'].text,address=self.entries['address'].text if self.pending.method=='manual' else '',netmask=self.entries['netmask'].text if self.pending.method=='manual' else '').validate()
                 self.parent.controller.pending=self.parent.controller.pending.change_connection(self.connection.uuid,ipv4=pending)
@@ -317,7 +360,7 @@ class TCPIPWindow(PropertySheet):
         self.area.queue_draw()
     def help(self):
         from win95lx.apps.dialogs import message_box
-        message_box(self,self.title,'Choose OK to keep these edits pending in Network. Choose OK in Network to apply them. Cancel discards the edits in this dialog. Unavailable controls explain the missing integration when pointed at.',Gtk.MessageType.INFO)
+        message_box(self,self.title,'Choose OK to keep these edits pending in Network. Choose OK in Network to apply them. Cancel discards the edits in this dialog. Unavailable controls explain the missing integration when pointed at.\n\n'+self.capability.reason,Gtk.MessageType.INFO)
     def entry_click(self,action,event):self.text_entries[action[1]].select_all()
     def motion(self,area,event):
         if self.pressed and self.pressed[0] in ('method','dns-mode'):
@@ -337,6 +380,8 @@ class TCPIPWindow(PropertySheet):
         name=Gdk.keyval_name(event.keyval)
         ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK)
         if event.state&Gdk.ModifierType.MOD1_MASK:return super().key(window,event)
+        if self.focus_action and self.action_field(self.focus_action)and not self.capability.allows(self.action_field(self.focus_action))and name not in ('Tab','ISO_Left_Tab','Return','KP_Enter','Escape','F1'):
+            return True
         if self.focus_action and self.focus_action[0] in ('method','dns-mode') and name in ('Left','Right','Up','Down'):
             kind=self.focus_action[0];value=('manual' if self.focus_action[1]=='auto' else 'auto') if kind=='method' else not self.focus_action[1]
             self.focus_action=(kind,value);self.action(self.focus_action);return True

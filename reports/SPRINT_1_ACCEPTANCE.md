@@ -244,3 +244,12 @@ See `reports/TASKBAR_FOLLOWUP_2026-12-11.md` for native geometry, source-selecte
 restart/Remove, command captures, stale-Undo correction, Edit single separators,
 verified snapshot and remaining incomplete capabilities. Visible release is
 9e2b2071f316e8e8. This does not accept the whole Taskbar applet or all check-ui.
+
+
+## 2026-12-16 — accessory menus and shared CPL activation
+
+Delivered development release `8f80950494e2000e`. Calculator and Minesweeper use original private font/sprite assets and measured menus; exact match claims are limited to the states in their individual reports. Current focused unit run: 23 passing tests (Calculator engine/font and Minesweeper engine/assets). Production CPL activation at 800×600 and 1280×720 passes four caption/body focus+stack transitions, exactly-once tab action, idempotent controller and modal focus protection. No injected implementation is used by that gate.
+
+Actual QEMU mouse input confirms Calculator Help dismissal followed by keyboard7, Minesweeper caption movement from (100,65) to (180,125), and Network/Keyboard click activation. The moved Minesweeper default160×239 matches the original IE4 OSR2.5 capture with0 differing pixels. Network launches through its Control Panel icon; unchanged OK and Cancel preserve independently measured addresses, routes, DNS and active connection identity. Evidence: `private/cpl-focus-delivery-20261216/guest-checks.json`, `mines-drag-pixels-valid.json`, production focus evidence in `private/cpl-activation-20261216/production-{800,1280}/`.
+
+Incomplete: Calculator Scientific/WinHelp, unmeasured Minesweeper secondary dialogs, Network editing/secondary-backend acceptance and wireless. Shell canvas can cover accessory windows on folder activation; taskbar restores them. Start/Run foreground ownership requires its own change, informed by classic and IE4 native probes. RTM/OSR1 remain not_tested. Invalid covered-window crop evidence is retained and explicitly rejected. No laptop volume changes or new Network service activation were performed.

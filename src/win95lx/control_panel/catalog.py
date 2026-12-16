@@ -22,7 +22,7 @@ CATALOG=(
     Applet('modems','Modems','control modem.cpl','ModemManager; requires a modem'),
     Applet('mouse','Mouse','control mouse','X11 pointer and original cursor library',True),
     Applet('multimedia','Multimedia','control mmsys.cpl','PulseAudio/PipeWire and ALSA',True),
-    Applet('network','Network','control netcpl.cpl','NetworkManager'),
+    Applet('network','Network','control netcpl.cpl','NetworkManager read-only inventory and scoped existing-profile policy',True),
     Applet('passwords','Passwords','control password.cpl','PAM and account password tools'),
     Applet('power','Power','control power','DPMS, UPower and logind'),
     Applet('printers','Printers','control printers','CUPS',True),

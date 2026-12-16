@@ -207,3 +207,29 @@ check-taskbar-commands:
 check-recycle-sound:
 	$(PYTHON) -m unittest discover -s tests -p 'test_recycle_sound.py' -q
 check-ui: check-start-customization check-taskbar-commands check-recycle-sound
+
+.PHONY: check-calculator check-minesweeper check-accessory-fidelity
+check-calculator:
+	$(PYTHON) -m unittest discover -s tests -p 'test_calculator*.py' -q
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_calculator_menus.py --output private/screenshots/calculator-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x720x24' $(PYTHON) dev/check_calculator_menus.py --output private/screenshots/calculator-$$(date +%s%N)-1280
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_calculator_menu_tracking.py --output private/screenshots/calculator-tracking-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x720x24' $(PYTHON) dev/check_calculator_menu_tracking.py --output private/screenshots/calculator-tracking-$$(date +%s%N)-1280
+check-minesweeper:
+	$(PYTHON) -m unittest discover -s tests -p 'test_minesweeper*.py' -q
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 800x600x24' $(PYTHON) dev/check_minesweeper_fidelity.py --output private/screenshots/minesweeper-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a -s '-screen 0 1280x960x24' $(PYTHON) dev/check_minesweeper_fidelity.py --output private/screenshots/minesweeper-$$(date +%s%N)-1280
+check-accessory-fidelity: check-calculator check-minesweeper
+check-ui: check-accessory-fidelity
+
+.PHONY: check-accessory-activation
+check-accessory-activation:
+	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_accessory_activation.py --size 800x600 --output private/screenshots/accessory-activation-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_accessory_activation.py --size 1280x720 --output private/screenshots/accessory-activation-$$(date +%s%N)-1280
+check-accessory-fidelity: check-accessory-activation
+
+.PHONY: check-cpl-activation
+check-cpl-activation:
+	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_cpl_activation.py --size 800x600 --output private/screenshots/cpl-activation-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_cpl_activation.py --size 1280x720 --output private/screenshots/cpl-activation-$$(date +%s%N)-1280
+check-accessory-fidelity: check-cpl-activation

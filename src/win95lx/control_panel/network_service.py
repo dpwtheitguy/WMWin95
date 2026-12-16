@@ -21,7 +21,7 @@ import threading
 import tempfile
 import time
 from collections import OrderedDict
-from win95lx.control_panel.network_preferences import NetworkManager, NetworkController, NetworkState, Connection, IPv4Config, NetworkError
+from win95lx.control_panel.network_preferences import NetworkManager, NetworkController, NetworkState, Connection, IPv4Config, NetworkError, ProfileCapability, NETWORK_EDITABLE_FIELDS
 
 MAX_REQUEST=64*1024
 SOCKET=Path('/run/win95lx-network/control.sock')
@@ -46,18 +46,70 @@ def decode_state(value):
     return NetworkState(value['hostname'],tuple(rows),value['description'],value['workgroup']).validate()
 
 
+def validate_hardware(value):
+    if not isinstance(value,dict)or set(value)!={'device_path','mac'}:
+        raise ValueError('Invalid approved adapter identity.')
+    device=value['device_path'];mac=value['mac']
+    if not isinstance(device,str)or not device.startswith('/sys/devices/')or '..'in Path(device).parts or len(device)>1024 or any(ord(c)<32 for c in device):
+        raise ValueError('Invalid approved adapter path.')
+    if not isinstance(mac,str)or re.fullmatch(r'[0-9a-f]{2}(?::[0-9a-f]{2}){5}',mac)is None or mac in ('00:00:00:00:00:00','ff:ff:ff:ff:ff:ff'):
+        raise ValueError('Invalid approved adapter address.')
+    return dict(value)
+
+
+def permanent_address(device,wireless=False):
+    import subprocess
+    environment={'PATH':'/usr/bin:/bin','LC_ALL':'C'}
+    try:
+        path=subprocess.check_output(['/usr/bin/nmcli','--wait','3','-g','GENERAL.DBUS-PATH','device','show',device],text=True,timeout=5,env=environment,stderr=subprocess.DEVNULL).strip()
+        if re.fullmatch(r'/org/freedesktop/NetworkManager/Devices/[0-9]+',path)is None:raise ValueError('The adapter service path is invalid.')
+        interface='org.freedesktop.NetworkManager.Device.'+('Wireless'if wireless else'Wired')
+        raw=subprocess.check_output(['/usr/bin/busctl','--system','--timeout=3','--json=short','get-property','org.freedesktop.NetworkManager',path,interface,'PermHwAddress'],text=True,timeout=5,env=environment,stderr=subprocess.DEVNULL)
+        value=json.loads(raw)
+        if value.get('type')!='s'or not isinstance(value.get('data'),str):raise ValueError('The permanent adapter address is unavailable.')
+        return value['data'].lower()
+    except (OSError,subprocess.SubprocessError,ValueError,KeyError)as error:raise ValueError('The permanent adapter address could not be confirmed.')from error
+
+
+def hardware_identity(device,sysfs=Path('/sys/class/net')):
+    if not isinstance(device,str)or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,64}',device):raise ValueError('Invalid network adapter.')
+    folder=Path(sysfs)/device
+    try:
+        address=permanent_address(device,(folder/'wireless').is_dir()or(folder/'phy80211').exists())
+        hardware=(folder/'device').resolve(strict=True)
+        if not hardware.is_dir():raise ValueError('The adapter hardware is unavailable.')
+        # Virtio child numbers can change at reboot; the PCI function is the
+        # stable hardware anchor, with permanent MAC distinguishing its ports.
+        for candidate in (hardware,*hardware.parents):
+            if re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]',candidate.name):
+                hardware=candidate;break
+        return validate_hardware({'device_path':str(hardware),'mac':address})
+    except OSError as error:raise ValueError('The adapter hardware identity could not be confirmed.')from error
+
+
+def approve_hardware_profile(connection,reader=hardware_identity):
+    connection.validate()
+    if connection.kind not in ('802-3-ethernet','802-11-wireless')or not connection.device:
+        raise ValueError('Select an existing wired or wireless hardware connection.')
+    return {'uuid':connection.uuid,'device':connection.device,'kind':connection.kind,'qa_only':False,'hardware':validate_hardware(reader(connection.device))}
+
+
 def validate_policy(value):
-    if not isinstance(value,dict) or set(value)!={'schema','peer_uid','profiles'} or value['schema']!=1 or type(value['peer_uid'])is not int or value['peer_uid']<=0 or not isinstance(value['profiles'],list) or len(value['profiles'])>32:
+    if not isinstance(value,dict) or set(value)!={'schema','peer_uid','profiles'} or value['schema']not in (1,2) or type(value['peer_uid'])is not int or value['peer_uid']<=0 or not isinstance(value['profiles'],list) or len(value['profiles'])>32:
         raise ValueError('Invalid network service policy.')
     profiles={}
     for row in value['profiles']:
-        if not isinstance(row,dict) or set(row)!={'uuid','device','kind','qa_only'} or type(row['qa_only'])is not bool:
+        if not isinstance(row,dict) or set(row)!=({'uuid','device','kind','qa_only','hardware'}if value['schema']==2 else {'uuid','device','kind','qa_only'}) or type(row['qa_only'])is not bool:
             raise ValueError('Invalid network profile policy.')
         Connection(row['uuid'],'Policy',row['device'],row['kind']).validate()
         if not row['device'] or row['kind']not in ('dummy','802-3-ethernet','802-11-wireless') or row['uuid']in profiles:
             raise ValueError('Invalid network profile policy.')
         if row['qa_only'] and (row['kind']!='dummy' or not row['device'].startswith('w95uat')):
             raise ValueError('QA policy requires an owned dummy interface.')
+        if value['schema']==2:
+            if row['qa_only']:
+                if row['hardware']is not None:raise ValueError('QA dummy profiles cannot declare hardware.')
+            else:validate_hardware(row['hardware'])
         profiles[row['uuid']]=dict(row)
     return value['peer_uid'],profiles
 
@@ -96,7 +148,7 @@ def active_local_peer(connection, expected_uid):
 class GuestNetworkManager(NetworkManager):
     """Forward deadline with a separate bounded recovery command budget."""
     def __init__(self):
-        self.deadline=None
+        self.deadline=None;self.profile_guard=lambda connection:None
         super().__init__(run=self._command)
     def _command(self,*args):
         import subprocess
@@ -108,6 +160,9 @@ class GuestNetworkManager(NetworkManager):
             return result.stdout.rstrip('\n')
         except (subprocess.TimeoutExpired,subprocess.CalledProcessError,OSError)as error:
             raise NetworkError('The network service could not complete the operation. Recovery will be attempted.')from error
+    def _write(self,connection):
+        self.profile_guard(connection)
+        return super()._write(connection)
     def _restore_connections(self,connections):
         previous=self.deadline;self.deadline=time.monotonic()+35
         try:return super()._restore_connections(connections)
@@ -130,11 +185,49 @@ def _journal_write(path,request):
 
 
 class NetworkService:
-    def __init__(self,manager,policy,*,guard=lambda:False,journal=None):
+    def __init__(self,manager,policy,*,guard=lambda:False,journal=None,hardware_reader=hardware_identity):
         self.peer_uid,self.profiles=validate_policy(policy)
         self.manager,self.guard=manager,guard
         self.journal=Path(journal)if journal is not None else None
+        self.hardware_reader=hardware_reader
+        if hasattr(manager,'profile_guard'):manager.profile_guard=self._guard_profile
         self.lock=threading.Lock();self.requests=OrderedDict()
+
+    def _guard_profile(self,connection):
+        policy=self.profiles.get(connection.uuid)
+        if policy is None or any(getattr(connection,key)!=policy[key]for key in ('device','kind')):
+            raise NetworkError('The connection no longer matches its approved adapter.')
+        if policy.get('hardware')is not None:
+            try:matches=self.hardware_reader(connection.device)==policy['hardware']
+            except (ValueError,OSError):matches=False
+            if not matches:raise NetworkError('The adapter hardware changed before configuration could be applied.')
+
+    def capability(self,connection):
+        policy=self.profiles.get(connection.uuid)
+        reason='This connection is not enabled in the installed network configuration policy.'
+        if policy is None:return ProfileCapability(connection.uuid,(),reason)
+        if any(getattr(connection,key)!=policy[key]for key in ('device','kind')):
+            return ProfileCapability(connection.uuid,(),'The adapter does not match the approved connection.')
+        if policy.get('hardware')is not None:
+            try:matches=self.hardware_reader(connection.device)==policy['hardware']
+            except (OSError,ValueError):return ProfileCapability(connection.uuid,(),'The approved adapter identity could not be confirmed. Reopen Network to try again.')
+            if not matches:return ProfileCapability(connection.uuid,(),'The adapter hardware changed. Its configuration must be approved again.')
+        fields=set(NETWORK_EDITABLE_FIELDS);reasons=[]
+        if policy['qa_only']:
+            fields-={'gateway','search','autoconnect'}
+            reasons.append('This validation connection cannot change default routing, search domains, or automatic connection.')
+        if connection.ipv4.extra_addresses:
+            fields.discard('method');reasons.append('This connection has multiple IP addresses. Address assignment changes are not supported here.')
+        return ProfileCapability(connection.uuid,tuple(sorted(fields)),' '.join(reasons)or'Only the enabled settings are available for this connection.').validate()
+
+    def capabilities(self):
+        actual=self.manager.preferences();profiles=[]
+        recovery_pending=self.journal is not None and self.journal.exists()
+        for connection in actual.connections:
+            if hasattr(self.manager,'deadline')and self.manager.deadline is not None and time.monotonic()>self.manager.deadline:raise NetworkError('Network capability discovery timed out. Reopen Network to try again.')
+            capability=ProfileCapability(connection.uuid,(),'A previous network change was interrupted. Recovery must be checked before changing settings again.')if recovery_pending else self.capability(connection)
+            profiles.append(asdict(capability))
+        return {'ok':True,'value':{'schema':1,'profiles':profiles}}
 
     def _validate_update(self,pending,baseline):
         if (pending.hostname,pending.description,pending.workgroup)!=(baseline.hostname,baseline.description,baseline.workgroup):
@@ -143,6 +236,11 @@ class NetworkService:
         if not old or old.keys()!=new.keys():raise NetworkError('This service edits existing connections only.')
         for identity,c in new.items():
             before=old[identity];policy=self.profiles.get(identity)
+            capability=self.capability(before)
+            if not capability.editable:raise NetworkError(capability.reason)
+            changed={key for key in EDITABLE if getattr(c.ipv4,key)!=getattr(before.ipv4,key)}
+            if c.autoconnect!=before.autoconnect:changed.add('autoconnect')
+            if changed-set(capability.fields):raise NetworkError(capability.reason)
             if policy is None or any(getattr(c,key)!=policy[key] or getattr(before,key)!=policy[key] for key in ('device','kind')):
                 raise NetworkError('This connection is not enabled in the installed network service policy.')
             if any(getattr(c,key)!=getattr(before,key) for key in ('name','active')):
@@ -160,6 +258,9 @@ class NetworkService:
     def operation(self,request):
         with self.lock:
             if not self.guard():raise NetworkError('Network changes are available only in the installed Win95LX guest.')
+            if request=={'operation':'capabilities'}:
+                if hasattr(self.manager,'deadline'):self.manager.deadline=time.monotonic()+20
+                return self.capabilities()
             if not isinstance(request,dict) or set(request)!={'operation','request_id','baseline','pending'} or request['operation']!='apply' or not isinstance(request['request_id'],str) or not re.fullmatch(r'[a-f0-9]{32}',request['request_id']):
                 raise ValueError('Invalid network service request.')
             digest=hashlib.sha256(json.dumps(request,sort_keys=True).encode()).hexdigest();identifier=request['request_id']
@@ -209,7 +310,7 @@ class NetworkService:
 
 class NetworkServiceClient:
     def __init__(self,path=SOCKET):self.path=Path(path)
-    def call(self,request):
+    def _call(self,request):
         data=json.dumps(request,separators=(',',':')).encode()+b'\n'
         if len(data)>MAX_REQUEST:raise NetworkError('The network update is too large.')
         try:
@@ -220,9 +321,23 @@ class NetworkServiceClient:
             reply=json.loads(response)
             if not isinstance(reply,dict) or type(reply.get('ok'))is not bool:raise ValueError('Invalid service response.')
             if not reply['ok']:raise NetworkError(reply.get('error','The network operation could not be completed.'))
-            return decode_state(reply['value'])
+            return reply['value']
         except (OSError,ValueError,KeyError,TypeError)as error:
             raise NetworkError('The network service is unavailable or did not confirm the change. Reopen Network before retrying.')from error
+    def call(self,request):
+        return decode_state(self._call(request))
+    def capabilities(self):
+        value=self._call({'operation':'capabilities'})
+        if not isinstance(value,dict)or set(value)!={'schema','profiles'}or value['schema']!=1 or not isinstance(value['profiles'],list)or len(value['profiles'])>256:
+            raise NetworkError('The network capability response is invalid.')
+        try:
+            result={}
+            for row in value['profiles']:
+                item=ProfileCapability(**row).validate()
+                if item.uuid in result:raise ValueError('Duplicate capability.')
+                result[item.uuid]=item
+            return result
+        except (ValueError,TypeError)as error:raise NetworkError('The network capability response is invalid.')from error
 
 
 class ServiceNetworkManager:
@@ -232,6 +347,12 @@ class ServiceNetworkManager:
     @property
     def adapters(self):return self.reader.adapters
     def preferences(self):return self.reader.preferences()
+    def display_names(self,state):
+        query=getattr(self.reader,'display_names',None)
+        return query(state)if query is not None else{connection.uuid:NetworkManager.display_label(connection)for connection in state.connections}
+    def capabilities(self,state):
+        values=self.client.capabilities()
+        return {connection.uuid:values.get(connection.uuid,ProfileCapability(connection.uuid))for connection in state.connections}
     def _apply(self,pending,baseline):
         import uuid
         return self.client.call({'operation':'apply','request_id':uuid.uuid4().hex,'baseline':encode_state(baseline),'pending':encode_state(pending)})
@@ -265,7 +386,7 @@ def main():
     parser=argparse.ArgumentParser();args=parser.parse_args()
     if os.geteuid()!=0 or not Path('/etc/win95lx/guest-id').is_file() or not is_development_guest():parser.error('This service is restricted to the installed guest.')
     uid,profiles=load_policy()
-    policy={'schema':1,'peer_uid':uid,'profiles':list(profiles.values())}
+    policy={'schema':2 if any('hardware'in row for row in profiles.values())else 1,'peer_uid':uid,'profiles':list(profiles.values())}
     service=NetworkService(GuestNetworkManager(),policy,guard=lambda:Path('/etc/win95lx/guest-id').is_file()and is_development_guest(),journal=Path('/var/lib/win95lx/network/pending.json'))
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):

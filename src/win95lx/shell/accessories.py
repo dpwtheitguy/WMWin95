@@ -191,6 +191,9 @@ def install_menu_style(screen):
 
 
 def build(kind, shell):
+    if kind=='network':
+        from win95lx.apps.network import NetworkWindow
+        return NetworkWindow(shell)
     if kind=='addremove':
         from win95lx.apps.addremove import AddRemoveWindow
         return AddRemoveWindow(shell)
@@ -233,7 +236,7 @@ def build(kind, shell):
     else:
         module, factory = APPLICATIONS[kind]
         create = getattr(import_module(f'win95lx.apps.{module}'), factory)
-        window = create(shell.assets) if kind == 'wordpad' else create()
+        window = create(shell.assets) if kind in ('wordpad', 'winmine') else create()
     focus = window.get_focus()
     window.set_transient_for(shell)
     window.dialog_assets = shell.assets
@@ -254,7 +257,9 @@ def build(kind, shell):
     content = window.get_child()
     style_menus(content)
     window.remove(content)
-    frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    frame_spacing = getattr(window, 'win95_frame_spacing', 2)
+    frame_padding = getattr(window, 'win95_frame_padding', 3)
+    frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=frame_spacing)
     style = Gtk.CssProvider()
     style.load_from_data(b"""
         box.win95-accessory-frame {
@@ -264,11 +269,26 @@ def build(kind, shell):
             box-shadow: inset -1px -1px #808080;
             padding: 3px;
         }
-    """)
+    """.replace(b'padding: 3px;', f'padding: {frame_padding}px;'.encode()))
     context = frame.get_style_context()
     context.add_class('win95-accessory-frame')
     context.add_provider(style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     window.add(frame)
+    if getattr(window, 'win95_native_frame', False):
+        def native_edges(widget, cr):
+            p = Painter(cr, shell.font)
+            w, h = widget.get_allocated_width(), widget.get_allocated_height()
+            p.fill(0, 0, w-1, 1, FACE)
+            p.fill(0, 0, 1, h-1, FACE)
+            p.fill(1, 1, w-3, 1, LIGHT)
+            p.fill(1, 1, 1, h-3, LIGHT)
+            p.fill(w-2, 1, 1, h-2, SHADOW)
+            p.fill(1, h-2, w-2, 1, SHADOW)
+            p.fill(w-1, 0, 1, h, (0, 0, 0))
+            p.fill(0, h-1, w, 1, (0, 0, 0))
+            return False
+        frame.connect_after('draw', native_edges)
+
 
     caption = Gtk.DrawingArea()
     caption.set_size_request(-1, 18)
@@ -376,7 +396,7 @@ def build(kind, shell):
         if icon:
             painter.image(icon, 2, 1)
         context.save()
-        title_x = 18 if kind == 'winmine' else 20
+        title_x = getattr(window, 'win95_caption_text_x', 18 if kind == 'winmine' else 20)
         context.rectangle(title_x, 0, width - 54 - title_x, 18)
         context.clip()
         painter.text(window.get_title() or '', title_x, 2, LIGHT, bold=True)
@@ -384,8 +404,17 @@ def build(kind, shell):
         painter.caption_button('minimize', width - 52, 2)
         painter.caption_button('restore' if restored_bounds else 'maximize', width - 36, 2)
         if not window.get_resizable():
-            painter.fill(width - 33, 6, 9, 9, SHADOW)
-            painter.fill(width - 32, 8, 7, 6, FACE)
+            if getattr(window, 'win95_native_frame', False):
+                x, y = width-36, 2
+                painter.fill(x+2, y+2, 12, 10, FACE)
+                for offset, color in ((1, LIGHT), (0, SHADOW)):
+                    for gy in range(9):
+                        for gx in range(9):
+                            if not (1 <= gx < 8 and 2 <= gy < 8):
+                                painter.fill(x+3+gx+offset, y+2+gy+offset, 1, 1, color)
+            else:
+                painter.fill(width - 33, 6, 9, 9, SHADOW)
+                painter.fill(width - 32, 8, 7, 6, FACE)
         painter.caption_button('close', width - 18, 2)
 
     def press(area, event):
@@ -461,6 +490,11 @@ def build(kind, shell):
     controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
     controller.connect('key-pressed', key)
     window.win95_key_controller = controller
+    activation = Gtk.GestureMultiPress.new(window)
+    activation.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+    activation.set_button(0)
+    activation.connect('pressed', lambda *_: window.get_window().focus(Gdk.CURRENT_TIME) if window.get_window() else None)
+    window.win95_activation_controller = activation
     window.add_events(Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.POINTER_MOTION_MASK)
     window.connect('button-press-event', operation_press)
     window.connect('motion-notify-event', operation_motion)

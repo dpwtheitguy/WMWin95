@@ -556,6 +556,8 @@ class Shell(Gtk.Window):
         if window is None:
             try:
                 window = accessories.build(kind, self)
+                from win95lx.shell.window_activation import ensure_click_activation
+                ensure_click_activation(window)
             except (ImportError, AttributeError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
                 if kind in cpl_catalog.BY_KEY:
                     from win95lx.apps.dialogs import message_box

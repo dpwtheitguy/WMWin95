@@ -139,6 +139,25 @@ class NetworkState:
         if identifier not in {c.uuid for c in self.connections}:raise ValueError('The connection is no longer available.')
         return replace(self,connections=tuple(replace(c,**values) if c.uuid==identifier else c for c in self.connections))
 
+NETWORK_EDITABLE_FIELDS=frozenset(('method','address','netmask','gateway','dns','search','manual_dns','dhcp_hostname','autoconnect'))
+
+@dataclass(frozen=True)
+class ProfileCapability:
+    uuid:str
+    fields:tuple=()
+    reason:str='This connection is not enabled for configuration.'
+    def __post_init__(self):object.__setattr__(self,'fields',tuple(self.fields))
+    def validate(self):
+        try:uuid.UUID(self.uuid)
+        except (ValueError,AttributeError):raise ValueError('Invalid connection capability identifier.')from None
+        if len(set(self.fields))!=len(self.fields)or any(field not in NETWORK_EDITABLE_FIELDS for field in self.fields):raise ValueError('Invalid connection capability fields.')
+        if not isinstance(self.reason,str)or len(self.reason)>512 or any(ord(c)<32 for c in self.reason):raise ValueError('Invalid connection capability reason.')
+        return self
+    @property
+    def editable(self):return bool(self.fields)
+    def allows(self,field):return field in self.fields
+
+
 @dataclass(frozen=True)
 class Adapter:
     device:str
@@ -204,6 +223,24 @@ class NetworkManager:
             except ValueError:continue
         hostname=self.run('general','hostname') or socket.gethostname()
         return NetworkState(hostname,tuple(rows)).validate()
+    @staticmethod
+    def display_label(connection,product=''):
+        if connection.name.casefold()!=('netplan-'+connection.device).casefold():return connection.name
+        return product or {'802-3-ethernet':'Ethernet Adapter','802-11-wireless':'Wireless Adapter'}.get(connection.kind,'Network Adapter')
+    def display_names(self,state):
+        products={};device=None
+        try:
+            text=self.run('-t','--escape','yes','-f','GENERAL.DEVICE,GENERAL.PRODUCT','device','show')
+            for line in text.splitlines():
+                fields=split_escaped(line)
+                if len(fields)!=2:continue
+                key,value=fields
+                if key=='GENERAL.DEVICE':device=value
+                elif key=='GENERAL.PRODUCT'and device and value.strip()and not any(ord(char)<32 for char in value):products[device]=value.strip()[:160]
+        except (NetworkError,OSError,ValueError):pass
+        return {connection.uuid:self.display_label(connection,products.get(connection.device,''))for connection in state.connections}
+    def capabilities(self,state):
+        return {connection.uuid:ProfileCapability(connection.uuid,(), 'The network configuration service is not installed for this connection.') for connection in state.connections}
     def snapshot(self):return self.preferences()
     def _write(self,connection):
         old=self.connection(connection.uuid,connection.active,connection.device)

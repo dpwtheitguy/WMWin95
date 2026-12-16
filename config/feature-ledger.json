@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-11",
+  "updated_local_date": "2026-12-16",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -100,9 +100,9 @@
       "title": "Approved secondary-adapter configuration",
       "owner": "themes_storage",
       "implementation": "candidate implemented",
-      "validation": "119 Network tests, fixture UI and real normal-desktop secondary Ethernet capability/apply/readback/restore pass; complete QA cleanup and primary baseline equality verified",
-      "delivery": "not deployed; Network applet unregistered",
-      "next_action": "Review user-facing Network registration and installer-approved adapter policy; qualify DHCP and Wi-Fi separately",
+      "validation": "Current read-only UI opens via Control Panel; unchanged OK/Cancel preserve actual connection/address/route/DNS baseline. Historical secondary-write tests do not accept current installed backend.",
+      "delivery": "Read-only Network Control Panel route delivered in development VM8f80950494e2000e; service not installed or enabled",
+      "next_action": "Review and execute isolated dummy-adapter QA; keep primary network untouched",
       "source_files": [
         "src/win95lx/control_panel/network_service.py",
         "src/win95lx/control_panel/network_preferences.py",
@@ -110,7 +110,10 @@
       ],
       "source_sha256": "80b2b7a164d9f92c06e1dc4dd498a66cfaa86079184df7a034f7301819a42e4a",
       "evidence": [
-        "reports/NETWORK_CAPABILITIES_2026-11-28.md"
+        "reports/NETWORK_CAPABILITIES_2026-11-28.md",
+        "reports/NETWORK_REGISTRATION_2026-11-28.md",
+        "reports/CONTROL_PANEL_NEXT_2026-12-12.md",
+        "private/cpl-focus-delivery-20261216/guest-checks.json"
       ],
       "blockers": [
         "Primary-adapter, DHCP, Wi-Fi and complete Network applet remain unaccepted"
@@ -600,6 +603,22 @@
         "reports/TASKBAR_FOLLOWUP_2026-12-11.md"
       ],
       "next_action": "Continue original-state/functionality validation; no full-app acceptance implied",
+      "variants": {}
+    },
+    {
+      "id": "ACCESSORY-MENUS",
+      "owner": "root",
+      "implementation": "Original Calculator and Minesweeper menu/font/sprite corrections implemented",
+      "validation": "Scoped native region comparisons and physical input gates pass; 23 focused engine/assets tests pass; production CPL focus gates800/1280 pass",
+      "delivery": "Development VM8f80950494e2000e",
+      "evidence": [
+        "reports/CALCULATOR_MENU_ART_2026-12-12.md",
+        "reports/MINESWEEPER_FIDELITY_2026-12-16.md",
+        "reports/CPL_ACTIVATION_AUDIT_2026-12-16.md",
+        "private/cpl-focus-delivery-20261216/guest-checks.json",
+        "private/cpl-focus-delivery-20261216/mines-drag-pixels-valid.json"
+      ],
+      "next_action": "Complete Scientific/WinHelp and secondary dialog fidelity; fix Shell/Run layering separately; RTM/OSR1 not_tested",
       "variants": {}
     }
   ],
