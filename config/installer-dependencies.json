@@ -367,5 +367,19 @@
     "Do not change lock policy, active network configuration, or host packages",
     "Keep scoped service/permission policy inventory separate from package installation"
   ],
-  "known_status": "Dependency presence is not feature acceptance. Per-saver rendering/settings evidence remains authoritative."
+  "known_status": "Dependency presence is not feature acceptance. Per-saver rendering/settings evidence remains authoritative.",
+  "development_vm_input": {
+    "scope": "Development host/QEMU test environment only; not a physical-machine or guest applet runtime requirement",
+    "provided_by": "Existing qemu-system-x86 and Linux USB HID/XHCI drivers; no new package/service introduced",
+    "default_devices": [
+      "qemu-xhci,id=win95mouseusb",
+      "usb-tablet,id=win95abs,bus=win95mouseusb.0"
+    ],
+    "checks": [
+      "Cold-boot dev/check_input_source.py as actual desktop user: QEMU USB Tablet GDKmouse, legacy Virtio touchscreen absent",
+      "Actual guest hover/held-heading slide/outside release; XTest alone is insufficient"
+    ],
+    "recovery": "dev/start_xubuntu.py --pointer legacy-virtio only for snapshots recorded with the old device configuration",
+    "host_volume": "No mixer or volume changes required"
+  }
 }

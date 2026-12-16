@@ -1,5 +1,23 @@
 # Exact-pixel acceptance workflow
 
+## Installed baseline and pointing-device identity
+
+Before comparing an isolated input candidate with the user's guest, export the
+complete installed source tree and run `tools/candidate_scope.py` with exact
+allowed changes. Include added/removed files and native libraries, not only a
+sample of Python modules. Preserve the receipt alongside the test source hashes.
+
+For hover/drag/focus tests, record actual GDK device source types in the active
+guest desktop using `dev/check_input_source.py`. The former QEMU Virtio Tablet
+was TOUCHSCREEN while XTest was MOUSE, causing GTK to suppress hover despite
+`gtk-touchscreen-mode=False`. The development launcher now uses USB absolute
+mouse input. Its legacy-virtio option exists only to recover matching old VM
+snapshots; create new checkpoints with the current hardware configuration.
+Retest physical gestures after cold boot. Real touchscreen hardware remains a
+separate valid input mode; never force it into mouse semantics globally.
+
+## Native pixel checks
+
 Seven acceptance screens and manual action sequences are in `config/acceptance.json`. Use original VM captures to judge Windows fidelity.
 
 1. Boot the recorded reference disk, restore the same state, resolution, color depth, theme, locale and window positions. Record pointer position and whether the capture includes the cursor. Wait for disk activity and menu animation to settle. Use the same policy for the Linux capture.

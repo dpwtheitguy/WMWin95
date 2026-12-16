@@ -21,6 +21,32 @@ read and QEMU framebuffer can disagree; verify the displayed VM too. Separate
 rendering, event routing, backend effects and harness failures before editing.
 Change one cause at a time and keep a failed-state artifact.
 
+For guest-only hover/drag differences, record the actual GDK source device, not
+only GTK's global touchscreen setting. Win95LX's former QEMU Virtio Tablet was
+classified TOUCHSCREEN despite gtk-touchscreen-mode=False; XTest was MOUSE.
+The development launcher now defaults to an absolute USB mouse. Run the guest
+`dev/check_input_source.py` contract and physical guest gestures separately;
+do not add fake app hover handling to compensate for a misclassified VM device,
+or disable genuine hardware touch support globally.
+
+Pin the complete installed source tree before isolated retests. Use
+`tools/candidate_scope.py` with exact allowed file paths; matching a handful of
+applet modules misses draft Shell changes, added files and native libraries.
+Source equality still does not equate XTest input with the user's device.
+
+For guest-only hover/drag differences, record the actual GDK source device, not
+only GTK's global touchscreen setting. Win95LX's former QEMU Virtio Tablet was
+classified TOUCHSCREEN despite gtk-touchscreen-mode=False; XTest was MOUSE.
+The development launcher now defaults to an absolute USB mouse. Run the guest
+`dev/check_input_source.py` contract and physical guest gestures separately;
+do not add fake app hover handling to compensate for a misclassified VM device,
+or disable genuine hardware touch support globally.
+
+Pin the complete installed source tree before isolated retests. Use
+`tools/candidate_scope.py` with exact allowed file paths; matching a handful of
+applet modules misses draft Shell changes, added files and native libraries.
+Source equality still does not equate XTest input with the user's device.
+
 ## Focus traps demonstrated in this project
 
 - Caption Close may share Cancel's action, but it is not a tab stop. Disabled
