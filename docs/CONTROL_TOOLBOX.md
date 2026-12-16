@@ -167,6 +167,18 @@ a tall contact sheet can reverse digit/face indices; extracted bytes alone do
 not accept their runtime assignment. Preparation belongs to setup, not drawing
 or a click handler.
 
+Calculator's keypad uses original System10pt (`VGASYS.FON` FONT31), while its
+menus/readout use MS Sans Serif8. Use the measured native font for each role;
+substituting one font across all controls can preserve geometry while changing
+every key's artwork. `tools/stage_calculator_assets.py` preserves the full FNT
+glyph set rather than embedding finite key-label screenshots.
+
+After direct model/widget changes, settle the GTK frame clock before reading a
+framebuffer. Assert intended model and live label text independently, then inspect
+the captured pixels. The Calculator audit caught stale5. frames captured before
+negative/decimal updates; those artifacts were retained and rejected instead of
+changing product rendering to match an invalid comparison.
+
 The Taskbar Properties first slice reuses `PropertySheet.load_frames` for an
 in-memory frame and native checkbox/command artwork. Show Clock and Auto hide are
 connected; the complete applet and drag/docking behavior remain unfinished. See

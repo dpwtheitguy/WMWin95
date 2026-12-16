@@ -25,6 +25,16 @@ The extended current `dev/check_mouse.py` ran through a pinned-package preload b
 These runs include actual isolated-X11 pointer mapping/acceleration and GTK timing, CUR hotspot/application, native command focus/press/leave behavior, custom scheme focused Enter Save, pending/Cancel isolation, Apply/select/Delete No/Yes, retained current combination, persistence and F1 reasons. They do not establish genuine installed guest clicks, all native child Save/replace/Delete dialog visuals, or complete Mouse parity. The clean candidate is ready for root's bounded guest delivery/acceptance decision; no guest deployment or restart was performed here.
 # Root guest delivery follow-up
 
+December16 scope correction: the earlier private host baseline was verified
+against seven inspected guest modules, not the complete installed source tree.
+A later complete read-only export revealed additional draft Shell/Start-menu
+modules and added files in that host package. Its host results remain pinned
+candidate evidence, but the phrase "exact installed baseline" must not be read
+as a whole-package identity claim. The actual Mouse guest workflows below were
+tested in the installed two-module delivery independently and remain valid.
+Subsequent candidates now use complete exported source inventories and an exact
+allowlist through `tools/candidate_scope.py`.
+
 Activated release `da097558c8398210` by cloning the inspected installed release
 `9e2b2071f316e8e8` and replacing only `apps/mouse.py` and
 `control_panel/mouse_preferences.py`. No newer shared controls were included.
