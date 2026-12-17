@@ -34,20 +34,16 @@ Pin the complete installed source tree before isolated retests. Use
 applet modules misses draft Shell changes, added files and native libraries.
 Source equality still does not equate XTest input with the user's device.
 
-For guest-only hover/drag differences, record the actual GDK source device, not
-only GTK's global touchscreen setting. Win95LX's former QEMU Virtio Tablet was
-classified TOUCHSCREEN despite gtk-touchscreen-mode=False; XTest was MOUSE.
-The development launcher now defaults to an absolute USB mouse. Run the guest
-`dev/check_input_source.py` contract and physical guest gestures separately;
-do not add fake app hover handling to compensate for a misclassified VM device,
-or disable genuine hardware touch support globally.
-
-Pin the complete installed source tree before isolated retests. Use
-`tools/candidate_scope.py` with exact allowed file paths; matching a handful of
-applet modules misses draft Shell changes, added files and native libraries.
-Source equality still does not equate XTest input with the user's device.
-
 ## Focus traps demonstrated in this project
+
+- Record keyboard focus and stacking independently. Native classic/IE4 Start
+  Escape leaves taskbar focus; Run Cancel leaves desktop focus without raising
+  desktop over apps. Do not unconditionally restore the previous app or call
+  Shell.present() to route a shortcut. See
+  `reports/START_RUN_FOCUS_RESEARCH_2026-12-16.md`.
+- Internal folders share the prototype desktop canvas. Raising that canvas can
+  cover native accessories; a folder needs a bounded surface and complete popup,
+  drag, resize and taskbar tests before claiming independent-window behavior.
 
 - Caption Close may share Cancel's action, but it is not a tab stop. Disabled
   controls/unchanged Apply must not enter the page's keyboard order.

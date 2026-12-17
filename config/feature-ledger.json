@@ -100,9 +100,9 @@
       "title": "Approved secondary-adapter configuration",
       "owner": "themes_storage",
       "implementation": "candidate implemented",
-      "validation": "Current read-only UI opens via Control Panel; unchanged OK/Cancel preserve actual connection/address/route/DNS baseline. Historical secondary-write tests do not accept current installed backend.",
-      "delivery": "Read-only Network Control Panel route delivered in development VM8f80950494e2000e; service not installed or enabled",
-      "next_action": "Review and execute isolated dummy-adapter QA; keep primary network untouched",
+      "validation": "Ordinary LightDM UID1001 static IPv4 dummy UI edit/reopen/restore/Cancel/invalid-mask/service-failure/recovery pass;7profile+kernel readbacks and122primary watcher samples pass; exact cleanup verified",
+      "delivery": "Read-only Network route in VM8f80950494e2000e; scoped helper temporarily exercised and removed after QA. Primary profile editing remains disabled.",
+      "next_action": "Qualify approved real Ethernet/staticIP then DHCP/DNS; complete profile add/remove and wireless separately",
       "source_files": [
         "src/win95lx/control_panel/network_service.py",
         "src/win95lx/control_panel/network_preferences.py",
@@ -113,7 +113,9 @@
         "reports/NETWORK_CAPABILITIES_2026-11-28.md",
         "reports/NETWORK_REGISTRATION_2026-11-28.md",
         "reports/CONTROL_PANEL_NEXT_2026-12-12.md",
-        "private/cpl-focus-delivery-20261216/guest-checks.json"
+        "private/cpl-focus-delivery-20261216/guest-checks.json",
+        "reports/NETWORK_NORMAL_DESKTOP_2026-12-16.md",
+        "private/network-normal-desktop-20261216/acceptance.json"
       ],
       "blockers": [
         "Primary-adapter, DHCP, Wi-Fi and complete Network applet remain unaccepted"

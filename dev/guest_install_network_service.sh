@@ -35,5 +35,5 @@ WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload
 systemctl enable win95lx-network.service
-systemctl start win95lx-network.service
+systemctl restart win95lx-network.service
 systemctl is-active win95lx-network.service
