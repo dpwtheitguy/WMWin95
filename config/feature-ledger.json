@@ -622,6 +622,43 @@
       ],
       "next_action": "Complete Scientific/WinHelp and secondary dialog fidelity; fix Shell/Run layering separately; RTM/OSR1 not_tested",
       "variants": {}
+    },
+    {
+      "id": "START-CANCEL-FOCUS",
+      "owner": "root",
+      "implementation": "Explicit default Start root-Escape retention; semantic active/inactive accessory caption text",
+      "validation": "Baseline physical failure reproduced. Four grouped focus/role checks pass at800/1280; six inactive whole-Calculator native comparisons0. Actual guest3inactive+1active whole-window comparisons0; authoritative focus and exact installed source equality pass; idle restack delta0.",
+      "delivery": "VM2ac728998624758e; verified recovery checkpoint",
+      "evidence": [
+        "reports/START_CANCEL_FOCUS_FIX_2026-12-16.md",
+        "reports/START_RUN_FOCUS_RESEARCH_2026-12-16.md",
+        "private/start-caption-final-20261216/guest-comparisons.json",
+        "private/start-caption-final-20261216/actual-installed-scope.json"
+      ],
+      "next_action": "Solve non-topmost/auto-hide canvas stacking, bounded folder popup/drag workflows and separate Run ownership; native task-button keyboard navigation remains incomplete",
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Named native default inactive Calculator and Start/Escape behavior only; not profile-wide acceptance or8bpp emulation",
+          "evidence": [
+            "reports/START_CANCEL_FOCUS_FIX_2026-12-16.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Named native default inactive Calculator and Start/Escape behavior only; not profile-wide acceptance or8bpp emulation",
+          "evidence": [
+            "reports/START_CANCEL_FOCUS_FIX_2026-12-16.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Named native default inactive Calculator and Start/Escape behavior only; not profile-wide acceptance or8bpp emulation",
+          "evidence": [
+            "reports/START_CANCEL_FOCUS_FIX_2026-12-16.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {

@@ -1,0 +1,31 @@
+# Start cancellation focus correction
+
+Native contract: sealed classic and IE4 observations in `reports/START_RUN_FOCUS_RESEARCH_2026-12-16.md` show Start Escape leaves input on the taskbar, rather than returning it to the previously active Calculator.
+
+The pinned baseline `private/cpl-focus-delivery-20261216/src` fails physical click Start→Escape→7 at both800×600 and1280×720: actual X11 focus returns to Calculator and its display becomes7. Root independently reproduced the same defect in the real guest. Owned baseline evidence: `private/start-cancel-candidate-20261216/baseline-{800,1280}/report.json`.
+
+Candidate-only change: `private/start-cancel-candidate-20261216/src/win95lx/shell/taskbar_layer.py`, SHA256 `3f0163034eeca3ce59413dd562fd99cd200df0e996e073f115fa88e5a452ba01`. A menu-origin policy distinguishes Start from taskbar context menus. Closing Start while its surface still owns input retains that focus; context-menu cancellation preserves the prior-owner return policy. Actual outside application focus/click clears retention. A retained surface consumes idle keys so they are not forwarded into hidden Shell folder command handling. It does not raise the fullscreen backing Shell. When necessary,the retained surface remains mapped as a focus target.
+
+Owned physical tests `dev/check_start_cancel_focus.py` pass at800×600 and1280×720: click Start→Escape retains authoritative taskbar XID focus;key7 leaves Calculator unchanged at0; backing desktop remains below Calculator;taskbar context Escape restores Calculator;outside Calculator caption click wins and subsequent key8 reaches Calculator. Candidate evidence: `private/start-cancel-candidate-20261216/final-{800,1280}/report.json` plus screenshots. Only candidate taskbar_layer.py changed;no working runtime or VM input was taken by this agent.
+
+Acceptance is bounded to default always-on-top,non-autohide settings. Always-on-top off and autohide are explicitly held pending separate physical/focus measurements. Consuming idle keys does not accept native task-button keyboard navigation. Highlight painting,Run surface,Ctrl+Esc from accessories,folder window migration and general taskbar visual parity remain separate work. Actual guest deployment/focus/Calculator/outside-click gates belong to root and are required before delivery acceptance.
+
+
+## Review correction and final narrow candidate
+
+Root review found two overbroad policies in the first candidate: idle keys also consumed Start reopening shortcuts,and any Start closure could retain focus. Both are corrected in final candidate SHA256 `24f461d0b3e7eb0d17ecc9f08f181ed862d99ec88bfb9ab3b86f7f5876ace5d6`. Retention is now armed only by an explicit unmodified Escape on the root Start menu; submenu Escape,command activation,Run and context handoffs retain existing policies. Ctrl+Esc and Super remain routed to Start when taskbar input is retained. Repeated physical open/Escape with both shortcuts passes at800×600 and1280×720,along with context-return and outside-click checks: `explicit-escape-{800,1280}/report.json`.
+
+A non-topmost+autohide matrix attempt is explicitly **not accepted**. The first attempt clicked a hidden bar and did not open Start;after physically revealing at the bottom edge,Start opened and Escape retained taskbar X11 focus with Calculator0,but the backing desktop stacking assertion failed. This is a concrete pre-existing/non-default integration discrepancy requiring separate investigation before claiming those settings. The narrow default candidate is not a fix for that matrix. No native task-button keyboard navigation is implemented or accepted.
+
+
+## Delivered default policy and inactive caption correction
+
+Final layer SHA25666ae5250924142a5992a5db6c667a182170687bd637834285d1de38b3b4ecb07 explicitly limits the new Escape retention policy to always-on-top and non-autohide. Other settings keep their prior behavior; their failed integration gate does not inherit this acceptance. Earlier hashes above describe discovery candidates.
+
+Actual guest Start→Escape left X focus on `Win95LX taskbar surface`; subsequent7 left Calculator0 and visible. Ctrl+Esc reopened Start, and a real caption click restored Calculator input. A comparison of its newly inactive window exposed212 incorrectly white title pixels (local bbox24,7–79,15). Classic and IE4 sealed captures independently require192gray; a newly captured Plus reference independently measured the same212glyphs. Plus metadata: OS1111C, Explorer/Shell324.72.2106.4, Calc4.0.0.950,800×600×8,96dpi,locale1033, swapped buttons1; capture used keyboard only and snapshot/media were restored.
+
+The shared caption painter now uses semantic TitleText/InactiveTitleText rather than unconditional white or an RGB/ButtonFace alias. Accessories SHA2568ae87c9fc502390b1a45ce621cc49f2d49f65ca867621fc47eb3d4cceacfff24. A distinct-color regression verifies all212inactive glyph pixels follow InactiveTitleText even when ButtonFace/TitleText differ. This does not accept complete custom-theme backgrounds/fonts or every accessory state.
+
+Final physical owned-X11 fixture passes four grouped focus/role checks at800×600 and1280×720. Each run compares the entire276×272inactive Calculator against classic,IE4,Plus: six comparisons, all0pixels. Idle restack delta0 at each size. Actual guest independently passes all three inactive full-window comparisons0, active default remains0, and full installed source equality passes with no changed/added files. Evidence: `private/start-caption-final-20261216/final-{800x600,1280x720}/`, `guest-comparisons.json`, `guest-active-comparison.json`, `guest-focus.json`, `actual-installed-scope.json`, `checkpoint.json`. Earlier212pixel failure is preserved in `private/start-cancel-delivery-20261216/inactive-calculator-pixels.json`. Native screenshots are8bpp; implementation framebuffer is24bpp with identical default-state RGB pixels. These named comparisons do not establish profile-wide8bpp emulation or other release acceptance.
+
+The private folder prototype separately passes transported painter/hit preservation and normal independent stacking, lifecycle and96/120dpi checks. It remains held for popup overflow, scrolling, cross-X11 dragging and broader workflows; see Explorer plan. No replacement WM or general X11 management has shipped.

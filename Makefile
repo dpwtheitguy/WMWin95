@@ -233,3 +233,9 @@ check-cpl-activation:
 	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_cpl_activation.py --size 800x600 --output private/screenshots/cpl-activation-$$(date +%s%N)-800
 	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_cpl_activation.py --size 1280x720 --output private/screenshots/cpl-activation-$$(date +%s%N)-1280
 check-accessory-fidelity: check-cpl-activation
+
+.PHONY: check-start-cancel-focus
+check-start-cancel-focus:
+	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_start_cancel_focus.py --size 800x600 --output private/screenshots/start-cancel-$$(date +%s%N)-800
+	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_start_cancel_focus.py --size 1280x720 --output private/screenshots/start-cancel-$$(date +%s%N)-1280
+check-ui: check-start-cancel-focus

@@ -334,3 +334,22 @@ files/native libraries, and keep the default launcher mouse-source contract for
 actual guest UAT. Native visual/profile evidence and new surface transport evidence
 remain separate. A passing one-window drawing prototype cannot accept cross-X11
 drag, overflow menus or all internal-folder ownership.
+
+
+### Private transport prototype checkpoint
+
+Candidate only: `private/folder-surface-20261216/src`, full installed 8f source with only `shell/app.py` and new `shell/folder_surface.py` allowed by the complete-tree audit (`scope.json`). No live runtime changes or VM input. Source hashes are frozen in `source-manifest.json`.
+
+Owned Xvfb, explicitly `GDK_BACKEND=x11`, 800×600×24: the full 512×461 My Computer surface equals the original painter at **0 differing pixels**; all 24 owner hit records equal the original world-coordinate hit records. This proves transport preservation, not native Windows visual acceptance. `evidence/old-painter.png`, `surface.png`, and `result.json` retain the comparison.
+
+Independent XQueryTree order passed Desktop < Folder A < Calculator < Folder B. Physical XTest clicks on exposed A and B captions raised/focused just their owner; final orders were Desktop < Calculator < B < A and Desktop < Calculator < A < B. Authoritative XGetInputFocus and model-active assertions passed; fullscreen Shell never acquired focus. Idle draw counts stayed A=5/B=3 across two settled frames. Whole desktop evidence: `evidence/interleaved.png`.
+
+Release remains held. Scroll dispatch, destroy/minimize/taskbar lifecycle, popup overflow, cross-X11 drag transfer/ghost/occlusion, non-default scaling and keyboard workflows are unaccepted. The fixture exposed the expected lifecycle gap when a mistaken caption coordinate actually hit Minimize: the model minimized but its separate surface stayed mapped; this is retained as a concrete blocker rather than accepted behavior. No replacement WM or blanket desktop raise was introduced. Cleanup emits the pre-existing Shell `gtk_main_quit` warning because this fixture pumps GTK without entering Gtk.main; all acceptance assertions finished before cleanup.
+
+### Private lifecycle checkpoint
+
+The candidate registry now reconciles model removal/minimize/title/bounds after existing model actions and before backing-canvas draws. Minimize hides the owner surface; the original single model task row restores that same surface/XID and focus; Close removes/destroys its registry entry and row. Registry teardown disconnects its draw hook and restores the original Shell methods, with idempotent repeated close. No native accessory task duplicates are added.
+
+Owned physical XTest lifecycle, focus/stack and owner-hit assertions pass at 800×600/96dpi, 1280×960/96dpi and 1280×960/120dpi. Each full folder comparison remains **0 differing transport pixels**, all 24 world-coordinate owner hits equal the original painter. The 120dpi run starts at logical (61,61), exercising fractional physical origin; physical hit scaling is tested by caption/minimize/restore/close actions. Title and bounds mutation are asserted. Logs: `private/folder-surface-20261216/lifecycle-{800,1280,120}.log`; captures/results under `evidence-{800,1280,1280-120}`. Scope audit remains PASS; current exact hashes in `source-manifest.json`.
+
+This supersedes the prior model-minimize/surface-mapped failure for the tested paths. Release is still held for popup overflow, cross-X11 drag/ghost/drop occlusion, scroll dispatch, broader external model lifecycle/keyboard workflows and native visual acceptance. No live runtime source or VM input changed.

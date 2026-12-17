@@ -28,7 +28,7 @@ class OffsetPointer:
 class TaskbarLayer(Gtk.Window):
     def __init__(self,shell):
         super().__init__(type=Gtk.WindowType.POPUP)
-        self.shell=shell;self.hits=[];self.hooks=[];self.syncing=False;self.menu_focus=False;self.return_focus=None;self.surface=None;self.last_shape=None;self.origin=(0,0)
+        self.shell=shell;self.hits=[];self.hooks=[];self.syncing=False;self.menu_focus=False;self.menu_kind=None;self.start_escape_pending=False;self.retained_start_focus=False;self.return_focus=None;self.surface=None;self.last_shape=None;self.origin=(0,0)
         self.set_title('Win95LX taskbar surface');self.set_decorated(False)
         self.set_accept_focus(False);self.set_focus_on_map(False)
         self.set_skip_taskbar_hint(True);self.set_skip_pager_hint(True)
@@ -36,7 +36,7 @@ class TaskbarLayer(Gtk.Window):
         self.area=Gtk.DrawingArea();self.add(self.area)
         self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK)
         self.area.connect('draw',self.draw)
-        self.connect('key-press-event',lambda widget,event:shell.key(shell,event))
+        self.connect('key-press-event',self.key)
         self.connect('focus-out-event',self.lost_focus)
         for signal,handler in (('button-press-event',shell.press),('button-release-event',shell.release),('motion-notify-event',shell.motion)):
             self.area.connect(signal,self.forward,handler)
@@ -51,6 +51,15 @@ class TaskbarLayer(Gtk.Window):
         self.stacking=DockStacking(self)
         shell.connect('destroy',self.closed)
 
+    def key(self,_widget,event):
+        name=Gdk.keyval_name(event.keyval)
+        ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK)
+        shortcut=name in ('Super_L','Super_R') or ctrl and name=='Escape'
+        if self.retained_start_focus and not self.shell.state.start_open and self.shell.start_context is None and not shortcut:
+            return True
+        self.start_escape_pending=bool(self.shell.state.start_open and not self.shell.menu_path and name=='Escape' and not ctrl)
+        return self.shell.key(self.shell,event)
+
     def window_event(self,_hint,_count,values):
         widget=values[0]
         top=widget.get_toplevel() if isinstance(widget,Gtk.Widget) else None
@@ -60,6 +69,8 @@ class TaskbarLayer(Gtk.Window):
             # GDK can emit virtual FocusIn when the pointer crosses a window
             # even while X11 keyboard focus remains on our menu surface.
             dismiss=is_click or is_focus and not self.stacking.has_input_focus()
+            if self.retained_start_focus and dismiss:
+                self.retained_start_focus=False;self.set_accept_focus(False)
             if self.menu_focus and dismiss:
                 self.shell.state.start_open=False;self.shell.menu_path.clear();self.shell.start_context=None
                 self.return_focus=None;self.shell.area.queue_draw()
@@ -67,6 +78,8 @@ class TaskbarLayer(Gtk.Window):
         return True
 
     def lost_focus(self,*_):
+        if self.retained_start_focus and not self.stacking.has_input_focus():
+            self.retained_start_focus=False;self.set_accept_focus(False);self.sync()
         if self.menu_focus and not self.stacking.has_input_focus():
             self.shell.state.start_open=False;self.shell.menu_path.clear();self.shell.start_context=None
             self.return_focus=None;self.shell.area.queue_draw();self.sync()
@@ -77,12 +90,17 @@ class TaskbarLayer(Gtk.Window):
         self.syncing=True
         try:
             shell=self.shell
-            visible=(shell.taskbar_preferences.always_on_top or shell.state.start_open or shell.start_context is not None) and not shell.state.dialog
+            visible=(shell.taskbar_preferences.always_on_top or shell.state.start_open or shell.start_context is not None or self.retained_start_focus) and not shell.state.dialog
             menu_open=shell.state.start_open or shell.start_context is not None
             if not menu_open and self.menu_focus:
-                self.menu_focus=False;self.set_accept_focus(False)
-                if self.return_focus and self.return_focus.get_realized():self.return_focus.get_window().focus(Gdk.CURRENT_TIME)
-                self.return_focus=None
+                # The non-topmost/auto-hide stack gate is held; preserve its legacy closure.
+                retain=(self.menu_kind=='start' and self.start_escape_pending
+                        and shell.taskbar_preferences.always_on_top and not shell.taskbar_preferences.auto_hide
+                        and not shell.state.dialog and self.stacking.has_input_focus())
+                self.menu_focus=False;self.retained_start_focus=retain;self.set_accept_focus(retain)
+                if not retain and self.return_focus and self.return_focus.get_realized():self.return_focus.get_window().focus(Gdk.CURRENT_TIME)
+                self.return_focus=None;self.menu_kind=None;self.start_escape_pending=False
+            if self.retained_start_focus:visible=not shell.state.dialog
             if not visible:self.hide();return
             scale=shell.display_preferences.dpi/96
             rects=rectangles(shell)
@@ -104,6 +122,7 @@ class TaskbarLayer(Gtk.Window):
             self.show()
             if menu_open and not self.menu_focus:
                 self.return_focus=next((window for window in Gtk.Window.list_toplevels() if window is not self and window.is_active()),None)
+                self.menu_kind='start' if shell.state.start_open else 'context';self.retained_start_focus=False
                 self.menu_focus=True;self.set_accept_focus(True);self.get_window().focus(Gdk.CURRENT_TIME)
                 # Focus is requested on GDK's connection, while the authoritative
                 # query uses a separate Xlib connection. Complete that request

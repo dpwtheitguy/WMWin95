@@ -399,7 +399,8 @@ def build(kind, shell):
         title_x = getattr(window, 'win95_caption_text_x', 18 if kind == 'winmine' else 20)
         context.rectangle(title_x, 0, width - 54 - title_x, 18)
         context.clip()
-        painter.text(window.get_title() or '', title_x, 2, LIGHT, bold=True)
+        painter.text(window.get_title() or '', title_x, 2,
+                     'TitleText' if window.is_active() else 'InactiveTitleText', bold=True)
         context.restore()
         painter.caption_button('minimize', width - 52, 2)
         painter.caption_button('restore' if restored_bounds else 'maximize', width - 36, 2)
