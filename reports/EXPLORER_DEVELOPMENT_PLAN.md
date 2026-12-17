@@ -246,3 +246,91 @@ Unit tests should cover menu-to-modal transitions, ownership, command counts and
 failure rollback. Physical UAT/regression should cover focus/grab release,
 button/keyboard responses and reopen. Capture exact prompt regions separately
 from broader interaction acceptance. No destructive experiment on user data.
+
+
+## Bounded folder-surface migration — December 16
+
+Design study only, against the exact installed tree
+`private/cpl-focus-delivery-20261216/src`; source identities and the existing plan
+prefix hash are in `private/folder-surface-plan-20261216/source-study.json`.
+No runtime edit, VM input or acceptance is introduced by these notes.
+
+Use **one normal undecorated GTK surface per existing Window model**, not one
+union surface for all internal folders. A union would raise inactive folders
+along with the active folder and cannot preserve `Folder A < Calculator < Folder B`
+interleaving. Keep the current model, navigation, renderer, geometry and taskbar
+identity. This is transport/ownership separation, not a replacement window manager.
+
+The smallest unpublished candidate needs a new `shell/folder_surface.py` registry
+and narrow `shell/app.py` glue. Start with one My Computer model and its same-window
+navigation: the surface follows model identity even when kind changes to drive,
+Control Panel or Printers. Render through existing `Shell.window()` and suppress
+that migrated model in `draw_desktop()`. Do not copy namespace rendering or add the
+surface to `accessory_windows`; its existing model task entry remains the sole row.
+Do not deliver this prototype until the interaction gates below pass.
+
+Preserve world coordinates in model layout, viewports and hit records. Use
+`computer_view.geometry()` unchanged, including maximized `x−4/y−4/width+8/height+8`;
+do not “fix” measured hit bounds during migration. At scale `s`, allocate the
+physical rectangle with floor(left/top) and ceil(right/bottom). Translate Cairo
+by the negative physical origin, then apply the existing scale, preserving the
+global fractional pixel phase. Convert local pointer coordinates to the existing
+global input units and let the existing scaling handler divide exactly once.
+Preserve actual root coordinates, timestamps, modifiers and button state.
+
+Each surface needs its own immutable hit snapshot. Normal input uses only its
+owner's snapshot; drag destination lookup uses the current snapshots of all mapped
+owners and the desktop. A small scoped render/event context can adapt existing
+`Shell.hit` callers, but must save/restore safely across nested dialogs and never
+leave the last-painted window's hits globally authoritative. Geometry/scroll/DPI
+changes invalidate that owner's snapshot before input can use it.
+
+Reuse installed `window_activation.ensure_click_activation` on the surface so the
+first click raises/focuses **that surface** without consuming its control event.
+Guard the current `Shell.press()` unconditional fullscreen focus request on this
+path. Keep model selection/order for existing actions, but derive caption and task
+activity from actual owner focus; `state.active` alone cannot mean an internal
+folder is active while a native applet has X focus. Queue the affected surfaces
+when model state changes rather than relying solely on `shell.area.queue_draw()`.
+
+Two cross-window dependencies are mandatory release work, not optional polish:
+
+- Context/File menus that extend beyond a folder need a bounded owned popup surface
+  using existing menu geometry/painting. Combine that owner's header hits with its
+  popup hits for hover/held tracking. Do not expand the folder to screen size or
+  paint overflow on the backing desktop. Errors/dialogs must use the actual owner;
+  close owned popups before destroying/minimizing that owner.
+- Desktop↔folder and folder↔folder drags must retain the original source's motion/
+  release ownership across X11 boundaries. Verify implicit capture physically;
+  use a scoped pointer capture only if required. Move the current desktop-painted
+  ghost into a bounded input-transparent feedback surface so it remains visible
+  outside the source without stealing focus. Drop routing must reject a folder
+  covered by a native app, using read-only X stacking/top-window observation;
+  model list order alone is insufficient. This does not require managing arbitrary
+  X11 clients. Release once, outside cancellation, modifiers and owner destruction
+  must retain current filesystem/namespace semantics.
+
+Expected source scope: two initial adapter/glue files; normally five to seven
+source files for a release candidate once popup/drag feedback, focus/task identity
+and read-only top-target helpers are included. Existing `model.py`,
+`computer_view.py`, `namespace_view.py` and explorer layout/backends should remain
+unchanged unless a named seam proves unavoidable. No Display/System applet or
+other internal kind migrates implicitly. Add pure geometry/hit-context tests and
+one bounded physical surface fixture; do not claim a full Explorer migration.
+
+Release gates: compare the same whole folder before/after transport at 800×600 and
+1280×720, normal/maximized and 96/120dpi, including scroll and clipped half-open
+hit edges. Assert X focus separately from model selection. Open two folders and
+Calculator; verify independent interleaving, click activation, minimize/restore,
+close, taskbar reuse/no duplicate entries and unchanged backing-desktop stacking.
+Physically drag desktop→folder, folder→desktop and folder→folder, with a native
+applet covering a destination; inspect the ghost **before release** and verify
+actual effects/cancellation/failure recovery. Open a menu at every screen edge,
+hover/hold across headings, release once/outside, then close its owner and check
+no orphan grab or popup. Record idle draw/restack counts to reject event storms.
+
+Pin the full installed baseline with `tools/candidate_scope.py`, including added
+files/native libraries, and keep the default launcher mouse-source contract for
+actual guest UAT. Native visual/profile evidence and new surface transport evidence
+remain separate. A passing one-window drawing prototype cannot accept cross-X11
+drag, overflow menus or all internal-folder ownership.

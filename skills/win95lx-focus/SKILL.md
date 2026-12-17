@@ -36,6 +36,11 @@ Source equality still does not equate XTest input with the user's device.
 
 ## Focus traps demonstrated in this project
 
+- Query actual guest window bounds before pointer input. A corrected inherited
+  move method can change initial placement. Park the pointer with motion only;
+  clicking the desktop can cover the window and invalidate a later pixel crop.
+  Assert the capture owner is visible at the measured origin before comparing.
+
 - Record keyboard focus and stacking independently. Native classic/IE4 Start
   Escape leaves taskbar focus; Run Cancel leaves desktop focus without raising
   desktop over apps. Do not unconditionally restore the previous app or call
