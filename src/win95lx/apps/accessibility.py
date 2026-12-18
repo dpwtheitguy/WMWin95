@@ -58,7 +58,9 @@ class AccessControls:
             index=mnemonic-offset if mnemonic is not None and offset<=mnemonic<offset+len(line) else None
             p.menu_text(line,x+18,y+1+n*13,BLACK if enabled else SHADOW,index)
             offset+=len(line)+1
-        if enabled:self.hit((x,y,w,h),action)
+        if enabled:
+            self.hit((x,y,w,h),action)
+            if mnemonic is not None:self.command_mnemonics[label[mnemonic].casefold()]=action
         else:self.disabled.append(((x,y,w,h),reason))
 
 class AccessibilityWindow(AccessControls,PropertySheet):

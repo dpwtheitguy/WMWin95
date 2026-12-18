@@ -103,6 +103,7 @@ class DateTimeWindow(PropertySheet):
     def tab_changed(self):self.focus_action=('month',) if self.tab==0 else ('zone',)
     def key(self,window,event):
         name=Gdk.keyval_name(event.keyval);action=self.focus_action;value=self.value()
+        text_input=not bool(event.state&(Gdk.ModifierType.MOD1_MASK|Gdk.ModifierType.CONTROL_MASK|Gdk.ModifierType.SUPER_MASK|Gdk.ModifierType.META_MASK))
         if action and action[0] in ('month','year','day','time','zone'):
             kind=action[0]
             if kind in ('month','zone') and (name=='F4' or name=='Down' and event.state&Gdk.ModifierType.MOD1_MASK):self.action(action);return True
@@ -116,7 +117,7 @@ class DateTimeWindow(PropertySheet):
                     index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==self.controller.pending.zone);self.select_zone(max(0,min(len(self.zones)-1,index+(-1 if name in ('Up','Left') else 1))))
                 else:self.controller.edited=value+timedelta(days=delta if name in ('Left','Right') else -7 if name=='Up' else 7)
                 self.area.queue_draw();return True
-            if name and name.isdigit() and kind in ('year','time'):
+            if text_input and name and name.isdigit() and kind in ('year','time'):
                 now=GLib.get_monotonic_time();self.digits=(self.digits if now-self.digit_time<1500000 else '')+name;self.digit_time=now
                 self.digits=self.digits[-(4 if kind=='year' else 2):];number=int(self.digits)
                 if kind=='year' and len(self.digits)==4:self.edit(year=number)
@@ -124,5 +125,5 @@ class DateTimeWindow(PropertySheet):
                     if self.segment==0 and 1<=number<=12:self.edit(hour=number%12+(12 if value.hour>=12 else 0))
                     elif self.segment in (1,2) and number<60:self.edit(**{('minute' if self.segment==1 else 'second'):number})
                 return True
-            if kind=='time' and name and name.lower() in ('a','p'):self.edit(hour=value.hour%12+(12 if name.lower()=='p' else 0));return True
+            if text_input and kind=='time' and name and name.lower() in ('a','p'):self.edit(hour=value.hour%12+(12 if name.lower()=='p' else 0));return True
         return super().key(window,event)

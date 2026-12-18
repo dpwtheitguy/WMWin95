@@ -293,3 +293,8 @@ Build75c9896b0b08205f corrects the127×117 popup width, text origin, underlines,
 ## 18 December: desktop context and shared dialog delivery
 
 Release a7737718ba4714ad delivers the bounded menu/input and modal-owner fixes. Forty-eight measured desktop-menu regions and twelve existing system-menu states remain exact; 102 primary and 28 additional isolated input checks pass. Eight integrated dialog workflows pass. Actual guest mapped/queued clicks deliver once and held drag-out cancels activation. General WM focus remains unqualified; New/Active Desktop children, shortcut wizard and overflow reachability remain incomplete. See reports/DESKTOP_CONTEXT_DELIVERY_2026-12-18.md for complete installed-source audit, snapshots, evidence and limits. This does not change whole-Control-Panel acceptance.
+
+
+## 18 December: applet keyboard corrections
+
+Release99a09cadaf3760ce corrects Date/Time Alt+A interception and Accessibility FilterKeys radio mnemonics. Physical owned-X11 checks pass both viewport sizes; actual StartRun/tab/radio/Cancel guest checks pass. No applet-complete or all-release claim is made. Details and remaining keyboard gates: reports/APPLET_KEYBOARD_DELIVERY_2026-12-18.md.

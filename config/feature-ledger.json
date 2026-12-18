@@ -836,6 +836,30 @@
         "WM focus fixture reported XID1; GTK focus only, no general WM activation acceptance"
       ],
       "variants": {}
+    },
+    {
+      "id": "APPLET-KEYBOARD-DELIVERY",
+      "title": "Date/Time modifiers and Accessibility radio mnemonics",
+      "owner": "root",
+      "implementation": "two bounded keyboard defects corrected",
+      "validation": "physical owned-X11 two viewports;9 DateTime unit regressions; actual guest StartRun/tab/radio/Cancel checks",
+      "delivery": "deployed:99a09cadaf3760ce",
+      "next_action": "Qualify shared tabstrip focus through measured native profiles; complete per-control keyboard/effect matrix",
+      "source_files": [
+        "src/win95lx/apps/datetime.py",
+        "src/win95lx/apps/accessibility.py"
+      ],
+      "evidence": [
+        "reports/APPLET_KEYBOARD_DELIVERY_2026-12-18.md",
+        "reports/CONTROL_PANEL_KEYBOARD_AUDIT_2026-12-18.md",
+        "private/applet-keyboard-delivery-20261218/installed-audit.json"
+      ],
+      "blockers": [
+        "Whole-applet keyboard and release parity not accepted",
+        "Six catalogue entries have no registered applet",
+        "Older release reference evidence unavailable"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {
