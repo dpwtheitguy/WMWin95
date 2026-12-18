@@ -5,6 +5,7 @@ from decimal import Decimal,ROUND_HALF_UP,localcontext
 from functools import lru_cache
 from pathlib import Path
 import json,re
+from win95lx.control_panel.preferences import PreferenceController
 
 REGIONS=('English (United States)','English (United Kingdom)','English (Australia)',
          'French (France)','German (Germany)','Spanish (Spain)','Italian (Italy)','Japanese')
@@ -120,7 +121,8 @@ WEEKDAY_NAMES={REGIONS[0]:tuple('Monday Tuesday Wednesday Thursday Friday Saturd
 
 def regional_preset(region):
     p=RegionalPreferences(region=region)
-    if region in ('English (United Kingdom)','English (Australia)'):return replace(p,measurement='Metric',currency='£' if 'Kingdom' in region else '$',short_date='dd/MM/yyyy',time_style='HH:mm:ss')
+    if region=='English (United Kingdom)':return replace(p,measurement='Metric',currency='£',short_date='dd/MM/yy',time_style='HH:mm:ss')
+    if region=='English (Australia)':return replace(p,measurement='Metric',short_date='dd/MM/yyyy',time_style='HH:mm:ss')
     if region=='Japanese':return replace(p,currency='¥',currency_digits=0,measurement='Metric',short_date='yyyy/MM/dd',time_style='H:mm:ss',long_date="yyyy'年'M'月'd'日'")
     if region in ('French (France)','German (Germany)','Spanish (Spain)','Italian (Italy)'):
         return replace(p,decimal=',',grouping=' ' if region=='French (France)' else '.',currency='€',currency_position='1.1 $',currency_negative='-1.1 $',currency_decimal=',',currency_grouping=' ' if region=='French (France)' else '.',short_date='dd/MM/yyyy',time_style='HH:mm:ss',measurement='Metric')
@@ -143,3 +145,15 @@ class RegionalBackend:
     def snapshot(self):return self.value
     def restore(self,value):self.value=value
     def apply(self,value):self.value=value.validate()
+
+class RegionalController(PreferenceController):
+    """The pending changes belong to the current Regional page."""
+    def __init__(self,path):
+        super().__init__(path,RegionalBackend(path),RegionalPreferences)
+        self.edited=None
+
+    def save_changes(self):
+        if self.pending==self.applied:return False
+        self.apply()
+        _cached.cache_clear()
+        return True

@@ -24,7 +24,7 @@ class KeyboardWindow(PropertySheet):
         if not self.controller.path.exists():
             self.controller.applied=replace(self.controller.applied,blink_ms=min(1200,settings.get_property('gtk-cursor-blink-time')//2) if settings.get_property('gtk-cursor-blink') else 0)
             self.controller.pending=self.controller.applied
-        self.test_entry=TextEntry();self.language_selection=0
+        self.test_entry=TextEntry();self.driver_entry=TextEntry('System keyboard');self.driver_scroll=0;self.language_selection=0
         self.layouts_available=available_layouts();self.layout_names=dict((code,label) for label,code in self.layouts_available)
         self.focus_action=('slider','delay_ms')
         self.caret=True;self.caret_timer=GLib.timeout_add(100,self.blink);self.last_blink=GLib.get_monotonic_time()
@@ -39,7 +39,7 @@ class KeyboardWindow(PropertySheet):
     def update(self,**values):self.controller.pending=replace(self.controller.pending,**values).validate();self.area.queue_draw()
     def blink(self):
         delay=self.controller.pending.blink_ms
-        if self.focus_action==('entry','test'):
+        if self.focus_action in (('entry','test'),('entry','driver')):
             now=GLib.get_monotonic_time()
             if delay and now-self.last_blink>=delay*1000:self.caret=not self.caret;self.last_blink=now;self.area.queue_draw()
         return True
@@ -106,7 +106,15 @@ class KeyboardWindow(PropertySheet):
                 self.hit((24,339,216,19),('indicator',))
             else:self.disabled.append(((24,339,216,19),'Install a second keyboard language to enable the taskbar language indicator.'))
         else:
-            p.fill(26,134,269,19,FACE);p.text('System keyboard',28,135)
+            entry=self.driver_entry;focused=self.caption_active and self.focus_action==('entry','driver')
+            p.fill(26,134,269,19,FACE);self.hit((24,132,273,23),('entry','driver'))
+            a,b=entry.selection if focused else (0,0)
+            self.driver_scroll=max(0,p.font.width(entry.text[:entry.cursor])-266) if focused else 0
+            p.cr.save();p.cr.rectangle(26,134,269,19);p.cr.clip()
+            if a!=b:p.fill(27+p.font.width(entry.text[:a])-self.driver_scroll,135,p.font.width(entry.text[a:b]),13,NAVY)
+            for index,char in enumerate(entry.text):p.text(char,27+p.font.width(entry.text[:index])-self.driver_scroll,135,LIGHT if a<=index<b else BLACK)
+            if focused and self.caret:p.fill(27+p.font.width(entry.text[:entry.cursor])-self.driver_scroll,135,1,13,(255,255,0) if a<=entry.cursor<b else SHADOW)
+            p.cr.restore()
             self.button(p,'Change...',(304,132,75,23),('driver',),False,DRIVER_REASON)
 
     def action(self,action):
@@ -142,7 +150,41 @@ class KeyboardWindow(PropertySheet):
     def slider_at(self,action,x):
         field=action[1];maximum=self.controller.pending.position(field)[1]
         self.controller.pending=self.controller.pending.slider(field,round(max(0,min(1,(x-139)/174))*maximum));self.area.queue_draw()
-    def entry_click(self,action,event):self.test_entry.cursor=self.test_entry.anchor=len(self.test_entry.text);self.caret=True
+    @staticmethod
+    def driver_word_left(text,cursor):
+        while cursor>0 and text[cursor-1].isspace():cursor-=1
+        while cursor>0 and not text[cursor-1].isspace():cursor-=1
+        return cursor
+    @staticmethod
+    def driver_word_right(text,cursor):
+        while cursor<len(text) and not text[cursor].isspace():cursor+=1
+        while cursor<len(text) and text[cursor].isspace():cursor+=1
+        return cursor
+    def driver_index(self,x):
+        text=self.driver_entry.text;font=self.shell.font;point=x-27+self.driver_scroll
+        for index,char in enumerate(text):
+            if point<font.width(text[:index])+font.width(char)/2:return index
+        return len(text)
+    def entry_click(self,action,event):
+        if action==('entry','driver'):
+            entry=self.driver_entry;index=self.driver_index(event.x)
+            if getattr(event,'type',None)==Gdk.EventType._2BUTTON_PRESS:
+                entry.anchor=self.driver_word_left(entry.text,min(len(entry.text),index+1));entry.cursor=self.driver_word_right(entry.text,index)
+            else:entry.cursor=entry.anchor=index
+            self.last_blink=GLib.get_monotonic_time()
+        else:self.test_entry.cursor=self.test_entry.anchor=len(self.test_entry.text)
+        self.caret=True
+    def update_driver_cursor(self,x,y):
+        role='beam' if self.tab==2 and self.contains((24,132,273,23),x,y) else 'arrow'
+        if self.get_realized() and role!=getattr(self,'driver_cursor_role',None):
+            self.area.get_window().set_cursor(self.shell.cursor_for(role));self.driver_cursor_role=role
+    def motion(self,area,event):
+        self.driver_pointer=(event.x,event.y);self.update_driver_cursor(*self.driver_pointer)
+        if self.pressed==('entry','driver'):
+            self.driver_entry.cursor=self.driver_index(event.x);self.caret=True;self.last_blink=GLib.get_monotonic_time();self.area.queue_draw()
+        return super().motion(area,event)
+    def focus_changed(self):
+        if self.focus_action==('entry','driver'):self.driver_entry.select_all();self.caret=True;self.last_blink=GLib.get_monotonic_time()
     def focus_order(self):
         if self.tab==0:order=[('slider','delay_ms'),('slider','rate'),('entry','test'),('slider','blink_ms')]
         elif self.tab==1:
@@ -152,14 +194,30 @@ class KeyboardWindow(PropertySheet):
             if len(self.controller.pending.layouts)>1:order+=[('remove',)]
             if self.language_selection>0:order+=[('default',)]
             if len(self.controller.pending.layouts)>1:order+=[('switch',self.controller.pending.switch),('indicator',)]
-        else:order=[]
+        else:order=[('entry','driver')]
         order+=[('ok',),('cancel',)]
         if self.controller.pending!=self.controller.applied:order+=[('apply',)]
         return order
     def tab_changed(self):
-        self.focus_action=(('slider','delay_ms'),('language',self.language_selection),('ok',))[self.tab]
+        self.focus_action=(('slider','delay_ms'),('language',self.language_selection),('entry','driver'))[self.tab]
+        if self.tab==2:self.driver_entry.select_all();self.caret=True;self.last_blink=GLib.get_monotonic_time()
+        if hasattr(self,'driver_pointer'):self.update_driver_cursor(*self.driver_pointer)
     def key(self,window,event):
         name=Gdk.keyval_name(event.keyval);ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK)
+        if self.focus_action==('entry','driver') and not event.state&Gdk.ModifierType.MOD1_MASK:
+            entry=self.driver_entry;shift=bool(event.state&Gdk.ModifierType.SHIFT_MASK)
+            if ctrl and name in ('c','C','Insert'):
+                left,right=entry.selection
+                if left!=right:Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(entry.text[left:right],-1)
+                return True
+            if name in ('Left','Right','Home','End'):
+                if name=='Home':entry.cursor=0
+                elif name=='End':entry.cursor=len(entry.text)
+                elif ctrl:entry.cursor=self.driver_word_left(entry.text,entry.cursor) if name=='Left' else self.driver_word_right(entry.text,entry.cursor)
+                else:entry.cursor=max(0,min(len(entry.text),entry.cursor+(-1 if name=='Left' else 1)))
+                if not shift:entry.anchor=entry.cursor
+                self.caret=True;self.last_blink=GLib.get_monotonic_time();self.area.queue_draw();return True
+            if name in ('BackSpace','Delete') or shift and name=='Insert' or ctrl and (name or '').casefold() in ('a','x','v') or not ctrl and Gdk.keyval_to_unicode(event.keyval) and chr(Gdk.keyval_to_unicode(event.keyval)).isprintable():return True
         if self.tab==1 and self.focus_action and self.focus_action[0]=='language' and name in ('Up','Down','Home','End'):
             count=len(self.controller.pending.layouts);self.language_selection=0 if name=='Home' else count-1 if name=='End' else max(0,min(count-1,self.language_selection+(1 if name=='Down' else -1)));self.focus_action=('language',self.language_selection);self.area.queue_draw();return True
         if self.tab==1 and self.focus_action and self.focus_action[0]=='switch' and name in ('Left','Right','Up','Down'):
