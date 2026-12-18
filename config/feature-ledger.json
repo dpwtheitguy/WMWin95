@@ -860,6 +860,34 @@
         "Older release reference evidence unavailable"
       ],
       "variants": {}
+    },
+    {
+      "id": "SYSTEM-KEYBOARD-CONTROLS",
+      "title": "Device Manager tree/radio and Keyboard tab navigation",
+      "owner": "root",
+      "implementation": "type categories, stable device selection, state-derived radio mnemonics and Keyboard opt-in native navigation implemented",
+      "validation": "16 model/inventory tests; physical both viewports;42 Keyboard strip comparisons+18 modifier cases each viewport;132 native-label type-tree and186 focus/radio comparisons; real guest routes/effects",
+      "delivery": "deployed:8414088e24dd3fd4",
+      "next_action": "Integrate reviewed readonly driver field and Regional edit work after Calculator setup; qualify remaining System/global-key workflows",
+      "source_files": [
+        "src/win95lx/apps/system.py",
+        "src/win95lx/control_panel/system_info.py",
+        "src/win95lx/apps/keyboard.py",
+        "src/win95lx/apps/property_sheet.py"
+      ],
+      "evidence": [
+        "reports/SYSTEM_KEYBOARD_DELIVERY_2026-12-18.md",
+        "reports/APPLET_TABSTRIP_KEYBOARD_2026-12-18.md",
+        "reports/KEYBOARD_TAB_MODIFIERS_2026-12-18.md",
+        "private/system-polish-delivery-20261218/installed-audit.json",
+        "private/native-device-radio-20261218/README.md"
+      ],
+      "blockers": [
+        "System connection hierarchy/root properties/Remove/Print and full tab navigation unfinished",
+        "General driver field and shared global-key conflicts not yet delivered",
+        "No complete all-applet/all-release acceptance; fullcheck-ui diagnostic timed out"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {

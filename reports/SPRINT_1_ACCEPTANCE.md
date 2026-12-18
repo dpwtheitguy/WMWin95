@@ -298,3 +298,8 @@ Release a7737718ba4714ad delivers the bounded menu/input and modal-owner fixes. 
 ## 18 December: applet keyboard corrections
 
 Release99a09cadaf3760ce corrects Date/Time Alt+A interception and Accessibility FilterKeys radio mnemonics. Physical owned-X11 checks pass both viewport sizes; actual StartRun/tab/radio/Cancel guest checks pass. No applet-complete or all-release claim is made. Details and remaining keyboard gates: reports/APPLET_KEYBOARD_DELIVERY_2026-12-18.md.
+
+
+## 18 December: System tree, radio and Keyboard navigation
+
+Current8414088e24dd3fd4 delivers the bounded System category/radio/queued-key and Keyboard native tab/modifier fixes. All149 installed hashes are verified with recovery/working snapshots. Native and actual guest evidence, exact regions, inherited-disabled command differences and remaining gaps are in reports/SYSTEM_KEYBOARD_DELIVERY_2026-12-18.md. No complete applet or release parity is claimed.

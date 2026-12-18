@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "scope": "OSR2.5 classic/IE4/Plus tabstrip only;800x600 8bpp96dpi enUS. Component metadata private/applet-tabstrip-metadata-20261218/summary.json",
+  "cases": [
+    {
+      "profile": "classic",
+      "state": "fresh",
+      "reference": "private/applet-tabstrip-20261218/classic/state-00.png",
+      "sha256": "bacdfbacd51f31e013990c39de733f5903c0f69f7876b57054dc1efad967fc20",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "classic",
+      "state": "Tab6",
+      "reference": "private/applet-tabstrip-20261218/classic/state-06.png",
+      "sha256": "c892ddd564c8868b1480c485cd1f4cf42304eb5c0da382fcd6ff6f192da5b52c",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "classic",
+      "state": "Right",
+      "reference": "private/applet-tabstrip-20261218/classic/state-32.png",
+      "sha256": "9f828e2a0d05d544f73b88b1ab225d6642a7483807f6a01494ba17fad7b027f8",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "classic",
+      "state": "Left",
+      "reference": "private/applet-tabstrip-20261218/classic/state-33.png",
+      "sha256": "c892ddd564c8868b1480c485cd1f4cf42304eb5c0da382fcd6ff6f192da5b52c",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "classic",
+      "state": "CtrlTab",
+      "reference": "private/applet-tabstrip-20261218/classic/state-34.png",
+      "sha256": "9f828e2a0d05d544f73b88b1ab225d6642a7483807f6a01494ba17fad7b027f8",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "classic",
+      "state": "CtrlShiftTab",
+      "reference": "private/applet-tabstrip-20261218/classic/state-35.png",
+      "sha256": "c892ddd564c8868b1480c485cd1f4cf42304eb5c0da382fcd6ff6f192da5b52c",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "classic",
+      "state": "General",
+      "reference": "private/applet-tabstrip-20261218/classic-extra/state-05.png",
+      "sha256": "956f2ac2bcafe0bcdebe732d902a411679d626470c3131f0b9417beb356160d7",
+      "reference_rect": [
+        5,
+        25,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "fresh",
+      "reference": "private/applet-tabstrip-20261218/ie4/state-00.png",
+      "sha256": "869d9893d7decc6d858df943ad8e7b1d77ee990f8bedcb19cb7e1f7fd5ef5a9b",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "Tab6",
+      "reference": "private/applet-tabstrip-20261218/ie4/state-06.png",
+      "sha256": "d29dba7c4f03255e94c1f1a7932e2ddf0437125306704d246a009a1f4d3a46e9",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "Right",
+      "reference": "private/applet-tabstrip-20261218/ie4/state-32.png",
+      "sha256": "575b323f0568cd799f2c253ec119a6598f6b22366bbc1fde948ac1cbfe49ab03",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "Left",
+      "reference": "private/applet-tabstrip-20261218/ie4/state-33.png",
+      "sha256": "d29dba7c4f03255e94c1f1a7932e2ddf0437125306704d246a009a1f4d3a46e9",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "CtrlTab",
+      "reference": "private/applet-tabstrip-20261218/ie4/state-34.png",
+      "sha256": "575b323f0568cd799f2c253ec119a6598f6b22366bbc1fde948ac1cbfe49ab03",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "CtrlShiftTab",
+      "reference": "private/applet-tabstrip-20261218/ie4/state-35.png",
+      "sha256": "d29dba7c4f03255e94c1f1a7932e2ddf0437125306704d246a009a1f4d3a46e9",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "ie4",
+      "state": "General",
+      "reference": "private/applet-tabstrip-20261218/ie4-extra/state-05.png",
+      "sha256": "24292f384e375e728d00cee3fa01ea7eb0408bbdfa8a330b35ce9de7e3830c1c",
+      "reference_rect": [
+        49,
+        69,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "fresh",
+      "reference": "private/applet-tabstrip-20261218/plus/state-00.png",
+      "sha256": "077560bfeddf45941f8a3755804d07349495e8e5609036fb75fb6ebde43aadf7",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "Tab6",
+      "reference": "private/applet-tabstrip-20261218/plus/state-06.png",
+      "sha256": "867a0e622a5196c97c43f15378bf08f44ad10a4fbad8b8313f95b3471f288a8c",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "Right",
+      "reference": "private/applet-tabstrip-20261218/plus/state-32.png",
+      "sha256": "e80d0ba5e11adcda8fd0484e4a053e836dc9a60546e8800d86d7f219d23fb47d",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "Left",
+      "reference": "private/applet-tabstrip-20261218/plus/state-33.png",
+      "sha256": "867a0e622a5196c97c43f15378bf08f44ad10a4fbad8b8313f95b3471f288a8c",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "CtrlTab",
+      "reference": "private/applet-tabstrip-20261218/plus/state-34.png",
+      "sha256": "e80d0ba5e11adcda8fd0484e4a053e836dc9a60546e8800d86d7f219d23fb47d",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "CtrlShiftTab",
+      "reference": "private/applet-tabstrip-20261218/plus/state-35.png",
+      "sha256": "867a0e622a5196c97c43f15378bf08f44ad10a4fbad8b8313f95b3471f288a8c",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    },
+    {
+      "profile": "plus",
+      "state": "General",
+      "reference": "private/applet-tabstrip-20261218/plus-extra/state-05.png",
+      "sha256": "e3178313f04d827540ca94c4da74f0d7cbc5da7937b85f447ab9e7c43dbac433",
+      "reference_rect": [
+        115,
+        135,
+        160,
+        27
+      ],
+      "actual_origin": [
+        5,
+        25
+      ]
+    }
+  ]
+}

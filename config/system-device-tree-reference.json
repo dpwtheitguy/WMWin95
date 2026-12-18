@@ -1,0 +1,113 @@
+{
+  "entries": {
+    "classic-reviewed-run2": {
+      "source": "private/screenshots/cpl-20261126/classic-reviewed-run2/system-devices.png",
+      "sha256": "980dc02092b52e8e41ea0aa9bf22fa37e6c9320ca382abb7eeccf9b81c65bfdd",
+      "tree_rect": [
+        28,
+        90,
+        353,
+        267
+      ],
+      "state": "systop",
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "ie4-run2": {
+      "source": "private/screenshots/cpl-20261126/ie4-run2/system-devices.png",
+      "sha256": "8d61b90b4e2fa7cd5672110aa5bfb9e6906902dbf88744f4d89fb0b1972d2931",
+      "tree_rect": [
+        72,
+        134,
+        353,
+        267
+      ],
+      "state": "systop",
+      "origin": [
+        44,
+        44
+      ]
+    },
+    "plus-run2": {
+      "source": "private/screenshots/cpl-20261126/plus-run2/system-devices.png",
+      "sha256": "bd609b017b5c1010c043945f48899f6ba4ae42f218992f9538297f81e5b4d239",
+      "tree_rect": [
+        50,
+        112,
+        353,
+        267
+      ],
+      "state": "systop",
+      "origin": [
+        22,
+        22
+      ]
+    },
+    "systop": {
+      "source": "private/system-scroll-20261126/reviewed-v2/systop.png",
+      "sha256": "4bc7fc931473a9210dfcd3fcdd2538a39973674f4df054f6101fd27349f748ec",
+      "tree_rect": [
+        160,
+        210,
+        353,
+        267
+      ],
+      "state": "systop",
+      "origin": [
+        132,
+        120
+      ]
+    },
+    "sysall": {
+      "source": "private/system-scroll-20261126/reviewed-v2/sysall.png",
+      "sha256": "7005003e21b56c1ae0f3bad439b7d3da475ef151e0e3696db4e2e65eeb51d9ba",
+      "tree_rect": [
+        160,
+        210,
+        353,
+        267
+      ],
+      "state": "sysall",
+      "origin": [
+        132,
+        120
+      ]
+    },
+    "sysmiddle": {
+      "source": "private/system-scroll-20261126/reviewed-v2/sysmiddle.png",
+      "sha256": "bff3ef39c450ef0f2436f6a25646de5be7fb9ad834a0f30bdb8d09377fca2c9c",
+      "tree_rect": [
+        160,
+        210,
+        353,
+        267
+      ],
+      "state": "sysmiddle",
+      "origin": [
+        132,
+        120
+      ]
+    },
+    "sysend": {
+      "source": "private/system-scroll-20261126/reviewed-v2/sysend.png",
+      "sha256": "e090f2c227128e08a01e2fdeee2a3305e69831012092c8825def46c172be0cb2",
+      "tree_rect": [
+        160,
+        210,
+        353,
+        267
+      ],
+      "state": "sysend",
+      "origin": [
+        132,
+        120
+      ]
+    }
+  },
+  "measurements_sha256": "034dd5da7f399c0b7de27b089ccd4d13fda56e30497c8c4f5a532fd81f150cba",
+  "profile": "OSR2.5, 800x600, 8bpp, 96 dpi. sys* expansion states measured on classic only.",
+  "schema": 1,
+  "scope": "Synthetic native-label full tree only. Full sheet has558 differing pixels on disabled command labels; real Linux inventory content differs. Expansion top/middle/end states qualified only on classic."
+}

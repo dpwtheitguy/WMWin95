@@ -295,3 +295,16 @@ X11 physical input at two viewport sizes. `config/system-menu-reference.json`
 contains only accepted states; missing IE4 mouse/RTM/OSR1 states do not inherit
 acceptance. See reports/EXPLORER_SYSTEM_MENU_2026-12-18.md for actual guest evidence
 and the scoped bold underline, emboss and corner-pixel exceptions.
+
+
+## Native keyboard and selection lessons — 18 December 2026
+
+Command eligibility must come from current page/selection/controller state, not the last paint. Queue page change plus Alt mnemonic without a rendering barrier; also test leaving the page plus its old mnemonic. Do not force a repaint to make input work. System's queued Alt+T/C and Properties cases provide the regression pattern.
+
+Keep tabstrip keyboard focus separate from active page and from pointer tab selection. Measure modifiers independently: Keyboard arrows clamp, Ctrl+Tab/Page keys wrap, Alt arrows do nothing. Native pointers can select a tab while moving focus into its page. Other applets can differ; Keyboard's opt-in does not accept every PropertySheet consumer.
+
+Captured frames can retain a focus border or caret. Remove that state when focus moves and render the measured replacement; a correct initial frame does not accept radio/tree transitions. Preserve raw native label text and trailing spaces. A four-space optical-device label changed its selected rectangle by12 pixels; correcting the independently verified fixture resolved the mismatch without a per-label runtime exception.
+
+Use normal Win32 APIs and marshalled standard messages for native introspection. Pointer-bearing custom control messages such as TVM_GETITEM do not marshal across processes and can fault the reference process. The recorded failed probe was restored from its checkpoint. Prefer registry/Properties text, measured raster bounds and safe APIs; keep failures and verify reference restoration.
+
+Evidence and reusable gates: reports/SYSTEM_KEYBOARD_DELIVERY_2026-12-18.md, reports/KEYBOARD_TAB_MODIFIERS_2026-12-18.md, dev/check_keyboard_tabstrip.py and dev/check_system_device_tree.py. These are bounded control checks, not all-applet acceptance.

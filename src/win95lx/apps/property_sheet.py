@@ -9,6 +9,7 @@ from win95lx.shell.widgets import Painter,FACE,BLACK,LIGHT,NAVY,SHADOW
 from win95lx.shell.command_button import draw_command_button,parse_label,resolve_default
 
 class PropertySheet(Gtk.Window):
+    native_tab_navigation=False  # Opt in only after per-consumer native keyboard/art gates.
     size=(404,448)
     title='Properties'
     tabs=()
@@ -129,6 +130,12 @@ class PropertySheet(Gtk.Window):
                                 pressed=action==self.pressed and self.press_inside)
             text,index=parse_label(label)
             if active and index is not None:self.command_mnemonics[text[index].casefold()]=action
+        if self.native_tab_navigation and self.caption_active and self.focus_action==('tab',self.tab) and self.tab_rects:
+            rects=getattr(self,'tab_focus_rects',())
+            if rects:
+                x,y,w,h=rects[self.tab]
+                p.fill(x,y,w,1,BLACK);p.fill(x,y+h-1,w,1,BLACK)
+                p.fill(x,y,1,h,BLACK);p.fill(x+w-1,y,1,h,BLACK)
         return False
 
     def draw_content(self,p):pass
@@ -197,9 +204,20 @@ class PropertySheet(Gtk.Window):
             action=self.command_mnemonics[name.casefold()];self.focus_action=action;self.action(action);return True
         if name=='Escape' or alt and name=='F4':self.action(('cancel',));return True
         if name=='F1':self.help();return True
+        page_key=not alt and ctrl and (name in ('Tab','ISO_Left_Tab') or not shift and name in ('Page_Up','Page_Down'))
+        tab_arrow=not alt and self.focus_action==('tab',self.tab) and name in ('Left','Right')
+        if self.native_tab_navigation and self.tab_rects and (page_key or tab_arrow):
+            keep_tab_focus=self.focus_action==('tab',self.tab)
+            backwards=(shift if name in ('Tab','ISO_Left_Tab') else name=='Page_Up') if page_key else name=='Left'
+            target=self.tab+(-1 if backwards else 1)
+            target=target%len(self.tabs) if page_key else max(0,min(len(self.tabs)-1,target))
+            self.action(('tab',target))
+            if keep_tab_focus:self.focus_action=('tab',self.tab)
+            self.area.queue_draw();return True
         if ctrl and name in ('Tab','ISO_Left_Tab'):self.action(('tab',(self.tab+(-1 if shift else 1))%len(self.tabs)));return True
         if name in ('Tab','ISO_Left_Tab'):
             order=self.focus_order()
+            if self.native_tab_navigation and self.tab_rects and ('tab',self.tab) not in order:order=[*order,('tab',self.tab)]
             if order:
                 index=order.index(self.focus_action) if self.focus_action in order else (-1 if not shift else 0)
                 self.focus_action=order[(index+(-1 if shift else 1))%len(order)];self.area.queue_draw()

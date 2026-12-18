@@ -11,6 +11,8 @@ from win95lx.shell.widgets import FACE,BLACK,LIGHT,NAVY,SHADOW
 DRIVER_REASON='Change keyboard driver: Windows .DRV drivers cannot run in this session. Keyboard devices are managed by the running system; repeat speed and installed layouts work here.'
 
 class KeyboardWindow(PropertySheet):
+    native_tab_navigation=True
+    tab_focus_rects=((12,32,41,16),(55,32,58,16),(115,32,47,16))
     title='Keyboard Properties';asset_prefix='keyboard'
     tabs=('speed','language','general')
     tab_rects=((10,29,44,22),(54,29,60,22),(114,29,49,22))
