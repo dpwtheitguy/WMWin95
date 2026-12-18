@@ -263,3 +263,8 @@ On release8f80950494e2000e, seven actual staticIPv4 dummy readbacks and122indepe
 ## 2026-12-16 — default Start Escape and inactive captions
 
 Release2ac728998624758e retains taskbar focus only after explicit rootStart Escape in default always-on-top/non-autohide settings. Baseline incorrectly restored Calculator and typed7. Regression covers keyboard reopening, context return, outside click and semantic inactive text color; four grouped cases pass at800/1280, idle restack delta0. New native Plus capture confirms212inactive title glyphs must be192gray. Fixed shared TitleText/InactiveTitleText roles; six local and three actual-guest inactive wholeCalculator comparisons are0pixels; active actual default also0. Installed full source exactly equals tested candidate. See reports/START_CANCEL_FOCUS_FIX_2026-12-16.md and private/start-caption-final-20261216/. Non-default settings, full taskbar keyboard navigation and bounded folder menus/drag remain incomplete. Folder transport/lifecycle/scale prototype stays private and unreleased.
+
+
+## 2026-12-17 — distinct window identity
+
+Fixed value-equal window instances being confused during Close, cycling and selection ownership. Six new unit cases pass; 35 relevant tests pass against the pinned installed candidate. Owned XTest Close/Alt+Tab checks pass at800×600 and1280×720 using deliberate identical-model fixtures. No art or geometry changes; no new native parity claim. VM deployment remains pending. See reports/WINDOW_IDENTITY_2026-12-17.md.

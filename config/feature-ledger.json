@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-16",
+  "updated_local_date": "2026-12-17",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -659,6 +659,25 @@
           ]
         }
       }
+    },
+    {
+      "id": "WINDOW-IDENTITY",
+      "title": "Distinct identical-valued window ownership",
+      "owner": "root",
+      "implementation": "implemented",
+      "validation": "6 new unit cases; 35 pinned candidate tests; owned XTest Close and Alt+Tab at two viewports",
+      "delivery": "not deployed; stable guest remains 2ac728998624758e",
+      "next_action": "Guest validation before delivery; retain independent folder migration gates",
+      "source_files": [
+        "src/win95lx/shell/model.py"
+      ],
+      "evidence": [
+        "reports/WINDOW_IDENTITY_2026-12-17.md",
+        "private/window-identity-20261216/scope.json",
+        "private/window-identity-20261216/ui-800x600/report.json",
+        "private/window-identity-20261216/ui-1280x720/report.json"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {

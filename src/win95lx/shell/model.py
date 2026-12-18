@@ -1,7 +1,7 @@
 """UI state independent of GTK. Prototype geometry remains unmeasured."""
 from dataclasses import dataclass,field
 from pathlib import Path
-@dataclass
+@dataclass(eq=False)
 class Window:
     kind:str
     title:str
