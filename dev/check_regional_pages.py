@@ -106,7 +106,9 @@ def choose(name,direction):
  else:
   x,y,w,h=dict(regional.FIELDS[window.tab])[name];click(x+w-7,y+9)
  pop=Gtk.grab_get_current();assert isinstance(pop,regional.ChoicePopup)
- key(direction);key('Return');assert Gtk.grab_get_current() is None and window.get_mapped()
+ if name=='region':burst(*(['Up' if direction=='Down' else 'Down']*7))
+ else:key(direction)
+ key('Return');assert Gtk.grab_get_current() is None and window.get_mapped()
 def values(p):
  return dict(region=p.region,digits=p.digits,group_size=p.group_size,currency_group_size=p.currency_group_size,currency_digits=p.currency_digits,time_style=p.time_style,short_date=p.short_date)
 def matrix():
@@ -120,7 +122,7 @@ def matrix():
    candidate=window.controller.pending
    assert candidate!=first and current()==first and window.controller.applied==first
    if page==0:
-    assert candidate.region=='English (United Kingdom)'and candidate.short_date=='dd/MM/yy'and candidate.time_style=='HH:mm:ss'
+    assert candidate.region=='English (British)'and candidate.short_date=='dd/MM/yy'and candidate.time_style=='HH:mm:ss'
    if page==1:assert candidate.digits==candidate.group_size==9
    if page==2:assert candidate.currency_digits==3
    if page==3:assert candidate.time_style=='hh:mm:ss tt'

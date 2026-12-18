@@ -50,7 +50,7 @@ def main():
         environment.pop(key, None)
     cases = [(name, size) for name in
              ('regional_pages', 'regional_edit', 'regional_numeric',
-              'regional_visual', 'keyboard_tabstrip', 'keyboard_driver_info')
+              'regional_visual', 'regional_roster', 'keyboard_tabstrip', 'keyboard_driver_info')
              for size in ('800x600', '1280x720')]
 
     def check(case):
@@ -62,6 +62,8 @@ def main():
         argv = [sys.executable, '-B', str(script),
                 '--source' if keyboard else '--src', str(source),
                 '--size', size, '--output', str(destination)]
+        if name == 'regional_roster':
+            argv.append('--all')
         log = output / (tag + '.log')
         with log.open('w') as stream:
             result = subprocess.run(argv, cwd=ROOT, env=environment,

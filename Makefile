@@ -260,3 +260,9 @@ check-cpl-parity:
 	$(PYTHON) dev/check_cpl_parity.py --output private/screenshots/cpl-parity-$$(date +%s%N)
 
 check-ui: check-cpl-parity
+
+.PHONY: check-regional-formats
+check-regional-formats:
+	$(PYTHON) dev/check_regional_formats.py --output private/screenshots/regional-formats-$$(date +%s%N)
+
+check-cpl-parity: check-regional-formats

@@ -7,10 +7,12 @@ from win95lx.shell.command_button import draw_command_button
 from win95lx.apps.popup_events import dismiss_and_replay,local_point
 
 class ChoicePopup(Gtk.Window):
+    max_rows=12
+
     def __init__(self,parent,rect,choices,value,callback):
         super().__init__(type=Gtk.WindowType.POPUP)
         self.set_transient_for(parent);self.set_decorated(False);self.parent=parent;self.shell=parent.shell
-        self.choices=tuple(choices);self.value=value;self.callback=callback;self.visible=min(12,len(choices));self.scroll=max(0,min(value,len(choices)-self.visible))
+        self.choices=tuple(choices);self.value=value;self.callback=callback;self.visible=min(self.max_rows,len(choices));self.scroll=max(0,min(value,len(choices)-self.visible))
         self.width=rect[2];self.height=self.visible*13+2;self.drag=None;self.finished=False
         x,y=parent.get_position();screen=parent.get_screen();left=min(x+rect[0],screen.get_width()-self.width)
         top=y+rect[1]+rect[3]

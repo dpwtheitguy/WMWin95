@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "English Windows95 OSR2.5 classic, IE4 Desktop Update and Plus configurations only; explicit LCID formatting",
+  "roster": {
+    "path": "private/regional-roster-20261218/installed.json",
+    "sha256": "4d2a70dcccb9208bd7ff1299977a5dfba0b4400fb07510f0c8aa7424a7194f04"
+  },
+  "profiles": {
+    "classic": {
+      "catalog": {
+        "path": "private/regional-format-oracles-20261218/catalog/classic-a1/output.tsv",
+        "sha256": "78fa12f0f942165d03125b201c9481ded31d4b676018f9038596454dec06b057",
+        "records": 2800
+      },
+      "styles": {
+        "path": "private/regional-format-oracles-20261218/styles/classic-a1/output.tsv",
+        "sha256": "da1aa1cc88081a4799bfd87e1a38cc6f921dd1dea9cfed2f31ebdb0dda641e6b",
+        "records": 462
+      }
+    },
+    "ie4": {
+      "catalog": {
+        "path": "private/regional-format-oracles-20261218/catalog/ie4-a1/output.tsv",
+        "sha256": "78fa12f0f942165d03125b201c9481ded31d4b676018f9038596454dec06b057",
+        "records": 2800
+      },
+      "styles": {
+        "path": "private/regional-format-oracles-20261218/styles/ie4-a1/output.tsv",
+        "sha256": "da1aa1cc88081a4799bfd87e1a38cc6f921dd1dea9cfed2f31ebdb0dda641e6b",
+        "records": 462
+      }
+    },
+    "plus": {
+      "catalog": {
+        "path": "private/regional-format-oracles-20261218/catalog/plus-a1/output.tsv",
+        "sha256": "78fa12f0f942165d03125b201c9481ded31d4b676018f9038596454dec06b057",
+        "records": 2800
+      },
+      "styles": {
+        "path": "private/regional-format-oracles-20261218/styles/plus-a1/output.tsv",
+        "sha256": "da1aa1cc88081a4799bfd87e1a38cc6f921dd1dea9cfed2f31ebdb0dda641e6b",
+        "records": 462
+      }
+    }
+  }
+}

@@ -157,9 +157,9 @@ def visual():
  assert window.sample_numbers=={'currency_digits':0}
  tab(0);assert current().currency_digits==7 and not window.sample_numbers
  click(352,117);popup=Gtk.grab_get_current();assert popup
- key('Home');key('Return')
+ key('Return')
  assert window.controller.pending.region=='English (United States)' and window.controller.pending.currency_digits==7
- click(352,117);burst('Down','Return');assert window.controller.pending.region=='English (United Kingdom)'
+ click(352,117);burst(*(['Up']*7+['Return']));assert window.controller.pending.region=='English (British)'
  tab(2);assert window.controller.pending.currency_digits==2
  field('currency');paste('USD');key('Tab')
  assert window.controller.pending.currency=='USD'

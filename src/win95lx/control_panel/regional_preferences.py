@@ -7,12 +7,21 @@ from pathlib import Path
 import json,re
 from win95lx.control_panel.preferences import PreferenceController
 
-REGIONS=('English (United States)','English (United Kingdom)','English (Australia)',
+from win95lx.control_panel.regional_locales import LOCALES
+
+DEFAULT_REGION='English (United States)'
+REGIONS=tuple(LOCALES)
+CURRENCY_POSITIONS=('$1.1','1.1$','$ 1.1','1.1 $')
+CURRENCY_NEGATIVES=('($1.1)','-$1.1','$-1.1','$1.1-','(1.1$)','-1.1$','1.1-$','1.1$-',
+                    '-1.1 $','-$ 1.1','1.1 $-','$ 1.1-','$ -1.1','1.1- $','($ 1.1)','(1.1 $)')
+# Existing files contain the complete custom settings. Retain their former labels
+# and formats without guessing an LCID from language, country or sort order.
+LEGACY_REGIONS=('English (United States)','English (United Kingdom)','English (Australia)',
          'French (France)','German (Germany)','Spanish (Spain)','Italian (Italy)','Japanese')
 
 @dataclass(frozen=True)
 class RegionalPreferences:
-    region:str=REGIONS[0]
+    region:str=DEFAULT_REGION
     decimal:str='.'
     digits:int=2
     grouping:str=','
@@ -38,18 +47,22 @@ class RegionalPreferences:
     long_date:str='dddd, MMMM dd, yyyy'
 
     def validate(self):
-        if self.region not in REGIONS:raise ValueError('Unknown regional setting.')
+        if self.region not in REGIONS and self.region not in LEGACY_REGIONS:raise ValueError('Unknown regional setting.')
         for field in ('digits','currency_digits','group_size','currency_group_size'):
             value=getattr(self,field)
             if type(value) is not int or not 0<=value<=9:raise ValueError('Enter a value from 0 through 9.')
         for field in ('decimal','grouping','negative_sign','list_separator','currency','currency_decimal','currency_grouping','time_separator','date_separator','am','pm'):
             value=getattr(self,field)
             if not isinstance(value,str) or len(value)>16 or any(ord(c)<32 for c in value):raise ValueError('Invalid regional symbol.')
-        if not self.decimal or not self.currency_decimal or self.decimal==self.grouping or self.currency_decimal==self.currency_grouping:raise ValueError('Decimal and grouping symbols must be different.')
+        if not self.currency_decimal:
+            locale=LOCALES.get(self.region)
+            if not locale or locale.currency_decimal or self.currency_digits:
+                raise ValueError('Enter a currency decimal symbol before using fractional currency digits.')
+        if not self.decimal or self.decimal==self.grouping or self.currency_decimal==self.currency_grouping:raise ValueError('Decimal and grouping symbols must be different.')
         if type(self.leading_zero) is not bool or self.measurement not in ('U.S.','Metric'):raise ValueError('Invalid number settings.')
         if self.negative_format not in ('(1.1)','-1.1','- 1.1','1.1-','1.1 -'):raise ValueError('Invalid negative number format.')
-        if self.currency_position not in ('$1.1','1.1$','$ 1.1','1.1 $'):raise ValueError('Invalid currency position.')
-        if self.currency_negative not in ('($1.1)','-$1.1','$-1.1','$1.1-','(1.1$)','-1.1$','1.1-$','1.1$-','-1.1 $','-$ 1.1','1.1 $-','$ 1.1-','$ -1.1','1.1- $','($ 1.1)','(1.1 $)'):raise ValueError('Invalid negative currency format.')
+        if self.currency_position not in CURRENCY_POSITIONS:raise ValueError('Invalid currency position.')
+        if self.currency_negative not in CURRENCY_NEGATIVES:raise ValueError('Invalid negative currency format.')
         for field in ('time_style','short_date','long_date'):
             value=getattr(self,field)
             if not isinstance(value,str) or not 1<=len(value)<=80 or any(ord(c)<32 for c in value):raise ValueError('Invalid date or time style.')
@@ -69,6 +82,8 @@ class RegionalPreferences:
         with localcontext() as context:
             context.prec=max(28,len(value.as_tuple().digits)+abs(value.adjusted())+digits+8)
             text=format(value.quantize(Decimal(1).scaleb(-digits),rounding=ROUND_HALF_UP),f'.{digits}f')
+        # A negative value rounding to zero loses its sign on Win95.
+        negative=negative and Decimal(text)!=0
         integer,_,fraction=text.partition('.')
         if size and grouping:
             pieces=[]
@@ -84,35 +99,50 @@ class RegionalPreferences:
     def date(self,value,style=None):
         style=style or self.short_date
         # Windows date patterns use quoted literal text and case-sensitive M/m.
-        names=MONTH_NAMES.get(self.region,MONTH_NAMES[REGIONS[0]])
-        weekdays=WEEKDAY_NAMES.get(self.region,WEEKDAY_NAMES[REGIONS[0]])
+        if self.region in LOCALES:
+            names,short_names,weekdays,short_days=LOCALES[self.region].names
+        else:
+            names=MONTH_NAMES.get(self.region,MONTH_NAMES[DEFAULT_REGION])
+            weekdays=WEEKDAY_NAMES.get(self.region,WEEKDAY_NAMES[DEFAULT_REGION])
+            short_names=tuple(name[:3] for name in names)
+            short_days=tuple(day[:3] for day in weekdays)
         tokens={'yyyy':str(value.year),'yy':f'{value.year%100:02}','MMMM':names[value.month-1],
-                'MMM':names[value.month-1][:3],'MM':f'{value.month:02}','M':str(value.month),
-                'dddd':weekdays[value.weekday()],'ddd':weekdays[value.weekday()][:3],
+                'MMM':short_names[value.month-1],'MM':f'{value.month:02}','M':str(value.month),
+                'dddd':weekdays[value.weekday()],'ddd':short_days[value.weekday()],
                 'dd':f'{value.day:02}','d':str(value.day),'/':self.date_separator}
+        locale=LOCALES.get(self.region)
+        if locale:
+            # Alternate patterns can use separators different from the default.
+            # Keep the punctuation in the pattern unless the user customizes it.
+            if self.date_separator==locale.date_separator:tokens.pop('/')
+            elif style==self.short_date:tokens[locale.date_separator]=self.date_separator
         return _pattern(style,tokens)
     def time(self,value,style=None):
         tokens={'HH':f'{value.hour:02}','H':str(value.hour),'hh':f'{value.hour%12 or 12:02}',
                 'h':str(value.hour%12 or 12),'mm':f'{value.minute:02}','m':str(value.minute),
                 'ss':f'{value.second:02}','s':str(value.second),'tt':self.am if value.hour<12 else self.pm,
                 't':(self.am if value.hour<12 else self.pm)[:1],':':self.time_separator}
+        locale=LOCALES.get(self.region)
+        if locale:
+            if self.time_separator==locale.time_separator:tokens.pop(':')
+            else:tokens[locale.time_separator]=self.time_separator
         return _pattern(style or self.time_style,tokens)
     def calculator_text(self,text):return text.replace('.',self.decimal)
     def calculator_input(self,text):return text.replace(self.grouping,'') .replace(self.decimal,'.') if self.grouping else text.replace(self.decimal,'.')
-    def short_time(self,value):return self.time(value,re.sub(r':?ss|ss:?','',self.time_style))
+    def short_time(self,value):return self.time(value,re.sub(r'[:.]?ss','',self.time_style))
     def list_text(self,values):return self.list_separator.join(str(value) for value in values)
 
 def _pattern(style,tokens):
-    matcher=re.compile("'([^']*)'|"+'|'.join(re.escape(key) for key in sorted(tokens,key=len,reverse=True)))
-    return matcher.sub(lambda match:match[1] if match[1] is not None else tokens[match[0]],style)
+    matcher=re.compile("'([^']*)'|'([^']+)$|"+'|'.join(re.escape(key) for key in sorted(tokens,key=len,reverse=True)))
+    return matcher.sub(lambda match:match[match.lastindex] if match.lastindex else tokens[match[0]],style)
 
-MONTH_NAMES={REGIONS[0]:tuple('January February March April May June July August September October November December'.split()),
+MONTH_NAMES={DEFAULT_REGION:tuple('January February March April May June July August September October November December'.split()),
  'French (France)':tuple('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()),
  'German (Germany)':tuple('Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split()),
  'Spanish (Spain)':tuple('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()),
  'Italian (Italy)':tuple('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split()),
  'Japanese':tuple(str(month)+'月' for month in range(1,13))}
-WEEKDAY_NAMES={REGIONS[0]:tuple('Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()),
+WEEKDAY_NAMES={DEFAULT_REGION:tuple('Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()),
  'French (France)':tuple('lundi mardi mercredi jeudi vendredi samedi dimanche'.split()),
  'German (Germany)':tuple('Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag'.split()),
  'Spanish (Spain)':tuple('lunes martes miércoles jueves viernes sábado domingo'.split()),
@@ -121,6 +151,18 @@ WEEKDAY_NAMES={REGIONS[0]:tuple('Monday Tuesday Wednesday Thursday Friday Saturd
 
 def regional_preset(region):
     p=RegionalPreferences(region=region)
+    if region in LOCALES:
+        locale=LOCALES[region]
+        return replace(p,decimal=locale.decimal,grouping=locale.grouping,measurement=locale.measurement,
+                       list_separator=locale.list_separator,currency=locale.currency,
+                       currency_position=CURRENCY_POSITIONS[locale.position],
+                       currency_negative=CURRENCY_NEGATIVES[locale.negative],
+                       currency_decimal=locale.currency_decimal,currency_digits=locale.currency_digits,
+                       currency_grouping=locale.currency_grouping,time_style=locale.time_style[0],
+                       time_separator=locale.time_separator,am=locale.am,pm=locale.pm,
+                       short_date=locale.short_date[0],date_separator=locale.date_separator,
+                       long_date=locale.long_date[0]).validate()
+    if region not in LEGACY_REGIONS:raise ValueError('Unknown regional setting.')
     if region=='English (United Kingdom)':return replace(p,measurement='Metric',currency='£',short_date='dd/MM/yy',time_style='HH:mm:ss')
     if region=='English (Australia)':return replace(p,measurement='Metric',short_date='dd/MM/yyyy',time_style='HH:mm:ss')
     if region=='Japanese':return replace(p,currency='¥',currency_digits=0,measurement='Metric',short_date='yyyy/MM/dd',time_style='H:mm:ss',long_date="yyyy'年'M'月'd'日'")

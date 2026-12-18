@@ -8,6 +8,9 @@ from win95lx.shell.text_entry import TextEntry,ClassicEdit
 from win95lx.shell.widgets import Painter,FACE,BLACK,LIGHT,NAVY,SHADOW
 from win95lx.shell.combo_box import ComboBox
 from win95lx.apps.choice_dialog import ChoicePopup
+from win95lx.apps.popup_events import local_point
+from win95lx.shell.scrollbar import VerticalScrollbar
+from win95lx.control_panel.regional_locales import LOCALES
 
 # Measured control rectangles, not inferred from a different CPL's dialog units.
 FIELDS={
@@ -74,23 +77,114 @@ class NumericPopup(ChoicePopup):
         return super().key(window,event)
 
 
+def region_index(name,char,choices,index,page):
+    if name=='Home':return 0
+    if name=='End':return len(choices)-1
+    steps={'Up':-1,'Left':-1,'Down':1,'Right':1,'Page_Up':-page,'Page_Down':page}
+    if name in steps:return max(0,min(len(choices)-1,index+steps[name]))
+    if char and char.isalnum():
+        for offset in range(1,len(choices)+1):
+            candidate=(index+offset)%len(choices)
+            if choices[candidate].casefold().startswith(char.casefold()):return candidate
+    return None
+
+
+class RegionPopup(ChoicePopup):
+    """The locale list exposes thirteen rows and a proportional scrollbar."""
+    max_rows=13
+
+    def __init__(self,*args):
+        super().__init__(*args)
+        self.area.add_events(Gdk.EventMask.BUTTON_RELEASE_MASK)
+        self.area.connect('button-release-event',self.release)
+        self.connect('button-release-event',self.release)
+
+    @property
+    def bar(self):
+        return VerticalScrollbar.for_page(self.height-2,len(self.choices)-self.visible,self.visible)
+
+    def draw(self,_area,cr):
+        p=Painter(cr,self.shell.font)
+        p.fill(0,0,self.width,self.height,BLACK)
+        combo=ComboBox(self.choices[self.scroll:self.scroll+self.visible],self.value-self.scroll)
+        combo.draw_list(p,0,-combo.height,self.width-16)
+        # Focus is drawn over the text on the list. Its yellow edges turn
+        # white descenders black wherever a glyph crosses the focus line.
+        if 0<=combo.value<len(combo.choices):
+            y=1+combo.value*combo.row_height
+            cr.save()
+            cr.rectangle(1,y,self.width-18,1)
+            cr.rectangle(1,y+combo.row_height-1,self.width-18,1)
+            cr.clip()
+            p.text(combo.choices[combo.value],3,y,BLACK)
+            cr.restore()
+        self.bar.draw(p,self.width-17,1,self.scroll,track='window')
+        return False
+
+    def press(self,area,event):
+        if self.finished:return True
+        x,y=local_point(self,event)
+        if event.button!=1 or not (self.width-17<=x<self.width-1 and 1<=y<self.height-1):
+            return super().press(area,event)
+        bar=self.bar
+        t=bar.thumb_top(self.scroll)
+        y-=1
+        if t<=y<t+bar.thumb:
+            self.drag=y-t
+        else:
+            delta=-1 if y<bar.arrow else 1 if y>=bar.height-bar.arrow else (-self.visible if y<t else self.visible)
+            self.scroll=max(0,min(bar.maximum,self.scroll+delta))
+            self.area.queue_draw()
+        return True
+
+    def motion(self,area,event):
+        if self.finished:return True
+        if self.drag is None:return super().motion(area,event)
+        self.scroll=self.bar.value_at(local_point(self,event)[1]-1-self.drag)
+        self.area.queue_draw()
+        return True
+
+    def release(self,area,event):
+        self.drag=None
+        return True
+
+    def key(self,window,event):
+        if self.finished:return True
+        name=Gdk.keyval_name(event.keyval)
+        if event.state&Gdk.ModifierType.MOD1_MASK and name in ('Up','Down'):
+            return self.finish(self.value)
+        if not event.state&(Gdk.ModifierType.CONTROL_MASK|Gdk.ModifierType.MOD1_MASK):
+            value=region_index(name,chr(Gdk.keyval_to_unicode(event.keyval)),self.choices,self.value,self.visible)
+            if value is not None:
+                self.value=value
+                self.scroll=max(value-self.visible+1,min(self.scroll,value))
+                self.callback(value)
+                self.area.queue_draw()
+                return True
+        return super().key(window,event)
+
+
 class RegionalWindow(PropertySheet):
     title='Regional Settings Properties';asset_prefix='regional'
     tabs=('regional','number','currency','time','date')
     tab_rects=((10,29,94,22),(104,29,51,22),(155,29,54,22),(209,29,42,22),(251,29,44,22))
     def __init__(self,shell):
         super().__init__(shell);self.controller=RegionalController(config_path())
-        self.editing_key=None;self.entry=TextEntry();self.focus_action=('region',)
-        self.paste_request=None;self.numeric_popup=None
+        self.editing_key=None;self.entry=TextEntry();self.focus_action=('tab',0)
+        self.paste_request=None;self.list_popup=None
         self.sample_numbers={}
         self.connect('focus-out-event',self.invalidate_paste)
         self.connect('destroy',self.invalidate_paste)
 
     def caption_focus(self,active):
-        return super().caption_focus(active or self.numeric_popup is not None)
+        return super().caption_focus(active or self.list_popup is not None)
 
-    def numeric_closed(self,*_):
-        self.numeric_popup=None
+    @property
+    def numeric_popup(self):
+        return self.list_popup if isinstance(self.list_popup,NumericPopup) else None
+
+    def list_closed(self,*_):
+        self.list_popup=None
         self.caption_focus(self.is_active())
 
     def invalidate_paste(self,*_):
@@ -148,12 +242,20 @@ class RegionalWindow(PropertySheet):
     def draw_content(self,p):
         prefs=self.controller.pending;now=datetime.now()
         if self.tab==0:
-            self.hit((42,109,318,21),('region',))
-            p.fill(45,112,296,15,NAVY if self.focus_action==('region',) else LIGHT);p.text(prefs.region,45,112,LIGHT if self.focus_action==('region',) else BLACK)
+            self.hit((42,108,318,21),('region',))
+            focused=self.caption_active and self.focus_action==('region',) and self.list_popup is None
+            p.fill(44,110,298,17,LIGHT)
+            if focused:
+                p.fill(45,111,296,15,BLACK)
+                p.fill(46,112,294,13,NAVY)
+            p.text(prefs.region,46,112,LIGHT if focused else BLACK)
+            if self.focus_action==('tab',0) and self.caption_active:
+                p.fill(12,32,93,1,BLACK);p.fill(12,47,93,1,BLACK)
+                p.fill(12,32,1,16,BLACK);p.fill(104,32,1,16,BLACK)
         else:
             for key,(x,y,w,h) in FIELDS[self.tab]:
                 if key in NUMERIC:
-                    focused=self.focus_action==('field',key) and self.numeric_popup is None and self.caption_active
+                    focused=self.focus_action==('field',key) and self.list_popup is None and self.caption_active
                     p.fill(x+2,y+2,w-20,17,LIGHT)
                     if focused:
                         p.fill(x+3,y+3,w-22,15,BLACK)
@@ -190,14 +292,16 @@ class RegionalWindow(PropertySheet):
                 self.disabled.append(((108,69,271,21),'Gregorian Calendar is the supported calendar for this regional-formatting implementation. Additional calendar systems are unfinished.'))
     def choose(self,key):
         if not self.commit_entry():return
-        choices=CHOICES[key];value=self.text_value(key)
+        locale=LOCALES.get(self.controller.pending.region)
+        choices=getattr(locale,key) if locale and key in ('short_date','long_date','time_style') else CHOICES[key]
+        value=self.text_value(key)
         if value not in choices:choices=(value,)+choices
         rect=dict(FIELDS[self.tab])[key]
         def select(index):self.selected(key,choices[index])
         if key in NUMERIC:
             self.focus_action=('field',key)
-            self.numeric_popup=NumericPopup(self,self.logical_to_physical(rect),choices,choices.index(value),select)
-            self.numeric_popup.connect('destroy',self.numeric_closed)
+            self.list_popup=NumericPopup(self,self.logical_to_physical(rect),choices,choices.index(value),select)
+            self.list_popup.connect('destroy',self.list_closed)
             self.area.queue_draw()
         else:
             labels=tuple(format_label(key,choice) for choice in choices)
@@ -208,7 +312,9 @@ class RegionalWindow(PropertySheet):
             value=int(value)
         elif key=='leading_zero':value=value=='0.7'
         try:self.controller.pending=replace(self.controller.pending,**{key:value}).validate()
-        except ValueError as error:self.error(error)
+        except ValueError as error:
+            if self.list_popup is not None:self.list_popup.finish(None)
+            self.error(error)
         self.editing_key=None;self.area.queue_draw()
     def press(self,area,event):
         # A rejected tab change must leave the outgoing field focused.
@@ -277,14 +383,26 @@ class RegionalWindow(PropertySheet):
             else:self.start_entry(key)
         elif kind=='choices':self.choose(action[1])
         elif kind=='region':
-            ChoicePopup(self,(42,109,318,21),REGIONS,REGIONS.index(self.controller.pending.region),self.region_selected)
+            self.focus_action=('region',)
+            choices=self.region_choices()
+            selected=choices.index(self.controller.pending.region)
+            self.list_popup=RegionPopup(self,self.logical_to_physical((42,108,318,21)),choices,selected,self.region_selected)
+            self.list_popup.connect('destroy',self.list_closed)
         else:return super().action(action)
         self.area.queue_draw()
 
+    def region_choices(self):
+        # Keep an existing legacy file selectable until a new region is saved.
+        applied=self.controller.applied.region
+        return REGIONS if applied in REGIONS else REGIONS+(applied,)
+
     def region_selected(self,index):
-        if REGIONS[index]==self.controller.pending.region:return
+        region=self.region_choices()[index]
+        if region==self.controller.pending.region:return
         self.sample_numbers.clear()
-        self.controller.pending=regional_preset(REGIONS[index]);self.area.queue_draw()
+        applied=self.controller.applied
+        self.controller.pending=applied if region==applied.region else regional_preset(region)
+        self.area.queue_draw()
     def focus_changed(self):
         if self.focus_action and self.focus_action[0]=='field' and self.focus_action[1] not in FIXED:
             self.start_entry(self.focus_action[1])
@@ -301,6 +419,13 @@ class RegionalWindow(PropertySheet):
                 if self.editing_key is None and self.focus_action and self.focus_action[0]=='field':
                     self.focus_changed()
             return True
+        if self.tab==0 and self.focus_action==('region',) and not (alt or ctrl):
+            choices=self.region_choices()
+            index=choices.index(self.controller.pending.region)
+            value=region_index(name,chr(Gdk.keyval_to_unicode(event.keyval)),choices,index,RegionPopup.max_rows)
+            if value is not None:
+                self.region_selected(value)
+                return True
         if self.focus_action and self.focus_action[0]=='field' and self.focus_action[1] in NUMERIC and not (alt or ctrl):
             field=self.focus_action[1]
             value=numeric_key(name,getattr(self.controller.pending,field))

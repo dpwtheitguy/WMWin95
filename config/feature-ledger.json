@@ -932,6 +932,51 @@
         "Whole applet and release-profile acceptance incomplete"
       ],
       "variants": {}
+    },
+    {
+      "id": "REGIONAL-HISTORICAL-ROSTER",
+      "title": "Historical 50-locale roster and native formatting",
+      "owner": "root",
+      "implementation": "implemented subset",
+      "validation": "37 units; ten physical suites; six anchored comparison suites; 9786 independent native formatting comparisons; actual guest preset persistence and exact original-file restoration",
+      "delivery": "guest:b715036645a8f032",
+      "next_action": "Implement witnessed field mnemonics, fixed-list keyboard and editable focus lifecycle; qualify remaining applet/consumer behavior",
+      "source_files": [
+        "src/win95lx/apps/choice_dialog.py",
+        "src/win95lx/apps/regional.py",
+        "src/win95lx/control_panel/regional_preferences.py",
+        "src/win95lx/control_panel/regional_locales.py"
+      ],
+      "evidence": [
+        "reports/REGIONAL_ROSTER_DELIVERY_2026-12-18.md"
+      ],
+      "blockers": [
+        "Regional and whole Control Panel incomplete",
+        "Unprepared Windows releases remain not_tested"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Captured 50-locale roster, measured control states and explicit LCID format outputs only; no whole profile acceptance",
+          "evidence": [
+            "reports/REGIONAL_ROSTER_DELIVERY_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Captured 50-locale roster, measured control states and explicit LCID format outputs only; no whole profile acceptance",
+          "evidence": [
+            "reports/REGIONAL_ROSTER_DELIVERY_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Captured 50-locale roster, measured control states and explicit LCID format outputs only; no whole profile acceptance",
+          "evidence": [
+            "reports/REGIONAL_ROSTER_DELIVERY_2026-12-18.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {
