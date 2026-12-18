@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "scope": "Internal Explorer control menus, prepared OSR2.5 classic/IE4/Plus default font and colors only; no RTM/OSR1 or GTK host acceptance.",
+  "render_conditions": {
+    "native_depth": 8,
+    "cairo_surface_depth": 24,
+    "dpi": 96,
+    "comparison": "Exact decoded RGB at one guest pixel; does not equate display-server modes."
+  },
+  "font": {
+    "path": "private/shell-assets/ms-sans-serif-8.fnt",
+    "sha256": "b025245ebc5dca6592eaa09883fc96ad42ea8235221dbc585880f39b2487ef1a"
+  },
+  "cases": [
+    {
+      "id": "classic-normal-open",
+      "profile": "classic",
+      "reference": "private/screenshots/reference/system-menu-20261218-classic-normal-open/reference.png",
+      "sha256": "44371663d9436667002cfd63ab50eff1cc4db968fd8dcddf242795951f75fcd1",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-classic-normal-open/capture.json"
+    },
+    {
+      "id": "classic-normal-keyboard-down",
+      "profile": "classic",
+      "reference": "private/screenshots/reference/system-menu-20261218-classic-normal-keyboard-down/reference.png",
+      "sha256": "1b7a6d44e94cbc45b9d8710d2a426d654e2db3c07a19ca1abb1da20b4c2c803b",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-classic-normal-keyboard-down/capture.json",
+      "selected_index": 1
+    },
+    {
+      "id": "ie4-normal-open",
+      "profile": "ie4",
+      "reference": "private/screenshots/reference/system-menu-20261218-ie4-normal-open/reference.png",
+      "sha256": "535d268ba637be72a4039ca267d2b285133ad7f39982da3a7bda61d71af9ca21",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-ie4-normal-open/capture.json"
+    },
+    {
+      "id": "ie4-normal-keyboard-down",
+      "profile": "ie4",
+      "reference": "private/screenshots/reference/system-menu-20261218-ie4-normal-keyboard-down/reference.png",
+      "sha256": "909ca63672c073b8896aa43a119b74e3ffd2fc0e17b4367c00f56a80e843d2b2",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-ie4-normal-keyboard-down/capture.json",
+      "selected_index": 1
+    },
+    {
+      "id": "classic-max-open",
+      "profile": "classic",
+      "reference": "private/screenshots/reference/system-menu-20261218-classic-max-open/reference.png",
+      "sha256": "9cfa4db9547a6db30fdb7874887d4649b2bef3a29670c1874f024bdb226566f7",
+      "rect": [
+        0,
+        18,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": true,
+      "metadata": "private/screenshots/reference/system-menu-20261218-classic-max-open/capture.json"
+    },
+    {
+      "id": "classic-max-keyboard-down",
+      "profile": "classic",
+      "reference": "private/screenshots/reference/system-menu-20261218-classic-max-keyboard-down/reference.png",
+      "sha256": "3040e22e99377f750d4c39719f0599052984b82eefb7c79d01ae7a20e0301b2c",
+      "rect": [
+        0,
+        18,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": true,
+      "metadata": "private/screenshots/reference/system-menu-20261218-classic-max-keyboard-down/capture.json",
+      "selected_index": 1
+    },
+    {
+      "id": "ie4-max-open",
+      "profile": "ie4",
+      "reference": "private/screenshots/reference/system-menu-20261218-ie4-max-open/reference.png",
+      "sha256": "43bf7e56619f7eba0b43827e1eb149bbb4dbb63ef4f74fae1f0fe0eb36050562",
+      "rect": [
+        0,
+        18,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": true,
+      "metadata": "private/screenshots/reference/system-menu-20261218-ie4-max-open/capture.json"
+    },
+    {
+      "id": "ie4-max-keyboard-down",
+      "profile": "ie4",
+      "reference": "private/screenshots/reference/system-menu-20261218-ie4-max-keyboard-down/reference.png",
+      "sha256": "e2e9b6c8458cd7e25a387f4e8aedff6b63b5adcb203bb8539beac403e98857e7",
+      "rect": [
+        0,
+        18,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": true,
+      "metadata": "private/screenshots/reference/system-menu-20261218-ie4-max-keyboard-down/capture.json",
+      "selected_index": 1
+    },
+    {
+      "id": "plus-normal-open",
+      "profile": "plus",
+      "reference": "private/screenshots/reference/system-menu-20261218-plus-normal-open/reference.png",
+      "sha256": "d2e8908002964fb3e19b6d40b6bb0215cc40b0a13c74814624ec6985dc1e70b2",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-plus-normal-open/capture.json"
+    },
+    {
+      "id": "plus-normal-keyboard-down",
+      "profile": "plus",
+      "reference": "private/screenshots/reference/system-menu-20261218-plus-normal-keyboard-down/reference.png",
+      "sha256": "111c550efb9c8c1a9ba7609e0d1cc3d6329012a7002769e0f07180cc5c623c66",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": true,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-plus-normal-keyboard-down/capture.json",
+      "selected_index": 1
+    },
+    {
+      "id": "classic-mouse-stable-open",
+      "profile": "classic",
+      "reference": "private/screenshots/reference/system-menu-20261218-classic-mouse-stable-open/reference.png",
+      "sha256": "70abc71b04a72278d170542beac724e9bdac14a204bea7c885b6e2b78d2feb9c",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": false,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-classic-mouse-stable-open/capture.json"
+    },
+    {
+      "id": "classic-mouse-stable-keyboard-down",
+      "profile": "classic",
+      "reference": "private/screenshots/reference/system-menu-20261218-classic-mouse-stable-keyboard-down/reference.png",
+      "sha256": "d13805d5265f78577285fa3caf392a768074579c7effa4cb3b5b7b81b8e6152a",
+      "rect": [
+        104,
+        87,
+        127,
+        117
+      ],
+      "keyboard": false,
+      "maximized": false,
+      "metadata": "private/screenshots/reference/system-menu-20261218-classic-mouse-stable-keyboard-down/capture.json",
+      "selected_index": 0
+    }
+  ]
+}

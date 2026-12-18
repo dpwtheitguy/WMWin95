@@ -246,3 +246,11 @@ check-ui: check-event-console
 check-event-console:
 	$(PYTHON) dev/check_event_console.py --size 800x600 --output private/screenshots/event-console-$$(date +%s%N)-800
 	$(PYTHON) dev/check_event_console.py --size 1280x720 --output private/screenshots/event-console-$$(date +%s%N)-1280
+
+
+.PHONY: check-system-menu
+check-ui: check-system-menu
+check-system-menu:
+	$(PYTHON) dev/check_system_menu.py --output private/screenshots/system-menu-$$(date +%s%N)
+	$(PYTHON) dev/check_system_menu_input.py --size 800x600 --output private/screenshots/system-menu-input-$$(date +%s%N)-800
+	$(PYTHON) dev/check_system_menu_input.py --size 1280x720 --output private/screenshots/system-menu-input-$$(date +%s%N)-1280

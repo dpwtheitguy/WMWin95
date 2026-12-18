@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-17",
+  "updated_local_date": "2026-12-18",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -758,6 +758,57 @@
         "Viewer popup-caption fidelity and global CtrlEscape from GTK viewer remain unqualified"
       ],
       "variants": {}
+    },
+    {
+      "id": "EXPLORER-SYSTEM-MENU",
+      "title": "Internal Explorer system-menu spacing and input",
+      "owner": "root",
+      "implementation": "default-font popup, enabled mnemonics, disabled-row navigation and opening/placement corrected",
+      "validation": "13 related unit methods; 12 sealed whole-popup states exact; 22 scoped XTest assertions at each viewport; actual guest normal/maximized popup0/14859 differing pixels each and input/effects checks",
+      "delivery": "deployed:75c9896b0b08205f",
+      "next_action": "Qualify missing IE4 caption mouse and custom-font states; keep GTK host separate; continue desktop-menu replay gate",
+      "source_files": [
+        "src/win95lx/shell/start_context.py",
+        "src/win95lx/shell/system_menu.py",
+        "src/win95lx/shell/app.py"
+      ],
+      "evidence": [
+        "reports/EXPLORER_SYSTEM_MENU_2026-12-18.md",
+        "reports/SYSTEM_MENU_INPUT_REVIEW_2026-12-18.md",
+        "private/system-menu-20261218/live-pixels-normal-r2/report.json",
+        "private/system-menu-20261218/live-pixels-max/report.json"
+      ],
+      "blockers": [
+        "IE4 caption-icon mouse reference remains unaccepted",
+        "Menu-open AltF4 differs between bare Xvfb and actual guest WM; excluded from isolated pass counts",
+        "USB absolute input stalled after guest restart; selecting existing VMware absolute adapter recovered this VM, no permanent transport fix claimed"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Normal/maximized keyboard popup and classic caption-icon mouse raster; default96dpi only.",
+          "evidence": [
+            "reports/EXPLORER_SYSTEM_MENU_2026-12-18.md",
+            "reports/SYSTEM_MENU_INPUT_REVIEW_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Normal/maximized keyboard popup raster; IE4 caption-icon mouse unaccepted; default96dpi only.",
+          "evidence": [
+            "reports/EXPLORER_SYSTEM_MENU_2026-12-18.md",
+            "reports/SYSTEM_MENU_INPUT_REVIEW_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Default Plus normal keyboard popup only; no Plus maximized/custom-theme inheritance.",
+          "evidence": [
+            "reports/EXPLORER_SYSTEM_MENU_2026-12-18.md",
+            "reports/SYSTEM_MENU_INPUT_REVIEW_2026-12-18.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {

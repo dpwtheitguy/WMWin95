@@ -23,7 +23,7 @@ from win95lx.shell.shutdown_dialog import ShutdownDialog, is_development_guest
 from win95lx.shell.run_dialog import RunDialog
 from win95lx.shell.start_context import StartContext, SystemContext
 from win95lx.shell.namespace_drop import NamespaceDropContext,drag_image_origin
-from win95lx.shell.system_menu import ARROWS, MENU_WIDTH, WindowOperation, options as system_options
+from win95lx.shell.system_menu import ARROWS, EXPLORER_MENU_WIDTH, WindowOperation, action_for_mnemonic as system_mnemonic, options as system_options
 from win95lx.display_modes import DISPLAY_MODES, discover_modes, remember_resolution, set_resolution
 from win95lx.explorer.trash import TrashStore
 from win95lx.explorer.file_operations import FileClipboard, child_name, move_entry
@@ -2007,7 +2007,7 @@ class Shell(Gtk.Window):
         return system_options(resizable=resizable, minimizable=resizable,
                               maximized=win.restored_bounds is not None)
 
-    def open_system_menu(self, win):
+    def open_system_menu(self, win, *, keyboard=False):
         self.popup = None
         self.state.start_open = False
         self.menu_path.clear()
@@ -2016,7 +2016,7 @@ class Shell(Gtk.Window):
         rows = [(label, ('system-command', win, command) if enabled else None)
                 for command, label, _, enabled in self.system_profile(win)]
         rows.insert(-1, None)
-        self.start_context = SystemContext(win, rows, MENU_WIDTH, self.width, self.height)
+        self.start_context = SystemContext(win, rows, EXPLORER_MENU_WIDTH, self.width, self.height, keyboard=keyboard)
 
     def system_command(self, win, command):
         if command in ('close', 'minimize'):
@@ -2941,7 +2941,8 @@ class Shell(Gtk.Window):
             elif name == 'Escape':
                 self.start_context = None
             elif name in ('Up', 'Down'):
-                positions = [y for y, row in self.start_context.entries() if row and row[1]]
+                positions = [y for y, row in self.start_context.entries()
+                             if row and (row[1] or isinstance(self.start_context, SystemContext))]
                 current = self.start_context.selected
                 step = 1 if name == 'Down' else -1
                 index = positions.index(current) if current in positions else (-1 if step == 1 else 0)
@@ -2952,6 +2953,11 @@ class Shell(Gtk.Window):
                 self.start_context = None
                 if row:
                     self.action(row[1][1])
+            elif isinstance(self.start_context, SystemContext) and name:
+                action = system_mnemonic(self.start_context.rows, name)
+                if action is not None:
+                    self.start_context = None
+                    self.action(action)
             elif self.start_context.mnemonics and name:
                 from win95lx.shell.command_button import parse_label
                 for row in self.start_context.rows:
@@ -3015,7 +3021,7 @@ class Shell(Gtk.Window):
         elif name in ('Super_L','Super_R') or ctrl and name=='Escape':
             self.show_start()
         elif alt and name=='space' and self.state.active:
-            self.open_system_menu(self.state.active)
+            self.open_system_menu(self.state.active, keyboard=True)
         elif alt and name=='F4':
             self.state.close()
         elif alt and name=='Tab':

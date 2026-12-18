@@ -7,8 +7,30 @@ COMMANDS = (
     ('size', 'Size', 's'), ('minimize', 'Minimize', 'n'),
     ('maximize', 'Maximize', 'x'), ('close', 'Close', 'c'),
 )
+MNEMONIC_INDEXES = {label: label.casefold().index(mnemonic)
+                    for _, label, mnemonic in COMMANDS}
+# GTK's menu host has a separate, still-unqualified layout. Keep this measured
+# Explorer width scoped to the internal renderer rather than changing that host.
 MENU_WIDTH = 126
+EXPLORER_MENU_WIDTH = 127
 ARROWS = {'Left':(-8,0), 'Right':(8,0), 'Up':(0,-8), 'Down':(0,8)}
+
+
+def action_for_mnemonic(rows, key):
+    """Resolve a control-menu key only through a currently enabled row."""
+    if not isinstance(key, str) or len(key) != 1:
+        return None
+    command = next((command for command, _, mnemonic in COMMANDS
+                    if mnemonic == key.casefold()), None)
+    if command is None:
+        return None
+    for row in rows:
+        if row is None:
+            continue
+        action = row[1]
+        if action and action[0] == 'system-command' and action[2] == command:
+            return action
+    return None
 
 
 def options(*, resizable, minimizable, maximized):

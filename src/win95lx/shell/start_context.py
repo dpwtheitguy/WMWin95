@@ -1,6 +1,7 @@
 """Classic Start button and shortcut context menus."""
 
 from win95lx.shell.widgets import BLACK, LIGHT, NAVY, SHADOW
+from win95lx.shell.system_menu import MNEMONIC_INDEXES
 
 
 def cursor_popup_origin(x,y,width,height,screen_width,screen_height):
@@ -60,13 +61,17 @@ class StartContext:
 class SystemContext(StartContext):
     """The control menu drawn below an internal window's title-bar icon."""
 
-    def __init__(self, win, rows, width, screen_width, screen_height):
-        super().__init__(win.x+4, win.y+22, rows, width, screen_width, screen_height)
+    def __init__(self, win, rows, width, screen_width, screen_height, *, keyboard=True):
+        maximized = getattr(win, 'restored_bounds', None) is not None
+        super().__init__(win.x+(0 if maximized else 4), win.y+(18 if maximized else 22),
+                         rows, width, screen_width, screen_height)
         self.window = win
-        self.selected = self.y+3
+        self.selected = self.y+3 if keyboard else None
 
     def draw(self, painter):
         painter.window_frame(self.x, self.y, self.width, self.height)
+        painter.fill(self.x+self.width-1,self.y,1,1,BLACK)
+        painter.fill(self.x,self.y+self.height-1,1,1,BLACK)
         for y, row in self.entries():
             if row is None:
                 painter.fill(self.x+3, y+3, self.width-6, 1, SHADOW)
@@ -74,10 +79,15 @@ class SystemContext(StartContext):
                 continue
             label, action = row
             selected = self.selected == y
-            if selected:
-                painter.fill(self.x+3, y, self.width-6, 17, NAVY)
+            if selected:painter.fill(self.x+3, y, self.width-6, 17, NAVY)
             color = SHADOW if action is None else LIGHT if selected else BLACK
             bold = label == 'Close'
-            painter.text(label, self.x+23, y+1, color, bold=bold)
-            if bold:
-                painter.text('Alt+F4', self.x+75, y+1, color, bold=True)
+            def text(dx,dy,ink):
+                painter.text(label,self.x+24+dx,y+1+dy,ink,bold=bold)
+                index=MNEMONIC_INDEXES.get(label)
+                if index is not None:
+                    prefix=painter.font.width(label[:index])+int(bold)*index
+                    painter.fill(self.x+24+dx+prefix,y+13+dy,painter.font.width(label[index])+2*int(bold),1,ink)
+            if action is None and not selected:text(1,1,LIGHT)
+            text(0,0,color)
+            if bold:painter.text('Alt+F4',self.x+75,y+1,color,bold=True)

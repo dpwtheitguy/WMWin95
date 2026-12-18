@@ -279,3 +279,19 @@ accepting an arrow-key expectation. Prepared classic and IE4 Run differ; the
 universal arrow change was rejected. See
 `reports/RUN_KEYBOARD_VARIANTS_2026-12-17.md`. This is bounded research, not full
 Run or global hotkey acceptance.
+
+
+## Internal Explorer control menu gate
+
+`SystemContext` uses the measured127×117 default-font popup. Keep its width
+separate from GTK's unqualified host layout. Use the shared command registry for
+mnemonic underlines and enabled command dispatch. Caption-icon opening starts
+unselected; Alt+Space selects Restore even when gray. Arrow navigation may
+select disabled commands; dispatch must still reject them. The maximized anchor
+is0,18 for a window at0,0; the restored anchor is window+4,+22.
+
+`make check-system-menu` checks sealed native whole-popup states and runs owned
+X11 physical input at two viewport sizes. `config/system-menu-reference.json`
+contains only accepted states; missing IE4 mouse/RTM/OSR1 states do not inherit
+acceptance. See reports/EXPLORER_SYSTEM_MENU_2026-12-18.md for actual guest evidence
+and the scoped bold underline, emboss and corner-pixel exceptions.

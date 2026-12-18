@@ -202,3 +202,14 @@ and checks asynchronous service contracts with a fake backend. Its report states
 zero real package changes. Real installation, removal, cancellation and reopening
 must additionally run from the active nonadmin guest desktop through the installed
 root service, with resolver logs, final package versions and screenshots retained.
+
+
+## Input enumeration is not event delivery
+
+After a VM/session restart, a GDK device named Mouse can still fail to deliver
+real movement. Record QEMU's current pointer adapter as well as GDK source type,
+and verify coordinate movement and press/release before diagnosing application
+focus. The December18 USB input stall was recovered by selecting the existing
+VMware absolute adapter; its cause is not accepted as fixed. A USB autosuspend
+experiment had no effect and was reverted. Never compensate by adding fake
+application hover or click events. See reports/EXPLORER_SYSTEM_MENU_2026-12-18.md.
