@@ -18,7 +18,7 @@ class MouseCommandSpecifications(unittest.TestCase):
  def fixture(self):
   from win95lx.shell.widgets import Painter,FACE
   image=cairo.ImageSurface(cairo.FORMAT_RGB24,240,100);p=Painter(cairo.Context(image),Font());p.fill(0,0,240,100,FACE)
-  calls=[];obj=SimpleNamespace(button_specs=[],command_actions=set(),command_mnemonics={},hits=[],focus_action=('body',),caption_active=True,pressed=None,press_inside=True,default_command=None,combo=SimpleNamespace(expanded=False),tab=0,scheme_drag=None,caption_drag=None,dragging=None,area=SimpleNamespace(queue_draw=lambda:None),action=lambda a:calls.append(a))
+  calls=[];obj=SimpleNamespace(button_specs=[],command_actions=set(),command_mnemonics={},hits=[],focus_action=('body',),caption_active=True,pressed=None,press_inside=True,default_command=None,combo=SimpleNamespace(expanded=False),tab=0,scheme_drag=None,caption_drag=None,dragging=None,area=SimpleNamespace(queue_draw=lambda:None,set_tooltip_text=lambda text:None),action=lambda a:calls.append(a))
   obj.hit=lambda r,a:obj.hits.append((r,a));return obj,p,image,calls
  def test_deferred_painting_and_disabled_dispatch(self):
   obj,p,image,calls=self.fixture();before=bytes(image.get_data())
@@ -44,6 +44,13 @@ class MouseCommandSpecifications(unittest.TestCase):
   MouseWindow.motion(obj,None,e(84,20));self.assertTrue(obj.press_inside)
   MouseWindow.release(obj,None,e(85,20));self.assertEqual(calls,[])
   MouseWindow.press(obj,None,e(10,10));MouseWindow.release(obj,None,e(84,32));self.assertEqual(calls,[('cancel',)])
+ def test_disabled_reason_tooltip_is_cleared_outside_control(self):
+  obj,p,image,calls=self.fixture();tooltips=[];obj.area.set_tooltip_text=tooltips.append
+  obj.disabled=[((10,10,75,23),'This device does not provide this setting.')]
+  MouseWindow.motion(obj,None,SimpleNamespace(x=20,y=20))
+  self.assertEqual(tooltips[-1],'This device does not provide this setting.')
+  MouseWindow.motion(obj,None,SimpleNamespace(x=85,y=20))
+  self.assertIsNone(tooltips[-1]);self.assertEqual(calls,[])
  def test_all_sixty_four_actual_mouse_label_native_button_states(self):
   manifest=ROOT/'private/shell-assets/mouse-command-references.json'
   if not manifest.exists():self.skipTest('Private original Mouse command matrix unavailable')

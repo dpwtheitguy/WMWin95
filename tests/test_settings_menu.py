@@ -1,12 +1,21 @@
-import sys,unittest
+"""Native ordering of the Settings entries whose launchers are implemented."""
+import sys
+import unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from win95lx.shell.start_menu import SUBMENUS
+
+
 class SettingsTests(unittest.TestCase):
- def test_implemented_settings_are_in_native_order(self):
-  labels=[row[0] for row in SUBMENUS[3]]
-  native=['Control Panel','Printers','Taskbar & Start Menu','Folder Options','Active Desktop']
-  self.assertEqual(labels,[name for name in native if name in labels])
-  self.assertNotIn('Display Properties',labels)
- def test_control_panel_route_is_present_and_no_unimplemented_targets(self):
-  self.assertEqual(SUBMENUS[3],(('Control Panel',36,('open','control')),))
+    def test_implemented_settings_are_in_native_order(self):
+        # Native IE4 ordering is recorded in TASKBAR_MENU_PROGRESS_2026-12-10.
+        self.assertEqual([row[0] for row in SUBMENUS[3]],
+                         ['Control Panel', 'Printers', 'Taskbar & Start Menu...'])
+
+    def test_implemented_entries_have_their_working_routes(self):
+        self.assertEqual({label: action for label, _, action in SUBMENUS[3]}, {
+            'Control Panel': ('open', 'control'),
+            'Printers': ('open', 'printers'),
+            'Taskbar & Start Menu...': ('taskbar-properties',),
+        })
+        self.assertNotIn('Display Properties', [row[0] for row in SUBMENUS[3]])
