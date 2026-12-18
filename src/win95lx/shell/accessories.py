@@ -231,8 +231,7 @@ def build(kind, shell):
         from win95lx.apps.mouse import MouseWindow
         return MouseWindow(shell)
     if kind=='eventvwr':
-        from win95lx.apps.event_viewer import EventViewer
-        window=EventViewer(shell)
+        window=shell.component_activation.create_viewer(shell)
     else:
         module, factory = APPLICATIONS[kind]
         create = getattr(import_module(f'win95lx.apps.{module}'), factory)

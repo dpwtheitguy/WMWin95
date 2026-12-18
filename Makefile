@@ -239,3 +239,10 @@ check-start-cancel-focus:
 	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_start_cancel_focus.py --size 800x600 --output private/screenshots/start-cancel-$$(date +%s%N)-800
 	env -u WAYLAND_DISPLAY $(PYTHON) dev/check_start_cancel_focus.py --size 1280x720 --output private/screenshots/start-cancel-$$(date +%s%N)-1280
 check-ui: check-start-cancel-focus
+
+
+.PHONY: check-event-console
+check-ui: check-event-console
+check-event-console:
+	$(PYTHON) dev/check_event_console.py --size 800x600 --output private/screenshots/event-console-$$(date +%s%N)-800
+	$(PYTHON) dev/check_event_console.py --size 1280x720 --output private/screenshots/event-console-$$(date +%s%N)-1280

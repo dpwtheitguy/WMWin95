@@ -1,5 +1,6 @@
 """Guest-only, allowlisted application transactions. No import-time side effects."""
 from dataclasses import dataclass, asdict
+from contextlib import contextmanager
 from pathlib import Path
 import argparse, hashlib, json, os, re, secrets, signal, socket, socketserver, stat, subprocess, tempfile, threading, time
 from win95lx.control_panel.addremove_preferences import Programme, Catalogue, ReadOnlyPackages, SetupError, SetupCancelled
@@ -7,7 +8,39 @@ from win95lx.control_panel.addremove_preferences import Programme, Catalogue, Re
 SOCKET=Path('/run/win95lx-packages/control.sock')
 POLICY=Path('/etc/win95lx/packages.json')
 MAX=65536
+# Component-owned payloads must use their registered Windows Setup workflow.
+COMPONENT_PACKAGES={'win95lx-event-viewer':'diagnostics-event-viewer'}
 ENV={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LC_ALL':'C','DEBIAN_FRONTEND':'noninteractive'}
+BASE_SYSTEM_PACKAGES=frozenset(('apt','dpkg','libc6','python3','python3-minimal','systemd','systemd-sysv','lightdm','xserver-xorg-core','ubuntu-minimal','linux-image-generic'))
+
+class DependencyBlocked(SetupError):
+ kind='dependency_blocked'
+ def __init__(self,requested,also_removed):
+  self.details={'requested':list(dict.fromkeys(requested)),
+                'also_removed':list(dict.fromkeys(also_removed)),
+                'protected':sorted({name for name in also_removed if name.split(':',1)[0] in BASE_SYSTEM_PACKAGES})}
+  if self.details['protected']:
+   self.summary='This program is required by the base system and cannot be removed on its own.\n\nNo programs were changed. You can repair or reinstall it from its Setup file.'
+  else:
+   self.summary='Other installed programs depend on this program. Removing it would also remove those programs.\n\nNo programs were changed. Choose Details to review the affected components.'
+  super().__init__(self.summary)
+
+def error_response(error):
+ result={'ok':False,'error':str(error)}
+ if isinstance(error,DependencyBlocked):result.update(error_kind=error.kind,details=error.details)
+ return result
+
+def response_error(reply):
+ if reply.get('error_kind')=='dependency_blocked':
+  value=reply.get('details')
+  if isinstance(value,dict) and set(value)=={'requested','also_removed','protected'}:
+   valid=all(isinstance(value[key],list) and len(value[key])<=256 and all(isinstance(name,str) and re.fullmatch(r'[a-z0-9][a-z0-9+.:_-]{0,127}',name) for name in value[key]) for key in value)
+   if valid and value['requested'] and value['also_removed']:
+    error=DependencyBlocked(value['requested'],value['also_removed'])
+    if error.details==value:return error
+  return SetupError('Removal information could not be verified. Refresh installed programs and try again.')
+ return SetupError(reply.get('error','The installer service is unavailable.'))
+
 class RecoveryRequired(SetupError):pass
 
 def registry(data):
@@ -19,10 +52,10 @@ def registry(data):
   rows.append(Programme(**row).validate())
  return Catalogue((),tuple(rows)).validate()
 
-def protected_json(path):
+def protected_json(path, *, object_pairs_hook=None):
  path=Path(path);s=path.lstat()
  if not stat.S_ISREG(s.st_mode) or s.st_uid!=0 or s.st_mode&0o022:raise ValueError('Installer policy is not protected.')
- return json.loads(path.read_text())
+ return json.loads(path.read_text(),object_pairs_hook=object_pairs_hook)
 
 @dataclass(frozen=True)
 class Plan:
@@ -34,27 +67,56 @@ class Plan:
  token:str
 
 def parse_changes(output,requested,install):
- changes=[]
+ changes=[];blocked=[]
  for line in output.splitlines():
   if line.startswith('Remv '):
    m=re.fullmatch(r'Remv ([a-z0-9][a-z0-9+.:_-]*) \[([^\]]+)\].*',line)
-   if not m or install or m[1] not in requested:raise SetupError('This change would remove another component. No software was changed.')
+   if not m or install:raise SetupError('This change would remove another component. No software was changed.')
+   if m[1] not in requested:blocked.append(m[1])
    changes.append(('remove',m[1],m[2]))
   elif line.startswith('Inst '):
    m=re.fullmatch(r'Inst ([a-z0-9][a-z0-9+.:_-]*) (?:\[([^\]]+)\] )?\(([^ ]+) .*',line)
    if not m or not install or m[2] is not None:raise SetupError('This change would upgrade or replace an existing component. No software was changed.')
    changes.append(('install',m[1],m[3]))
   elif line.startswith(('Purg ','Conf ')) and not line.startswith('Conf '):raise SetupError('Unsupported package operation.')
+ if blocked:raise DependencyBlocked(requested,blocked)
  return tuple(changes)
 
 class PackageEngine:
  def __init__(self,catalogue,run=None,journal=None,event_sink=None):
-  self.catalogue=catalogue.validate();self.native_run=run is None;self.run=run or subprocess.run;self.journal=Path(journal)if journal else None;self.plans={};self.jobs={};self.lock=threading.Lock();self.recovery=False
+  self.catalogue=catalogue.validate();self.native_run=run is None;self.run=run or subprocess.run;self.journal=Path(journal)if journal else None;self.plans={};self.jobs={};self.job_tokens={};self.lock=threading.RLock();self.execution_lock=threading.RLock();self.executing=set();self.recovery=False
   self.event_sink=event_sink;self.logging_failures=0
   if self.journal and self.journal.exists():
    try:
     previous=json.loads(self.journal.read_text());self.recovery=previous.get('state')=='installing' or previous.get('recovery_required') is True
    except (OSError,ValueError):self.recovery=True
+ @contextmanager
+ def admission(self):
+  if not self.execution_lock.acquire(blocking=False):raise SetupError('Another installation is in progress.')
+  try:
+   with self.lock:
+    if self.executing:raise SetupError('Another installation is finishing. Please wait.')
+    yield
+  finally:self.execution_lock.release()
+ @contextmanager
+ def execution(self,job):
+  # Admission and both registered/local transactions share this lock, including
+  # their final journal write. A prior terminal record cannot overwrite a new
+  # operation's in-progress recovery marker.
+  with self.execution_lock:
+   with self.lock:self.executing.add(id(job))
+   try:yield
+   except Exception:
+    with self.lock:
+     self.recovery=True
+     job.update(state='failed',message='Installation status could not be saved. Refresh to inspect installed software before another change.')
+   finally:
+    with self.lock:self.executing.discard(id(job))
+ def public_job(self,job):
+  value={k:v for k,v in job.items() if k!='cancel'}
+  if id(job) in self.executing and value.get('state') in ('done','failed','cancelled'):
+   value.update(state='installing',message='Finishing the software change. Please wait...')
+  return value
  def inventory(self):
   result=self.run(['/usr/bin/dpkg-query','-W','-f=${binary:Package}\t${Version}\t${db:Status-Status}\n'],capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=15,env=ENV)
   if result.returncode:raise SetupError('Installed software information is unavailable.')
@@ -66,30 +128,37 @@ class PackageEngine:
   if not simulate and not download:args+=['--no-download']
   return args+['install'if install else 'remove','--',*packages]
  def plan(self,ident,install):
-  if self.recovery:raise SetupError('A previous installation was interrupted. The package manager must be checked before another change.')
   if type(install)is not bool:raise ValueError('Invalid installation choice.')
   app=next((p for p in self.catalogue.programmes if p.id==ident),None)
   if app is None:raise SetupError('This program is not registered for installation.')
-  with self.lock:
+  with self.admission():
+   if self.recovery:raise SetupError('A previous installation was interrupted. The package manager must be checked before another change.')
    if any(j['state']in ('queued','downloading','installing')for j in self.jobs.values()):raise SetupError('Another installation is in progress.')
    before=self.inventory()
    result=self.run(self.command(install,app.packages,True),capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=45,env=ENV)
+   self.log('plan-resolver',result)
    if result.returncode:raise SetupError('The installation could not be prepared. Check the software source, available disk space and package manager, then try again.')
    changes=parse_changes(result.stdout,app.packages,install)
+   reserved={name.split(':',1)[0] for name in app.packages}
+   reserved.update(change[1].split(':',1)[0] for change in changes)
+   if any(name in COMPONENT_PACKAGES and COMPONENT_PACKAGES[name]!=ident for name in reserved):
+    raise SetupError('Use Windows Setup to change this optional Windows component.')
    if len(changes)>256:raise SetupError('This change requires too many components.')
    value=Plan(ident,install,app.packages,changes,before,secrets.token_hex(24))
    if len(self.plans)>128:self.plans.clear()
    self.plans[value.token]=(value,time.monotonic()+300)
    return asdict(value)
  def start(self,token):
-  with self.lock:
+  with self.admission():
+   if self.recovery:raise SetupError('A previous installation was interrupted. The package manager must be checked before another change.')
    if any(j['state']in ('queued','downloading','installing')for j in self.jobs.values()):raise SetupError('Another installation is in progress.')
    value,expiry=self.plans.pop(token,(None,0))
    if value is None or time.monotonic()>expiry:raise SetupError('The installation confirmation expired. Please try again.')
    if len(self.jobs)>=128:
     for key in tuple(self.jobs):
      if self.jobs[key]['state']not in ('queued','downloading','installing'):del self.jobs[key]
-   ident=secrets.token_hex(24);job={'state':'queued','message':'Preparing installation...','cancel':False,'changed':False};self.jobs[ident]=job
+   self.job_tokens={token:job for token,job in self.job_tokens.items() if job in self.jobs}
+   ident=secrets.token_hex(24);job={'state':'queued','message':'Preparing installation...','cancel':False,'changed':False};self.jobs[ident]=job;self.job_tokens[token]=ident
   threading.Thread(target=self.execute,args=(value,job),daemon=True).start()
   return {'job':ident}
  def record(self,plan,job):
@@ -125,6 +194,8 @@ class PackageEngine:
    output.seek(0);errors.seek(0)
    return subprocess.CompletedProcess(args,process.returncode,output.read().decode('utf-8','replace'),errors.read().decode('utf-8','replace'))
  def execute(self,plan,job):
+  with self.execution(job):return self._execute(plan,job)
+ def _execute(self,plan,job):
   try:
    if job['cancel']:job.update(state='cancelled',message='Installation cancelled.');return
    if self.inventory()!=plan.inventory:raise SetupError('Installed software changed. Please prepare the change again.')
@@ -160,13 +231,31 @@ class PackageEngine:
    if state.programmes[0].installed!=plan.install:raise RecoveryRequired('Installed program verification failed. Refresh the list before trying again.')
    job.update(state='done',message='The program was installed.'if plan.install else 'The program was removed.')
   except Exception as error:
-   if job['state']=='installing':self.recovery=True
-   job.update(state='failed',message=str(error)if isinstance(error,SetupError)else 'The package operation stopped unexpectedly. Refresh to inspect installed programs.')
+   with self.lock:
+    if job['state']=='installing':self.recovery=True
+    job.update(state='failed',message=str(error)if isinstance(error,SetupError)else 'The package operation stopped unexpectedly. Refresh to inspect installed programs.')
   finally:
    self.record(plan,job)
  def operation(self,request):
   if not isinstance(request,dict):raise ValueError('Invalid installer request.')
   op=request.get('op')
+  if op=='status' and set(request)=={'op'}:
+   with self.lock:
+    active=[]
+    for ident,job in self.jobs.items():
+     value=self.public_job(job)
+     if value['state'] in ('queued','downloading','installing'):
+      active.append({'job':ident,'state':value['state'],'message':str(value.get('message',''))[:512],'changed':bool(value.get('changed',False))})
+    if len(active)>128:raise SetupError('Installation status could not be read consistently.')
+    result={'recovery_required':bool(self.recovery),'active':active}
+    if len(json.dumps(result).encode())>MAX-128:raise SetupError('Installation status is too large. Refresh to inspect installed components.')
+    return result
+  if op=='lookup' and set(request)=={'op','token'}:
+   token=request['token']
+   if not isinstance(token,str) or re.fullmatch(r'[0-9a-f]{48}',token) is None:raise ValueError('Invalid installation confirmation.')
+   with self.lock:
+    ident=self.job_tokens.get(token)
+    return {'job':ident if ident in self.jobs else None,'recovery_required':bool(self.recovery)}
   if op=='catalogue' and set(request)=={'op'}:return {'programmes':[{'id':p.id,'label':p.label,'packages':list(p.packages)}for p in self.catalogue.programmes]}
   if op=='plan' and set(request)=={'op','programme','install'}:return self.plan(request['programme'],request['install'])
   if op=='start' and set(request)=={'op','token'} and isinstance(request['token'],str):return self.start(request['token'])
@@ -175,7 +264,7 @@ class PackageEngine:
     job=self.jobs.get(request['job'])
     if job is None:raise SetupError('Installation status is unavailable. Refresh the program list.')
     if op=='cancel' and job['state']in ('queued','downloading'):job['cancel']=True
-    return {k:v for k,v in job.items()if k!='cancel'}
+    return self.public_job(job)
   raise ValueError('Invalid installer request.')
 
 class PackageClient:
@@ -189,7 +278,7 @@ class PackageClient:
      if not part or len(data)+len(part)>MAX:raise SetupError('The installer service returned an incomplete response.')
      data+=part
    reply=json.loads(data)
-   if not reply.get('ok'):raise SetupError(reply.get('error','The installer service is unavailable.'))
+   if not reply.get('ok'):raise response_error(reply)
    return reply['result']
   except(OSError,ValueError)as e:raise SetupError('The installer service is unavailable. No new change was requested.')from e
 
@@ -221,7 +310,7 @@ def main():
      request=json.loads(line)
      if not isinstance(request,dict):raise ValueError('Invalid installer request.')
      result={'ok':True,'result':local.operation(request)if str(request.get('op','')).startswith('local-')else engine.operation(request)}
-    except(SetupError,ValueError,TypeError,RuntimeError,OSError)as error:result={'ok':False,'error':str(error)}
+    except(SetupError,ValueError,TypeError,RuntimeError,OSError)as error:result=error_response(error)
     self.wfile.write(json.dumps(result).encode()+b'\n')
    except(OSError,ValueError):return
  SOCKET.parent.mkdir(mode=0o755,parents=True,exist_ok=True);directory=SOCKET.parent.lstat()

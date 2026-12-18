@@ -277,6 +277,46 @@
         "Timeout case fails and stops owned process group; no VM reset"
       ],
       "installation": "Development setup only. Native visual inputs remain private; package presence does not accept focus behavior."
+    },
+    "optional-diagnostics": {
+      "purpose": "Windows Setup pilot: optional Event Viewer UI; core logging and stored event data remain installed independently",
+      "packages": [
+        "win95lx-event-viewer",
+        "python3",
+        "python3-gi",
+        "python3-cairo"
+      ],
+      "architecture": [
+        "all component package on supported amd64 core runtime"
+      ],
+      "services": [
+        "win95lx-log-reader.service",
+        "win95lx-packages.service"
+      ],
+      "setup": [
+        "Build the reviewed optional UI payload with dev/build_diagnostics_deb.py; retain its content/version manifest",
+        "Prepare and register the reviewed package source and allowlisted programme during setup, never an applet click handler",
+        "Adopt the currently delivered viewer only after its optional package and runtime consumer binding are verified",
+        "Keep event collection, rotation, read-only broker policy and /var/log/win95lx outside the optional package",
+        "Register the root-owned local repository using copy:/opt/win95lx/components/repository-<version> ./ so download-only caches binaries before the no-download commit; file: is unsuitable for this transaction split"
+      ],
+      "local_package_inputs": [
+        {
+          "package": "win95lx-event-viewer",
+          "version": "2026.12.17.2",
+          "build_manifest": "private/windows-setup-diagnostics-20261217/package-2/build.json",
+          "sha256": "c934b4aadb404c8dc440b9f765cdf8334c291d3c2ab6ffad719195638ca28793",
+          "status": "installed, removed and reinstalled through active non-admin development desktop; runtime adoption and log retention verified for pilot only"
+        }
+      ],
+      "private_assets": [],
+      "checks": [
+        "Extracted package contains no maintainer scripts, service files or event storage",
+        "Same source produces byte-identical package; ABI/component/programme/module bindings match the accepted registry",
+        "Actual ordinary-user Windows Setup install/remove/reinstall, runtime availability and retained log records",
+        "Cancel/failure/stale-plan/lost-reply/reopen contracts and native UI input at both sizes; currently pending"
+      ],
+      "setup_evidence": "reports/WINDOWS_SETUP_INTEGRATION_2026-12-17.md"
     }
   },
   "profiles": {
@@ -311,6 +351,12 @@
       "desktop",
       "taskbar-ui",
       "focus-qa"
+    ],
+    "diagnostics-pilot": [
+      "desktop",
+      "addremove",
+      "event-logging",
+      "optional-diagnostics"
     ]
   },
   "private_assets": [

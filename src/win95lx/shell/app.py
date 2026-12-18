@@ -59,6 +59,8 @@ class Shell(Gtk.Window):
         super().__init__(title='Win95LX Development Shell');self.set_decorated(False);self.set_default_size(800,600);self.move(0,0);self.fullscreen();self.state=DesktopState();self.assets=assets;self.font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes());self.images={};self.small_images={};self.hits=[];self.drag=None;self.clock=None;self.popup=None;self.item_selection=None;self.pending_resolution=None;self.menu_pointer_down=False;self.popup_hover_action=None;self.popup_hit_start=0
         self.start_small_images={index:cairo.ImageSurface.create_from_png(str(assets/f'start-small-{index}.png')) for index in range(len(menu.ROWS))}
         self.accessory_windows = {}
+        from win95lx.control_panel.component_activation import bootstrap
+        self.component_activation = bootstrap(self)
         from win95lx.control_panel.taskbar_preferences import TaskbarPreferences,AutoHide
         self.taskbar_preferences_path=Path.home()/'.config/win95lx/taskbar.json'
         self.taskbar_preferences=TaskbarPreferences.load(self.taskbar_preferences_path);self.taskbar_auto=AutoHide()
@@ -548,6 +550,15 @@ class Shell(Gtk.Window):
                 text_window=view.get_window(Gtk.TextWindowType.TEXT);cursor=self.cursor_for('beam')
                 if text_window.get_cursor()!=cursor:text_window.set_cursor(cursor)
 
+    def can_prepare_components(self, install):
+        return self.component_activation.can_prepare_components(install)
+
+    def prepare_component_change(self, install):
+        self.component_activation.prepare_component_change(install)
+
+    def components_changed(self, state):
+        return self.component_activation.components_changed(state)
+
     def launch_accessory(self, kind):
         self.state.start_open = False
         self.menu_path.clear()
@@ -559,6 +570,10 @@ class Shell(Gtk.Window):
                 from win95lx.shell.window_activation import ensure_click_activation
                 ensure_click_activation(window)
             except (ImportError, AttributeError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                if kind == 'eventvwr':
+                    from win95lx.apps.dialogs import message_box
+                    message_box(self,'Event Viewer',str(error),Gtk.MessageType.ERROR)
+                    return
                 if kind in cpl_catalog.BY_KEY:
                     from win95lx.apps.dialogs import message_box
                     message_box(self,cpl_catalog.BY_KEY[kind].label+' Properties',str(error),Gtk.MessageType.ERROR)

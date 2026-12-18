@@ -410,8 +410,8 @@
       "owner": "root",
       "implementation": "Install/Uninstall implemented; Windows Setup/Have Disk/Startup Disk incomplete",
       "validation": "49 applet/service unit tests; 11 native full-sheet exact cases; 13 UI scenarios at two sizes; actual active-desktop install/remove and cancelled job with unchanged full dpkg inventory",
-      "delivery": "deployed:02684156b8f1e859; Control Panel icon and native Run alias",
-      "next_action": "Bind one Windows Setup component end to end; expand managed program and repair workflows",
+      "delivery": "deployed:fae5d79b979ea424; Diagnostics pilot package2026.12.17.2; remaining Windows Setup/Have Disk/Startup Disk incomplete",
+      "next_action": "Add more independently tested Windows Setup bindings and a native repair workflow; retain scoped package policy",
       "source_files": [
         "src/win95lx/apps/addremove.py",
         "src/win95lx/apps/package_dialog.py",
@@ -421,7 +421,8 @@
       "evidence": [
         "reports/ADDREMOVE_DELIVERY_2026-12-10.md",
         "private/addremove-native-20261210/actual-component-versions.json",
-        "private/addremove-inspection/final-cancelled-evidence"
+        "private/addremove-inspection/final-cancelled-evidence",
+        "reports/WINDOWS_SETUP_INTEGRATION_2026-12-17.md"
       ],
       "blockers": [
         "Windows Setup runtime bindings, unregistered/local installers and boot-media creation remain incomplete"
@@ -726,6 +727,35 @@
         "private/small-wins-2-20261217/unit-summary.json",
         "private/small-wins-2-20261217/guest-tests-final.json",
         "private/small-wins-2-20261217/installed-final-exact.json"
+      ],
+      "variants": {}
+    },
+    {
+      "id": "APPWIZ-DIAGNOSTICS-PILOT",
+      "title": "Package-backed Diagnostics tools and improved Event Viewer",
+      "owner": "root",
+      "implementation": "bounded pilot implemented; other Windows Setup components remain unbound",
+      "validation": "195 targeted tests on installed-source export; two-size isolated UI checks; actual non-admin remove/reinstall/close-first/restart/log-retention and real journal read; no full native parity claim",
+      "delivery": "deployed:fae5d79b979ea424; win95lx-event-viewer2026.12.17.2",
+      "next_action": "Expand bindings; repair workflow; foreign popup dismissal and global GTK CtrlEscape follow-ups",
+      "source_files": [
+        "src/win95lx/apps/addremove.py",
+        "src/win95lx/apps/event_viewer.py",
+        "src/win95lx/control_panel/setup_components.py",
+        "src/win95lx/control_panel/component_activation.py",
+        "src/win95lx/control_panel/component_runtime.py",
+        "src/win95lx/control_panel/package_service.py",
+        "src/win95lx/control_panel/local_installer.py"
+      ],
+      "evidence": [
+        "reports/WINDOWS_SETUP_INTEGRATION_2026-12-17.md",
+        "private/windows-setup-diagnostics-20261217/installed-source-normalized-scope.json",
+        "private/windows-setup-diagnostics-20261217/guest-copy-reinstalled-state.jsonl"
+      ],
+      "blockers": [
+        "Full applet has unbound Windows Setup components and incomplete Have Disk/Startup Disk",
+        "Foreign-session changes after shell startup are outside same-shell launch guard",
+        "Viewer popup-caption fidelity and global CtrlEscape from GTK viewer remain unqualified"
       ],
       "variants": {}
     }

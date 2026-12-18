@@ -20,9 +20,20 @@ class LocalInstaller:
     from win95lx.control_panel.package_service import protected_json
     for item in protected_json(path)['programmes']:
      app=Programme(**item).validate()
+     from win95lx.control_panel.package_service import COMPONENT_PACKAGES
+     reserved={name.split(':')[0]for name in app.packages}&COMPONENT_PACKAGES.keys()
+     if reserved:
+      canonical=all(any(p.id==COMPONENT_PACKAGES[name]and name in p.packages for p in self.engine.catalogue.programmes)for name in reserved)
+      if not canonical:raise SetupError('The optional component installer policy needs repair before Setup can continue.')
+      notices=getattr(self.engine,'registry_migration_notices',[]);notices.append('Ignored obsolete local registration for optional Windows component.');self.engine.registry_migration_notices=notices
+      continue
      if not app.id.startswith('local.')or len(app.packages)!=1:raise ValueError('Invalid local program registry.')
      if app.id not in {p.id for p in self.engine.catalogue.programmes}:self.engine.catalogue=Catalogue((),self.engine.catalogue.programmes+(app,)).validate()
+ def reject_components(self,names):
+  from win95lx.control_panel.package_service import COMPONENT_PACKAGES
+  if any(name.split(':')[0]in COMPONENT_PACKAGES for name in names):raise SetupError('Use Windows Setup to change this optional Windows component.')
  def register(self,staged):
+  self.reject_components((staged.info.package,))
   name=staged.info.package;ident='local.'+hashlib.sha256(name.encode()).hexdigest()[:16]
   if any(name in p.packages for p in self.engine.catalogue.programmes):return
   app=Programme(ident,name,(name,));self.engine.catalogue=Catalogue((),self.engine.catalogue.programmes+(app,)).validate()
@@ -37,6 +48,8 @@ class LocalInstaller:
    else:self.engine.plans.pop(token,None)
   return {}
  def plan(self,path,reinstall=False):
+  with self.engine.admission():return self._plan(path,reinstall)
+ def _plan(self,path,reinstall=False):
   if type(reinstall)is not bool:raise SetupError("Invalid reinstall option.")
   if not isinstance(path,str)or not path.startswith('/')or len(path)>4096 or '\0'in path:raise SetupError('Select a valid package file.')
   with self.engine.lock:
@@ -47,8 +60,9 @@ class LocalInstaller:
    if len(self.plans)>=8:raise SetupError('Close an existing Setup wizard before opening another.')
    staged=None
    try:
-    staged=self.staging.stage(path,self.peer_uid);inventory=self.engine.inventory()
+    staged=self.staging.stage(path,self.peer_uid);self.reject_components((staged.info.package,));inventory=self.engine.inventory()
     plan=resolve(self.staging,staged,architecture=self.architecture,run=self.engine.run,reinstall=reinstall)
+    self.reject_components(c.package for c in plan.changes)
     if staged.info.package in CORE or any(c.package.split(':')[0]in CORE for c in plan.changes):raise SetupError('This package changes a core desktop component. Local Setup does not yet support that change.')
     if any(c.operation=='update'for c in plan.changes):raise SetupError('This package requires an upgrade of installed software. Local Setup currently supports new installations and already installed versions.')
     token=secrets.token_hex(24);self.plans[token]=(staged,plan,inventory,time.monotonic()+300)
@@ -57,11 +71,13 @@ class LocalInstaller:
     if staged:staged.path.unlink(missing_ok=True)
     raise
  def remove_plan(self,path):
+  with self.engine.admission():return self._remove_plan(path)
+ def _remove_plan(self,path):
   from win95lx.control_panel.package_service import ENV
   if not isinstance(path,str)or not path.startswith('/')or len(path)>4096:raise SetupError('Select a valid package file.')
   staged=self.staging.stage(path,self.peer_uid)
   try:
-   name=staged.info.package
+   name=staged.info.package;self.reject_components((name,))
    if name in CORE:raise SetupError('This is a core desktop component. Setup cannot remove it.')
    flags=self.engine.run(['/usr/bin/dpkg-query','-W','-f=${Essential}\t${Protected}',name],capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=8,env=ENV)
    if flags.returncode not in (0,1)or 'yes'in flags.stdout.split():raise SetupError('This system component cannot be removed by Setup.')
@@ -73,6 +89,8 @@ class LocalInstaller:
    return {'token':plan['token'],'package':asdict(staged.info),'changes':[{'operation':c[0],'package':c[1],'old_version':c[2],'new_version':''}for c in plan['changes']],'service':'registered','operation':'remove'}
   finally:staged.path.unlink(missing_ok=True)
  def start(self,token):
+  with self.engine.admission():return self._start(token)
+ def _start(self,token):
   with self.engine.lock:
    if self.busy():raise SetupError('Another installation is in progress.')
    entry=self.plans.pop(token,None)
@@ -95,6 +113,8 @@ class LocalInstaller:
   pins=[f'{c.package}={c.new_version}'for c in plan.changes if c.package.split(':')[0]!=staged.info.package]
   return args+['install','--',str(staged.path),*pins]
  def execute(self,token,entry,job):
+  with self.engine.execution(job):return self._execute(token,entry,job)
+ def _execute(self,token,entry,job):
   from win95lx.control_panel.package_service import Plan,ENV
   staged,expected,inventory,_=entry
   logplan=Plan(staged.info.package,True,(staged.info.package,),tuple(('install',c.package,c.new_version)for c in expected.changes),inventory,token)

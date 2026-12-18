@@ -49,3 +49,16 @@ Permission/service policy is separate from dependencies: package installation
 must not grant broad sudo or change session locking or active network settings.
 Scoped helper installation and its normal-account tests remain independently
 reviewable requirements.
+
+
+## Optional Diagnostics component pilot
+
+`dev/build_diagnostics_deb.py` produces the code-only optional viewer package.
+`dev/build_component_repository.py` binds its bytes and identity to a local index
+and emits a setup-only `copy:` source recipe. Keep the versioned repository and
+policy root-owned. A `file:` source can bypass binary caching and fails the later
+`--no-download` commit; do not weaken that commit to hide an installer mistake.
+The adoption receipt survives package removal and prevents fallback to core code.
+Core event collection, rotation, broker policy and stored logs are not owned by
+this optional package. See reports/WINDOWS_SETUP_INTEGRATION_2026-12-17.md for
+actual guest versions, resolver evidence and the still-incomplete applet scope.

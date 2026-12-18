@@ -23,7 +23,9 @@ class SystemWindow(PropertySheet):
         return rows
     def device_bar(self):return VerticalScrollbar.for_page(263,max(0,len(self.rows())-16),16)
     def draw_content(self,p):
-        if self.tab==3:self.button(p,'&Diagnostics...',(12,415,96,23),('diagnostics',))
+        if self.tab==3:
+            reason=self.shell.component_activation.reason
+            self.button(p,'&Diagnostics...',(12,415,96,23),('diagnostics',),not reason,reason)
         info=self.summary
         if self.tab==0:
             p.fill(210,66,189,241,FACE)
@@ -73,6 +75,8 @@ class SystemWindow(PropertySheet):
                 self.button(p,label,rect,(key,))
     def action(self,action):
         if action[0]=='diagnostics':
+            reason=self.shell.component_activation.reason
+            if reason:self.message('System Diagnostics',reason);return
             from win95lx.apps.dialogs import message_box
             response=message_box(self,'System Diagnostics','Open Event Viewer to search application and system events?',Gtk.MessageType.QUESTION,(('Open',Gtk.ResponseType.OK),('Cancel',Gtk.ResponseType.CANCEL)))
             if response==Gtk.ResponseType.OK:self.shell.launch_accessory('eventvwr')

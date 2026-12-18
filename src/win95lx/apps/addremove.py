@@ -10,6 +10,8 @@ from win95lx.explorer.webview_details import wrapped
 from win95lx.control_panel.addremove_preferences import (Catalogue,SetupBackend,SetupController,SetupError,SetupCancelled,load_catalogue,GROUP_LABELS,installed_programmes)
 
 INSTALL_REASON='Installing or removing software is unavailable until the component installer service is installed.'
+GROUP_LABELS=dict(GROUP_LABELS,diagnostics='Diagnostics tools')
+
 DISK_REASON='Startup disk creation is unavailable until the startup-media service is installed and validated.'
 
 def default_backend():
@@ -23,7 +25,8 @@ def default_backend():
   managed=registry({'schema':1,'peer_uid':1000,'programmes':rows})
   catalogue=Catalogue(catalogue.components,catalogue.programmes+managed.programmes).validate()
  except (SetupError,ValueError,KeyError):client=None
- backend=SetupBackend(catalogue);backend.package_client=client
+ from win95lx.control_panel.setup_components import DiagnosticsBackend
+ backend=DiagnosticsBackend(catalogue,package_client=client)
  return backend
 
 def row_state(controller,members):
@@ -32,6 +35,27 @@ def row_state(controller,members):
  if all(values):return True
  if any(values):return 'partial'
  return False
+
+def mutable_members(controller,group):
+ # Catalogue declarations alone cannot turn unknown installation into a checkbox.
+ if controller.pending is None or not controller.backend.writable:return ()
+ return tuple(c for c in controller.backend.catalogue.members(group)
+              if c.available and type(controller.pending.feature(c.id)) is bool
+              and controller.applied is not None and type(controller.applied.feature(c.id)) is bool)
+
+def group_label(backend,group):
+ method=getattr(backend,'group_label',None)
+ return method(group) if method else GROUP_LABELS.get(group,group.replace('_',' ').title())
+
+def component_unresolved(backend):
+ value=getattr(backend,'needs_observation',None)
+ if type(value) is bool:return value
+ pilot=getattr(backend,'pilot',None)
+ return bool(pilot and (pilot.phase in ('starting','queued','downloading','installing','cancelling','indeterminate','observing') or getattr(pilot,'observed',())))
+
+def programme_removable(backend):
+ # Diagnostics writability grants no authority over unrelated registered programs.
+ return bool(getattr(backend,'package_client',None) or getattr(backend,'programmes_writable',False))
 
 class ComponentList:
  def draw_list(self,p,rect,rows,selection,scroll,*,components=False):
@@ -122,7 +146,8 @@ class AddRemoveWindow(ComponentList,PropertySheet):
  title='Add/Remove Programs Properties';asset_prefix='addremove';size=(367,443)
  tabs=('install','windows-setup','startup-disk');tab_rects=((9,29,86,23),(95,29,87,23),(182,29,70,23))
  buttons=((121,410,75,23),(202,410,75,23),(283,410,75,23))
- def __init__(self,shell,backend=None):
+ def __init__(self,shell,backend=None,on_components_changed=None):
+  self.on_components_changed=on_components_changed if on_components_changed is not None else getattr(shell,'components_changed',None)
   self.controller=SetupController(SetupBackend(Catalogue(())));self.loading=True;self.busy=False;self.alive=True;self.generation=0;self.load_error='';self.children=[];self.selection=-1;self.scroll=0;self.cancel_event=Event();self.list_max=0;self.list_visible=1
   super().__init__(shell)
   profile=getattr(shell,'control_panel_profile','ie4')
@@ -141,13 +166,39 @@ class AddRemoveWindow(ComponentList,PropertySheet):
     window=owner()
     if window is None or not window.alive or window.generation!=generation:return False
     window.loading=False;window.load_error=str(error) if error else ''
-    if controller is not None:window.controller=controller
-    window.area.queue_draw();return False
+    if controller is not None:
+     window.controller=controller
+     state=getattr(controller.backend,'component_state',None)
+     if hasattr(controller.backend,'component_state') and window.on_components_changed:
+      try:window.on_components_changed(state)
+      except Exception as caught:window.load_error='Runtime capability refresh failed: '+str(caught)
+    window.area.queue_draw()
+    if error is None and component_unresolved(window.controller.backend):window.component_change('observe')
+    return False
    GLib.idle_add(done)
   Thread(target=worker,daemon=True).start()
  def closed(self,*_):
   self.alive=False;self.generation+=1;self.cancel_event.set()
   for child in tuple(self.children):child.destroy()
+  # Shared prompts run nested loops and are not in the property sheet list.
+  for child in tuple(Gtk.Window.list_toplevels()):
+   if child is not self and child.get_visible() and child.get_transient_for() is self:
+    if isinstance(child,Gtk.Dialog):child.response(Gtk.ResponseType.CANCEL);child.hide()
+    else:child.destroy()
+ def error(self,error):
+  if getattr(error,'kind',None)!='dependency_blocked':return super().error(error)
+  from win95lx.apps.dialogs import message_box
+  response=message_box(self,self.title,str(error),Gtk.MessageType.ERROR,(('OK',Gtk.ResponseType.OK),('Details...',Gtk.ResponseType.HELP)),Gtk.ResponseType.OK)
+  if response==Gtk.ResponseType.HELP:
+   details=getattr(error,'details',{})
+   if isinstance(details,dict) and set(details)=={'requested','also_removed','protected'}:
+    sections=[]
+    for key,label in (('requested','Requested program packages'),('also_removed','Additional packages that would be removed'),('protected','Required base system components')):
+     if details[key]:sections.append(label+':\n'+', '.join(details[key]))
+    text='\n\n'.join(sections)
+   else:text=str(details)
+   message_box(self,'Software Change Details',text or str(error),Gtk.MessageType.INFO)
+
  def draw(self,area,cr):
   result=super().draw(area,cr)
   if not self.caption_active and self.inactive_caption:Painter(cr,self.shell.font).image(self.inactive_caption,0,0)
@@ -156,23 +207,23 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    from win95lx.shell.command_button import draw_command_button
    painter=Painter(cr,self.shell.font)
    draw_command_button(painter,'OK',self.buttons[0],enabled=not self.busy)
-   draw_command_button(painter,'&Install...',(246,110,96,23),default=self.caption_active,enabled=bool(getattr(self.controller.backend,'package_client',None)) and not self.busy)
+   draw_command_button(painter,'&Install...',(246,110,96,23),default=self.caption_active,enabled=bool(getattr(self.controller.backend,'package_client',None)) and not self.busy and not self.loading and self.controller.applied is not None)
   return result
  def rows(self):
   if self.loading or self.controller.pending is None:return ()
   if self.tab==0:return tuple((p.id,p.label,None,False,'') for p in installed_programmes(self.controller.pending))
   catalogue=self.controller.backend.catalogue
-  return tuple((g,GROUP_LABELS.get(g,g.replace('_',' ').title()),row_state(self.controller,catalogue.members(g)),False,'Choose Details to inspect available and unavailable settings.') for g in catalogue.groups)
+  return tuple((g,group_label(self.controller.backend,g),row_state(self.controller,catalogue.members(g)),bool(mutable_members(self.controller,g)) and row_state(self.controller,catalogue.members(g)) is not None,'Choose Details to inspect available and unavailable settings; unknown installation state cannot be changed.') for g in catalogue.groups)
  def button(self,p,label,rect,action,enabled=True,reason=None):
   return super().button(p,label,rect,action,enabled and (not self.busy or action==('cancel',)),reason)
  def draw_content(self,p):
   rows=self.rows();self.selection=min(self.selection,max(-1,len(rows)-1))
   if self.tab==0:
    package_client=getattr(self.controller.backend,'package_client',None)
-   self.button(p,'&Install...',(246,110,96,23),('install',),bool(package_client) and not self.loading,INSTALL_REASON)
+   self.button(p,'&Install...',(246,110,96,23),('install',),bool(package_client) and not self.loading and self.controller.applied is not None,'Reading installed software information...' if self.loading else 'Installed software information is unavailable. Reopen this window to refresh.' if self.controller.applied is None else INSTALL_REASON)
    self.scroll=self.draw_list(p,(24,222,318,121),rows,self.selection,self.scroll)
-   builtin=bool(rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements')
-   removable=bool(rows and self.selection>=0 and (self.controller.backend.writable or package_client) and not builtin)
+   builtin=bool(rows and self.selection>=0 and rows[self.selection][0] in ('desktop-enhancements','diagnostics-event-viewer'))
+   removable=bool(rows and self.selection>=0 and programme_removable(self.controller.backend) and not builtin)
    self.button(p,'Add/&Remove...',(246,366,96,23),('programme',),builtin or removable,INSTALL_REASON)
    if self.loading or self.load_error:self.text_block(p,'Reading installed programs...' if self.loading else 'Installed software information is unavailable.',(28,226,302,40))
   elif self.tab==1:
@@ -180,7 +231,9 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    self.text_block(p,'Not available',(230,227,85,13))
    free=self.controller.pending.free_bytes if self.controller.pending else 0;self.text_block(p,f'{free/1048576:.1f} MB' if free else 'Not available',(230,243,85,13))
    description='Choose a component and click Details.'
-   if rows:description=GROUP_LABELS.get(rows[self.selection][0],rows[self.selection][1])+'. Compatibility settings remain unavailable until their runtime bindings are validated.'
+   if rows and self.selection>=0:
+    group=rows[self.selection][0]
+    description=('Install or remove Event Viewer. Event collection and stored logs are preserved.' if group=='diagnostics' else GROUP_LABELS.get(group,rows[self.selection][1])+'. Compatibility settings remain unavailable until their runtime bindings are validated.')
    if self.loading:description='Reading component information...'
    if self.load_error:description='Component information is unavailable. Reopen this window to try again.'
    self.text_block(p,description,(33,277,300,49));self.text_block(p,f'{len(self.controller.backend.catalogue.members(rows[self.selection][0])) if rows else 0} components listed',(33,334,204,15))
@@ -191,16 +244,27 @@ class AddRemoveWindow(ComponentList,PropertySheet):
  def action(self,action):
   kind=action[0]
   if self.busy:
-   if kind=='cancel':self.cancel_event.set()
+   if kind=='cancel':
+    status=getattr(self,'component_operation',None)
+    if status is not None:status.close_request()
+    else:self.cancel_event.set()
    return
   if kind=='select':
    self.selection=action[1];self.focus_action=('select',self.selection);self.scroll=max(0,min(self.scroll,self.selection));self.scroll=max(self.scroll,self.selection-self.list_visible+1)
   elif kind=='scroll':self.scroll=max(0,min(self.list_max,self.scroll+action[1]))
+  elif kind=='toggle':
+   members=mutable_members(self.controller,action[1])
+   if not members or row_state(self.controller,self.controller.backend.catalogue.members(action[1])) is None:return
+   value=not all(self.controller.pending.feature(c.id) for c in members)
+   try:
+    for c in members:self.controller.set_feature(c.id,value)
+   except (SetupError,ValueError) as error:self.error(error)
+   self.selection=list(self.controller.backend.catalogue.groups).index(action[1]);self.focus_action=('select',self.selection)
   elif kind=='install':
-   if not getattr(self.controller.backend,'package_client',None):return
+   if self.loading or self.controller.applied is None or not getattr(self.controller.backend,'package_client',None):return
    from win95lx.apps.package_dialog import PackageDialog
    installed={p.id for p in self.controller.applied.programmes if p.installed}
-   programmes=tuple(sorted((p for p in self.controller.backend.catalogue.programmes if not p.builtin and p.id not in installed),key=lambda p:(p.label.casefold(),p.id)))
+   programmes=tuple(sorted((p for p in self.controller.backend.catalogue.programmes if not p.builtin and p.id not in installed and p.id!='diagnostics-event-viewer'),key=lambda p:(p.label.casefold(),p.id)))
    from win95lx.control_panel.addremove_preferences import Programme
    programmes=programmes+(Programme('local-package','From a package file...',(),True),)
    def choose(ident):
@@ -215,6 +279,8 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    rows=self.rows()
    if rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements':self.tab=1;self.tab_changed()
    elif rows and self.selection>=0:
+    if rows[self.selection][0]=='diagnostics-event-viewer':self.show_diagnostics();return
+    if not programme_removable(self.controller.backend):return
     if getattr(self.controller.backend,'package_client',None):self.package_change(rows[self.selection][0],False);return
     try:self.controller.set_programme(rows[self.selection][0],False)
     except (SetupError,ValueError) as error:self.error(error)
@@ -226,29 +292,144 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    if self.loading or self.controller.pending==self.controller.applied:
     if kind=='ok':self.destroy()
     return
-   self.busy=True;self.cancel_event.clear();owner=weakref.ref(self);controller=self.controller
-   def worker():
-    error=None
-    try:controller.apply(self.cancel_event)
-    except Exception as caught:error=caught
-    def done():
-     window=owner()
-     if window is None or not window.alive:return False
-     window.busy=False
-     if error:window.error(error)
-     elif kind=='ok':window.destroy();return False
-     window.area.queue_draw();return False
-    GLib.idle_add(done)
-   Thread(target=worker,daemon=True).start()
+   self.component_change(kind);return
   else:return super().action(action)
   self.area.queue_draw()
  def key(self,window,event):
   if self.key_list(event):return True
   return super().key(window,event)
 
+ def show_diagnostics(self):
+  groups=self.controller.backend.catalogue.groups
+  if 'diagnostics' not in groups:self.error('Diagnostics tools is not registered in Windows Setup.');return
+  self.tab=1;self.tab_changed();self.selection=groups.index('diagnostics');self.scroll=self.selection;self.focus_action=('select',self.selection);self.area.queue_draw()
+
+ def component_change(self,kind):
+  """Prepare without mutation; confirm actual changes, then execute off-thread."""
+  from win95lx.apps.package_dialog import PackageDialog
+  from win95lx.apps.dialogs import message_box
+  backend=self.controller.backend;controller=self.controller
+  publish=self.on_components_changed;prepare_change=getattr(self.shell,'prepare_component_change',None)
+  self.busy=True;self.cancel_event.clear();owner=weakref.ref(self)
+  if kind=='observe':controller.applied=controller.pending=None;self.area.queue_draw()
+  root=self.shell;root_stopped=Event()
+  stop_handler=root.connect('destroy',lambda *_:(root_stopped.set(),self.cancel_event.set()))
+  def can_cancel():
+   value=getattr(backend,'last_status',None);pilot=getattr(backend,'pilot',None)
+   return not (value is not None and value.state=='installing' or pilot is not None and pilot.phase=='installing')
+  class Progress(PackageDialog):
+   def close_request(status):
+    if can_cancel() and status.cancel:status.cancel()
+    return True
+   def draw(status,area,cr):
+    result=super().draw(area,cr);p=Painter(cr,status.owner.shell.font)
+    p.fill(14,137,312,17,FACE);p.text('Cancelling...' if status.phase=='cancelling' else 'Preparing...' if status.phase=='preparing' else 'Checking status...' if status.phase=='observing' else 'Updating components...',14,137)
+    status.hits=[(r,a) for r,a in status.hits if a!=('cancel',)]
+    status.button(p,'Cancel',(247,198,75,23),('cancel',),status.phase!='cancelling' and can_cancel(),False)
+    return result
+  status=Progress(self);self.component_operation=status;self.children.append(status)
+  status.connect('destroy',lambda child:self.children.remove(child) if child in self.children else None)
+  def cancel():
+   if not can_cancel():return
+   if status.phase=='observing':self.destroy();return
+   self.cancel_event.set();status.phase='cancelling';status.message='Cancellation requested. Waiting for the component service...';status.area.queue_draw()
+  status.cancel=cancel;status.message='Preparing the selected component changes...';status.show_all()
+  def progress():
+   current=owner()
+   if current is None or not current.alive or not current.busy or status not in current.children:return False
+   value=getattr(backend,'last_status',None)
+   if status.phase in ('updating','observing') and value is not None:
+    status.message=value.message+(' This stage cannot be cancelled.' if not can_cancel() else '');status.area.queue_draw()
+   return True
+  GLib.timeout_add(100,progress)
+  def discard():
+   method=getattr(backend,'discard_prepared',None)
+   if method:method()
+  def finish(error=None,applied=False,result=None):
+   # Terminal publication belongs to Root, even after the property sheet dies.
+   if root_stopped.is_set():return False
+   root.disconnect(stop_handler)
+   callback_error=None
+   if publish:
+    try:publish(getattr(backend,'component_state',None))
+    except Exception as caught:callback_error=caught
+   current=owner()
+   if current is None or not current.alive:return False
+   if status in current.children:status.destroy()
+   current.busy=False;current.component_operation=None
+   observed=getattr(error,'observed',None) if error else None
+   if applied and result is not None:controller.applied=controller.pending=result
+   if observed is not None:controller.applied=controller.pending=observed
+   if applied or observed is not None:current.load_error=''
+   if callback_error:current.error('Component state was checked, but runtime capability refresh failed: '+str(callback_error))
+   if error:
+    if hasattr(error,'observed') and observed is None:
+     controller.applied=controller.pending=None;current.load_error='Component state could not be verified. Reopen this window to refresh.'
+    current.error(error)
+   elif applied and kind=='ok':current.destroy();return False
+   if current.alive:current.area.queue_draw()
+   return False
+  def uncertain():
+   if root_stopped.is_set():return False
+   if publish:publish(None)
+   current=owner()
+   if current is not None and current.alive and status in current.children:
+    controller.applied=controller.pending=None;current.load_error='Component installation is unresolved. Waiting for the existing operation.'
+    current.area.queue_draw()
+    status.phase='observing';status.message='The result is not yet known. Checking the existing operation; no installation is being started again.';status.area.queue_draw()
+   return False
+  def execute():
+   error=None;result=None
+   try:
+    if kind=='observe':result=backend.resume_pending(self.cancel_event)
+    elif self.cancel_event.is_set():discard();GLib.idle_add(finish);return
+    else:controller.apply(self.cancel_event);result=controller.applied
+   except Exception as caught:error=caught
+   if error is not None and component_unresolved(backend):
+    GLib.idle_add(uncertain)
+    # Retain the operation observer after owner death; never retry Start.
+    while not root_stopped.is_set() and component_unresolved(backend):
+     try:
+      result=backend.resume_pending(self.cancel_event);error=None;break
+     except Exception as caught:
+      error=caught
+      if component_unresolved(backend):root_stopped.wait(.5)
+   GLib.idle_add(finish,error,error is None,result)
+  def prepared(review,error):
+   current=owner()
+   if current is None or not current.alive:discard();finish();return False
+   if error:discard();finish(error);return False
+   if self.cancel_event.is_set():discard();finish();return False
+   status.hide()
+   readiness=getattr(self.shell,'can_prepare_components',None)
+   try:reason=readiness(review.install) if readiness else ''
+   except Exception as caught:reason=str(caught)
+   if reason:discard();finish(SetupError(reason));return False
+   changes=getattr(review,'changes',())
+   lines=[' '.join(str(part) for part in change) if isinstance(change,(tuple,list)) else str(change) for change in changes]
+   text='Apply these component changes?\n\n'+('\n'.join(lines) if lines else 'No package changes are required.')+'\n\nEvent collection and stored logs will be preserved.'
+   response=message_box(self,self.title,text,Gtk.MessageType.QUESTION,(('Yes',Gtk.ResponseType.YES),('No',Gtk.ResponseType.NO)),Gtk.ResponseType.NO)
+   if response!=Gtk.ResponseType.YES or self.cancel_event.is_set():discard();finish();return False
+   try:
+    if prepare_change:prepare_change(review.install)
+   except Exception as caught:discard();finish(caught);return False
+   status.phase='updating';status.message='Applying the confirmed component changes. The resulting installation will be verified.';status.show_all();Thread(target=execute,daemon=True).start();return False
+  def prepare():
+   review=None;error=None
+   try:
+    method=getattr(backend,'prepare',None)
+    if method:review=method(controller.pending,controller.applied,self.cancel_event)
+    else:raise SetupError('This backend does not support reviewed component installation.')
+   except Exception as caught:error=caught
+   GLib.idle_add(prepared,review,error)
+  if kind=='observe':
+   status.phase='observing';status.message='Another component operation is active. Checking its actual result...';Thread(target=execute,daemon=True).start()
+  else:Thread(target=prepare,daemon=True).start()
+
  def package_change(self,ident,install):
   """Prepare off-thread, confirm the actual plan, then observe the guest job."""
   if self.busy or self.loading:return
+  if ident=='diagnostics-event-viewer':self.show_diagnostics();return
   if self.controller.pending!=self.controller.applied:self.error('Apply or cancel your component changes before installing or removing a program.');return
   from win95lx.apps.package_dialog import PackageDialog
   from win95lx.apps.dialogs import message_box
@@ -291,7 +472,7 @@ class AddRemoveWindow(ComponentList,PropertySheet):
       break
      if self.cancel_event.is_set()and not cancel_sent:client.request(op='cancel',job=job);cancel_sent=True
      time.sleep(.15)
-   except Exception as caught:error=str(caught)
+   except Exception as caught:error=caught
    GLib.idle_add(refresh,error)
   def prepared(plan,error):
    if not self.alive:return False
@@ -307,18 +488,18 @@ class AddRemoveWindow(ComponentList,PropertySheet):
   def prepare():
    plan=None;error=None
    try:plan=client.request(op='plan',programme=ident,install=install)
-   except Exception as caught:error=str(caught)
+   except Exception as caught:error=caught
    GLib.idle_add(prepared,plan,error)
   Thread(target=prepare,daemon=True).start()
 
 class ComponentDetails(ComponentList,PropertySheet):
  asset_prefix='addremove';tabs=('details',);size=(347,379);buttons=((177,342,75,23),(258,342,75,23));tab_rects=()
  def __init__(self,parent,group):
-  self.parent=parent;self.group=group;self.title=GROUP_LABELS.get(group,group.title());self.selection=0;self.scroll=0;self.list_max=0;self.list_visible=1
+  self.parent=parent;self.group=group;self.title=group_label(parent.controller.backend,group);self.selection=0;self.scroll=0;self.list_max=0;self.list_visible=1
   self.controller=SetupController(parent.controller.backend);self.controller.applied=self.controller.pending=parent.controller.pending
   super().__init__(parent.shell);self.set_transient_for(parent);self.set_modal(True);self.load_art();self.area.connect('scroll-event',self.wheel);self.focus_action=('select',0)
  def rows(self):
-  return tuple((c.id,c.label,self.controller.pending.feature(c.id),c.available and self.controller.backend.writable,c.reason or INSTALL_REASON) for c in self.controller.backend.catalogue.members(self.group))
+  return tuple((c.id,c.label,self.controller.pending.feature(c.id),c in mutable_members(self.controller,self.group),c.reason or INSTALL_REASON) for c in self.controller.backend.catalogue.members(self.group))
  def draw(self,area,cr):
   result=super().draw(area,cr);self.hits=[(r,a) for r,a in self.hits if a[0] not in ('help','caption')];self.hits.insert(0,((3,3,self.size[0]-24,20),('caption',)))
   p=Painter(cr,self.shell.font);p.fill(3,3,self.size[0]-24,17,NAVY if self.caption_active else SHADOW);p.cr.save();p.cr.rectangle(4,3,self.size[0]-26,17);p.cr.clip();p.text(self.title,5,4,LIGHT,bold=True);p.cr.restore();return result
@@ -336,7 +517,8 @@ class ComponentDetails(ComponentList,PropertySheet):
   if kind=='select':self.selection=action[1];self.focus_action=('select',self.selection);self.scroll=max(0,min(self.scroll,self.selection));self.scroll=max(self.scroll,self.selection-self.list_visible+1)
   elif kind=='scroll':self.scroll=max(0,min(self.list_max,self.scroll+action[1]))
   elif kind=='toggle':
-   try:self.controller.set_feature(action[1],not bool(self.controller.pending.feature(action[1])))
+   if not any(c.id==action[1] for c in mutable_members(self.controller,self.group)):return
+   try:self.controller.set_feature(action[1],not self.controller.pending.feature(action[1]))
    except (SetupError,ValueError) as error:self.error(error)
   elif kind=='ok':self.parent.controller.pending=self.controller.pending;self.parent.area.queue_draw();self.destroy();return
   else:return super().action(action)
