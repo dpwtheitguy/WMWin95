@@ -78,7 +78,9 @@ class Catalogue:
   for f in data.get('features',()):
    # A catalogue flag alone never grants a working setting: a typed service
    # binding must also exist. Current root catalogue is intentionally read-only.
-   available=f.get('user_selectable') is True and f.get('global_binding')=='accepted'
+   # Design metadata cannot supply a typed consumer. Real package backends
+   # construct their verified mutable leaves after authoritative readback.
+   available=False
    reason='' if available else 'This setting is unavailable until its consumer binding and Apply/Cancel verification are implemented.'
    desc=f["label"]+'. '+('Existing implementation: '+f.get('implementation','planned').replace('_',' ')+'. Changes require '+f.get('apply_mode','reopen_window').replace('_',' ')+'.')
    components.append(Component(f['id'],f['label'],f['group'],desc,available,reason,f.get('implementation','planned'),f.get('apply_mode','reopen_window'),tuple(f.get('package_ids',()))))
