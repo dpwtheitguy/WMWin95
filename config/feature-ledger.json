@@ -888,6 +888,50 @@
         "No complete all-applet/all-release acceptance; fullcheck-ui diagnostic timed out"
       ],
       "variants": {}
+    },
+    {
+      "id": "CALCULATOR-PACKAGE-GUEST-GATE",
+      "title": "Optional Calculator install/remove through Windows Setup",
+      "owner": "root",
+      "implementation": "implemented subset",
+      "validation": "actual 800x600 guest install, decline removal, removal, reinstall, live-window refusal; menu hide/restore preserves user placement; all 156 deployed source files match candidate",
+      "delivery": "guest:calculator-b66d555653c30fb2; package:2026.12.18.1; not yet committed",
+      "next_action": "Larger viewport, clean restart menu cleanup, failure recovery, inventory delta and native visual qualification",
+      "source_files": [
+        "src/win95lx/apps/addremove.py"
+      ],
+      "evidence": [
+        "reports/CALCULATOR_ACTUAL_PACKAGE_GATE_2026-12-18.md"
+      ],
+      "blockers": [
+        "Scientific mode unimplemented",
+        "Windows Setup native hierarchy incomplete",
+        "Whole applet and release-profile acceptance incomplete"
+      ],
+      "variants": {}
+    },
+    {
+      "id": "REGIONAL-KEYBOARD-DELIVERY",
+      "title": "Regional per-page commit and Keyboard read-only field",
+      "owner": "root",
+      "implementation": "implemented subset",
+      "validation": "30 Regional units, eight physical suites, three anchored comparison runs; Keyboard both sizes; actual guest persistence and readonly input",
+      "delivery": "guest:86d2d8dba180e40d",
+      "next_action": "Expand native locale roster and remaining applet/consumer/visual coverage",
+      "source_files": [
+        "src/win95lx/apps/regional.py",
+        "src/win95lx/control_panel/regional_preferences.py",
+        "src/win95lx/shell/text_entry.py",
+        "src/win95lx/apps/keyboard.py"
+      ],
+      "evidence": [
+        "reports/REGIONAL_KEYBOARD_DELIVERY_2026-12-18.md"
+      ],
+      "blockers": [
+        "Native locale roster incomplete",
+        "Whole applet and release-profile acceptance incomplete"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {
