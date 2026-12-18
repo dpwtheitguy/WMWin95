@@ -254,3 +254,9 @@ check-system-menu:
 	$(PYTHON) dev/check_system_menu.py --output private/screenshots/system-menu-$$(date +%s%N)
 	$(PYTHON) dev/check_system_menu_input.py --size 800x600 --output private/screenshots/system-menu-input-$$(date +%s%N)-800
 	$(PYTHON) dev/check_system_menu_input.py --size 1280x720 --output private/screenshots/system-menu-input-$$(date +%s%N)-1280
+
+.PHONY: check-cpl-parity
+check-cpl-parity:
+	$(PYTHON) dev/check_cpl_parity.py --output private/screenshots/cpl-parity-$$(date +%s%N)
+
+check-ui: check-cpl-parity
