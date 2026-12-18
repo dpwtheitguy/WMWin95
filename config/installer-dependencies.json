@@ -20,13 +20,15 @@
         "libfontconfig1",
         "libx11-6",
         "libxss1",
-        "libsystemd0"
+        "libsystemd0",
+        "libxi6"
       ],
       "checks": [
         "Python imports gi and cairo",
         "GTK 3 namespace available",
         "X11 and XScreenSaver idle APIs available",
-        "X11 root SubstructureNotify watch and shaped dock stacking on/off; libX11 via ctypes, no redirect or polling"
+        "X11 root SubstructureNotify watch and shaped dock stacking on/off; libX11 via ctypes, no redirect or polling",
+        "X11 desktop menu replay: libXi.so.6 with XInput2 synchronous grabs and replay; GTK3/GDK3 runtime behavior requires guest pointer validation"
       ]
     },
     "screensavers": {

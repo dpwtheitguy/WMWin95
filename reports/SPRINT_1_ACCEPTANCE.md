@@ -288,3 +288,8 @@ Release `fae5d79b979ea424` binds Windows Setup → Diagnostics tools to a real o
 ## 2026-12-18 — internal Explorer system-menu fix
 
 Build75c9896b0b08205f corrects the127×117 popup width, text origin, underlines, disabled emboss and frame corners; enables scoped system-menu mnemonics and disabled-row navigation; distinguishes mouse/keyboard opening and corrects maximized placement. All12 accepted native whole-popup states match exactly. Actual normal/maximized guest popup comparisons each have0/14859 differences with no masks.13 related unit methods and22 scoped physical assertions per viewport pass; GTK popup rasters remain unchanged. Complete installed source matches the frozen three-module candidate. Recovery and working checkpoints verified. VM USB input stalled after restart; selecting the existing VMware absolute adapter recovered delivery, without a permanent driver/power change. Desktop context-menu replay and missing IE4 mouse evidence remain held. See reports/EXPLORER_SYSTEM_MENU_2026-12-18.md.
+
+
+## 18 December: desktop context and shared dialog delivery
+
+Release a7737718ba4714ad delivers the bounded menu/input and modal-owner fixes. Forty-eight measured desktop-menu regions and twelve existing system-menu states remain exact; 102 primary and 28 additional isolated input checks pass. Eight integrated dialog workflows pass. Actual guest mapped/queued clicks deliver once and held drag-out cancels activation. General WM focus remains unqualified; New/Active Desktop children, shortcut wizard and overflow reachability remain incomplete. See reports/DESKTOP_CONTEXT_DELIVERY_2026-12-18.md for complete installed-source audit, snapshots, evidence and limits. This does not change whole-Control-Panel acceptance.

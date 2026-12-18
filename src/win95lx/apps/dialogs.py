@@ -14,6 +14,7 @@ from win95lx.shell.widgets import BLACK, FACE, LIGHT, NAVY, Painter
 def run_dialog(dialog):
     """Keep keyboard focus with the modal on the standalone X11 desktop."""
     parent = dialog.get_transient_for()
+    dialog.set_destroy_with_parent(True)
     dialog.present()
     dialog.get_window().focus(Gdk.CURRENT_TIME)
     try:

@@ -242,6 +242,12 @@ class Shell(Gtk.Window):
         screen = self.get_screen()
         self.area.add_events(Gdk.EventMask.SCROLL_MASK)
         self.area.connect('scroll-event', self.scroll_wallpaper)
+        from win95lx.shell.desktop_commands import DesktopCommands
+        self.desktop_context_commands=DesktopCommands(self)
+        from win95lx.shell.desktop_replay import DesktopGesture
+        self.desktop_gesture=DesktopGesture(self)
+        self.connect('map-event',lambda *_:self.desktop_context_commands.automatic_arrange())
+        self.connect('size-allocate',lambda *_:self.desktop_context_commands.automatic_arrange()if self.get_mapped()else None)
         accessories.install_menu_style(screen)
         Gtk.Settings.get_for_screen(screen).set_property('gtk-xft-dpi', self.display_preferences.dpi*1024)
         screen.connect('size-changed', self.resize_to_display)
@@ -423,6 +429,9 @@ class Shell(Gtk.Window):
             self.desktop_files = self._drive.view.entries(relative)
         except (OSError, ValueError, RuntimeError):
             self.desktop_files = []
+
+        commands=getattr(self,'desktop_context_commands',None)
+        if commands is not None and self.get_mapped():commands.automatic_arrange()
 
     def open_desktop_item(self, kind):
         if not kind.startswith('file:'):
@@ -2438,7 +2447,11 @@ class Shell(Gtk.Window):
                 self.area.queue_draw()
                 return True
         if event.button==3:
-            target=next((a for x,y,w,h,a in reversed(self.hits) if x<=event.x<x+w and y<=event.y<y+h and a[0]=='desktop'),None);self.popup=(min(int(event.x),self.width-133),min(int(event.y),self.height-90),target[1] if target else None);self.area.queue_draw();return True
+            target=next((a for x,y,w,h,a in reversed(self.hits) if x<=event.x<x+w and y<=event.y<y+h and a[0]=='desktop'),None)
+            if target is None and not any(not window.minimized and window.x<=event.x<window.x+window.width and window.y<=event.y<window.y+window.height for window in self.state.windows):
+                self.desktop_gesture.begin(event)
+                return True
+            self.popup=(min(int(event.x),self.width-133),min(int(event.y),self.height-90),target[1] if target else None);self.area.queue_draw();return True
         hits=pointer_hits
         if self.state.start_open:
             hits=[hit for hit in self.hits[:self.menu_hit_start] if hit[4]==('start',)]
@@ -2661,6 +2674,15 @@ class Shell(Gtk.Window):
         self.transfer_files(sources, folder, copy)
 
     def release(self, _area, event):
+        dragged=self.icon_drag is not None
+        try:return self._release_desktop_context(_area,event)
+        finally:
+            if dragged:self.desktop_context_commands.automatic_arrange()
+
+    def _release_desktop_context(self, _area, event):
+        if event.button==3 and self.desktop_gesture.pending is not None:
+            self.desktop_gesture.complete(event)
+            return True
         context=getattr(self,'context_pointer_down',None)
         if context is not None and event.button==1:
             self.context_pointer_down=None

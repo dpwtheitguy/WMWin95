@@ -809,6 +809,33 @@
           ]
         }
       }
+    },
+    {
+      "id": "DESKTOP-MENU-DELIVERY",
+      "title": "Desktop context menu input, Arrange submenu and shared dialog lifecycle",
+      "owner": "root",
+      "implementation": "bounded menu command/input and shared owner teardown implemented",
+      "validation": "48 exact image regions;102 primary+28 additional isolated input checks;8 integrated dialog scenarios; actual guest mapped/queued/held-drag target counters",
+      "delivery": "deployed:a7737718ba4714ad",
+      "next_action": "Complete remaining child artwork, shortcut/New workflows, overflow reachability and WM focus qualification; do not infer full parity",
+      "source_files": [
+        "src/win95lx/shell/app.py",
+        "src/win95lx/shell/desktop_context.py",
+        "src/win95lx/shell/desktop_commands.py",
+        "src/win95lx/shell/desktop_replay.py",
+        "src/win95lx/apps/dialogs.py"
+      ],
+      "evidence": [
+        "reports/DESKTOP_CONTEXT_DELIVERY_2026-12-18.md",
+        "private/desktop-context-integration-20261218/installed-audit.json",
+        "private/desktop-context-v2-qa-20261218/README.md"
+      ],
+      "blockers": [
+        "Full desktop command/menu parity incomplete",
+        "RTM/retailSP1/OSR1 release evidence not tested",
+        "WM focus fixture reported XID1; GTK focus only, no general WM activation acceptance"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {
