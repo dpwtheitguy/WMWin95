@@ -58,6 +58,7 @@ class RunDialog:
         self.reset()
 
     def reset(self):
+        self.generation = getattr(self, 'generation', 0) + 1
         self.text = ''
         self.caret = 0
         self.selected = False
@@ -190,8 +191,10 @@ class RunDialog:
                 if name.lower() == 'x':
                     self.edit('')
             elif ctrl and name in ('v', 'V'):
+                generation = self.generation
                 def paste(_clipboard, text, _data):
-                    if text and shell.state.dialog == 'run' and self.focus == self.FIELD:
+                    if (text and generation == self.generation
+                            and shell.state.dialog == 'run' and self.focus == self.FIELD):
                         self.panel = None
                         self.edit(''.join(char for char in text if char.isprintable()))
                         shell.area.queue_draw()

@@ -1,0 +1,11 @@
+# Three further Explorer recovery fixes —17December2026
+
+Only clean owned `explorer/file_operations.py`, `explorer/tree_model.py` and new `tests/test_explorer_smallwins_more.py` changed. These are three new defects beyond the prior83c378dbatch; no cross-device move feature, hidden-policy architecture, other dirty files or VM were modified.
+
+1. A cut file deleted before same-folder Paste was treated as a successful no-op and silently removed from the clipboard. The no-op now first lstatchecks the source; missing entries produce the existing failure path and remain available in the failed-cut clipboard. lstatintentionally permits an existing broken symlink, unlike exists().
+2. Regular copy cleanup caught write-body errors inside the withblock but missed an OSErrorraised while the buffered output closed/flushed. Failed copies could leave a target behind. The handler now surrounds the complete context lifetime. A created flag restricts deletion to a successfully opened new target, preserving an existing file when exclusive open fails. The fault regression uses an ENOSPCclose failure on a temporary writer; source bytes remain unchanged.
+3. A tree whose initial expansion failed remained expanded/error with no children; Right-arrow then did nothing and could not retry. Right now requests a fresh load for an error node. The test verifies a newer generation, rejection of the old result and successful subsequent child navigation. This is a model recovery contract, not a newly measured historical Windows keyboard claim.
+
+Before evidence: all three defect regressions fail in `private/filesystem-smallwins-more-20261217/before.log`. After: five new tests pass (three defect regressions plus preexisting-target and broken-symlink countercases). Existing relevant suites remain passing:13tree-model,7Explorer operations,10Edit commands and2prior regressions. Total37passing relevant tests. Logs, exact runtime patch and file hash receipt are preserved in that private folder.
+
+Hidden-policy reconfiguration was not expanded into a new invalidation API in this small batch. Root owns consolidation, broader checks and any installed-guest delivery. No visual/native-equivalence acceptance is implied by these filesystem/model tests.

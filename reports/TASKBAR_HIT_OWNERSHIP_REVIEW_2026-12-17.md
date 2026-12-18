@@ -1,0 +1,13 @@
+# Taskbar hit ownership regression — 17 December 2026
+
+Read-only source/capture review independently confirms the guest Run reachability failure. Root's canvas and TaskbarLayer contain different hit prefixes, but the old layer forwarded its own hit list with Root's menu_hit_start. Shell.press filters the prefix to retain only Start and then considers the menu suffix. A sufficiently crowded desktop therefore removes Run from the clickable layer suffix even though its row is visibly drawn. An empty-desktop owned fixture can still reach Run and miss this defect.
+
+The actual guest captures in `private/small-wins-2-20261217` show seven desktop icons, including four hidden beneath Start. Root's larger prefix can put Run before the borrowed boundary. No pointer, focus, or VM operation was required by this review. Root owns the production fix and guest validation; this agent changed only `tests/test_taskbar_hit_ownership.py`.
+
+The five independent contracts use the real TaskbarLayer.draw/forward with a fake Shell and Cairo, without a display or private assets: layer-local boundary capture; closed-Start prefix; matching list/boundary and root-coordinate forwarding; input exception restoration; renderer exception restoration. All five fail against the committed83c378d implementation and all five pass against Root's corrected candidate. They also verify that Root's original hit-list object and menu boundary are restored rather than replaced by layer metadata. GTK/Cairo availability is explicit; base environments may skip, while the existing UI runtime executes all five.
+
+Sealed receipt and exact hashes: `private/start-hit-boundary-audit-20261217/receipt.json`. Negative proof: `before-five-expected-fail.log`; positive proof after the final source comment: `fixed-five-final.log`. An earlier log named hit-ownership-baseline in Root's candidate directory was already positive because Root had patched the module before it ran; it is not used as negative evidence.
+
+Root separately reports actual crowded-desktop pointer Run, typing, Escape and blank reopening on releasea8427feb2aa0fd18, exact installed source,147 units and22 guest checks. Those are Root's delivery receipts, not inherited from these unit contracts. This review does not accept the separate pre-existing Ctrl+Esc-after-Recycle-close route.
+
+Future private folder/dialog integration must deliberately rebase this standalone release, preserving its metadata ownership fix. Its canvas/root input envelopes also require a corresponding menu-boundary snapshot whenever they substitute a hit list during nested modal callbacks; older2ac UI acceptance must not be silently inherited. Prior private copies remain frozen; no rebase is performed here.

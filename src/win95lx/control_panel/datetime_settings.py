@@ -121,6 +121,17 @@ def wall_timestamp(value,prefs):
     if datetime.fromtimestamp(aware.timestamp(),prefs.tzinfo).replace(tzinfo=None)!=value:raise ValueError('That local time does not exist because of a daylight-saving change.')
     return aware.timestamp()
 
+def _restore_tzinfo(zone):
+    # Our generated fixed offsets encode the full rule; rollback must not
+    # depend on loading their optional local TZif file after state changes.
+    prefix='Win95LX/UTC'
+    if zone.startswith(prefix):
+        value=zone[len(prefix):]
+        if len(value)==5 and value[0] in '+-' and value[1:].isascii() and value[1:].isdigit() and int(value[3:])<60:
+            minutes=(int(value[1:3])*60+int(value[3:]))*(-1 if value[0]=='-' else 1)
+            if fixed_zone_name(minutes)==zone:return timezone(timedelta(minutes=minutes))
+    return ZoneInfo(zone)
+
 class TimedateBackend:
     def __init__(self,runner=None):self.run=runner or self._run
     @staticmethod
@@ -137,10 +148,11 @@ class TimedateBackend:
             if zone==fixed_zone_name(offset):return DateTimePreferences(key,False)
         return DateTimePreferences(zone).validate()
     def apply(self,prefs,edited=None):
-        prefs.validate();before=self.snapshot()
+        prefs.validate()
+        timestamp=wall_timestamp(edited,prefs) if edited is not None else None
+        before=self.snapshot()
         if prefs.system_zone!=before[0]:self.run('timedatectl','--no-ask-password','set-timezone',prefs.system_zone)
         if edited is not None:
-            timestamp=wall_timestamp(edited,prefs)
             if before[1]:self.run('timedatectl','--no-ask-password','set-ntp','false')
             self.run('timedatectl','--no-ask-password','set-time',datetime.fromtimestamp(timestamp,prefs.tzinfo).strftime('%Y-%m-%d %H:%M:%S'))
         if self.snapshot()[0]!=prefs.system_zone:raise RuntimeError('The system did not accept the time zone.')
@@ -151,7 +163,7 @@ class TimedateBackend:
         # needless privileged writes for an ordinary preference failure.
         if abs(time.time()-(instant+time.monotonic()-elapsed))>2:
             self.run('timedatectl','--no-ask-password','set-ntp','false')
-            local=datetime.fromtimestamp(instant+time.monotonic()-elapsed,ZoneInfo(zone))
+            local=datetime.fromtimestamp(instant+time.monotonic()-elapsed,_restore_tzinfo(zone))
             self.run('timedatectl','--no-ask-password','set-time',local.strftime('%Y-%m-%d %H:%M:%S'))
         self.run('timedatectl','--no-ask-password','set-ntp','true' if ntp else 'false')
 
@@ -164,8 +176,13 @@ class DateTimeController:
     def cancel(self):self.pending=self.applied;self.edited=None
     def apply(self):
         from win95lx.control_panel.preferences import save_preferences
-        self.pending.validate();before=self.backend.snapshot()
+        self.pending.validate()
+        if self.edited is not None:wall_timestamp(self.edited,self.pending)
+        before=self.backend.snapshot()
         try:self.backend.apply(self.pending,self.edited);save_preferences(self.pending,self.path)
-        except Exception:self.backend.restore(before);raise
+        except Exception as error:
+            try:self.backend.restore(before)
+            except Exception as rollback_error:raise error from rollback_error
+            raise
         self.applied=self.pending;self.edited=None
         time.tzset()

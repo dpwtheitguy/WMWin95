@@ -22,6 +22,7 @@ class FileClipboard:
                 parent = view.resolve(relative.parent)
                 source = parent/relative.name
                 if self.move and source == destination/source.name:
+                    source.lstat()
                     continue
                 if not self.move and parent == destination:
                     copy_with_new_name(source,destination)
@@ -75,13 +76,16 @@ def copy_entry(source, target):
             shutil.rmtree(target)
             raise
     elif stat.S_ISREG(mode):
-        with source.open('rb') as original, target.open('xb') as copied:
-            try:
+        created = False
+        try:
+            with source.open('rb') as original, target.open('xb') as copied:
+                created = True
                 shutil.copyfileobj(original, copied)
                 shutil.copystat(source, target)
-            except OSError:
+        except OSError:
+            if created:
                 target.unlink()
-                raise
+            raise
     else:
         raise OSError('This file type cannot be copied.')
 

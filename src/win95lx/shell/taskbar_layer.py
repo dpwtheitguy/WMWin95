@@ -28,7 +28,7 @@ class OffsetPointer:
 class TaskbarLayer(Gtk.Window):
     def __init__(self,shell):
         super().__init__(type=Gtk.WindowType.POPUP)
-        self.shell=shell;self.hits=[];self.hooks=[];self.syncing=False;self.menu_focus=False;self.menu_kind=None;self.start_escape_pending=False;self.retained_start_focus=False;self.return_focus=None;self.surface=None;self.last_shape=None;self.origin=(0,0)
+        self.shell=shell;self.hits=[];self.menu_hit_start=0;self.hooks=[];self.syncing=False;self.menu_focus=False;self.menu_kind=None;self.start_escape_pending=False;self.retained_start_focus=False;self.return_focus=None;self.surface=None;self.last_shape=None;self.origin=(0,0)
         self.set_title('Win95LX taskbar surface');self.set_decorated(False)
         self.set_accept_focus(False);self.set_focus_on_map(False)
         self.set_skip_taskbar_hint(True);self.set_skip_pager_hint(True)
@@ -140,22 +140,25 @@ class TaskbarLayer(Gtk.Window):
         surface=self.surface;ctx=cairo.Context(surface);ctx.translate(-self.origin[0],-self.origin[1]);ctx.scale(scale,scale)
         for x,y,w,h in rectangles(shell):ctx.rectangle(x,y,w,h)
         ctx.clip();p=Painter(ctx,shell.font)
-        previous=shell.hits;shell.hits=[]
+        previous=shell.hits;previous_menu=getattr(shell,'menu_hit_start',0);shell.hits=[]
         try:
             shell.draw_taskbar(p,shell.width,shell.height)
+            # This boundary indexes the layer hit list, not desktop icons.
+            self.menu_hit_start=shell.menu_hit_start=len(shell.hits)
             if shell.state.start_open:shell.startmenu(p);shell.submenu_draw(p)
             if shell.start_context:shell.start_context.draw(p)
             self.hits=list(shell.hits)
-        finally:shell.hits=previous
+        finally:shell.hits=previous;shell.menu_hit_start=previous_menu
         cr.set_source_surface(color_surface(surface,shell.display_preferences.palette),0,0);cr.paint()
         return False
 
     def forward(self,area,event,handler):
-        shell=self.shell;previous=shell.hits;shell.hits=list(self.hits)
+        shell=self.shell;previous=shell.hits;previous_menu=getattr(shell,'menu_hit_start',0)
+        shell.hits=list(self.hits);shell.menu_hit_start=self.menu_hit_start
         shell.taskbar_input=True
         try:return handler(area,OffsetPointer(event,*self.origin))
         finally:
-            shell.taskbar_input=False;shell.hits=previous
+            shell.taskbar_input=False;shell.hits=previous;shell.menu_hit_start=previous_menu
             shell.area.queue_draw();self.sync(raise_window=True)
 
     def closed(self,*_):

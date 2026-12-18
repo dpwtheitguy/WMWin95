@@ -263,3 +263,19 @@ unique mnemonics. Original API geometry has independent classic/IE4/Plus records
 in `config/taskbar-arrangement-reference.json`; other metrics remain unmeasured.
 `dev/check_taskbar_commands.py` tests effects, undo, native/internal windows,
 physical input, document arguments and unsaved-editor cancellation.
+
+## Hit-list ownership and native keyboard variants
+
+A rendered surface's hit list must travel with every index used to interpret it.
+TaskbarLayer owns its Start-menu prefix boundary independently of Root's desktop
+icons. Save, install and restore both hits and boundary during drawing and input,
+including exceptions. Regressions must include a populated desktop: an empty
+fixture can leave an invalid Root index accidentally inside the layer's list.
+See `tests/test_taskbar_hit_ownership.py` and `dev/check_run_edit.py --desktop-files 10`.
+
+Do not assume Ctrl+A establishes the same native edit selection in every shell
+version. Verify selection direction and resulting text in each original before
+accepting an arrow-key expectation. Prepared classic and IE4 Run differ; the
+universal arrow change was rejected. See
+`reports/RUN_KEYBOARD_VARIANTS_2026-12-17.md`. This is bounded research, not full
+Run or global hotkey acceptance.

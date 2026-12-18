@@ -122,7 +122,7 @@ class FolderTree:
         rows=tuple(self.iter_rows());index=next(i for i,row in enumerate(rows) if row.key==self.selected)
         node=self.nodes[self.selected]
         if name=='Right':
-            if self.selected not in self.expanded:return self.request_expand(self.selected)
+            if self.selected not in self.expanded or node.status=='error':return self.request_expand(self.selected)
             if node.children:self.selected=node.children[0]
         elif name=='Left':
             if self.selected in self.expanded:self.collapse(self.selected)

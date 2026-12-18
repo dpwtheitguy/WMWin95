@@ -702,6 +702,32 @@
         "private/small-wins-20261217/installed-normalized-exact.json"
       ],
       "variants": {}
+    },
+    {
+      "id": "SMALL-WINS-2-20261217",
+      "title": "File/tree and settings recovery, Run clipboard and taskbar input ownership",
+      "owner": "root",
+      "implementation": "11 bounded corrections implemented; universal Run selection change rejected",
+      "validation": "147 related tests; 22 new methods on installed code UID1001; sparse/crowded owned XTest two sizes; actual guest Run and Programs pointer workflows",
+      "delivery": "deployed:a8427feb2aa0fd18",
+      "next_action": "Keep Run selection/profile and latency/focus limits explicit; rebase private folder migration deliberately; extend named hotkey coverage without claiming universal acceptance",
+      "source_files": [
+        "src/win95lx/explorer/file_operations.py",
+        "src/win95lx/explorer/tree_model.py",
+        "src/win95lx/control_panel/datetime_settings.py",
+        "src/win95lx/control_panel/preferences.py",
+        "src/win95lx/shell/run_dialog.py",
+        "src/win95lx/shell/taskbar_layer.py"
+      ],
+      "evidence": [
+        "reports/MORE_SMALL_WINS_2026-12-17.md",
+        "reports/RUN_KEYBOARD_VARIANTS_2026-12-17.md",
+        "reports/TASKBAR_HIT_OWNERSHIP_REVIEW_2026-12-17.md",
+        "private/small-wins-2-20261217/unit-summary.json",
+        "private/small-wins-2-20261217/guest-tests-final.json",
+        "private/small-wins-2-20261217/installed-final-exact.json"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {

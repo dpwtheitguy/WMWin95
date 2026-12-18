@@ -273,3 +273,8 @@ Fixed value-equal window instances being confused during Close, cycling and sele
 ## 2026-12-17 — small wins guest delivery
 
 Releaseed0d368b13f71f72 delivers11new bounded recovery/input/filesystem corrections plus the previously committed window-identity fix.79related unit tests pass, including14new methods; two-size ownedXTest recovery checks and10actual UID1001 installed backend workflows pass. Complete exported source matches reviewed candidate after explicit0644 mode normalization. QMP Recycle Bin open/close and pointerStart/Escape smoke pass; CtrlEscape afterfolderclose remains unresolved. Verified recovery/working snapshots retained. No new native visual parity or complete applet claim. See reports/SMALL_WINS_2026-12-17.md.
+
+
+## 2026-12-17 — second small-wins batch
+
+Releasea8427feb2aa0fd18 delivers11bounded fixes across file/tree recovery, DateTime recovery, shared preference transactions/atomic saves, delayed Run clipboard ownership and independent taskbar hit boundaries.147related tests and22new tests on installed code as UID1001 pass without skips; crowded and sparse StartRun checks pass at800/1280. Actual guest mouse Run open/type/Escape/reopen-empty and Programs submenu pass; full installed source equals the six-module candidate. The universal Run arrow change was rejected by native classic/IE4 evidence and removed. No all-hotkey, full-applet or new visual-parity acceptance claim. Verified recovery/working checkpoints retained. See reports/MORE_SMALL_WINS_2026-12-17.md and reports/RUN_KEYBOARD_VARIANTS_2026-12-17.md.
