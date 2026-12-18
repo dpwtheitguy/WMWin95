@@ -66,7 +66,7 @@ def copy_entry(source, target):
     if stat.S_ISLNK(mode):
         target.symlink_to(source.readlink())
     elif stat.S_ISDIR(mode):
-        if target.parent.is_relative_to(source):
+        if target.parent.resolve().is_relative_to(source.resolve()):
             raise ValueError('A folder cannot be copied into itself.')
         target.mkdir()
         try:

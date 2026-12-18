@@ -98,7 +98,7 @@ class FolderTree:
                             del self.nodes[old];self.expanded.discard(old)
                             if self.selected==old:self.selected=child
                 self.nodes[child]=Node(child,entry.name,entry.link,entry.blocked)
-                if entry.blocked:self.expanded.discard(child)
+                self.expanded.discard(child)
         node.children=children;node.status='ready';node.error='';return True
 
     def iter_rows(self):

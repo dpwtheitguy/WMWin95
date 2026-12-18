@@ -666,8 +666,8 @@
       "owner": "root",
       "implementation": "implemented",
       "validation": "6 new unit cases; 35 pinned candidate tests; owned XTest Close and Alt+Tab at two viewports",
-      "delivery": "not deployed; stable guest remains 2ac728998624758e",
-      "next_action": "Guest validation before delivery; retain independent folder migration gates",
+      "delivery": "deployed:ed0d368b13f71f72",
+      "next_action": "Retain separate folder migration and native-profile acceptance gates",
       "source_files": [
         "src/win95lx/shell/model.py"
       ],
@@ -675,7 +675,31 @@
         "reports/WINDOW_IDENTITY_2026-12-17.md",
         "private/window-identity-20261216/scope.json",
         "private/window-identity-20261216/ui-800x600/report.json",
-        "private/window-identity-20261216/ui-1280x720/report.json"
+        "private/window-identity-20261216/ui-1280x720/report.json",
+        "reports/SMALL_WINS_2026-12-17.md"
+      ],
+      "variants": {}
+    },
+    {
+      "id": "SMALL-WINS-20261217",
+      "title": "Recycle/history recovery, fractional motion and Explorer edge cases",
+      "owner": "root",
+      "implementation": "11 bounded corrections implemented",
+      "validation": "79 related unit tests; 14 new methods; owned XTest two sizes; 10 installed UID1001 backend checks; actual QMP pointer smoke",
+      "delivery": "deployed:ed0d368b13f71f72",
+      "next_action": "Qualify actual fractional pointer movement; resolve post-close CtrlEscape focus; keep larger folder migration separate",
+      "source_files": [
+        "src/win95lx/explorer/trash.py",
+        "src/win95lx/recent_documents.py",
+        "src/win95lx/shell/system_menu.py",
+        "src/win95lx/explorer/file_operations.py",
+        "src/win95lx/explorer/tree_model.py"
+      ],
+      "evidence": [
+        "reports/SMALL_WINS_2026-12-17.md",
+        "private/small-wins-20261217/units-final.log",
+        "private/small-wins-20261217/guest-effects-final.json",
+        "private/small-wins-20261217/installed-normalized-exact.json"
       ],
       "variants": {}
     }

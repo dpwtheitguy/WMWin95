@@ -268,3 +268,8 @@ Release2ac728998624758e retains taskbar focus only after explicit rootStart Esca
 ## 2026-12-17 — distinct window identity
 
 Fixed value-equal window instances being confused during Close, cycling and selection ownership. Six new unit cases pass; 35 relevant tests pass against the pinned installed candidate. Owned XTest Close/Alt+Tab checks pass at800×600 and1280×720 using deliberate identical-model fixtures. No art or geometry changes; no new native parity claim. VM deployment remains pending. See reports/WINDOW_IDENTITY_2026-12-17.md.
+
+
+## 2026-12-17 — small wins guest delivery
+
+Releaseed0d368b13f71f72 delivers11new bounded recovery/input/filesystem corrections plus the previously committed window-identity fix.79related unit tests pass, including14new methods; two-size ownedXTest recovery checks and10actual UID1001 installed backend workflows pass. Complete exported source matches reviewed candidate after explicit0644 mode normalization. QMP Recycle Bin open/close and pointerStart/Escape smoke pass; CtrlEscape afterfolderclose remains unresolved. Verified recovery/working snapshots retained. No new native visual parity or complete applet claim. See reports/SMALL_WINS_2026-12-17.md.
