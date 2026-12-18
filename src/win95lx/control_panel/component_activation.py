@@ -1,4 +1,5 @@
 """Shell-owned Diagnostics activation. Only startup and explicit readback may probe files."""
+import json
 from pathlib import Path
 import threading
 
@@ -31,6 +32,9 @@ def _adopted(path):
     if info.st_size > 4096:
         raise ValueError('Invalid adoption receipt size.')
     data = protected_json(path, object_pairs_hook=_unique_fields)
+    if isinstance(data, dict) and type(data.get('schema')) is int and data['schema'] == 2:
+        from win95lx.control_panel.component_registry import parse_adoption, DIAGNOSTICS
+        return DIAGNOSTICS.id in parse_adoption(json.dumps(data).encode())
     if (not isinstance(data, dict) or set(data) != {'schema', 'component', 'adopted'}
             or type(data['schema']) is not int or data['schema'] != 1
             or data['component'] != PILOT.component or data['adopted'] is not True):

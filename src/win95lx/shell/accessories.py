@@ -234,7 +234,8 @@ def build(kind, shell):
         window=shell.component_activation.create_viewer(shell)
     else:
         module, factory = APPLICATIONS[kind]
-        create = getattr(import_module(f'win95lx.apps.{module}'), factory)
+        managed = getattr(shell, 'calculator_component_factory', None) if kind == 'calc' else None
+        create = managed() if managed is not None else getattr(import_module(f'win95lx.apps.{module}'), factory)
         window = create(shell.assets) if kind in ('wordpad', 'winmine') else create()
     focus = window.get_focus()
     window.set_transient_for(shell)

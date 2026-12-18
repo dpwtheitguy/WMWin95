@@ -29,8 +29,9 @@ def valid_name(value):
 
 class StartMenuEntries(ShortcutFolders):
     """Drop-in folder provider plus explicit Add/Remove operations."""
-    def __init__(self,path=None,custom_path=None):
+    def __init__(self,path=None,custom_path=None,*,builtin_visible=None):
         path=path or Path.home()/'.config'/'win95lx'/'shortcut-folders.json'
+        self.builtin_visible=builtin_visible or (lambda _kind:True)
         self.custom_path=custom_path or path.with_name('start-menu-customization.json')
         self.document={'version':1,'folders':{},'shortcuts':{},'hidden':[],'hidden_folders':[]};self.read_error=None
         try: data=json.loads(self.custom_path.read_text())
@@ -101,6 +102,7 @@ class StartMenuEntries(ShortcutFolders):
         hidden=set(self.document['hidden'])
         rows=tuple(row for row in rows if not(row[2][0]=='submenu'and row[2][1]in self.document.get('hidden_folders',[])))
         rows=tuple(row for row in rows if not(row[2][0]=='accessory' and row[2][1] in hidden))
+        rows=tuple(row for row in rows if row[2][0]!='accessory' or self.builtin_visible(row[2][1]))
         added=[(row['name'],4,('submenu',ident)) for ident,row in self.document['folders'].items() if row['parent']==folder]
         added +=[(row['name'],row.get('icon',2),('start-command',row['command'])) for row in self.document['shortcuts'].values() if row['folder']==folder]
         return rows+tuple(sorted(added,key=lambda row:row[0].casefold()))

@@ -429,5 +429,28 @@
     ],
     "recovery": "dev/start_xubuntu.py --pointer legacy-virtio only for snapshots recorded with the old device configuration",
     "host_volume": "No mixer or volume changes required"
-  }
+  },
+  "optional_local_components": [
+    {
+      "id": "calculator",
+      "package": "win95lx-calculator",
+      "version": "2026.12.18.1",
+      "architecture": "all",
+      "dependencies": [
+        "python3",
+        "python3-gi",
+        "python3-cairo"
+      ],
+      "package_sha256": "b6d0d50ef170b4aa45c9d3b72d091716f0ac6001ca51f1da9ee8167a9a8cd3b2",
+      "setup": "Install reviewed local repository, protected registration and schema-2 adoption during guest setup. Windows Setup subsequently requests reviewed component package operations through the existing scoped service.",
+      "private_asset_input": "private/cabsets/windows95/vgasys.fon, staged by existing Calculator font preparation; no licensed artwork in optional package",
+      "service": "existing Win95LX package service; no new service or architecture",
+      "evidence": [
+        "reports/CALCULATOR_ACTUAL_PACKAGE_GATE_2026-12-18.md",
+        "private/calculator-guest-gate-20261218/calculator-actual-gate-20261218.tar",
+        "private/calculator-guest-gate-20261218/calculator-after-gate-inventory.txt"
+      ],
+      "status": "Actual install/remove/reinstall and live-window refusal verified at 800x600; whole component/app visuals incomplete"
+    }
+  ]
 }

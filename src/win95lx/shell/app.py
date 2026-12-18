@@ -61,6 +61,8 @@ class Shell(Gtk.Window):
         self.accessory_windows = {}
         from win95lx.control_panel.component_activation import bootstrap
         self.component_activation = bootstrap(self)
+        from win95lx.control_panel.component_set_activation import bootstrap as bootstrap_component_set
+        self.component_set_activation = bootstrap_component_set(self)
         from win95lx.control_panel.taskbar_preferences import TaskbarPreferences,AutoHide
         self.taskbar_preferences_path=Path.home()/'.config/win95lx/taskbar.json'
         self.taskbar_preferences=TaskbarPreferences.load(self.taskbar_preferences_path);self.taskbar_auto=AutoHide()
@@ -95,7 +97,7 @@ class Shell(Gtk.Window):
         self.browsing_preferences=BrowsingPreferences.load(self.browsing_path)
         self.window_operation = None
         from win95lx.shell.start_customization import StartMenuEntries
-        self.shortcut_folders = StartMenuEntries()
+        self.shortcut_folders = StartMenuEntries(builtin_visible=self.component_set_activation.builtin_visible)
         self.shortcut_drop = None
         self.explorer_menu_art = {}
         for part in ('left', 'middle', 'right'):
@@ -579,9 +581,9 @@ class Shell(Gtk.Window):
                 from win95lx.shell.window_activation import ensure_click_activation
                 ensure_click_activation(window)
             except (ImportError, AttributeError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
-                if kind == 'eventvwr':
+                if kind in ('eventvwr','calc'):
                     from win95lx.apps.dialogs import message_box
-                    message_box(self,'Event Viewer',str(error),Gtk.MessageType.ERROR)
+                    message_box(self,'Event Viewer'if kind=='eventvwr'else'Calculator',str(error),Gtk.MessageType.ERROR)
                     return
                 if kind in cpl_catalog.BY_KEY:
                     from win95lx.apps.dialogs import message_box

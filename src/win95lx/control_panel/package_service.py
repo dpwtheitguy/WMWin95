@@ -9,7 +9,7 @@ SOCKET=Path('/run/win95lx-packages/control.sock')
 POLICY=Path('/etc/win95lx/packages.json')
 MAX=65536
 # Component-owned payloads must use their registered Windows Setup workflow.
-COMPONENT_PACKAGES={'win95lx-event-viewer':'diagnostics-event-viewer'}
+COMPONENT_PACKAGES={'win95lx-event-viewer':'diagnostics-event-viewer','win95lx-calculator':'accessories-calculator'}
 ENV={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LC_ALL':'C','DEBIAN_FRONTEND':'noninteractive'}
 BASE_SYSTEM_PACKAGES=frozenset(('apt','dpkg','libc6','python3','python3-minimal','systemd','systemd-sysv','lightdm','xserver-xorg-core','ubuntu-minimal','linux-image-generic'))
 
