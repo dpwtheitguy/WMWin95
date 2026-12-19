@@ -149,13 +149,22 @@
         "xvfb",
         "xauth",
         "python3-gi-cairo",
-        "libxtst6"
+        "libxtst6",
+        "libxfixes3"
       ],
       "checks": [
         "make check-addremove-unit",
         "make check-addremove-ui",
-        "Native comparison requires hash-pinned private captures; no fake package checks are accepted as actual installation"
-      ]
+        "Native comparison requires hash-pinned private captures; no fake package checks are accepted as actual installation",
+        "Owned-Xvfb selected-theme effect checks include actual XFixes cursor pixels/hotspot; no host-display or native VM control."
+      ],
+      "theme_effect_qa_receipts": {
+        "host_packages": "private/theme-selected-effects-audit-20261219/host-harness-packages.tsv",
+        "guest_packages": "private/theme-placement-integration-v18-20261219/guest-qa-packages.tsv",
+        "guest_xvfb": "private/theme-placement-integration-v18-20261219/guest-qa-xvfb.json",
+        "guest_resolver_plan": "private/theme-placement-integration-v18-20261219/xvfb-resolver-plan.txt",
+        "scope": "Development only. Guest package lookup lackedxvfb; reviewed existingUbuntu binary staged underisolatedQA path, sharedlibraries/helpverified, systempackageDBunchanged. Runtime appletclick handlersinstallnothing."
+      }
     },
     "event-logging": {
       "purpose": "Persistent OCSF event records, coordinated size rotation, classic viewer and read-only OS log adapters",

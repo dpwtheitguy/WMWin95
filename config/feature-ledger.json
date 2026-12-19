@@ -21,9 +21,9 @@
       "title": "Theme presets, Save/Delete and native import",
       "owner": "root",
       "implementation": "implemented",
-      "validation": "bounded functional acceptance",
-      "delivery": "deployed:2258dd3; guest86f0ce24d8a32c5d",
-      "next_action": "Retain accepted core while qualifying preview changes",
+      "validation": "Actual guest UID1001:30 distinct eight-component customization workflows/30 unique actual payloads at800x600;5 saver-selected cases validate realWine prefix/config/idle routing, not all presentation rendering. Real QMP CurrentSave/sessionrestart/Other reopen/DeleteNo+Yes pass. Larger guest viewport/finalreadback pending.",
+      "delivery": "Visible guest QA release2a39249c2268c4be (192source/2993assets); fresh before-themes-v20-20261219 checkpoint verified; incompleteThemes.",
+      "next_action": "Finish larger guest matrix and readback, preserve newerHEADfile-operation receipt API before source promotion, qualify remaining body/currentpalette/nativecursor/genericwallpaper states.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py"
@@ -31,7 +31,8 @@
       "source_sha256": "4bc9c29c90491742ef8051f8cc8c1fc51a2a50e110a575b073bac565fb322682",
       "evidence": [
         "reports/THEME_LEGACY_IMPORT_2026-11-27.md",
-        "reports/MORNING_DELIVERY_2026-11-28.md"
+        "reports/MORNING_DELIVERY_2026-11-28.md",
+        "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -60,7 +61,7 @@
       "owner": "root",
       "implementation": "Public two-file fullscreen ownership/layer correction; actual Wine verified",
       "validation": "147 lifecycle regressions;12 focus and10 task scenarios at each of800x600/1280x720. Actual Wine Nature on delivered166-source build passes800x600 fullscreen, Escape, owner focus and Tab; native Plus fullscreen ownership measured separately.",
-      "delivery": "User release8f0814011e917d3c;166 source/2817 unchanged assets;12 top-level preferences unchanged; working checkpoint saver-layer-r3-validated-20261219 verified",
+      "delivery": "Saverfix retained in visible192-source guestQA2a39249c2268c4be; preceding user8fcheckpoint retained. Real8componentconfiguration/idle routing5cases pass at800; all-saver presentation/Settings stillincomplete.",
       "next_action": "Complete embedded monitor preview, remaining Settings workflows and all-saver/native visual matrices; no whole-applet acceptance",
       "source_files": [
         "src/win95lx/control_panel/screensaver_runtime.py",
@@ -77,7 +78,8 @@
         "private/saver-user-release-20261219/verified.json",
         "private/saver-user-release-20261219/live-result.json",
         "private/saver-user-release-20261219/checkpoint-verified.json",
-        "private/theme-dialog-color-20261219/saver/accepted.json"
+        "private/theme-dialog-color-20261219/saver/accepted.json",
+        "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md"
       ],
       "blockers": [
         "Embedded monitor preview incomplete",
@@ -232,9 +234,9 @@
       "id": "THEME-PREVIEW",
       "title": "Dynamic themed preview",
       "owner": "themes_native_ui",
-      "implementation": "Private189-source/2993-asset combined Themes and measured List/Details dialogs; incomplete applet",
+      "implementation": "Combined192-source/2993-asset Themes candidate active for visible guestQA; V5 files/native placement/Display title ink; incompleteapplet",
       "validation": "V16 combined source:57 List/Details/filename states and8 default/Nature dialogs exact at each800x600/1280x720;17 file/Details workflow groups each.11 asset-bundle regression tests reject discovered stalecount. No complete Themes acceptance.",
-      "delivery": "Advanced187/2991 QA checkpoint theme-saver-layer-v14-20261219; user166/2817 release8f0814011e917d3c only receives saver ownership fix. Themes integration incomplete.",
+      "delivery": "Visible guestQA2a39249c2268c4be; before-themes-v20-20261219 verified. Guest800real8matrixpasses;1280running, finalworkingcheckpointpending.",
       "next_action": "Integrate measured Themes dialogs and setup outputs; qualify Current palettes and generic wallpaper device RGB; finish remaining native workflows and final guest acceptance",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
@@ -246,7 +248,8 @@
         "reports/THEME_COMBINED_GATES_2026-12-19.md",
         "reports/THEMES_GUEST_QA_2026-12-19.md",
         "reports/THEMES_DIALOG_INTEGRATION_2026-12-19.md",
-        "private/theme-dialog-integration-v16-20261219/root-combined-checks.json"
+        "private/theme-dialog-integration-v16-20261219/root-combined-checks.json",
+        "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md"
       ],
       "blockers": [
         "Current palettes and generic stretched-wallpaper realization remain unqualified",
@@ -272,8 +275,8 @@
         "folder_web_view",
         "capture_conditions"
       ],
-      "candidate_source_manifest_sha256": "152b48a447e4a3e84f30d6ae7564bd064cf06458475b033031c23df00ea5e1b8",
-      "candidate_assets_manifest_sha256": "bc18fc267210cfaaf35f6daabe8b8c63cfbc55dfb7b134c1d96f0f2e25f0d25e"
+      "candidate_source_manifest_sha256": "7b6c9e206656d809ba0d2d108f4cf2748b51236b6f719e3c8532e69c18e49dc1",
+      "candidate_assets_manifest_sha256": "4bcfc9012daa34b9b9623cf71749c082afb65ab615a5662fbffe744a3712e8ad"
     },
     {
       "id": "INSTALL-DEPS",
@@ -1229,7 +1232,8 @@
       "evidence": [
         "reports/DESKTOP_THEME_COLORS_2026-12-18.md",
         "config/theme-color-reference.json",
-        "reports/THEMES_GUEST_QA_2026-12-19.md"
+        "reports/THEMES_GUEST_QA_2026-12-19.md",
+        "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md"
       ],
       "blockers": [
         "Fixed-color applet bodies and toolbar/address/Web View surfaces remain"
@@ -1307,7 +1311,8 @@
           "scope": "No release-specific workflow acceptance; no inherited evidence.",
           "evidence": []
         }
-      }
+      },
+      "consumer_followup": "Privatefour-pathDisplaytitle361x17 fix:18Plus+6Classicdefaultinactive comparisons0; titleonly, notthemedcommandstrip/body. SeparateIE4five-tab andPlus six-tab causalbodycalibration heldout0; runtimebodymigrationunfinished."
     },
     {
       "id": "CANVAS-ACTIVATION",

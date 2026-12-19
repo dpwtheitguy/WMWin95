@@ -1,0 +1,31 @@
+# Themes eight-component guest QA — 19 December 2026
+
+The combined192-source/2993-asset candidate `2a39249c2268c4be` is running in the visible development VM for acceptance testing. It includes measured Themes placement, V5 file navigation and Display title-ink corrections. A fresh pre-change checkpoint is verified. Themes remains incomplete: Display client artwork/command colors, generic wallpaper deviceRGB, remaining native states and per-program saver rendering still need acceptance.
+
+## Actual effects and customization
+
+At800×600, the real guest ran30 distinct GUI customization workflows as UID/EUID1001, with30 different exported preference payloads. Five original presets are combined with six masks. All eight providers are present; five cases select the screen-saver component. Each case checks selected effects, unselected preservation, Current Save As, Other reopening of the same definition, owned-file deletion, Cancel and applet reopening.
+
+The seven other component assertions include real GDK palette-role swatches, eight mapped large/small icon surfaces, actual server cursor pixels/hotspot and GDK bindings, sound controller/backend/runtime mappings and WAV structure, original/effective wallpaper associations and image caches, and owned font/metric fields. Qualified wallpaper sampling remains separate from unqualified generic/current-palette native pixels. Audio playback and all visible desktop consumers are not proved by those checks.
+
+The eighth assertion uses real Wine catalogue, prefix fingerprints/program bindings, actual screen-saver configuration, independent pending Display settings, actual idle preferences, natural XSS observations and distinct foreground/idle backends. Apply does not launch a presentation. These configuration/routing checks do not prove every original saver presentation or Settings program renders correctly.
+
+The earlier isolated host runs passed30 workflows at EACH800×600/1280×720 over seven real providers. Missing Wine was recorded rather than simulated. Independent contrast tests detect a no-op for each selected component and stale icon surfaces; genuine already-matching targets are allowed. The old empty-match-map assertion incorrectly accepted five types of no-op and is preserved as a failed test-oracle draft. Thirty workflows repeated at two resolutions are not60 distinct scenarios. The larger-resolution real eight-provider guest run is in progress.
+
+Evidence: `private/theme-consumer-integration-v20-20261219/{eight800-result,eight800-inputs,eight800-scenarios,eight800-capabilities,eight800-export}.json`; seven-provider runs `private/theme-file-details-20261219/root-strong30-v18-{800,1280}`; assertion/mutation packet `private/theme-selected-effects-audit-20261219/handoff.json`.
+
+## Visible VM and persistence
+
+Actual QMP keyboard/mouse input opened Themes through Run. Main placement is104,60; Save/Open are107,82 at800×600. Current was saved as an owned eight-component test definition without Apply. After a full session restart, Other reopened it. Delete No retained it, and Delete Yes returned to Current. The original user settings were not replaced with a preset. Run history may legitimately record the test launch. Final on-disk cleanup/readback is pending the running isolated matrix.
+
+A separate non-admin guest owned-Xvfb run passes12 file workflows on the staged predecessor. The QA server is an isolated, hash-pinned existing Ubuntu Xvfb binary; libraries/help are verified and the system package database is unchanged. Target versions and the unsuccessful guest package lookup are retained. This setup work occurs outside applet handlers.
+
+Private proof includes `guest-activation.json`, `before-checkpoint-verified.json`, `live-save-before.json`, `user-save-settled.png`, `user-other-after-relogin.png`, `user-reopened-settled.png`, `user-delete-{no,yes}.png`. The checkpoint `before-themes-v20-20261219` saved and verified in9.107seconds; this is not a controlled boot/UI performance comparison.
+
+Source manifest SHA256 `7b6c9e206656d809ba0d2d108f4cf2748b51236b6f719e3c8532e69c18e49dc1`; asset manifest `4bcfc9012daa34b9b9623cf71749c082afb65ab615a5662fbffe744a3712e8ad`. V17's group-writable new helper was rejected before extraction; the preserved V18 successor normalizes it to0644. The publisher guard was not weakened.
+
+## Native fidelity scope
+
+The independent V5 file packet preserves27 Details,30 List/filename and8 previous default/Nature exact windows at each viewport. Its53 new states are reported individually:25 of45 file windows match with separately captured caret phases; one of eight owner states matches on the old branch. Directory data, cursor overlays and owner conditions remain raw discrepancies. The combined placement change is separate; no score or full-window claim is inferred from these counts.
+
+The Display correction fixes the measured361×17 title-text/background span, not the whole caption/command strip. There are18 native Plus comparisons and six Classic default-inactive comparisons across the Linux viewports. Command artwork is preserved from the old frame; themed command/body colors remain a distinct migration. Classic/IE4/Plus are OSR2.5 configurations, with no RTM/OSR1 evidence inheritance.

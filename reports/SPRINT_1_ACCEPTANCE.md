@@ -423,3 +423,8 @@ Themes remains incomplete. The newer file-dialog candidate has exact recorded st
 ## Themes dialog combined validation —19 December2026
 
 The private189-source/2993-asset candidate matches57 List/Details/filename states and8 additional default/Nature dialogs at each of800×600 and1280×720, with17 file/Details workflow groups per viewport. A discovered stale bundle count is rejected by the new11-test asset-inventory guard; corrected metadata is a separate preserved successor. Setup reproduction, remaining UI states and guest delivery remain held. See [scoped integration evidence](THEMES_DIALOG_INTEGRATION_2026-12-19.md).
+
+
+## Real eight-component Themes matrix —19 December2026
+
+[Guest milestone](THEMES_EIGHT_COMPONENT_QA_2026-12-19.md): visible candidate `2a39249c2268c4be` has192 source/2993 assets. Actual UID1001 guest passes30 distinct customization workflows at800×600 with all eight providers, including real Wine prefix/configuration and natural idle routing; saver presentation rendering is a separate gate. Seven-provider host runs pass30 at each size with selected-effect/no-op guards. Actual QMP Save As survives a session restart and Other reopen; Delete No/Yes work. Larger guest resolution, final cleanup/readback and source-promotion audit remain in progress. Themes/full Control Panel parity is not accepted.
