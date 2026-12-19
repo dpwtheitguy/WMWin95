@@ -1,0 +1,19 @@
+# V30 My Computer background test delivery
+
+Default prepared IE4 artwork candidate6d0b329002010f4e is active in the user VM. The separately qualified Plus-reference candidate4f24db78269853c5 was tested in isolation and is not the visible session's selected artifact. This does not deliver the functional-level selection GUI.
+
+Both candidates retain the exact198-file V29 runtime source manifestffd506d9028cac1d3048f47717cce06128517619832eaecd3f0e79caa18f7b73. Asset-only deltas are the two My Computer coordinate planes and updated24-part role index;3042 total asset files. Default asset manifestcc401585b2c4789dab4368fd9eca12396c9f91bc6b8c496828a1e9605e50916d; Plus49288d35529b6d4882f1c593a1bf19dd81de09d8aa75d715197cf2ce9b541344. Release IDs now bind both source and asset manifests with a domain-separated digest; unchanged source no longer collides across these asset-only candidates.
+
+Native proof:24 exact production-renderer region comparisons spanning original and fresh independent color vectors in both prepared references. Measured four-pixel configuration difference is preserved, not averaged; its causal icon setting remains unproven. See THEME_MYCOMPUTER_BACKGROUND_PROFILES_2026-12-19.md. Other releases and arbitrary icon settings remain not_tested. Previous Plus address-icon/band limitations are not accepted by adding these new masks.
+
+Actual non-admin guest matrix:all13 presets at800×600/1280×720, chooser and real Apply/effect readbacks, pointer/keyboard input, My Computer and Control Panel maximize/restore, compact/full Control Panel, Up/Back and caption-edge commands. Default theme runs take43.721/47.010 seconds; Plus43.758/47.167 seconds; caption runs3.075/3.074 and3.072/3.120 seconds. These are workflow timings, not a before/after click-latency claim. Screen saver preview remains deferred; audible playback is not claimed.
+
+208 full-header background-region checks pass across both candidates,13 presets,two viewports and My Computer/Control Panel:496652 measured background pixels agree with the actual Window-colored canvas. Default IE4's four fixed gray pixels are also checked in every preset/viewport; Plus includes those pixels in Window-role coverage. These checks establish the stated background operations through the final guest composite, not every icon/text pixel or full-window parity.97 relevant unit tests pass.
+
+All21 JSON preferences and active V29 remain unchanged during staging. Promotion-time inventory then records32 configuration entries, all preserved after activation. PID254008 is the normal UID1001 visible shell bound to the exact candidate source and assets. The physical QMP tablet double-click opens My Computer and the framebuffer confirms it. User's current theme/custom combination remains intact; the before/after comparison image uses isolated Dangerous Creatures fixtures, not a preference change in the visible desktop.
+
+Evidence remains private underprivate/theme-user-build-v30-20261219/,private/theme-user-build-v30-plus-20261219/,andprivate/theme-mycomputer-colors-20261219/. Default/Plus staged archive hashes:161c9715b9bb4b40f753ca113d9414b715282ea60d2505023e2956838618d340 andc34fc7d5433c9a7340e644986522c1d5a306a59acd0141d2bc10777cb8227488. Post-promotion archive1405e545d156760a3c2eaebb8cc5f04e7640b0fd04496d9254bba6452ff5f9a0. Pre-promotion checkpointtheme-v30-before-20261219-f64f65 was verified.
+
+Remaining:shared accessory active/inactive caption palette qualification and refresh, WordPad body colors, applet body inheritance, fonts/metrics and layout, Printers artwork, complete theme customization/app behavior, functional-level bindings and all per-applet capability gates. No applet or entire Themes implementation is declared complete by this delivery.
+
+Working checkpointtheme-v30-visible-20261219-81c504 verified after actual visible My Computer launch.

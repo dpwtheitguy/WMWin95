@@ -1,6 +1,6 @@
 # My Computer Web View background profiles
 
-Candidate setup integration; not delivered to the visible VM yet. V29 remains active.
+Default prepared IE4 artifact delivered as V30 after guest gates; Plus artifact separately tested in isolation. See THEME_TEST_BUILD_V30_2026-12-19.md. Complete product theming remains unaccepted.
 
 Fresh My Computer native captures in both prepared OSR2.5 IE4 and IE4+Plus configurations reproduce the prior four-pixel difference exactly. Both complete, restore with zero framebuffer differences and equal attached media, and leave the reference running. The new two color vectors were not used to derive the original masks. Source/binary/build receipts and captures are inprivate/theme-mycomputer-colors-20261219/{ie4,plus}-fresh1.
 
@@ -17,3 +17,7 @@ Actual production explorer_colors.surface/BodyFrame renders match24 native part/
 97 relevant tests pass:9 staging,7 setup paths,19 Explorer color rendering,49 asset cache and13 bundle inventory. Three new staging cases check distinct Plus provenance/pins, missing Plus evidence without inheritance, and rejection of unqualified profiles. New private inputs are recorded in both setup inventories; no runtime packages, services or architecture requirements are added.
 
 Next gate: freeze asset-only guest candidates with release identity bound to BOTH source and assets (source-only release IDs would collide here), run normal guest13-preset/dual-resolution/compact/full and input checks for each prepared artifact profile, then promote the default candidate with recovery checkpoints and preserve settings. Existing-window theme refresh and arbitrary icon configurations remain separate acceptance work. RTM/retailSP1/OSR1 remain not_tested.
+
+Guest artifacts are now frozen:default IE4 release6d0b329002010f4e and Plus-reference artifact4f24db78269853c5. Both retain the exact V29 runtime source hashffd506d9028cac1d3048f47717cce06128517619832eaecd3f0e79caa18f7b73; their different asset manifests produce distinct domain-separated source+asset release IDs. Each adds only two coordinate planes and updates the index. This verifies the asset-only collision case. The default candidate guest matrix has started; it is not yet acceptance or visible promotion. Candidate receipts:private/theme-mycomputer-colors-20261219/guest-candidate-profiles.json.
+
+Guest matrix and delivery are now recorded in THEME_TEST_BUILD_V30_2026-12-19.md. Earlier pending statements describe the preserved qualification sequence, not the current delivery state.

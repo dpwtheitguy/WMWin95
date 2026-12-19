@@ -257,10 +257,10 @@
       },
       "mycomputer_background_profiles_2026_12_19": {
         "status": "incomplete",
-        "implementation": "Source-bound24-part setup indexes preserve four measured My Computer pixels per prepared reference; no guessed universal Plus behavior.",
-        "validation": "24 native production-renderer comparisons exact;97 relevant tests pass. Guest matrix/promotion pending.",
-        "evidence": "reports/THEME_MYCOMPUTER_BACKGROUND_PROFILES_2026-12-19.md",
-        "delivery": "Not delivered; visible VM remains V29.",
+        "implementation": "Independent24-part setup indexes preserve measured My Computer pixels for prepared IE4/Plus configurations.",
+        "validation": "24 native region comparisons exact;97 relevant unit tests;208 actual guest background-region checks across13 presets/two sizes/both artifacts.",
+        "evidence": "reports/THEME_TEST_BUILD_V30_2026-12-19.md",
+        "delivery": "Default candidate6d0b329002010f4e active;32 configuration entries preserved. Plus artifact4f24db78269853c5 isolated only. Whole Themes/applet parity incomplete.",
         "unavailable_releases": "RTM/retailSP1/OSR1 not_tested"
       }
     },
