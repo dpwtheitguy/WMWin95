@@ -569,3 +569,5 @@ V30 incremental delivery:My Computer background fix active;both prepared artifac
 168 scoped guest color/focus/fresh cases pass for Notepad,WordPad,Minesweeper at two sizes;36 unit tests pass. Calculator needs authenticated graphical-session validation. Candidate held;V30 remains active. See THEME_ACCESSORY_CAPTION_2026-12-19.md for rejected fixture runs and limits.
 
 V31 delivered:shared accessory caption color/coverage/refresh passes280 authenticated guest cases across five apps and37 relevant unit tests.31 config entries preserved. Full app/theme parity is incomplete;host check-ui lacks production bundle. See THEME_TEST_BUILD_V31_2026-12-19.md.
+
+Themes Visuals audit: original Plus Current/named selections distinguish native blank wallpaper/saver picture states from a reproduced missing stock Network Neighborhood icon. Candidate cache/default fix has two demonstrated negative regressions and35 related passing units; guest promotion held. See THEME_VISUALS_AUDIT_2026-12-19.md for restoration, failed attempts, diagnostic1401-pixel delta and remaining work.

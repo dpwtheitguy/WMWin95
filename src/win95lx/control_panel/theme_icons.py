@@ -45,7 +45,12 @@ def apply_icons(shell,value):
     # Decode every candidate before changing any image mapping.
     loaded={role:{size:cairo.ImageSurface.create_from_png(pair[size])for size in SIZES}for role,pair in value.items()}
     if not hasattr(shell,'_theme_icon_defaults'):
-        shell._theme_icon_defaults={role:{'large':shell.images.get(key),'small':shell.small_images.get(key)}for role,key in ROLES.items()}
+        # Namespace defaults are distinct from the Network control-panel icon.
+        # The shell loads original Network Neighborhood art under numeric18;
+        # retain those cached surfaces before any theme override is applied.
+        shell._theme_icon_defaults={role:{size:mapping.get(key,mapping.get(18) if role=='network' else None)
+            for size,mapping in (('large',shell.images),('small',shell.small_images))}
+            for role,key in ROLES.items()}
     for role,key in ROLES.items():
         for size,mapping in (('large',shell.images),('small',shell.small_images)):
             image=loaded.get(role,shell._theme_icon_defaults[role]).get(size)

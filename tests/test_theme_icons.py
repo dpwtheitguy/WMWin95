@@ -42,6 +42,22 @@ class IconTests(unittest.TestCase):
     def test_network_neighborhood_never_changes_network_cpl_icon(self):
         self.provider.apply(self.value)
         self.assertIs(self.shell.images['network'],self.large);self.assertIsNot(self.shell.images['network-neighborhood'],self.large)
+    def test_stock_network_namespace_uses_cached_shell_art_at_both_sizes(self):
+        self.shell.images[18]=self.large;self.shell.small_images[18]=self.small
+        apply_icons(self.shell,{})
+        self.assertIs(self.shell.images['network-neighborhood'],self.large)
+        self.assertIs(self.shell.small_images['network-neighborhood'],self.small)
+        self.assertIs(self.shell.images['network'],self.large)
+    def test_network_default_survives_custom_apply_and_reset(self):
+        self.shell.images[18]=self.large;self.shell.small_images[18]=self.small
+        self.provider.apply(self.value);self.provider.apply({})
+        self.assertIs(self.shell.images['network-neighborhood'],self.large)
+        self.assertIs(self.shell.small_images['network-neighborhood'],self.small)
+    def test_explicit_namespace_default_takes_precedence_over_numeric_art(self):
+        other=cairo.ImageSurface(cairo.FORMAT_ARGB32,32,32)
+        self.shell.images[18]=self.large;self.shell.images['network-neighborhood']=other
+        apply_icons(self.shell,{})
+        self.assertIs(self.shell.images['network-neighborhood'],other)
     def test_recycle_full_empty_and_unselected_roles_are_independent(self):
         self.provider.apply({'recycle-full':self.paths})
         self.assertIs(self.shell.images[32],self.large);self.assertIsNot(self.shell.images[33],self.large)

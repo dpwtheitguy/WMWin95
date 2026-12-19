@@ -508,9 +508,10 @@
         "status": "incomplete",
         "report": "Pointers, Sounds, etc... opens Preview with a Visuals tab that appears unfinished in the user VM.",
         "source": "src/win95lx/apps/theme_previews.py",
-        "required_followup": "Reproduce Visuals through the deployed Themes button; compare native Plus preview, inspect wallpaper/icon/saver entries, artwork, selection, file/details behavior, theme refresh and errors. Test pointer/keyboard, reopen and close.",
+        "required_followup": "Actual guest default-network candidate validation, filename/icon provenance and focus raster; retain native blank wallpaper/saver pictures. No whole-applet or missing-release acceptance.",
         "priority": "Themes completion; screen-saver animation preview remains separately deferred.",
-        "evidence": "User report plus actual V31 visuals-current.png; native comparison pending."
+        "evidence": "reports/THEME_VISUALS_AUDIT_2026-12-19.md",
+        "validation": "Fresh native Plus Current six Visuals selections and restored checkpoint; separate named-theme captures. V31 missing stock network icon reproduced; two negative regressions detect it. Candidate18 icon units pass;35 related total. Actual candidate guest gate pending."
       }
     },
     {
