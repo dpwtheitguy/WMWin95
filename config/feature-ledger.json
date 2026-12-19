@@ -60,7 +60,7 @@
       "owner": "root",
       "implementation": "implemented",
       "validation": "Actual QA Nature.scr fullscreen launch and Escape pass; taskbar overlays saver, fix pending. Prior bounded lifecycle evidence retained.",
-      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
+      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
       "next_action": "Qualify remaining individual settings and embedded monitor separately",
       "source_files": [
         "src/win95lx/control_panel/screensaver_runtime.py",
@@ -228,7 +228,7 @@
       "owner": "themes_native_ui",
       "implementation": "Integrated private187 source with actual guest QA; incomplete applet",
       "validation": "Private187 postmerge11-state history at both sizes;22 native specimen regions exact,6 Current fullwindows exact; other fullwindows held for absent fixture saver controls. Full applet and guest delivery incomplete.",
-      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
+      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
       "next_action": "Fix fullscreen saver layering and themed dialogs; qualify arbitrary Current palettes, generic wallpaper, full setup integration and cold guest persistence",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
@@ -1216,7 +1216,7 @@
       "owner": "root",
       "implementation": "partial: fourteen-path candidate",
       "validation": "bounded Colors-only workflows and control comparisons; incomplete applet",
-      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
+      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
       "next_action": "Bind remaining CPL surfaces after native color/geometry gate; qualify caption ownership",
       "evidence": [
         "reports/DESKTOP_THEME_COLORS_2026-12-18.md",
@@ -1323,7 +1323,7 @@
       "owner": "root",
       "implementation": "implemented",
       "validation": "10 unit tests; 141 frozen-source regressions; 12 original Plus schemes preserve twenty slots; actual playback not tested",
-      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
+      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
       "evidence": [
         "reports/THEME_SOUND_EVENTS_2026-12-19.md",
         "private/theme-sound-events-20261219/stage-proof.json",
@@ -1342,7 +1342,7 @@
       "owner": "root",
       "implementation": "Public shared font core; private combined187 routes captions/folder labels and qualifies49 native font records",
       "validation": "Postmerge4655 glyphs and588 composed labels exact; four catalog compatibility gates,7 bounded-reader tests and59 existing regressions pass; complete applied desktop still held",
-      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
+      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
       "evidence": [
         "reports/THEME_LIVE_FONTS_2026-12-19.md",
         "private/theme-live-font-prototype-v2-20261219/source-manifest.json",
