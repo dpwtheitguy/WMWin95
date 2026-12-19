@@ -1,6 +1,6 @@
 # WordPad theme inheritance: reproduced failure
 
-Original WordPad follows the selected system theme. V28 WordPad does not: the caption stays blue, toolbar/control faces remain stock gray, the document stays white, and ruler/status colors remain stock. Forced repaint and a fresh WordPad window reproduce the gap. This is failed theme support, not an accepted app or a saving-preferences success.
+Original WordPad follows the selected system theme. V28 WordPad does not: the caption stays blue, toolbar, formatting fields, ruler, document and status surfaces retain incorrect stock colors, the document stays white, while menus and caption-button faces already inherit their native roles. Forced repaint and a fresh WordPad window reproduce the gap. This is failed theme support, not an accepted app or a saving-preferences success.
 
 The prepared OSR2.5 IE4+Plus reference is captured at800×600,96dpi,8bpp, en-US. A fresh authored API probe opens an empty WordPad through write.exe at80,65,600×411, captures stock, then applies only Dangerous Creatures Colors+Fonts+Metrics in the original Themes CPL. Independent pre-Apply queries identify that preset; all other components are unchecked. Its final complete receipt and checkpoint restoration report0 pixel differences, equal media and running status. Native source, binary, queried control rectangles/font records, screenshots and receipts remain in private/theme-wordpad-audit-20261219/plus-compare1. Other release/component profiles are not_tested for this case.
 

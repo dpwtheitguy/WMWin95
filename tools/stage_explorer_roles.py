@@ -4,9 +4,9 @@ from hashlib import sha256
 from tempfile import TemporaryDirectory
 import json,zlib
 ROOT=Path(__file__).resolve().parents[1]
-PACKET=Path('private/explorer-role-cal-20261219/planes-v4')
+PACKET=Path('private/theme-webview-folder-colors-20261219/planes-control-v1')
 INDEX='explorer-color-roles.json'
-INDEX_SHA='3361f5be3171575dedd29667c792a06158014244431cc6aa73e0faa8aa275f43'
+INDEX_SHA='939b14a140c650c80ef38c4f1892d2a7fa6339c364cab4ef2980f82c20a2d668'
 
 
 def _read(path,digest):

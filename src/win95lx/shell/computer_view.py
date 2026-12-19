@@ -111,13 +111,13 @@ def draw(shell,p,win,*,metrics=None):
         compact=bottom-top<200
         panel_visible=width-4>=400
         if compact:
-            image=surface(shell,'printers-web-heading' if printers else 'web-heading' if computer else 'control-web-heading')
+            image=surface(shell,'printers-web-heading' if printers else 'web-heading' if computer else 'control-web-heading',context=p.cr)
             if image:
                 p.cr.save();p.cr.rectangle(origin[0]+14,origin[1]+4,image.get_width(),23);p.cr.clip()
                 p.image(image,origin[0]+14,origin[1]+4);p.cr.restore()
         else:
             for name,dx,dy in (('web-computer',2,2),('web-heading',108,20)):
-                image=surface(shell,'printers-'+name if printers else name if computer else 'control-'+name)
+                image=surface(shell,'printers-'+name if printers else name if computer else 'control-'+name,context=p.cr)
                 if image:p.image(image,origin[0]+dx,origin[1]+dy)
             p.fill(origin[0]+84,origin[1]+44,width-88,1,'ButtonDkShadow')
         from win95lx.shell.webview_panel import draw as draw_panel

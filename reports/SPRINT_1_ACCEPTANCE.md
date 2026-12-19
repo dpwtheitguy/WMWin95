@@ -551,3 +551,7 @@ Added the automatically discoverable `win95lx-themes` skill, installed under the
 ### WordPad theme audit: failed baseline
 
 Original and actual V28 guest WordPad captured at matched600×411 bounds with the same Dangerous Creatures color/font/metric records. Existing, repainted and fresh Linux windows retain stock styling; full unmasked comparison fails222,341/246,600pixels. The native capture completes and restores0pixels/equal media/running. A fixture's raw-theme icon-spacing assumption is rejected; the corrected comparison uses native readback. This is failure evidence and next work, not an accepted feature. See THEME_WORDPAD_AUDIT_2026-12-19.md and config/wordpad-themed-reference.json.
+
+### Control Panel Web View background candidate,19 December2026
+
+Two native-qualified background planes integrated in the candidate;24 initial/held-out region comparisons and103 relevant unit tests pass. No full-window/guest promotion acceptance yet. See THEME_WEBVIEW_BACKGROUND_GATE_2026-12-19.md.

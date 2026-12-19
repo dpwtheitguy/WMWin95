@@ -28,6 +28,31 @@ class ExplorerColorTests(unittest.TestCase):
     def draw(self,**kwargs):return surface(self.shell,self.name,self.image,**kwargs)
     def pixel(self,image,x,y):
         image.flush();p=y*image.get_stride()+x*4;raw=image.get_data();return tuple(raw[p+i]for i in ((2,1,0)if sys.byteorder=='little'else(1,2,3)))
+    def test_window_role_is_independent_of_button_face_and_fixed_white(self):
+        # Synthetic source aliases do not decide ownership: coordinate code5 does.
+        appearance.values['colors']['Window']=[23,47,91]
+        appearance.values['colors']['ButtonFace']=[61,83,109]
+        result=self.draw()
+        self.assertEqual(self.pixel(result,0,1),(23,47,91))
+        self.assertEqual(self.pixel(result,0,0),(61,83,109))
+        self.assertEqual(self.pixel(result,1,0),(17,33,65))
+    def test_window_background_live_change_keeps_source_and_avoids_disk_reads(self):
+        self.draw();source=_rgb_digest(self.image)
+        appearance.values['colors']['Window']=[29,53,97]
+        with patch.object(Path,'open',side_effect=AssertionError('warm theme paint read disk')):
+            result=self.draw();self.assertEqual(self.pixel(result,0,1),(29,53,97))
+        self.assertEqual(_rgb_digest(self.image),source)
+    def test_clipped_window_image_qualification_stays_inside_visible_region(self):
+        brushes={role:tuple(rgb)for role,rgb in appearance.values['colors'].items()}
+        brushes['Window']=(7,11,19)
+        appearance.color_state=NS(dynamic=True,brushes=brushes,unqualified=frozenset())
+        target=cairo.ImageSurface(cairo.FORMAT_RGB24,8,8);ctx=LiveContext(cairo.Context(target),8,8)
+        image=self.draw(context=ctx)
+        ctx.save();ctx.rectangle(3,3,1,1);ctx.clip();ctx.set_source_surface(image,3,2);ctx.paint();ctx.restore()
+        mask=ctx.region.mask;mask.flush();data=mask.get_data();stride=mask.get_stride()
+        self.assertEqual(data[3*stride+3],255)
+        self.assertEqual(sum(data),255)
+
     def test_default_preserves_original_pixels(self):
         result=self.draw();self.assertEqual(_rgb_digest(result),_rgb_digest(self.image))
     def test_explicit_roles_change_but_fixed_art_does_not(self):
