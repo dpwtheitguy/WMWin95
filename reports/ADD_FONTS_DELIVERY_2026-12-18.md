@@ -1,8 +1,8 @@
 # Add Fonts delivery — 18 December 2026
 
 Guest release `96d4b156f53ff1a0` delivers the native-style Add Fonts browser and
-preserves session fonts during catalog refresh. All163 deployed source hashes
-and0644 modes match the tested candidate. Only two new private original icon/
+preserves session fonts during catalog refresh. All163 deployed source content hashes
+match the tested candidate; installed file modes were normalized to0644. Only two new private original icon/
 provenance assets were added; unrelated assets remain unchanged. Recovery is the
 previous verified161-file release/checkpoint. Working checkpoint
 `fonts-session-validated-20261218` is verified.

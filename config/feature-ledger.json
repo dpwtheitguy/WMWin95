@@ -1166,6 +1166,24 @@
       ],
       "next_action": "Native disposable Undo workflow research, shared journal and safe inverse primitives before enabling commands",
       "variants": {}
+    },
+    {
+      "id": "CPL-SURFACE-TRANSPORT-20261218",
+      "title": "Independent namespace and Display owner surfaces",
+      "implementation": "Private combined169 candidate fixes owner lifetime, WM-close listener cleanup, pointer-grab setup recovery and popup FACE backing",
+      "validation": "14namespace+8Display workflow groups both800/1280; Computer12/11native regions0; normalSystem127x117zero; Edit71checks+27comparisonsboth; independent cleanup/watch/WM/timeout bothsizes; no wholeapplet acceptance",
+      "delivery": "HELD privatecandidate; actualguest remainsa7ae65ddafb243c4",
+      "source_inventory_sha256": "51281bfe965cc59c1553f71b4c7c59e03e111eae81beac40179b20ee7bdc7f02",
+      "evidence": [
+        "reports/CPL_SURFACE_HOLD_2026-12-18.md",
+        "private/cpl-surface-combined-v2-20261218/functional-levels-checks.json",
+        "private/cpl-surface-independent-20261218/combine169-verified.json"
+      ],
+      "blockers": [
+        "Cross-X11 drag/drop targets, ghost placement and native/foreign-window occlusion unqualified; physical differential underway"
+      ],
+      "next_action": "Preserve held169, reproduce/fix DND in successor, repeat affected input/native/source gates before actualguest delivery; complete Display capability inventory",
+      "variants": {}
     }
   ],
   "dimensions": {

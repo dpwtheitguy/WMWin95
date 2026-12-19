@@ -1,8 +1,12 @@
 # Filesystem Explorer Edit delivery — 18 December 2026
 
 Bounded delivery, not complete Explorer parity. Development release `a7ae65ddafb243c4`
-contains the exact frozen164-file `private/explorer-edit-geometry-20261218/candidate-v3/src`.
-The installed archive was read back over SSH: every content hash and0644 mode matches.
+contains the frozen164-file payload from `private/explorer-edit-geometry-20261218/candidate-v3/src`.
+The installed archive was read back over SSH: every content hash matches and
+every installed file mode is0644. Seven component-library files in the raw
+private candidate have0664 modes; deployment intentionally normalized these.
+The new combined transport baseline is derived from this installed readback,
+not an assertion of raw-private-mode equality.
 Only shell/app.py and the new shell/explorer_edit_menu.py differ from parent9bd3ece629d6dacf;
 all2815 private asset entries, bytes and modes remain identical.
 

@@ -1,7 +1,8 @@
 # Keyboard Speed input delivery — 18 December 2026
 
 Guest `9bd3ece629d6dacf` delivers the bounded Keyboard Speed edit and access-key
-corrections. All163 deployed file hashes and0644 modes match the frozen candidate;
+corrections. All163 deployed file content hashes match the frozen candidate, with installed
+file modes normalized to0644;
 working checkpoint `keyboard-edit-validated-20261218` is verified. Recovery remains
 the verified Fonts release/checkpoint. No packages, services or original assets
 were added. **The whole Keyboard applet and whole-product parity remain incomplete.**

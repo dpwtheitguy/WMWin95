@@ -343,3 +343,11 @@ popup states match exactly under aligned cursor conditions; Classic placement
 and three cursor states remain discrepant. Hidden-file Select All warning,
 address-editor menu and real Undo remain open. This does not accept Explorer
 or any entire Windows release profile.
+
+## December18 Control Panel transport held checkpoint
+
+[The held transport report](CPL_SURFACE_HOLD_2026-12-18.md) records fixed
+input-grab/owner/listener defects and passing bounded169-file checks. The
+candidate is not deployed: cross-window drag/drop/ghost/occlusion is a required
+release gate. Prior P1 Computer fixtures that imported the wrong source are
+explicitly unqualified. No complete applet/profile acceptance follows.

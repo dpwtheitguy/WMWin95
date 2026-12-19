@@ -224,3 +224,31 @@ application input defect or accept an unobserved click. Re-select an existing
 working device only after a measured motion test; do not globally disable touch
 or guess driver requirements. Keep failed transport attempts separate from the
 accepted physical workflow and verify the resulting setting/file effect.
+
+## Prove the implementation actually imported
+
+A `--source` argument or matching applet hash does not establish the loaded
+implementation. Some legacy `dev`/test helpers prepend the working checkout to
+`sys.path`. Preload the intended candidate package before importing those helpers,
+then assert every loaded `win95lx` module resolves inside that candidate. Record
+those paths and a complete `tools/candidate_scope.py` inventory before and after
+the run. Reject foreign imports and changed inventories; do not accept a screenshot
+whose renderer came from the working tree under a candidate label. Keep a negative
+check demonstrating that contaminated imports fail. Imported fixtures and staged
+assets also need explicit identities. The P2 Computer check exposed this issue:
+corrected candidate imports revealed a real90-pixel popup-backing defect that the
+old fixture had hidden. Its old Computer receipts are unqualified.
+
+Distinguish source content identity from installed permission normalization.
+Record the full installed readback, including file modes. If setup normalizes
+private source files from0664 to0644, say so; content equality does not mean raw
+mode equality. Construct later installed baselines from that verified readback,
+not from an unqualified assertion that the raw candidate's modes were identical.
+
+Match the actual saved pointer scheme as well as pointer position. A3D pointer
+and a basic arrow can produce valid but different full-menu screenshots. Retain
+mismatched-condition failures, record the real XFixes cursor/hotspot and source
+asset, and run a separately named aligned fixture. If temporarily changing a test
+VM preference, preserve and verify the original bytes/ownership/mode and restore
+it after the run. Never replace the reference or mask the cursor-edge discrepancy
+to make an unaligned comparison pass.

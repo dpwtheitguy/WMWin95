@@ -87,3 +87,19 @@ and one block per actionable finding:
 
 If no defect was reproduced, name the boundary actually checked and remaining
 unexecuted checks in one sentence. Do not manufacture findings or scenario counts.
+
+## Cleanup paths are separate entry points
+
+Exercise caption X, keyboard close, GTK/WM delete and direct owner destruction
+separately. GTK can emit destruction without calling a Python `destroy` override;
+subscriptions and strong model references must be released on the actual destroy
+signal as well. Verify the resulting X11 focus and preserve an unrelated focused
+client. Removing a surface from a registry before its destroy callback can bypass
+conditional cleanup; repeated open/close must not grow retained owners/listeners.
+
+Inject setup failure after acquiring an input resource: a raised event-watch
+registration error and a returned zero watch ID are distinct cases. Check physical
+press/release delivery afterward and independently attempt pointer/keyboard grabs
+on the owned display; closing a hidden popup in a handler does not prove the X
+server released its grab. Keep the failing source and event trace. A corrected
+caption path does not establish a corrected WM-close path.
