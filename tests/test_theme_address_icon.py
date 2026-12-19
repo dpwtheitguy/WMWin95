@@ -6,6 +6,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import cairo
 from win95lx.shell.computer_view import draw
+from win95lx.shell.model import Window
 
 
 def solid(w,h,rgb):
@@ -28,7 +29,7 @@ class AddressIconTests(unittest.TestCase):
         self.shell=NS(assets=Path(self.tmp.name),images={'mouse':None},small_images={},theme_icon_values={'computer':{'small':'owned test icon'}},popup=None,address_window=None,item_selection=None,hit=lambda *a:None)
         for name,w in [('left',76),('middle',1),('right',24)]:
             self.shell.images['explorer-address-'+name]=solid(w,26,(0,0,1))
-        self.win=NS(kind='computer',restored_bounds=None,x=10,y=20,width=400,height=300,toolbar=False,address_bar=True,web_view=False,title='My Computer')
+        self.win=Window('computer','My Computer',x=10,y=20,width=400,height=300,toolbar=False,address_bar=True,web_view=False)
     def render(self):
         image=solid(440,360,(.5,.5,.5))
         with patch('win95lx.shell.namespace_view.draw'):
