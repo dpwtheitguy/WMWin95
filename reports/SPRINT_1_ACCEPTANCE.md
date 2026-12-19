@@ -375,3 +375,8 @@ checkpoint. [All-theme preview comparison](THEME_PREVIEW_MATRIX_2026-12-19.md)
 records current0/13 and separate recovered private52/52 exact stock samples.
 The private renderer is held for component toggles and remaining applet gates;
 no whole Themes, desktop font/metric or release-profile acceptance follows.
+
+
+## Theme event preservation — 19 December 2026
+
+Three previously dropped Plus! sound aliases now survive staging and backend loading. Ten new tests pass; a separate frozen-source run passed 141 existing regressions. Existing assignments and WAV bytes are preserved. Playback and user-VM delivery remain unaccepted. See [scoped evidence](THEME_SOUND_EVENTS_2026-12-19.md).

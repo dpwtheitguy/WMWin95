@@ -25,7 +25,7 @@ def stage(output):
             filename=content[digest];original=aliases.get(path.name.casefold(),path.name)
             row={'source':str(path.relative_to(ROOT)),'profile':label,'original_name':original,'file':filename,'sha256':digest}
             library.append(row);records.append({**row,'type':'WAVE','output':filename})
-    from win95lx.control_panel.sound_preferences import KEYS
+    from win95lx.control_panel.sound_preferences import KEYS,canonical_event_name
     schemes={};plus=ROOT/'private/cabsets/plus95'
     inf=(ROOT/'private/reference/media/plus/PLUS.INF').read_text(encoding='cp1252')
     names={short.casefold():Path(long).stem for short,long in re.findall(r'([\w~]+\.THM)<([^>]+)>',inf,re.I)}
@@ -36,7 +36,8 @@ def stage(output):
         mapping={key:'' for key in sorted(KEYS)}
         sections=re.findall(r'\[AppEvents\\Schemes\\Apps\\([^\\]+)\\([^\\]+)\\.Current\]\s*\nDefaultValue=([^\r\n]*)',theme.read_text(encoding='cp1252'),re.I)
         for app,key,value in sections:
-            if key not in KEYS:continue
+            key=canonical_event_name(key)
+            if key is None:continue
             if value:
                 name=value.split('%')[-1].split('\\')[-1].casefold()
                 if name not in audio:raise ValueError('Missing Plus theme sound: '+value)

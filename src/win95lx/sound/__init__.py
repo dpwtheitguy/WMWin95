@@ -1,7 +1,7 @@
 """Nonblocking event playback using applied per-user Windows sound schemes."""
 from pathlib import Path
 import json,shutil,subprocess
-from win95lx.control_panel.sound_preferences import SoundPreferences,sound_path,wave_details
+from win95lx.control_panel.sound_preferences import SoundPreferences,sound_path,wave_details,canonical_event_name
 
 class SoundPlayer:
     def __init__(self):self.process=None
@@ -26,6 +26,8 @@ def preferences():
     except (OSError,ValueError,TypeError):return SoundPreferences()
 
 def play_event(assets,event):
+    event=canonical_event_name(event)
+    if event is None:return False
     filename=preferences().events.get(event,'')
     if not filename:return False
     try:_player.play(sound_path(filename,assets));return True

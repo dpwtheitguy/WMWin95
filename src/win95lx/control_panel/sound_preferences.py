@@ -12,7 +12,20 @@ EVENTS=(
  ('Program error','AppGPFault'),('Question','SystemQuestion'),('Restore Down','RestoreDown'),
  ('Restore Up','RestoreUp'),('Start Windows','SystemStart'),('Windows Explorer',None),
  ('Empty Recycle Bin','EmptyRecycleBin'))
-KEYS=frozenset(key for _,key in EVENTS if key)
+# Themes exposes three additional aliases not present in the existing CPL tree.
+LEGACY_KEYS=frozenset(key for _,key in EVENTS if key)
+KEYS=LEGACY_KEYS | {'SystemDefault','RingIn','RingOut'}
+_CANONICAL={key.casefold():key for key in KEYS}
+
+def canonical_event_name(name):
+    return _CANONICAL.get(name.casefold()) if isinstance(name,str) else None
+
+def _upgrade_legacy_events(value):
+    # Preserve every old assignment. New, formerly unsupported aliases stay
+    # silent until an explicit preset selection or user assignment.
+    if isinstance(value,dict) and set(value)==LEGACY_KEYS:
+        return {**{key:'' for key in KEYS},**value}
+    return value
 DEFAULT={key:'' for key in KEYS}
 DEFAULT.update({key:'sound-chord.wav' for key in ('SystemHand','SystemQuestion','SystemExclamation','SystemAsterisk')})
 DEFAULT.update({'.Default':'sound-ding.wav','EmptyRecycleBin':'sound-ding.wav','SystemExit':'sound-tada.wav','SystemStart':'sound-mssound.wav'})
@@ -23,6 +36,11 @@ class SoundPreferences:
     scheme:str='Windows Default'
     events:dict=field(default_factory=lambda:dict(DEFAULT))
     schemes:dict=field(default_factory=dict)
+    def __post_init__(self):
+        object.__setattr__(self,'events',_upgrade_legacy_events(self.events))
+        if isinstance(self.schemes,dict):
+            object.__setattr__(self,'schemes',{name:_upgrade_legacy_events(value)
+                                             for name,value in self.schemes.items()})
     def validate(self):
         if not isinstance(self.scheme,str) or len(self.scheme)>80:raise ValueError('Invalid scheme name.')
         if not isinstance(self.schemes,dict) or len(self.schemes)>128:raise ValueError('Invalid saved sound schemes.')

@@ -1311,6 +1311,24 @@
         "General arbitrary X11 window management and broad DPI/modal groups not accepted"
       ],
       "variants": {}
+    },
+    {
+      "id": "THEME-SOUND-EVENTS",
+      "title": "Preserve twenty original Plus theme sound event aliases",
+      "owner": "root",
+      "implementation": "implemented",
+      "validation": "10 unit tests; 141 frozen-source regressions; 12 original Plus schemes preserve twenty slots; actual playback not tested",
+      "delivery": "not deployed",
+      "evidence": [
+        "reports/THEME_SOUND_EVENTS_2026-12-19.md",
+        "private/theme-sound-events-20261219/stage-proof.json",
+        "private/theme-sound-events-20261219/loaded-source.json"
+      ],
+      "remaining": [
+        "Actual guest playback and applied theme workflow validation",
+        "Native Sounds tree visual inventory"
+      ],
+      "profiles": {}
     }
   ],
   "dimensions": {
