@@ -313,3 +313,7 @@ states, not just render-cache implementation details. Open a fresh native target
 applet for post-Apply readback rather than inspecting a stale nested window.
 
 Partial theme tests need a contrasting applied baseline. Verify omitted fields reset while supplied fields remain, then test Cancel, reopen, actual provider effects and rollback after a post-provider write failure. Selected-component masks and all-components native observations are separate evidence. Omitted sounds must not be preserved merely because an older unit test encoded that assumption.
+
+Before declaring missing/clipped pixels from an image preview, decode the preserved PNG and compare the exact region against the baseline. Identical file hashes or zero region differences falsify that visual interpretation; do not patch a renderer on preview appearance alone. Preserve the rejected interpretation and correction.
+
+Before accepting QMP mouse input, record query-mice, button mapping and actual guest XQueryPointer coordinates. A device can report absolute/current while the guest pointer never moves; the first event after selection can also be missed. Use explicit `tools/qmp.py click --mouse-index INDEX` when appropriate, then independently observe delivery and its UI effect. Never infer target activation from a QMP acknowledgement or screenshot filename.

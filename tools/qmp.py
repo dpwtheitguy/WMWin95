@@ -16,9 +16,22 @@ class QMP:
             if 'error' in value: raise RuntimeError(value['error'])
             if 'return' in value: return value['return']
     def close(self): self.stream.close(); self.socket.close()
+def select_absolute_pointer(q, index):
+    """Select an explicitly requested absolute device; do not trust an HMP ack."""
+    mice=q.call('query-mice')
+    selected=next((mouse for mouse in mice if mouse.get('index')==index),None)
+    if selected is None or selected.get('absolute') is not True:
+        raise ValueError('Requested pointer is missing or is not absolute.')
+    if not selected.get('current'):
+        q.call('human-monitor-command',{'command-line':'mouse_set '+str(index)})
+        selected=next((mouse for mouse in q.call('query-mice') if mouse.get('index')==index and mouse.get('current')),None)
+        if selected is None or selected.get('absolute') is not True:
+            raise RuntimeError('QEMU did not select the requested absolute pointer.')
+    return selected
+
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--socket',type=Path,default=Path('private/run/xubuntu.qmp')); sub=p.add_subparsers(dest='action',required=True)
-    sub.add_parser('status'); sub.add_parser('pause'); sub.add_parser('resume'); cap=sub.add_parser('capture'); cap.add_argument('output',type=Path); keys=sub.add_parser('key'); keys.add_argument('keys',help='QEMU key names, e.g. ret or ctrl-alt-f2'); typing=sub.add_parser('type'); typing.add_argument('text',help='US-layout ASCII text; newline presses Enter'); click=sub.add_parser('click'); click.add_argument('x',type=int); click.add_argument('y',type=int); click.add_argument('--width',type=int,default=800); click.add_argument('--height',type=int,default=600); click.add_argument('--double',action='store_true'); sub.add_parser('powerdown'); sub.add_parser('quit')
+    sub.add_parser('status'); sub.add_parser('pause'); sub.add_parser('resume'); cap=sub.add_parser('capture'); cap.add_argument('output',type=Path); keys=sub.add_parser('key'); keys.add_argument('keys',help='QEMU key names, e.g. ret or ctrl-alt-f2'); typing=sub.add_parser('type'); typing.add_argument('text',help='US-layout ASCII text; newline presses Enter'); click=sub.add_parser('click'); click.add_argument('x',type=int); click.add_argument('y',type=int); click.add_argument('--width',type=int,default=800); click.add_argument('--height',type=int,default=600); click.add_argument('--double',action='store_true'); click.add_argument('--mouse-index',type=int,help='Explicit absolute device index from query-mice; verify guest coordinates separately'); sub.add_parser('powerdown'); sub.add_parser('quit')
     a=p.parse_args(); q=QMP(a.socket)
     try:
         if a.action=='status': result={'status':q.call('query-status'),'kvm':q.call('query-kvm'),'version':q.call('query-version')}
@@ -44,10 +57,12 @@ def main():
             result={'characters_sent':len(a.text)}
         elif a.action=='click':
             if not (0<=a.x<a.width and 0<=a.y<a.height): p.error('Pointer outside framebuffer')
+            device=select_absolute_pointer(q,a.mouse_index) if a.mouse_index is not None else None
             q.call('input-send-event',{'events':[{'type':'abs','data':{'axis':'x','value':round(a.x*32767/(a.width-1))}},{'type':'abs','data':{'axis':'y','value':round(a.y*32767/(a.height-1))}}]})
             for _ in range(2 if a.double else 1):
                 q.call('input-send-event',{'events':[{'type':'btn','data':{'down':True,'button':'left'}}]}); time.sleep(.04); q.call('input-send-event',{'events':[{'type':'btn','data':{'down':False,'button':'left'}}]}); time.sleep(.08)
             result={'clicked':[a.x,a.y]}
+            if device is not None:result['selected_absolute_device']=device
         elif a.action=='key':
             result=q.call('send-key',{'keys':[{'type':'qcode','data':key} for key in a.keys.split('-')],'hold-time':100});time.sleep(.2)
         else: result=q.call('system_powerdown' if a.action=='powerdown' else 'quit')
