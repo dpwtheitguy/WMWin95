@@ -59,6 +59,27 @@ def main():
         inputs[str(path)] = digest
         return raw
 
+    tree_hashes = {}
+
+    def tree_digest(entry):
+        folder = assets/entry['path']
+        if folder.is_symlink() or not folder.resolve().is_relative_to(assets):
+            raise ValueError('Invalid asset tree.')
+        files = {}
+        for path in sorted(folder.rglob('*')):
+            if path.is_symlink():
+                raise ValueError('Symlink in sealed asset tree.')
+            if path.is_file():
+                files[str(path.relative_to(folder))] = hashlib.sha256(path.read_bytes()).hexdigest()
+        if len(files) != entry['files']:
+            raise ValueError('Changed asset-tree file count.')
+        return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+
+    for entry in config['asset_trees']:
+        digest = tree_digest(entry)
+        if digest != entry['sha256']:
+            raise ValueError('Changed asset tree.')
+        tree_hashes[entry['path']] = digest
     for entry in config['assets']:
         verify(assets, entry)
     font = BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())
@@ -69,6 +90,13 @@ def main():
     try:
         for case in config['cases']:
             meta = json.loads(verify(references, case['metadata']))
+            receipt = json.loads(verify(references, case['receipt']))
+            restore = json.loads(verify(references, case['restore']))
+            status = json.loads(verify(references, case['final_status']))
+            if (not receipt['done']['complete'] or not restore['loaded'] or
+                    not restore['dimensions_match'] or restore['different_pixels'] or
+                    not restore['media_equal'] or not status['running']):
+                raise ValueError('Native capture or checkpoint restoration was not accepted.')
             verify(references, case['framebuffer'])
             if (meta['dpi'], meta['bpp'], meta['lcid']) != (96, 8, 1033):
                 raise ValueError('Unsupported native display conditions.')
@@ -119,9 +147,14 @@ def main():
         appearance.font_resolver = resolver
     if inventory(source) != initial:
         raise ValueError('Source changed during allocation check.')
+    if any(hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest
+           for path, digest in inputs.items()):
+        raise ValueError('Input changed during allocation check.')
+    if any(tree_digest(entry) != entry['sha256'] for entry in config['asset_trees']):
+        raise ValueError('Asset tree changed during allocation check.')
     output.mkdir(parents=True)
     report = dict(passed=all(row['passed'] for row in results), cases=results,
-                  inputs=inputs, scope=config['scope'],
+                  inputs=inputs, asset_trees=tree_hashes, scope=config['scope'],
                   source_inventory_sha256=hashlib.sha256(
                       json.dumps(initial, sort_keys=True).encode()).hexdigest())
     (output/'report.json').write_text(json.dumps(report, indent=2)+'\n')

@@ -155,9 +155,10 @@
       },
       "explorer_client_allocations": {
         "status": "known_failure",
-        "validation": "Executed namespace clip matches stock [106,185,500,315]; Golden Era expected [106,193,500,308], actual [106,185,500,320] with native font/metric values installed. Upper edge8px too high and height12px too large.",
-        "evidence": "private/theme-explorer-client-allocation-20261219-v2/report.json",
-        "next_action": "Isolate Fonts versus Metrics in original Plus before implementing whole client allocation; no theme-name offsets."
+        "validation": "Native stock and Fonts-only viewport bounds match executed renderer. Metrics-only fails y\u22127/height+11; Fonts+Metrics fails y\u22128/height+12. Four-case held geometry gate verifies pinned font tree, original capture completion and restored snapshots.",
+        "evidence": "private/theme-explorer-client-allocation-20261219-v4/report.json",
+        "next_action": "Measure address/rebar realized fonts and band allocations, then connect live Explorer layout/hitmaps without theme-name offsets.",
+        "native_isolation": "Plus Fonts-only and Metrics-only original GUI Apply/reopen each complete4states; restored0pixels/media equal/running. Independent RTM/OSR1 evidence still unavailable."
       }
     },
     {

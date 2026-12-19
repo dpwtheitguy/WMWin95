@@ -520,3 +520,7 @@ Corrected the normal-window caption commands’ one-pixel offset using shared pa
 ## 19 December: Themes caption icon planes
 
 Shared native AND/XOR sprite and pinned regression gate saved. 158/158 native regions and six complete GTK caption bands exact; visible VM unchanged. Themes incomplete; saver preview deferred. Remaining live layout/profile binding and evidence limits: [report](THEME_ICON_PLANES_2026-12-19.md).
+
+### Themes client allocation gate
+
+Added executed-renderer vs original HWND geometry regression. Stock/Fonts-only pass; Metrics-only and combined Fonts+Metrics fail. Two new native isolated Apply/reopen runs restore0pixel differences and equal media. Evidence and exact remaining offsets: [Themes report](THEME_ICON_PLANES_2026-12-19.md). This is a held migration gate, not a new accepted applet or VM release.

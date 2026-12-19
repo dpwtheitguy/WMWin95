@@ -29,3 +29,16 @@ Bind the prepared icon to runtime profile-specific stock sources and the full re
 ## Live client migration: reproduced defect
 
 `dev/check_explorer_client_allocations.py` executes the actual namespace renderer with native font/metric values installed and observes Cairo clipping. Pinned native HWND rectangles independently establish the expected interior. Stock passes exactly; Golden Era fails: expected `[106,193,500,308]`, actual `[106,185,500,320]`. The viewport starts8px too high and is12px too tall. The command deliberately returns1, preserving the held gate. Evidence: `private/theme-explorer-client-allocation-20261219-v2/report.json`. Fonts-only and Metrics-only native isolation is the next measurement; no theme-name offsets are introduced.
+
+### Native component isolation
+
+Two additional original Plus95 runs applied only Fonts and only Metrics, verifying the selected component checkboxes and reopening My Computer. Both finished all four capture states and restored matching framebuffer/media with the VM running. Packets: `private/theme-explorer-font-metric-isolation-20261219/fonts/plus-fonts1/` and `metrics/plus-metrics1/`.
+
+| Selection | Native interior | Executed current renderer | Gate |
+| --- | --- | --- | --- |
+| Stock | 106,185,500,315 | 106,185,500,315 | Pass |
+| Fonts only | 106,185,500,315 | 106,185,500,315 | Pass |
+| Metrics only | 106,192,500,309 | 106,185,500,320 | Fail |
+| Fonts and Metrics | 106,193,500,308 | 106,185,500,320 | Fail |
+
+The latest held geometry report is `private/theme-explorer-client-allocation-20261219-v4/report.json`: two pass/two fail. It installs the recorded NONCLIENTMETRICS fonts and dimensions before executing the renderer, seals all340 font-library files, and verifies original capture completion and zero-difference restoration receipts. These passes describe clipping bounds only; Fonts-only text raster/layout remains unaccepted. Metrics changes caption height18→23, small icon16→20 and native status bar20→24. The native rebar grows92→94 with Metrics only and92→95 with both, while Fonts only keeps92 despite its menu toolbar changing19→21. Therefore a universal caption delta is insufficient; address/rebar font realization must be measured before connecting the new allocations. The user VM remains unchanged and this failing gate prevents claiming that a caption-only match completes Themes.

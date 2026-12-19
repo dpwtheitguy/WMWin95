@@ -23,7 +23,19 @@
         65,
         512,
         461
-      ]
+      ],
+      "receipt": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/receipt.json",
+        "sha256": "95b3121feeac5022400d92f25acdfd14dcc5ffd55758cb64ab41e124114cdc7e"
+      },
+      "restore": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/restore-diff.json",
+        "sha256": "9ad62345467eebcfd2b3dac4231fe88c7059c02a4d0755536abfa1047a5024e2"
+      },
+      "final_status": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
     },
     {
       "name": "plus-golden-fonts-metrics",
@@ -40,7 +52,84 @@
         65,
         512,
         466
-      ]
+      ],
+      "receipt": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/receipt.json",
+        "sha256": "95b3121feeac5022400d92f25acdfd14dcc5ffd55758cb64ab41e124114cdc7e"
+      },
+      "restore": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/restore-diff.json",
+        "sha256": "9ad62345467eebcfd2b3dac4231fe88c7059c02a4d0755536abfa1047a5024e2"
+      },
+      "final_status": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "plus-golden-fonts-only",
+      "metadata": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/fonts/plus-fonts1/after.json",
+        "sha256": "c652320f3014db94d01ca7fe260a2569215a47469984ebfccdda46b82a941011"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/fonts/plus-fonts1/state-after.png",
+        "sha256": "5309218f7fe3a3f9246d84f54db95470f1e4ee34b2a72ad892e07974e104dbea"
+      },
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "receipt": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/fonts/plus-fonts1/receipt.json",
+        "sha256": "d3b40fedafed6c0d61849e7ac0b22791819c24bf88babf52e746d7abb5a24662"
+      },
+      "restore": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/fonts/plus-fonts1/restore-diff.json",
+        "sha256": "e38d0bd5dfdd7c4ebd5984a1fb063586e2512a1fee1120ab3da68ed08bd900ab"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/fonts/plus-fonts1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "plus-golden-metrics-only",
+      "metadata": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/metrics/plus-metrics1/after.json",
+        "sha256": "95cf54a762a7028b154eb3f312be1576fac7d8acb72b808668dae9a66edc83ef"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/metrics/plus-metrics1/state-after.png",
+        "sha256": "bc9f6c6d4cc2025f07b139197269b62186ebea38032c5dfb4a573c7c9a6908de"
+      },
+      "window": [
+        100,
+        65,
+        512,
+        466
+      ],
+      "receipt": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/metrics/plus-metrics1/receipt.json",
+        "sha256": "a43034d2eeb1f7f0252c25b4615fefbbcf7af06c1f4bf0de5c6ef0fea1b92bce"
+      },
+      "restore": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/metrics/plus-metrics1/restore-diff.json",
+        "sha256": "7896506b5cc58d4a3c176bf7a4f7506240b0178546d29dca85988f49f25ad9b5"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-font-metric-isolation-20261219/metrics/plus-metrics1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    }
+  ],
+  "asset_trees": [
+    {
+      "path": "font-library",
+      "files": 340,
+      "sha256": "53116b78cd0ac3a771580a6e772a16e51d7046e80068bece9e882962b3265dc9"
     }
   ]
 }
