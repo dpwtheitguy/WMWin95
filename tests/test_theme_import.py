@@ -43,8 +43,8 @@ class ImportTests(unittest.TestCase):
   (self.root/'Wallpaper.BMP').write_bytes(bmp());self.assertTrue(self.load(native(wall='%ThemeDir%wallpaper.bmp'))[1]['wallpaper']['file'].endswith('Wallpaper.BMP'))
  def test_cursor_payload_is_data_and_validated(self):
   (self.root/'arrow.cur').write_bytes(cur());value=self.load(native(pointers={'arrow':'%ThemeDir%arrow.cur'}))[1];self.assertEqual(value['pointers']['overrides'],{'arrow':str(self.root/'arrow.cur')})
- def test_unmentioned_sound_event_is_preserved(self):
-  base=baseline();base['sounds']['events']['.Default']='sound-ding.wav';self.assertEqual(self.load(base=base)[1]['sounds']['events']['.Default'],'sound-ding.wav')
+ def test_unmentioned_native_sound_event_is_cleared(self):
+  base=baseline();base['sounds']['events']['.Default']='sound-ding.wav';self.assertEqual(self.load(base=base)[1]['sounds']['events']['.Default'],'')
  def test_local_wave_is_validated(self):
   stream=io.BytesIO()
   with wave.open(stream,'wb')as file:file.setnchannels(1);file.setsampwidth(2);file.setframerate(8000);file.writeframes(bytes(4))
@@ -130,7 +130,7 @@ class ImportTests(unittest.TestCase):
   self.assertFalse(list(target.iterdir()))
  def test_application_specific_events_do_not_overwrite_windows_events(self):
   base=baseline();base['sounds']['events']['Open']='sound-ding.wav'
-  text=native('[AppEvents\\Schemes\\Apps\\OtherProgram\\Open\\.Current]\nDefaultValue=missing.wav\n')
+  text=native().split('[AppEvents')[0]+'[AppEvents\\Schemes\\Apps\\OtherProgram\\Open\\.Current]\nDefaultValue=missing.wav\n'
   self.assertEqual(self.load(text,base=base)[1]['sounds']['events']['Open'],'sound-ding.wav')
  def test_original_microsoft_sound_installed_alias(self):
   assets=self.root/'assets';assets.mkdir();stream=io.BytesIO()

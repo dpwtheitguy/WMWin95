@@ -311,3 +311,5 @@ and bind any coordinate-role plane to source hashes. Existing-window pending
 state, page-entry/CPL-creation snapshots and invalid-input retries are acceptance
 states, not just render-cache implementation details. Open a fresh native target
 applet for post-Apply readback rather than inspecting a stale nested window.
+
+Partial theme tests need a contrasting applied baseline. Verify omitted fields reset while supplied fields remain, then test Cancel, reopen, actual provider effects and rollback after a post-provider write failure. Selected-component masks and all-components native observations are separate evidence. Omitted sounds must not be preserved merely because an older unit test encoded that assumption.

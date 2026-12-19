@@ -20,10 +20,10 @@
       "id": "THEME-CORE",
       "title": "Theme presets, Save/Delete and native import",
       "owner": "root",
-      "implementation": "partial: Save/Delete/custom workflows and two native missing-section imports implemented; four measured native import gaps remain",
-      "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals remain expected failures.",
-      "delivery": "Visible QA V25 9b1fc41305e526fc:193 runtime source files/3004 assets; final inventory and12 unchanged user preferences verified; working checkpoint themes-v25-validated-20261219 verified. Themes remains incomplete.",
-      "next_action": "Implement measured missing Desktop, empty/incomplete Cursors and partial AppEvents behavior without accepting malformed unknown files; finish named workflow coverage and remaining actual effects.",
+      "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
+      "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals remain expected failures. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance.",
+      "delivery": "V25 9b1fc41305e526fc restored. Importer-only V26 b8177f4e7f76d100 passes225 units and six actual guest workflows at each size; visible delivery held after shared desktop paint defect reproduced on both V25/V26. Themes incomplete.",
+      "next_action": "Fix reproducible desktop/taskbar paint loss after Display close; then requalify V26 delivery. Continue remaining whole-applet effects/profile gates.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py"
@@ -239,7 +239,7 @@
       "owner": "themes_native_ui",
       "implementation": "integrated dynamic preset and Current previews; incomplete whole applet",
       "validation": "Exact V24 source:52 preset first/repeat plus4 Current samples all match sealed native393x333 regions. No Apply in preview audit. V25 changes Run only; reuse limited to unchanged preview inputs.",
-      "delivery": "Visible QA V25 9b1fc41305e526fc:193 runtime source files/3004 assets; final inventory and12 unchanged user preferences verified; working checkpoint themes-v25-validated-20261219 verified. Themes remains incomplete.",
+      "delivery": "V25 9b1fc41305e526fc restored. Importer-only V26 b8177f4e7f76d100 passes225 units and six actual guest workflows at each size; visible delivery held after shared desktop paint defect reproduced on both V25/V26. Themes incomplete.",
       "next_action": "Finish applied effects and remaining customization workflows; preserve profile and region boundaries.",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
@@ -1229,7 +1229,7 @@
       "owner": "root",
       "implementation": "partial: fourteen-path candidate",
       "validation": "bounded Colors-only workflows and control comparisons; incomplete applet",
-      "delivery": "Visible QA V25 9b1fc41305e526fc:193 runtime source files/3004 assets; final inventory and12 unchanged user preferences verified; working checkpoint themes-v25-validated-20261219 verified. Themes remains incomplete.",
+      "delivery": "V25 9b1fc41305e526fc restored. Importer-only V26 b8177f4e7f76d100 passes225 units and six actual guest workflows at each size; visible delivery held after shared desktop paint defect reproduced on both V25/V26. Themes incomplete.",
       "next_action": "Bind remaining CPL surfaces after native color/geometry gate; qualify caption ownership",
       "evidence": [
         "reports/DESKTOP_THEME_COLORS_2026-12-18.md",
@@ -1392,7 +1392,7 @@
       "owner": "root",
       "implementation": "Public shared font core; private combined187 routes captions/folder labels and qualifies49 native font records",
       "validation": "Postmerge4655 glyphs and588 composed labels exact; four catalog compatibility gates,7 bounded-reader tests and59 existing regressions pass; complete applied desktop still held",
-      "delivery": "Visible QA V25 9b1fc41305e526fc:193 runtime source files/3004 assets; final inventory and12 unchanged user preferences verified; working checkpoint themes-v25-validated-20261219 verified. Themes remains incomplete.",
+      "delivery": "V25 9b1fc41305e526fc restored. Importer-only V26 b8177f4e7f76d100 passes225 units and six actual guest workflows at each size; visible delivery held after shared desktop paint defect reproduced on both V25/V26. Themes incomplete.",
       "evidence": [
         "reports/THEME_LIVE_FONTS_2026-12-19.md",
         "private/theme-live-font-prototype-v2-20261219/source-manifest.json",

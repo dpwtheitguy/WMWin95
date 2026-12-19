@@ -1,4 +1,4 @@
-"""Bounded data-only importer for complete Windows95/Plus theme INI files.
+"""Bounded data-only importer for Windows95/Plus theme INI files.
 
 No registry, program, DLL or shell directive is interpreted. Media are local
 references; ICO variants are decoded into a content-addressed user cache.
@@ -198,11 +198,13 @@ def import_theme(data,path,baseline,cache,assets=None):
     sections=_ini(data);path=Path(path);resolver=LocalAssets(path.parent,assets)
     desktop=sections.get('control panel\\desktop');cursors=sections.get('control panel\\cursors')
     event_sections={name:values for name,values in sections.items()if name.startswith('appevents\\schemes\\apps\\')and name.endswith('\\.current')}
-    if desktop is None:raise ValueError('The theme must include desktop settings.')
-    # Original Plus accepts an absent Cursors block and resets the selected
-    # pointer component. A present but incomplete block retains its old guard.
-    if cursors is None:cursors=dict.fromkeys(CURSORS,'')
-    if not set(CURSORS)<=set(cursors):raise ValueError('The theme must include all Windows95 pointer roles.')
+    # Native Plus accepts omitted Desktop and partial Cursors blocks. Keep a
+    # recognized component boundary so arbitrary INI/JSON cannot become a
+    # destructive reset theme merely because ConfigParser accepted its syntax.
+    if desktop is None and cursors is None:
+        raise ValueError('The theme contains no supported component settings.')
+    desktop=desktop or {}
+    cursors=cursors or {}
     value={key:deepcopy(baseline[key])for key in ('wallpaper','pointers','sounds')}
     filename=desktop.get('wallpaper','').strip();mode=desktop.get('tilewallpaper','0').strip()
     if mode not in ('0','1')or desktop.get('wallpaperstyle','').strip()not in ('','0'):raise ValueError('The theme uses unsupported wallpaper placement.')
@@ -218,7 +220,7 @@ def import_theme(data,path,baseline,cache,assets=None):
     if conversion is not None:value['wallpaper']['conversion']=conversion
     overrides={}
     for native,role in CURSORS.items():
-        filename=cursors[native].strip()
+        filename=cursors.get(native,'').strip()
         if filename:
             cursor=resolver.resolve(filename,{'.cur','.ani'},16*1024*1024)
             try:decode(_read_asset(cursor,16*1024*1024))
@@ -226,9 +228,14 @@ def import_theme(data,path,baseline,cache,assets=None):
             overrides[role]=str(cursor)
     value['pointers']={'scheme':'(None)','overrides':overrides}
     events=dict(value['sounds']['events']);keys={key.casefold():key for key in KEYS};recognized=0
-    # Absence resets known native slots, rather than inheriting current paths.
-    # Unknown baseline aliases remain subject to typed validation.
-    if not event_sections:events.update(dict.fromkeys(KEYS,''))
+    # A recognized native event block replaces the selected sound component,
+    # including clearing omitted slots. Foreign-only sections retain their
+    # existing unsupported semantics; no native evidence qualifies them yet.
+    native_events=any(name.split('\\')[-2].casefold() in keys and
+        (name.split('\\')[-3].casefold()=='.default' and name.split('\\')[-2].casefold()!='emptyrecyclebin' or
+         name.split('\\')[-3].casefold()=='explorer' and name.split('\\')[-2].casefold()=='emptyrecyclebin')
+        for name in event_sections)
+    if not event_sections or native_events:events.update(dict.fromkeys(KEYS,''))
     for section,settings in event_sections.items():
         parts=section.split('\\');event=parts[-2].casefold();application=parts[-3].casefold()
         if event not in keys or not(application=='.default'and event!='emptyrecyclebin' or application=='explorer'and event=='emptyrecyclebin'):continue
