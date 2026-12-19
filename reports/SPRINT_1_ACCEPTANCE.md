@@ -555,3 +555,5 @@ Original and actual V28 guest WordPad captured at matched600×411 bounds with th
 ### Control Panel Web View background candidate,19 December2026
 
 Two native-qualified background planes integrated in the candidate;24 initial/held-out region comparisons and103 relevant unit tests pass. No full-window/guest promotion acceptance yet. See THEME_WEBVIEW_BACKGROUND_GATE_2026-12-19.md.
+
+V29 incremental delivery:Control Panel Web View background fix active in test VM;52 actual guest background checks pass across13 presets/two sizes.30 configuration entries preserved. See THEME_TEST_BUILD_V29_2026-12-19.md; remaining consumer failures are not accepted.

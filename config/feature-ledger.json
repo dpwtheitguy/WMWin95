@@ -251,7 +251,9 @@
       "webview_background_gate_2026_12_19": {
         "status": "incomplete",
         "evidence": "reports/THEME_WEBVIEW_BACKGROUND_GATE_2026-12-19.md",
-        "result": "Candidate Control Panel background integration passes24 native initial/held-out region comparisons and103 relevant unit tests. Guest full-window/input/preset gates remain; no VM promotion. Classic Web View absent. Printers and My Computer source differences held."
+        "result": "Candidate Control Panel background integration passes24 native initial/held-out region comparisons and103 relevant unit tests. Guest full-window/input/preset gates remain; no VM promotion. Classic Web View absent. Printers and My Computer source differences held.",
+        "delivery": "V29 ffd506d9028cac1d active;52 actual guest background checks pass across13 presets/two sizes,30 config entries preserved. Control Panel opened visibly. Full product theming incomplete.",
+        "delivery_evidence": "reports/THEME_TEST_BUILD_V29_2026-12-19.md"
       }
     },
     {
