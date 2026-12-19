@@ -63,37 +63,51 @@ def run(a):
         # Ensure the >256-color branch is exercised independently of fixture wallpaper.
         for n in range(300):
             cr.set_source_rgb((n%256)/255,(n//256)/255,((n*19)%256)/255);cr.rectangle(n,height-2,1,1);cr.fill()
-        if 'computer'in controller.themes[name]['icons']:
-            p.fill(px,py,20,17,'Window');p.image(original,px+1,py+1)
-        else:
-            source=str(a.assets/'explorer-address-left.png')
-            original=cairo.ImageSurface.create_from_png(source);p.image(original,px-56,py-1)
+        source=str(a.assets/'explorer-address-left.png')
+        original=cairo.ImageSurface.create_from_png(source);p.image(original,px-56,py-1)
+        stock=cairo.ImageSurface.create_from_png(str(a.assets/'my-computer-16.png'))
+        cells=[('address',px,py,20,17)]
+        p.fill(wx+5,wy+5,15,16,'ActiveTitle')
+        cr.save();cr.rectangle(wx+5,wy+5,15,16);cr.clip();p.image(stock,wx+5,wy+5);cr.restore()
+        cells.append(('caption',wx+5,wy+5,15,16))
+        width=ww-8;last=max(max(120,round(width*.30))+60,width-215);sy=wy+wh-23
+        p.bevel(wx+4+last+2,sy,width-last-2,18,True);p.image(stock,wx+4+last+5,sy+1)
+        cells.append(('status',wx+4+last+5,sy+1,16,16))
+        from win95lx.shell import taskbar
+        tx=taskbar.START_X+shell.task_order.index(win)*(160+taskbar.BUTTON_GAP)
+        taskbar.draw_task_button(p,win.title,stock,tx,height-28+4,160,True)
+        cells.append(('task',tx+3,height-28+7,16,16))
         result=present(frame,color_surface(frame,shell.display_preferences.palette),shell.display_preferences.palette,cr)
         result.flush();data=result.get_data();stride=result.get_stride()
-        actual=Gdk.pixbuf_get_from_window(root,px,py,20,17);raw=actual.get_pixels();rs=actual.get_rowstride();channels=actual.get_n_channels()
-        expected=cairo.ImageSurface(cairo.FORMAT_RGB24,20,17);ctx=cairo.Context(expected);ctx.set_source_surface(result,-px,-py);ctx.paint();expected.write_to_png(str(a.output/('%02d-address-expected.png'%index)))
-        actual.savev(str(a.output/('%02d-address-actual.png'%index)),'png',[],[])
-        differences=0
-        for yy in range(17):
-            for xx in range(20):
-                off=(py+yy)*stride+(px+xx)*4;rgb=tuple(data[off+i]for i in ((2,1,0)if sys.byteorder=='little'else(1,2,3)))
-                q=yy*rs+xx*channels;differences+=rgb!=tuple(raw[q:q+3])
-        assert differences==0,(name,'address icon cell differs',differences)
-        return {'rect':[px,py,20,17],'differing_pixels':differences,'expected_source':source,'scope':'selected original icon rendered in actual Explorer cell; not a native screenshot claim'}
+        receipts=[]
+        for cell,cx,cy,cw,ch in cells:
+            actual=Gdk.pixbuf_get_from_window(root,cx,cy,cw,ch);raw=actual.get_pixels();rs=actual.get_rowstride();channels=actual.get_n_channels()
+            expected=cairo.ImageSurface(cairo.FORMAT_RGB24,cw,ch);ctx=cairo.Context(expected);ctx.set_source_surface(result,-cx,-cy);ctx.paint();expected.write_to_png(str(a.output/('%02d-%s-expected.png'%(index,cell))))
+            actual.savev(str(a.output/('%02d-%s-actual.png'%(index,cell))),'png',[],[])
+            differences=0
+            for yy in range(ch):
+                for xx in range(cw):
+                    off=(cy+yy)*stride+(cx+xx)*4;rgb=tuple(data[off+i]for i in ((2,1,0)if sys.byteorder=='little'else(1,2,3)))
+                    q=yy*rs+xx*channels;differences+=rgb!=tuple(raw[q:q+3])
+            assert differences==0,(name,cell,'window icon cell differs',differences)
+            receipts.append({'cell':cell,'rect':[cx,cy,cw,ch],'differing_pixels':differences})
+        return {'rect':[px,py,20,17],'differing_pixels':0,'window_cells':receipts,'scope':'native desktop/window icon ownership; expected stock window art through palette pipeline, not full native geometry acceptance'}
     shell=Shell(a.assets);shell.disconnect_by_func(Gtk.main_quit);shell.show_all();pump(.15)
     window=DesktopThemesWindow(shell);window.saver_host=None # skip deferred preparation, keep real non-saver providers
     shell.accessory_windows['themes']=window
     window.show_all();focus(window);controller=window.controller
     errors=[];window.error=lambda error:errors.append(str(error))
     names=sorted(controller.store.builtins,key=str.casefold);rows=[]
-    selected=tuple(n for n in COMPONENTS if n!='screensaver')
+    selected=tuple(getattr(a,'theme_components',tuple(n for n in COMPONENTS if n!='screensaver')))
+    assert selected and 'screensaver'not in selected and all(n in COMPONENTS for n in selected)
     try:
         for index,name in enumerate(names):
             click(window,('theme',));assert window.popup_window
             key('Home')
             for _ in range(window.names.index(name)):key('Down')
             key('Return');assert controller.pending.name==name
-            if 'screensaver'in controller.pending.components:click(window,('component','screensaver'))
+            for component in COMPONENTS:
+                if (component in controller.pending.components)!=(component in selected):click(window,('component',component))
             assert controller.pending.components==selected
             baseline=before_effects(shell,controller);target=deepcopy(controller.themes[name]);generation=getattr(controller,'effect_generation',0)
             capture('%02d-pending'%index)
@@ -107,11 +121,14 @@ def run(a):
             if empty:
                 assert shell.wallpaper.name=='(None)' and not controller.providers['wallpaper'].export_current()['file']
                 receipt['wallpaper']={'empty_desktop':True}
+            actual_current=controller.capture_current()
+            unselected=[n for n in COMPONENTS if n not in selected and n in baseline['current']]
+            for component in unselected:assert actual_current[component]==baseline['current'][component],(name,'unselected component changed',component)
             capture('%02d-applied'%index)
             window.hide();shell.open('computer');pump(.10);focus(shell);capture('%02d-desktop-explorer'%index)
             address=address_icon_receipt(name,index)
             window.show();focus(window)
-            row={'theme':name,'components':list(selected),'effects':receipt,'apply_workflow_seconds':elapsed,'generation':controller.effect_generation,'address_icon':address}
+            row={'theme':name,'components':list(selected),'effects':receipt,'apply_workflow_seconds':elapsed,'generation':controller.effect_generation,'address_icon':address,'unselected_preserved':unselected}
             rows.append(row);(a.output/'result.json').write_text(json.dumps({'completed':rows,'total_presets':len(names),'scope':'Real chooser and Apply; seven providers and desktop/Explorer captures. No native whole-window parity, saver or audible playback claim.'},indent=2)+'\n')
         assert len(rows)==len(names)
     finally:

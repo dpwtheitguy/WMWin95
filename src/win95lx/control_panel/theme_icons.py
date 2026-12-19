@@ -8,6 +8,20 @@ ROLES={'computer':'computer','network':'network-neighborhood','recycle-empty':32
 SIZES={'large':32,'small':16}
 
 
+def window_icon(shell,key,size='small'):
+    """A native My Computer window keeps its stock application icon.
+
+    Plus95 Icons changes the desktop namespace icon, not the caption, task or
+    status icon of either existing or newly opened My Computer windows. Keep
+    the original objects captured before the first desktop override; no I/O is
+    needed while painting. Other application keys retain their current mapping.
+    """
+    if size not in SIZES:raise ValueError('Unknown window icon size.')
+    defaults=getattr(shell,'_theme_icon_defaults',{})
+    if key=='computer' and key in defaults:return defaults[key].get(size)
+    return (shell.small_images if size=='small'else shell.images).get(key)
+
+
 def validate_icons(value):
     if not isinstance(value,dict)or set(value)-ROLES.keys():raise ValueError('The theme icon selection is not valid.')
     result={}

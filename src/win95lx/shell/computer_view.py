@@ -1,5 +1,6 @@
 """Interactive IE4 My Computer toolbar, address band and Web View."""
 import cairo
+from win95lx.control_panel.theme_icons import window_icon
 from win95lx.control_panel.catalog import entries as control_entries
 
 BUTTONS=(('back',8,75),('forward',75,144),('up',144,204),
@@ -66,10 +67,9 @@ def draw(shell,p,win):
             p.cr.save();p.cr.set_source_surface(middle,left+76,top)
             p.cr.get_source().set_extend(cairo.EXTEND_REPEAT)
             p.cr.rectangle(left+76,top,width-100,26);p.cr.fill();p.cr.restore()
-        # Preserve the native stock My Computer raster. Its small icon differs
-        # from the desktop default; replace it only for an explicit Themes
-        # override. Other namespaces already supply their own live icon here.
-        if not computer or getattr(shell,'theme_icon_values',{}).get('computer'):
+        # The native My Computer address icon stays stock after Plus theme
+        # Icons Apply, including in a new window. Do not bind the desktop icon.
+        if not computer:
             p.fill(left+56,top+1,20,17,'Window')
             icon=shell.small_images.get(small_icon)
             if icon:p.image(icon,left+57,top+2)
@@ -145,6 +145,6 @@ def draw(shell,p,win):
         p.bevel(left+a,sy,b-a,18,True)
     count=len(entries) if shell.item_selection==(win,None) else 1 if shell.item_selection and shell.item_selection[0] is win else 0
     p.text(f'{count} object(s) selected' if count else f'{len(entries)} object(s)',left+3,sy+2,'ButtonText')
-    icon=shell.small_images.get(small_icon)
+    icon=window_icon(shell,small_icon)
     if icon:p.image(icon,left+last+5,sy+1)
     p.text(win.title,left+last+24,sy+2,'ButtonText')

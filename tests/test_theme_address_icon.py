@@ -38,17 +38,22 @@ class AddressIconTests(unittest.TestCase):
     def pixel(self,image,x,y):
         off=y*image.get_stride()+x*4;data=image.get_data()
         return tuple(data[off+i]for i in ((2,1,0)if sys.byteorder=='little'else(1,2,3)))
-    def test_my_computer_uses_replaced_small_icon_on_each_paint(self):
+    def test_my_computer_preserves_stock_address_after_theme_changes(self):
         self.shell.small_images['computer']=solid(16,16,(1,0,0));first=self.render()
-        self.assertEqual(self.pixel(first,10+4+57,20+46+2),(255,0,0))
+        self.assertEqual(self.pixel(first,71,68),(0,0,255))
         self.shell.small_images['computer']=solid(16,16,(0,1,0));second=self.render()
-        self.assertEqual(self.pixel(second,71,68),(0,255,0))
-        self.assertEqual(self.pixel(second,70,67),(255,255,255))
+        self.assertEqual(self.pixel(second,71,68),(0,0,255))
         self.assertEqual(self.pixel(first,15,67),self.pixel(second,15,67))
-    def test_missing_small_icon_clears_baked_computer_art(self):
+    def test_missing_desktop_icon_does_not_remove_native_address_art(self):
         image=self.render()
         for y in range(67,84):
-            for x in range(70,90):self.assertEqual(self.pixel(image,x,y),(255,255,255))
+            for x in range(70,90):self.assertEqual(self.pixel(image,x,y),(0,0,255))
+    def test_status_uses_application_icon_not_desktop_override(self):
+        self.shell.small_images['computer']=solid(16,16,(0,1,0))
+        self.shell._theme_icon_defaults={'computer':{'small':solid(16,16,(1,0,0))}}
+        image=self.render()
+        width=self.win.width-8;last=max(max(120,round(width*.30))+60,width-215)
+        self.assertEqual(self.pixel(image,self.win.x+4+last+5,self.win.y+self.win.height-22),(255,0,0))
     def test_address_hidden_has_no_icon_overlay(self):
         self.win.address_bar=False;self.shell.small_images['computer']=solid(16,16,(1,0,0))
         image=self.render();self.assertNotEqual(self.pixel(image,71,68),(255,0,0))

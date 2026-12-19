@@ -14,6 +14,7 @@ gi.require_version('Gtk','3.0')
 from gi.repository import Gtk,Gdk,GLib,GdkPixbuf,Gio
 from win95lx.apps.reserved_shortcuts import bind as bind_reserved_shortcuts
 import cairo
+from win95lx.control_panel.theme_icons import window_icon
 from win95lx.assets.bitmap import BitmapFont
 from win95lx.shell.model import DesktopState
 from win95lx.shell.menu_layout import POPUP_GUTTER, POPUP_ROW_HEIGHT, popup_width
@@ -905,7 +906,7 @@ class Shell(Gtk.Window):
                 icon = {'computer':'computer', 'control':36, 'drive':9, 'display':'display',
                         'system':'computer', 'recycle':32, 'start-folder':4}.get(window.kind)
                 action = ('task', window)
-            image = self.small_images.get(icon) or self.images.get(icon)
+            image = window_icon(self,icon) or window_icon(self,icon,'large')
             taskbar.draw_task_button(painter, title, image, x, bar+4, width, window is self.active_task)
             self.hit(x, bar+4, width, taskbar.BUTTON_HEIGHT, action)
 
@@ -968,16 +969,18 @@ class Shell(Gtk.Window):
         p.cr.restore()
         ident = {'computer':'computer' if 'computer' in self.images else 16,'control':36,
                  'printers':'cpl-printers','drive':9,'notepad':2,'recycle':32,'start-folder':4}.get(win.kind)
-        if resizable and ident in self.small_images:
+        small_icon=window_icon(self,ident)
+        large_icon=window_icon(self,ident,'large')
+        if resizable and small_icon is not None:
             p.cr.save()
             p.cr.rectangle(x+5,y+5,15 if win.kind=='computer' else 16,16);p.cr.clip()
-            p.image(self.small_images[ident],x+5,y+5)
+            p.image(small_icon,x+5,y+5)
             p.cr.restore()
-        elif resizable and ident in self.images:
+        elif resizable and large_icon is not None:
             p.cr.save()
             p.cr.translate(x+5,y+5)
             p.cr.scale(.5,.5)
-            p.image(self.images[ident],0,0)
+            p.image(large_icon,0,0)
             p.cr.restore()
         self.hit(x,y,w,22,('drag',win))
         if ident is not None:

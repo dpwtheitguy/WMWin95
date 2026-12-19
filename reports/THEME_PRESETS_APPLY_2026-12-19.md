@@ -1,5 +1,7 @@
 # Themes preset Apply and Explorer icon follow-through
 
+**Native gate correction:** the address replacement described below was rejected. Original Plus95 changes desktop icons while retaining stock My Computer window icons. The selected-asset test was not a valid native address oracle. See THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md for the corrected implementation, actual native Apply evidence and remaining profile pixel discrepancy. This historical packet does not accept the address candidate.
+
 Screen saver preview is deferred at the user's request; see SCREENSAVER_PREVIEW_PARKED_2026-12-19.md. Work here targets the Themes applet and its actual desktop/Explorer consumers. Themes remains incomplete.
 
 ## Actual guest results

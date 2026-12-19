@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import cairo
-from win95lx.control_panel.theme_icons import IconThemeProvider,apply_icons,load_icons,validate_icons
+from win95lx.control_panel.theme_icons import IconThemeProvider,apply_icons,load_icons,validate_icons,window_icon
 
 class IconTests(unittest.TestCase):
     def setUp(self):
@@ -16,6 +16,19 @@ class IconTests(unittest.TestCase):
             image=cairo.ImageSurface(cairo.FORMAT_ARGB32,size,size);cr=cairo.Context(image);cr.set_source_rgb(1,0,0);cr.paint();p=self.root/(kind+'.png');image.write_to_png(str(p));self.paths[kind]=str(p)
         self.value={'computer':dict(self.paths),'recycle-empty':dict(self.paths),'recycle-full':dict(self.paths),'network':dict(self.paths)}
         self.path=self.root/'theme-icons.json';self.provider=IconThemeProvider(self.shell,self.path)
+    def test_window_computer_icons_stay_stock_while_desktop_changes(self):
+        self.provider.apply(self.value)
+        self.assertIsNot(self.shell.small_images['computer'],self.small)
+        self.assertIs(window_icon(self.shell,'computer'),self.small)
+        self.assertIs(window_icon(self.shell,'computer','large'),self.large)
+        self.provider.apply({})
+        self.assertIs(window_icon(self.shell,'computer'),self.small)
+    def test_other_window_icons_keep_live_mapping(self):
+        self.shell.small_images['other']=self.small
+        self.assertIs(window_icon(self.shell,'other'),self.small)
+        with self.assertRaises(ValueError):window_icon(self.shell,'computer','unknown')
+    def test_uninitialized_window_uses_current_stock_mapping(self):
+        self.assertIs(window_icon(self.shell,'computer'),self.small)
     def test_apply_capture_and_load_original_art(self):
         self.provider.apply(self.value);self.assertEqual(self.provider.export_current(),self.value)
         self.assertIsNot(self.shell.images['computer'],self.large)

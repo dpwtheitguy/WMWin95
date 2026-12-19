@@ -404,3 +404,6 @@ Assign focus before launching when testing NOACTIVATE—restoring it afterward
 can hide a startup defect. Compare before-start and before-embed framebuffers,
 then check the actual taskbar/compositor separately. Heartbeat expiry is not the
 same as a literal process-crash test. See SCREENSAVER_PARENT_CONTROLLER_2026-12-19.md.
+
+
+Themes' desktop icon mapping and My Computer application icons have separate ownership. Use `control_panel.theme_icons.window_icon` for caption/task/status application icons; keep desktop and namespace providers on their live maps. Native Plus95 Icons-only Nature Apply changes desktop artwork but leaves existing and fresh My Computer window icons stock. The prepared IE4 and Plus stock icon anchors differ; keep named profile evidence separate and resolve the cause before declaring global pixel parity. Do not accept a test that merely routes the selected desktop PNG into every small-icon consumer.
