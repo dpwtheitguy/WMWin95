@@ -24,6 +24,10 @@ Run stock and all13 shipped presets through the changed consumer at800×600 and 
 
 Use normal guest entry points plus keyboard/pointer input for the affected controls, and read back the changed session behavior. Keep source/assets and user settings identified. Warm repaint must not perform font/asset preparation or disk reads; measure startup/preparation separately from click/frame latency.
 
+For GTK focus captures, read unobscured root-window pixels and record actual focus. Parent-window readback can retain stale child pixels. Activating the full-screen shell can cover the accessory; use a separate small focus owner outside the measured window for inactive-state captures and confirm the caption remains visible.
+
+Preflight packaged-app launch prerequisites before a long isolated GUI matrix. Installer status authentication requires the actual active local graphical login; an owned Xvfb or same-UID systemd/runuser process does not establish that identity. A denied status read is not evidence of a service outage. Use an authenticated ordinary desktop entry for that acceptance path, keep isolated rendering evidence separately scoped, and bound unexpected modal waits with diagnostic captures/traces.
+
 Run `python3 tools/theme_consumer_audit.py` and its unit tests when introducing a GUI entry point. Register new consumers and evidence in the audit/feature ledger. This guard detects missing coverage metadata; native pixels, live effects and input tests are still required. Update sprint evidence with actual results and unresolved discrepancies. A working subset remains incomplete.
 
 Known audit priorities and current evidence live in the repository reports, rather than this skill: Web View illustration/title backgrounds, applet body colors, WordPad, Notepad, Calculator, Event Viewer and the other reproduced apps.

@@ -563,3 +563,7 @@ V29 incremental delivery:Control Panel Web View background fix active in test VM
 24 exact native region comparisons and97 relevant tests pass for separate prepared IE4/Plus artwork indexes. Guest promotion pending; V29 remains active. See THEME_MYCOMPUTER_BACKGROUND_PROFILES_2026-12-19.md.
 
 V30 incremental delivery:My Computer background fix active;both prepared artifact candidates pass actual guest13-preset/dual-resolution checks,208 background-region checks (496652 pixels),32 config entries preserved. See THEME_TEST_BUILD_V30_2026-12-19.md. Full product/app acceptance remains incomplete.
+
+### Shared accessory caption candidate
+
+168 scoped guest color/focus/fresh cases pass for Notepad,WordPad,Minesweeper at two sizes;36 unit tests pass. Calculator needs authenticated graphical-session validation. Candidate held;V30 remains active. See THEME_ACCESSORY_CAPTION_2026-12-19.md for rejected fixture runs and limits.

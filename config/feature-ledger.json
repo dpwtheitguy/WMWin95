@@ -262,6 +262,14 @@
         "evidence": "reports/THEME_TEST_BUILD_V30_2026-12-19.md",
         "delivery": "Default candidate6d0b329002010f4e active;32 configuration entries preserved. Plus artifact4f24db78269853c5 isolated only. Whole Themes/applet parity incomplete.",
         "unavailable_releases": "RTM/retailSP1/OSR1 not_tested"
+      },
+      "accessory_caption_2026_12_19": {
+        "status": "incomplete",
+        "implementation": "Semantic active/inactive backgrounds, operation-qualified GTK caption coverage and teardown-safe live appearance listener in isolated candidate.",
+        "validation": "36 unit tests;156 live color/focus cases and12 fresh cases for Notepad/WordPad/Minesweeper at two sizes. Calculator actual graphical-session matrix pending.",
+        "evidence": "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
+        "delivery": "Candidate9ce2bf5b0a936fd4 held; user VM remains V30.",
+        "next_action": "Authenticated desktop entry for Calculator; preserve active_local_peer authentication. Body/font/metric/full-window acceptance remains separate."
       }
     },
     {

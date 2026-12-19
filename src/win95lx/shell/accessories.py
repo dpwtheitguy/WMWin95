@@ -241,7 +241,11 @@ def build(kind, shell):
     window.set_transient_for(shell)
     window.dialog_assets = shell.assets
     from win95lx.control_panel.display_preferences import install_palette_filter
-    install_palette_filter(window,lambda: shell.display_preferences.palette)
+    from win95lx.control_panel.theme_appearance import appearance
+    qualified_caption_regions=[]
+    install_palette_filter(window,lambda: shell.display_preferences.palette,
+        qualified_regions=lambda:tuple(qualified_caption_regions),
+        begin_frame=qualified_caption_regions.clear)
     window.set_decorated(False)
     window.connect('realize', lambda widget: widget.get_window().set_cursor(shell.cursor_for('arrow')))
     if kind in ('notepad', 'wordpad'):
@@ -390,8 +394,15 @@ def build(kind, shell):
 
     def draw(area, context):
         width = area.get_allocated_width()
+        if appearance.color_state is not None and appearance.color_state.dynamic:
+            from win95lx.assets.live_regions import LiveContext
+            # GTK's child context carries the window-relative translation.
+            # Mirror it into a window-sized coverage plane, not a caption-sized
+            # mask which would clip a translated child out of its own plane.
+            context=LiveContext(context,window.get_allocated_width(),window.get_allocated_height())
+            qualified_caption_regions.append(context.region)
         painter = Painter(context, shell.font)
-        painter.fill(0, 0, width, 18, NAVY if window.is_active() else SHADOW)
+        painter.fill(0, 0, width, 18, 'ActiveTitle' if window.is_active() else 'InactiveTitle')
         icon = shell.small_images.get(kind)
         if icon:
             painter.image(icon, 2, 1)
@@ -502,6 +513,13 @@ def build(kind, shell):
     window.connect('destroy', lambda *_: end_operation() if operation is not None else None)
     window.connect('notify::title', lambda *_: caption.queue_draw())
     window.connect('notify::is-active', lambda *_: caption.queue_draw())
+    def appearance_changed():
+        caption.queue_draw()
+    def appearance_destroyed(*_):
+        if appearance_changed in appearance.listeners:
+            appearance.listeners.remove(appearance_changed)
+    appearance.listeners.append(appearance_changed)
+    window.connect('destroy',appearance_destroyed)
     if kind in REFERENCE_BOUNDS:
         x, y, width, height = REFERENCE_BOUNDS[kind]
         window.set_default_size(width, height)
