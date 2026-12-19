@@ -19,3 +19,5 @@ Native qualification and103 relevant unit tests are reported in THEME_WEBVIEW_BA
 Actual QMP tablet double-click opens My Computer and then Control Panel; the observed final framebuffer confirms Control Panel and both corrected illustration/heading backgrounds. A preliminary keyboard attempt left the C: drive selected rather than opening Control Panel; it is not counted as a successful keyboard launch. Isolated guest keyboard navigation checks above passed. Captures:private/theme-user-build-v29-20261219/control-open-visible.png and full-evidence/qa/. The screenshot also retains unresolved surrounding UI discrepancies; it is not reported as whole-window native parity.
 
 Full-window QA archive SHA256:283423b087bb8773d3bc2a182c60ee82930418f0614f1940da241271b2ce086f. Post-promotion archive SHA256:819a1fec2b95f448c0825a02382d33e94d57c31148676ecc6a39f8c2d0bf9b5e. Actual effects, pending edits and persistence for all other applets remain governed by their separate incomplete capability inventories.
+
+Working checkpoint verified after visible Control Panel input:theme-v29-control-visible-20261219-e07c3c.
