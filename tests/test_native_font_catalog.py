@@ -44,8 +44,14 @@ class CatalogTests(unittest.TestCase):
     def test_array_boolean_schema_and_empty_catalog_are_validation_errors(self):
         for value in ([],{'schema':True,'fonts':[{}]},{'schema':1,'fonts':[]}):
             with self.subTest(value=value):
-                (self.root/'catalog.json').write_text(json.dumps(value))
-                with self.assertRaisesRegex(ValueError,'Invalid font catalog'):native.QualifiedFonts(self.root,lambda *args:self.fallback)
+                raw=json.dumps(value).encode();(self.root/'catalog.json').write_bytes(raw)
+                # Exercise schema validation even if a bad package pin were added.
+                with patch.object(native,'QUALIFIED_CATALOGS',{hashlib.sha256(raw).hexdigest()}):
+                    with self.assertRaisesRegex(ValueError,'Invalid font catalog'):native.QualifiedFonts(self.root,lambda *args:self.fallback)
+    def test_unknown_deeply_nested_catalog_does_not_reach_parser(self):
+        (self.root/'catalog.json').write_text('['*20000+'0'+']'*20000)
+        with patch.object(native.json,'loads',side_effect=AssertionError('Unqualified bytes reached JSON parser')):
+            with self.assertRaisesRegex(ValueError,'Unqualified'):native.QualifiedFonts(self.root,lambda *args:self.fallback)
     def test_oversized_catalog_is_rejected_before_json_parse(self):
         (self.root/'catalog.json').write_bytes(b' '*(native.MAX_CATALOG_BYTES+1))
         with self.assertRaisesRegex(ValueError,'Oversized native font catalog'):native.QualifiedFonts(self.root,lambda *args:self.fallback)
@@ -64,5 +70,5 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'requires a live fallback'):font.glyph('é')
     def test_bad_catalog_is_reported_without_aborting_session_startup(self):
         fonts=self.root/'font-library';fonts.mkdir();(fonts/'inventory.json').write_text('[]');atlas=self.root/'theme-font-atlas';atlas.mkdir();(atlas/'catalog.json').write_text('[]');runtime=Appearance()
-        self.assertEqual(load_session(self.root/'config',fonts,runtime),[('font-library','Invalid font catalog.')]);self.assertIsNone(runtime.font_resolver)
+        self.assertEqual(load_session(self.root/'config',fonts,runtime),[('font-library','Unqualified native font catalog.')]);self.assertIsNone(runtime.font_resolver)
 if __name__=='__main__':unittest.main()

@@ -40,9 +40,12 @@ class NativeASCII:
 class QualifiedFonts:
     def __init__(self,root,fallback):
         from win95lx.control_panel.theme_appearance import validate_fonts,FONT_ROLES
-        root=Path(root).resolve();raw_catalog=_read_bounded(root/'catalog.json',MAX_CATALOG_BYTES,'native font catalog');value=json.loads(raw_catalog)
-        if not isinstance(value,dict)or type(value.get('schema'))is not int or value['schema']!=1 or not isinstance(value.get('fonts'),list)or not 1<=len(value['fonts'])<=128:raise ValueError('Invalid font catalog.')
+        root=Path(root).resolve();raw_catalog=_read_bounded(root/'catalog.json',MAX_CATALOG_BYTES,'native font catalog')
+        # Reject unknown bytes before parsing, including deeply nested JSON.
         if hashlib.sha256(raw_catalog).hexdigest()not in QUALIFIED_CATALOGS:raise ValueError('Unqualified native font catalog.')
+        try:value=json.loads(raw_catalog)
+        except (ValueError,RecursionError)as error:raise ValueError('Invalid font catalog.')from error
+        if not isinstance(value,dict)or type(value.get('schema'))is not int or value['schema']!=1 or not isinstance(value.get('fonts'),list)or not 1<=len(value['fonts'])<=128:raise ValueError('Invalid font catalog.')
         self.fallback=fallback;self.fonts={};self.cache=OrderedDict();self.excluded=[]
         for row in value['fonts']:
             if 'font'not in row:continue

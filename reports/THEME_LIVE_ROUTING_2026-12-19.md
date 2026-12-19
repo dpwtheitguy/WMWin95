@@ -22,3 +22,9 @@ Live drawing had separate defects: Explorer captions ignored the selected captio
 No new runtime package, architecture or service is required. The atlas is an optional private setup input, recorded in the dependency inventory. Full asset-factory integration remains pending; applet clicks never install it. Licensed input data stays private.
 
 Whole themed desktop/Explorer layout, legacy folder labels, other caption/menu heights, actual Apply component ownership, persistence, restart and non-ASCII GDI equivalence are not accepted here. In particular, native Metrics-only Apply changes nonclient metrics while retaining icon spacing; applying every stored metric indiscriminately would be incorrect. That policy is under separate native testing. Prepared classic, IE4 and Plus references remain OSR2.5 configurations; this work does not establish RTM, SP1 or OSR1 acceptance.
+
+## Follow-up: deeply nested unknown catalog
+
+A20,000-level JSON array (40,001bytes, below the bounded-read limit) reproduced a RecursionError through the new FontLibrary startup path. The earlier3,000-level test did not cover this depth. Unknown catalog bytes are now rejected by their qualified hash before JSON parsing; a defensive trusted-input parser error is also translated into a contained ValueError. The new portable regression asserts the JSON parser is never called for the unknown nested payload. All11 portable tests pass, and the real load_session probe now returns a font-library error without aborting startup. This updates the malformed-input gate; previous narrow tests were not proof of arbitrary-depth containment.
+
+Private v8 source180 SHA256 `b8773018effccb6f3801806b9036cba4c3d1901eca3317c69df0ab6792dc1c3d` combines this correction with the v7 routing changes. It does not inherit whole-app or user-VM acceptance.
