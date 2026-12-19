@@ -401,3 +401,8 @@ Fresh-scroll default correction: independently measured classic/IE4 values16 now
 ## Themes combined post-merge gates —19 December2026
 
 See [combined gates](THEME_COMBINED_GATES_2026-12-19.md): private187-source candidate passed49-font/588-label proof,59 affected regressions, four catalog compatibility gates and7 reader boundary cases. Both-size13-preset color and11-state history input sequences pass;22 native specimen comparisons and6 Current fullwindows are exact. Remaining fullwindow saver differences, failed obsolete error-fixture assertion, generic wallpaper and actual guest delivery are explicitly held. Themes is not complete; the user VM has not been replaced.
+
+
+## Themes actual guest QA —19 December2026
+
+[Guest validation](THEMES_GUEST_QA_2026-12-19.md) records QA releasef6af7c94d843ded1, full187/2991 verification, exact pending Nature specimen under matched conditions, all-eight Apply, actual Wine saver and native theme saves. Fullscreen taskbar overlap and unthemed Save frame remain product defects. The previous build is checkpointed; this is not final Themes acceptance.

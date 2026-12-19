@@ -59,8 +59,8 @@
       "title": "Original95/Plus runtime and idle coordination",
       "owner": "root",
       "implementation": "implemented",
-      "validation": "actual guest and isolated lifecycle acceptance",
-      "delivery": "deployed:2258dd3; guest86f0ce24d8a32c5d",
+      "validation": "Actual QA Nature.scr fullscreen launch and Escape pass; taskbar overlays saver, fix pending. Prior bounded lifecycle evidence retained.",
+      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
       "next_action": "Qualify remaining individual settings and embedded monitor separately",
       "source_files": [
         "src/win95lx/control_panel/screensaver_runtime.py",
@@ -69,11 +69,13 @@
       "source_sha256": "3f5beb2db1d44d290dcbc4065adba88cda4ea0fabe282e82d31e56085f5ae07e",
       "evidence": [
         "reports/SCREENSAVER_RUNTIME_GROUPS_2026-11-27.md",
-        "reports/SCREENSAVER_OWNERSHIP_2026-11-27.md"
+        "reports/SCREENSAVER_OWNERSHIP_2026-11-27.md",
+        "reports/THEMES_GUEST_QA_2026-12-19.md"
       ],
       "blockers": [
         "Embedded monitor preview incomplete",
-        "Not every Settings option or pixel state accepted"
+        "Not every Settings option or pixel state accepted",
+        "Taskbar surface overlays real fullscreen saver"
       ],
       "variants": {
         "osr2_5-ie4-plus95": {
@@ -224,10 +226,10 @@
       "id": "THEME-PREVIEW",
       "title": "Dynamic themed preview",
       "owner": "themes_native_ui",
-      "implementation": "candidate implemented",
+      "implementation": "Integrated private187 source with actual guest QA; incomplete applet",
       "validation": "Private187 postmerge11-state history at both sizes;22 native specimen regions exact,6 Current fullwindows exact; other fullwindows held for absent fixture saver controls. Full applet and guest delivery incomplete.",
-      "delivery": "HELD: recover and verify advanced renderer; no preview acceptance inheritance",
-      "next_action": "Fix component-checkbox preview changes; integrate89 asset inputs and R2 focus; qualify30 customization workflows and actual guest Apply/desktop/Explorer",
+      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
+      "next_action": "Fix fullscreen saver layering and themed dialogs; qualify arbitrary Current palettes, generic wallpaper, full setup integration and cold guest persistence",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
         "src/win95lx/apps/desktop_themes.py"
@@ -235,12 +237,13 @@
       "evidence": [
         "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md",
         "reports/THEME_PREVIEW_MATRIX_2026-12-19.md",
-        "reports/THEME_COMBINED_GATES_2026-12-19.md"
+        "reports/THEME_COMBINED_GATES_2026-12-19.md",
+        "reports/THEMES_GUEST_QA_2026-12-19.md"
       ],
       "blockers": [
-        "Recovered stock preview renderer is private; deployed runtime still generic",
-        "Nature Colors-off preview remains unchanged despite39142 native changed pixels",
-        "89 asset installer inputs, R2 merge,30 customization scenarios and live desktop/Explorer effects not accepted"
+        "Current palettes and generic stretched-wallpaper realization remain unqualified",
+        "Save Theme caption/frame do not fully follow applied colors",
+        "Full setup source integration and final guest acceptance pending"
       ],
       "variants": {
         "osr2_5-ie4-plus95": {
@@ -1213,11 +1216,12 @@
       "owner": "root",
       "implementation": "partial: fourteen-path candidate",
       "validation": "bounded Colors-only workflows and control comparisons; incomplete applet",
-      "delivery": "test VM eb43dd94bcc55aa2; main a253b85",
+      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
       "next_action": "Bind remaining CPL surfaces after native color/geometry gate; qualify caption ownership",
       "evidence": [
         "reports/DESKTOP_THEME_COLORS_2026-12-18.md",
-        "config/theme-color-reference.json"
+        "config/theme-color-reference.json",
+        "reports/THEMES_GUEST_QA_2026-12-19.md"
       ],
       "blockers": [
         "Fixed-color applet bodies and toolbar/address/Web View surfaces remain"
@@ -1319,11 +1323,12 @@
       "owner": "root",
       "implementation": "implemented",
       "validation": "10 unit tests; 141 frozen-source regressions; 12 original Plus schemes preserve twenty slots; actual playback not tested",
-      "delivery": "not deployed",
+      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
       "evidence": [
         "reports/THEME_SOUND_EVENTS_2026-12-19.md",
         "private/theme-sound-events-20261219/stage-proof.json",
-        "private/theme-sound-events-20261219/loaded-source.json"
+        "private/theme-sound-events-20261219/loaded-source.json",
+        "reports/THEMES_GUEST_QA_2026-12-19.md"
       ],
       "remaining": [
         "Actual guest playback and applied theme workflow validation",
@@ -1337,7 +1342,7 @@
       "owner": "root",
       "implementation": "Public shared font core; private combined187 routes captions/folder labels and qualifies49 native font records",
       "validation": "Postmerge4655 glyphs and588 composed labels exact; four catalog compatibility gates,7 bounded-reader tests and59 existing regressions pass; complete applied desktop still held",
-      "delivery": "not deployed",
+      "delivery": "QA-only development VM f6af7c94d843ded1; not final applet acceptance",
       "evidence": [
         "reports/THEME_LIVE_FONTS_2026-12-19.md",
         "private/theme-live-font-prototype-v2-20261219/source-manifest.json",
@@ -1346,7 +1351,8 @@
         "private/theme-live-routing-v7-20261219/source-manifest.json",
         "private/theme-live-routing-v8-20261219/source-manifest.json",
         "private/theme-combined-apply-v9-20261219/default-metrics-proof.json",
-        "reports/THEME_COMBINED_GATES_2026-12-19.md"
+        "reports/THEME_COMBINED_GATES_2026-12-19.md",
+        "reports/THEMES_GUEST_QA_2026-12-19.md"
       ],
       "remaining": [
         "Actual desktop/Explorer applied-font layout and restart",

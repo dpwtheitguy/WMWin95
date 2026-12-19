@@ -486,21 +486,49 @@
         "theme-font-atlas/labels.bin",
         "theme-font-atlas/labels.json"
       ],
-      "catalog": "private/theme-live-font-prototype-v2-20261219/assets/theme-font-atlas/catalog.json",
-      "catalog_sha256": "241856df0845ab95374b0e08f9c9c155c9b44deae49f41e62cd93fb5db597f1f",
+      "catalog": "private/theme-factory-provenance-20261219/assets/theme-font-atlas/catalog.json",
+      "catalog_sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b",
       "private_inputs": [
-        "private/theme-preview-integration-20261219/assets/theme-font-atlas",
+        "private/theme-factory-provenance-20261219/kit/config/factory-v12.json",
+        "private/theme-font-atlas-20261128",
         "private/theme-checkbox-operations-20261219/native/plus-ops1",
         "private/theme-live-font-native-20261219/native/classic-strikes1",
-        "private/theme-live-font-native-20261219/native/ie4-strikes1"
+        "private/theme-live-font-native-20261219/native/ie4-strikes1",
+        "private/theme-lucida-spacing-20261219/native/classic-placement2/PLACE.JSN",
+        "private/desktop-theme-colors-20261218/assets-delivery/font-library/plus95/LSANSI.TTF"
       ],
-      "installation": "Optional qualified atlas copied only by setup after original source and output hash verification. Reproducible private stage_strikes.py and original atlas stages are recorded in reports/THEME_LIVE_ROUTING_2026-12-19.md. Full public asset-factory wiring is pending; no applet click installation. No new runtime packages or services.",
+      "installation": "Setup stages the 46-record source atlas, three additional measured records, four measured strike requests and the verified F028 advance vector under one owner. Only the final 53-record catalog and its files are published.",
       "runtime_packages": [],
-      "status": "optional implementation; not delivered to user VM; full installer wiring pending",
+      "status": "Verified in the isolated private factory. Public setup integration and guest delivery are separate gates.",
       "evidence": [
-        "reports/THEME_LIVE_ROUTING_2026-12-19.md",
-        "private/theme-live-font-native-20261219/adapter-proof.json"
+        "private/theme-factory-provenance-20261219/run/cold.json",
+        "private/theme-factory-provenance-20261219/run/delete-all.json",
+        "private/theme-lucida-qualification-20261219/accepted-v3.json"
       ]
+    },
+    {
+      "kind": "desktop-themes-verified-setup-bundle",
+      "catalog": "private/theme-factory-provenance-20261219/assets/manifest.json",
+      "catalog_sha256": "2dd3fec457807a6fb2b58c41cf03d898c1ae78547aa77eb16193648bee67aeae",
+      "private_inputs": [
+        "private/theme-factory-provenance-20261219/kit/config/factory-v12.json",
+        "private/theme-factory-provenance-20261219/run/kit-after.json",
+        "private/desktop-theme-colors-20261218/assets-delivery-manifest.json"
+      ],
+      "input_recipe_sha256": "fe7e21334afe0ca02e844865d21d59468f94f9512cd658290b7adc089ed30b76",
+      "input_inventory_sha256": "1cf7f48968c5692c26c66e10e0cb2d94ac0eb4f956eae67df198d8f39c14d712",
+      "output_inventory": "private/theme-factory-provenance-20261219/assets-manifest.json",
+      "output_inventory_sha256": "8265800b0ef000c9514358b91270edd76074d4702925607db44f42d438d4e539",
+      "installation": "Private setup prototype only. Verify the 2,817-file seed and isolated recipe. Rebuild the frame and wallpaper settings, pointer animations, 20 sound aliases, resource previews, 13 factory realizations, component palettes, caption glyphs, font atlas and stock brushes. Publish only after verifying the complete external inventory. Never install from an applet.",
+      "runtime_packages": [],
+      "services": [],
+      "evidence": [
+        "private/theme-factory-provenance-20261219/run/cold.json",
+        "private/theme-factory-provenance-20261219/run/warm.json",
+        "private/theme-factory-provenance-20261219/run/delete-all.json",
+        "private/theme-factory-provenance-20261219/run/tamper.json"
+      ],
+      "status": "Private seed-based setup proof, pending public factory promotion. Original media and native operation data stay private."
     }
   ],
   "installer_requirements": [
