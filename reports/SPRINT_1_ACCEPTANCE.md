@@ -333,3 +333,13 @@ source hashes/modes match and a working checkpoint is verified.18 Control Panel
 suites,246 primary and42 predictive full native comparisons pass. The separate
 42-frame native selection-history raster series remains unaccepted, along with
 other whole-applet capabilities. See reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md.
+
+## December18 filesystem Edit checkpoint
+
+The bounded native filesystem menu increment and actual guest transfer results
+are recorded in [the delivery report](EXPLORER_EDIT_DELIVERY_2026-12-18.md).
+14 unit tests and71 physical checks at each of two resolutions pass. IE4/Plus
+popup states match exactly under aligned cursor conditions; Classic placement
+and three cursor states remain discrepant. Hidden-file Select All warning,
+address-editor menu and real Undo remain open. This does not accept Explorer
+or any entire Windows release profile.

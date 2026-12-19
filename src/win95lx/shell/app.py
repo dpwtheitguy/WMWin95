@@ -1371,6 +1371,12 @@ class Shell(Gtk.Window):
             'File': (*file_rows, None, ('Close','','close',True)),
             'Item': (*cut_copy_paste, None, *file_rows),
         }[menu]
+        if menu=='Edit':
+            from win95lx.shell import explorer_edit_menu
+            width,height=explorer_edit_menu.WIDTH,explorer_edit_menu.height(rows)
+            x,y=max(0,min(x,self.width-width)),max(0,min(y,self.height-height))
+            self.drive_menu_rows=explorer_edit_menu.draw(p,x,y,rows,self.drive_menu_highlight,self.hit,win)
+            return
         width = 122 if menu == 'File' else 154 if menu == 'Edit' else 156
         height = (5 if menu=='Edit' else 4)+sum(9 if row is None else 17 for row in rows)
         x, y = max(0,min(x,self.width-width)), max(0,min(y,self.height-height))
@@ -2886,7 +2892,7 @@ class Shell(Gtk.Window):
             win,dx,dy=self.drag;win.x=max(0,min(int(event.x-dx),self.width-80));win.y=max(0,min(int(event.y-dy),self.height-55));self.area.queue_draw()
         elif self.is_drive_menu_open():
             self.drive_menu_highlight = next((command for x,y,command,_ in self.drive_menu_rows
-                                              if x <= event.x < x+(118 if self.popup[2][0].kind in ('computer','control','printers') else 152) and y <= event.y < y+17), None)
+                                              if x <= event.x < x+(118 if self.popup[2][0].kind in ('computer','control','printers') else 150 if self.popup[2][1]=='Edit' else 152) and y <= event.y < y+17), None)
             self.area.queue_draw()
         elif self.state.start_open:
             for depth, (x, y, width, height) in reversed(list(enumerate(self.submenu_geometry()))):
@@ -2914,6 +2920,11 @@ class Shell(Gtk.Window):
         context = self.popup[2]
         return isinstance(context, tuple) and (context[0].kind == 'drive' and context[1] in ('Edit','File','Item') or context[0].kind in ('computer','control','printers') and context[1]=='File')
 
+    def close_drive_menu(self):
+        if self.popup:del self.hits[self.popup_hit_start:]
+        self.popup=None;self.drive_menu_highlight=None
+        self.menu_pointer_down=False;self.popup_hover_action=None
+
     def drive_menu_key(self, name, alt):
         win = self.state.active
         if not win or win.kind not in ('drive','computer','control','printers') or self.state.dialog or self.state.start_open:
@@ -2936,6 +2947,13 @@ class Shell(Gtk.Window):
             if row:
                 self.action(('close',win) if row.command=='close' else ('computer-menu',win,row.command))
                 return True
+        if win.kind=='drive' and self.popup[2][1]=='Edit' and len(name)==1:
+            from win95lx.shell.explorer_edit_menu import key_for
+            row=next((row for row in self.drive_menu_rows if (key_for(row[2]) or '').casefold()==name.casefold()),None)
+            if row:
+                action=row[3];self.close_drive_menu()
+                if action is not None:self.action(action)
+            return True
         if name in ('Up','Down') and self.drive_menu_rows:
             commands = [command for _,_,command,_ in self.drive_menu_rows]
             position = commands.index(self.drive_menu_highlight) if self.drive_menu_highlight in commands else (-1 if name=='Down' else 0)
@@ -2943,9 +2961,12 @@ class Shell(Gtk.Window):
         elif name in ('Return','KP_Enter'):
             row = next((row for row in self.drive_menu_rows if row[2] == self.drive_menu_highlight), None)
             if row:
-                self.action(row[3])
+                action=row[3]
+                if self.popup[2][1]=='Edit':self.close_drive_menu()
+                if action is not None:self.action(action)
         elif name == 'Escape':
-            self.popup = None
+            if self.popup[2][1]=='Edit':self.close_drive_menu()
+            else:self.popup=None
         else:
             return False
         return True

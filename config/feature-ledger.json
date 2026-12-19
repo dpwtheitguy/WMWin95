@@ -1107,6 +1107,49 @@
           ]
         }
       }
+    },
+    {
+      "id": "EXPLORER-FILESYSTEM-EDIT-20261218",
+      "title": "Filesystem Edit menu geometry, input and actual transfers",
+      "implementation": "Bounded measured popup painter and disabled keyboard navigation/mnemonics; Explorer incomplete",
+      "validation": "14 unit tests and71 physical checks at each800x600/1280x720; IE4/Plus9 exact popup states each; Classic6 keyboard exact with3 mouse andallanchor discrepancies retained",
+      "delivery": "deployed:a7ae65ddafb243c4;164runtime hashes/modes verified;actual file-effects/basic-pointer fixture passed; original14preferences restored",
+      "source_files": [
+        "src/win95lx/shell/app.py",
+        "src/win95lx/shell/explorer_edit_menu.py"
+      ],
+      "evidence": [
+        "reports/EXPLORER_EDIT_DELIVERY_2026-12-18.md",
+        "reports/FILESYSTEM_EDIT_NATIVE_2026-12-18.md",
+        "private/explorer-edit-guest-20261218/guest-src-verified.json"
+      ],
+      "next_action": "Implement hidden-file Select All warning and address-editor context; qualify Classic chrome/cursor; build true operation receipts before Undo",
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Six keyboard156x143 popup rasters exact; native+32,+41 anchor differs from current+47,+45, three pointer states unaccepted. No full-window acceptance.",
+          "evidence": [
+            "reports/EXPLORER_EDIT_DELIVERY_2026-12-18.md",
+            "reports/FILESYSTEM_EDIT_NATIVE_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Nine156x143 filesystem-focused popup states, fullpixels/livecursor and+47,+45 origin exact on ownedGTK800/1280; actual nativeOSR2.5 96dpi8bpp MS Sans Serif. AddressEdit152px context excluded.",
+          "evidence": [
+            "reports/EXPLORER_EDIT_DELIVERY_2026-12-18.md",
+            "reports/FILESYSTEM_EDIT_NATIVE_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Nine156x143 filesystem-focused popup states, fullpixels/livecursor and+47,+45 origin exact on ownedGTK800/1280; preparedPlus95 reference96dpi8bpp MS Sans Serif. Otherthemes unqualified.",
+          "evidence": [
+            "reports/EXPLORER_EDIT_DELIVERY_2026-12-18.md",
+            "reports/FILESYSTEM_EDIT_NATIVE_2026-12-18.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {

@@ -280,3 +280,8 @@ check-add-fonts:
 check-font-session:
 	$(PYTHON) dev/check_font_session.py --output private/screenshots/font-session-$$(date +%s%N).json
 check-fonts: check-add-fonts check-font-session
+
+.PHONY: check-explorer-edit-menu
+check-explorer-edit-menu:
+	$(PYTHON) dev/check_explorer_edit_menu.py --size 800x600 --output private/screenshots/explorer-edit-$$(date +%s%N)-800.json
+	$(PYTHON) dev/check_explorer_edit_menu.py --size 1280x720 --output private/screenshots/explorer-edit-$$(date +%s%N)-1280.json
