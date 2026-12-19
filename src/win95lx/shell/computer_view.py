@@ -66,7 +66,10 @@ def draw(shell,p,win):
             p.cr.save();p.cr.set_source_surface(middle,left+76,top)
             p.cr.get_source().set_extend(cairo.EXTEND_REPEAT)
             p.cr.rectangle(left+76,top,width-100,26);p.cr.fill();p.cr.restore()
-        if not computer:
+        # Preserve the native stock My Computer raster. Its small icon differs
+        # from the desktop default; replace it only for an explicit Themes
+        # override. Other namespaces already supply their own live icon here.
+        if not computer or getattr(shell,'theme_icon_values',{}).get('computer'):
             p.fill(left+56,top+1,20,17,'Window')
             icon=shell.small_images.get(small_icon)
             if icon:p.image(icon,left+57,top+2)

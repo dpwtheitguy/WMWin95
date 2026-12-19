@@ -23,7 +23,7 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated.",
       "delivery": "Visible V27 4f240a1e2b87ff2a,193 source/3004 assets exact;12 preferences unchanged, no bytecode. Source-only Close release/pressed/dotted-focus fix. Working checkpoint theme-close-v27-qualified-20261219 verified. Themes remains incomplete.",
-      "next_action": "Resume per-saver presentation and actual applied desktop/Explorer theme effects; finish default-session audio routing and final current-source customization/profile matrix. Close stock Plus gate delivered; other theme colors/shared consumers not inherited.",
+      "next_action": "Finish Themes desktop/Explorer consumers: qualify custom address-icon native anchoring, then toolbar/address semantic color bindings using existing sealed calibration. Complete applied font/metric and current-source preset/native/persistence gates. Embedded saver preview deferred by user.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py"
@@ -38,7 +38,8 @@
         "reports/QMP_INPUT_VALIDATION_2026-12-19.md",
         "reports/SOUND_TRANSPORT_2026-12-19.md",
         "reports/THEME_SOUND_PREVIEW_QA_2026-12-19.md",
-        "reports/THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md"
+        "reports/THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md",
+        "reports/THEME_PRESETS_APPLY_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -75,7 +76,19 @@
         "folder_web_view",
         "capture_conditions"
       ],
-      "delivery_source_manifest_sha256": "4f240a1e2b87ff2a245b0c06b78b21611ff91ef38cfd78fcfd62bdd295d0d047"
+      "delivery_source_manifest_sha256": "4f240a1e2b87ff2a245b0c06b78b21611ff91ef38cfd78fcfd62bdd295d0d047",
+      "current_preset_apply": {
+        "presets": 13,
+        "resolution_runs": 26,
+        "selected_providers": 7,
+        "saver_excluded_by_user": true,
+        "selected_units_passing": 120,
+        "address_cells_matching_expected_composition": 26,
+        "native_custom_anchor": "not_tested",
+        "candidate_manifest_sha256": "4116cf9db2e9294f0b38272372726deea663eb999465eff570c7bd5964e63b50",
+        "delivery": "candidate only; V27 remains active",
+        "evidence": "reports/THEME_PRESETS_APPLY_2026-12-19.md"
+      }
     },
     {
       "id": "SAVER-RUNTIME",
@@ -106,7 +119,8 @@
         "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md",
         "reports/SCREENSAVER_EMBEDDING_2026-12-19.md",
         "reports/SCREENSAVER_PREVIEW_SESSION_2026-12-19.md",
-        "reports/SCREENSAVER_PARENT_CONTROLLER_2026-12-19.md"
+        "reports/SCREENSAVER_PARENT_CONTROLLER_2026-12-19.md",
+        "reports/SCREENSAVER_PREVIEW_PARKED_2026-12-19.md"
       ],
       "blockers": [
         "Parent/controller remains isolated; setup asset staging and Display monitor binding pending",
@@ -134,7 +148,8 @@
       ],
       "candidate_source_manifest_sha256": "ee908948c127cd60eb7c0c8a61570db44d87272149d077925314f50cd2696cdf",
       "candidate_runtime_sha256": "85d82f9c234fb3f393641ef61d279d211e02ee6aa69978d29fadcdc919aac67a",
-      "candidate_preview_parent_sha256": "82dcc1fe96f64745c9e7e4d4ff442f06900b448e9158d1347fb05d1cabe71b37"
+      "candidate_preview_parent_sha256": "82dcc1fe96f64745c9e7e4d4ff442f06900b448e9158d1347fb05d1cabe71b37",
+      "priority_note": "User deferred embedded preview to finish Themes. Saved handoff reports/SCREENSAVER_PREVIEW_PARKED_2026-12-19.md; no preview activation."
     },
     {
       "id": "NET-HARDWARE",
