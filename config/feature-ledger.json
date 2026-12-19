@@ -58,10 +58,10 @@
       "id": "SAVER-RUNTIME",
       "title": "Original95/Plus runtime and idle coordination",
       "owner": "root",
-      "implementation": "implemented",
+      "implementation": "Public fullscreen lifecycle/layer correction; actual Wine replay pending",
       "validation": "Actual QA Nature.scr fullscreen launch and Escape pass; taskbar overlays saver, fix pending. Prior bounded lifecycle evidence retained.",
       "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
-      "next_action": "Qualify remaining individual settings and embedded monitor separately",
+      "next_action": "Replay corrected source with real Wine guest and native fullscreen evidence; retain pending applet settings and dialog color gates",
       "source_files": [
         "src/win95lx/control_panel/screensaver_runtime.py",
         "src/win95lx/apps/screensaver_ownership.py"
@@ -70,7 +70,8 @@
       "evidence": [
         "reports/SCREENSAVER_RUNTIME_GROUPS_2026-11-27.md",
         "reports/SCREENSAVER_OWNERSHIP_2026-11-27.md",
-        "reports/THEMES_GUEST_QA_2026-12-19.md"
+        "reports/THEMES_GUEST_QA_2026-12-19.md",
+        "reports/SCREENSAVER_TASKBAR_LAYER_2026-12-19.md"
       ],
       "blockers": [
         "Embedded monitor preview incomplete",

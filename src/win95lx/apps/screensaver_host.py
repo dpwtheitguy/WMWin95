@@ -2,6 +2,7 @@
 
 Wine preparation, child waiting and bounded cleanup never execute on GTK's thread.
 """
+from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 import ctypes
@@ -13,16 +14,27 @@ import time
 from win95lx.control_panel.screensaver_preferences import ScreenSaverPreferences,ScreenSaverIdle
 
 
+TERMINAL=('Ready.','The screen saver could not be started.','The screen saver could not be stopped.')
+
+
 class SaverTasks:
     """Serialized owned runtime work; stale preparation cannot launch a child."""
-    def __init__(self,runtime,dispatch=lambda callback:callback(),changed=lambda *_:None):
+    def __init__(self,runtime,dispatch=lambda callback:callback(),changed=lambda *_:None,activity=None):
         self.runtime=runtime;self.dispatch=dispatch;self.changed=changed
         self.lock=threading.Lock();self.generation=0;self.closed=False;self.busy=False
-    def _notify(self,status,error=None):
-        generation=self.generation
+        self.fullscreen_process=None;self.activity=activity;self.activity_lock=threading.Lock()
+    def _fullscreen(self,process,finished=False):
+        # Release by identity even if a replacement is still preparing under
+        # the runtime lock. User-facing status has its own generation guard.
+        with self.activity_lock:
+            if finished and self.fullscreen_process is not process:return
+            self.fullscreen_process=None if finished else process
+        if self.activity is not None and not self.closed:self.dispatch(self.activity)
+    def _notify(self,status,error=None,*,generation=None):
+        if generation is None:generation=self.generation
         def deliver():
             if self.closed or generation!=self.generation:return
-            if status in ('Ready.','The screen saver could not be started.'):self.busy=False
+            if status in TERMINAL:self.busy=False
             self.changed(status,error)
         self.dispatch(deliver)
     def submit(self,identity,mode=None):
@@ -38,25 +50,34 @@ class SaverTasks:
                     if self.closed or generation!=self.generation:return
                     if mode is not None:
                         process=self.runtime.launch(identity,mode=mode)
-                        self._notify('Screen saver running.' if mode=='fullscreen' else 'Screen saver settings are open.')
+                        if mode=='fullscreen':self._fullscreen(process)
+                        self._notify('Screen saver running.' if mode=='fullscreen' else 'Screen saver settings are open.',
+                                     generation=generation)
                 if mode is not None:
                     code=process.wait()
-                    if generation==self.generation:
-                        self.runtime.stop()
-                        if code not in (0,18):raise RuntimeError('The screen saver closed unexpectedly.')
+                    if mode=='fullscreen':self._fullscreen(process,finished=True)
+                    with self.lock:
+                        if generation==self.generation:
+                            self.runtime.stop()
+                            if code not in (0,18):raise RuntimeError('The screen saver closed unexpectedly.')
             except Exception as problem:error=problem
             finally:
                 if generation==self.generation:
-                    self._notify('Ready.' if error is None else 'The screen saver could not be started.',error)
+                    self._notify('Ready.' if error is None else 'The screen saver could not be started.',error,generation=generation)
         thread=threading.Thread(target=work,name='win95lx-saver-worker',daemon=True);thread.start();return thread
     def stop(self,close=False):
         self.generation+=1;generation=self.generation;self.busy=not close
         if close:self.closed=True
         def work():
-            with self.lock:
-                if not close and generation!=self.generation:return
-                self.runtime.close() if close else self.runtime.stop()
-            if not close and generation==self.generation:self._notify('Ready.')
+            try:
+                with self.lock:
+                    if not close and generation!=self.generation:return
+                    self.runtime.close() if close else self.runtime.stop()
+            except Exception as error:
+                if close:raise
+                self._notify('The screen saver could not be stopped.',error,generation=generation)
+            else:
+                if not close:self._notify('Ready.',generation=generation)
         thread=threading.Thread(target=work,name='win95lx-saver-stop',daemon=True);thread.start();return thread
 
 
@@ -94,7 +115,7 @@ class ScreenSaverHost:
             self.catalog=ScreenSaverCatalog.load(shell.assets/'screensavers/catalog.json')
             state=Path.home()/'.local/share/win95lx/screensavers'
             self.runtime=WineScreenSaverRuntime(self.catalog,state)
-            self.tasks=SaverTasks(self.runtime,lambda callback:GLib.idle_add(lambda:(callback(),False)[1]),self.changed)
+            self.tasks=SaverTasks(self.runtime,lambda callback:GLib.idle_add(lambda:(callback(),False)[1]),self.changed,self._sync_layer)
             self.idle_runtime=WineScreenSaverRuntime(self.catalog,state)
             self.idle=ScreenSaverIdle(self.idle_runtime,self.applied,lambda error:self._background_error(error))
             self.idle_source=GLib.timeout_add(1000,self.tick)
@@ -114,14 +135,51 @@ class ScreenSaverHost:
     @property
     def busy(self):return bool(self.request_waiting or self.tasks and self.tasks.busy)
     @property
+    def fullscreen_active(self):
+        # Only launched /s processes own the desktop. Status text can change
+        # independently, for example when the session owner reports an error.
+        if self.closed:return False
+        explicit=getattr(self.tasks,'fullscreen_process',None)
+        idle=getattr(self.idle,'process',None)
+        return any(p is not None and p.poll() is None for p in (explicit,idle))
+    def _sync_layer(self):
+        # A fully obscured desktop may not paint until the saver is gone.
+        # Sync the separate X11 surface directly, always on the GTK thread.
+        if not self.closed:
+            if self.return_focus and not self.busy and not self.fullscreen_active:
+                self.return_focus=False;self.restore_focus()
+            layer=getattr(self.shell,'taskbar_layer',None)
+            if layer is not None:layer.sync()
+            self.shell.area.queue_draw()
+        return False
+    @contextmanager
+    def _observe_idle(self):
+        # These workers already serialize changes with scheduler_lock. An
+        # exited process can poll dead before this tick, so compare identity.
+        previous=getattr(self.idle,'process',None)
+        try:yield
+        except Exception:
+            # ScreenSaverIdle clears its slot in finally. A failed stop may
+            # have retained the runtime lease and left the old child alive.
+            if previous is not None and self.idle.process is None and previous.poll() is None:
+                self.idle.process=previous
+            raise
+        finally:
+            current=getattr(self.idle,'process',None)
+            if current is not previous and not self.closed:
+                from gi.repository import GLib
+                GLib.idle_add(self._sync_layer)
+    @property
     def dirty(self):return self.pending!=self.applied
     def changed(self,status,error=None):
+        if self.closed:return
         self.status='' if status=='Ready.' else status
-        if error is not None:self.error='The screen saver could not be started. Check that the compatibility components are installed.'
-        if status in ('Ready.','The screen saver could not be started.')and not self.request_waiting:self.session_mode=None
-        if status=='Ready.' and self.return_focus:
-            self.return_focus=False;self.restore_focus()
-        self.shell.area.queue_draw()
+        if status=='The screen saver could not be stopped.':
+            self.error='The screen saver could not be stopped. Close it and try again.'
+        elif error is not None:
+            self.error='The screen saver could not be started. Check that the compatibility components are installed.'
+        if status in TERMINAL and not self.request_waiting:self.session_mode=None
+        self._sync_layer()
         for callback in tuple(self.listeners):callback()
     def subscribe(self,callback):
         self.listeners.append(callback);return callback
@@ -145,9 +203,10 @@ class ScreenSaverHost:
                 from gi.repository import Gdk
                 owner.get_window().focus(Gdk.CURRENT_TIME)
         except (OSError,AttributeError):pass
-    def _background_error(self,error):
+    def _background_error(self,error,stopping=False):
         from gi.repository import GLib
-        GLib.idle_add(lambda:(self.changed('Screen saver unavailable.',error),False)[1])
+        text='The screen saver could not be stopped.' if stopping else 'Screen saver unavailable.'
+        GLib.idle_add(lambda:(self.changed(text,error),False)[1])
     def select(self,index):
         self.pending=replace(self.pending,saver=self.ids[index]);self.error='';self.focus='selection'
         self.stop_preview()
@@ -175,13 +234,17 @@ class ScreenSaverHost:
         # preparing another package. Cancel stale queued requests before any IO.
         self.request_generation+=1;generation=self.request_generation;self.request_waiting=True
         def work():
-            with self.scheduler_lock:
-                if self.closed or generation!=self.request_generation:return
-                if self.idle:self.idle.stop()
-                if self.closed or generation!=self.request_generation:return
-                self.session_mode=mode
-                self.tasks.submit(identity,mode)
-                if generation==self.request_generation:self.request_waiting=False
+            try:
+                with self.scheduler_lock,self._observe_idle():
+                    if self.closed or generation!=self.request_generation:return
+                    if self.idle:self.idle.stop()
+                    if self.closed or generation!=self.request_generation:return
+                    self.session_mode=mode
+                    self.tasks.submit(identity,mode)
+                    if generation==self.request_generation:self.request_waiting=False
+            except Exception as error:
+                if generation==self.request_generation:
+                    self.request_waiting=False;self._background_error(error,stopping=True)
         thread=threading.Thread(target=work,name='win95lx-saver-request',daemon=True);thread.start();return thread
     def warm(self,identity):
         if self.tasks:return self._submit_owned(identity,None)
@@ -204,9 +267,11 @@ class ScreenSaverHost:
 
     def _schedule_preferences(self,value,generation):
         def work():
-            with self.scheduler_lock:
-                if self.closed or generation!=self.apply_generation:return
-                if self.idle:self.idle.configure(value)
+            try:
+                with self.scheduler_lock,self._observe_idle():
+                    if self.closed or generation!=self.apply_generation:return
+                    if self.idle:self.idle.configure(value)
+            except Exception as error:self._background_error(error,stopping=True)
         threading.Thread(target=work,name='win95lx-saver-apply',daemon=True).start()
 
     def restore_theme(self,applied,pending,contents):
@@ -235,7 +300,8 @@ class ScreenSaverHost:
             self.idle_dismissing=True
             def work():
                 try:
-                    with self.scheduler_lock:self.idle.stop()
+                    with self.scheduler_lock,self._observe_idle():self.idle.stop()
+                except Exception as error:self._background_error(error,stopping=True)
                 finally:self.idle_dismissing=False
             threading.Thread(target=work,name='win95lx-saver-dismiss',daemon=True).start()
         return True
@@ -246,13 +312,14 @@ class ScreenSaverHost:
         def work():
             reader=None
             try:
-                with self.scheduler_lock:
+                with self.scheduler_lock,self._observe_idle():
                     if self.closed:return
                     owner=self.ownership.refresh();self.owner_conflict=not owner.ready
+                    if self.idle and self.idle.process is not None and self.idle.process.poll() is not None:
+                        self.idle.stop()
                     if self.idle and self.applied.saver:
                         inhibited=not owner.ready or owner.active or owner.external_inhibited or self.busy
                         reader=X11Idle()
-                        if self.idle.process is not None and self.idle.process.poll() is not None:self.idle.stop()
                         self.idle.tick(reader.seconds(),inhibited=inhibited)
                     if owner.error and self.status!=owner.error:
                         self.status=owner.error

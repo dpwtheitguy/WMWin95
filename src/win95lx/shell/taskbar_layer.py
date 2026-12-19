@@ -94,6 +94,9 @@ class TaskbarLayer(Gtk.Window):
         self.syncing=True
         try:
             shell=self.shell
+            saver=getattr(shell,'screen_saver_host',None)
+            if getattr(saver,'fullscreen_active',False):
+                self.hide();return
             visible=(shell.taskbar_preferences.always_on_top or shell.state.start_open or shell.start_context is not None or self.retained_start_focus) and (not shell.state.dialog or shell.state.dialog=='run')
             menu_open=shell.state.start_open or shell.start_context is not None
             if not menu_open and self.menu_focus:

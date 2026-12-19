@@ -406,3 +406,8 @@ See [combined gates](THEME_COMBINED_GATES_2026-12-19.md): private187-source cand
 ## Themes actual guest QA —19 December2026
 
 [Guest validation](THEMES_GUEST_QA_2026-12-19.md) records QA releasef6af7c94d843ded1, full187/2991 verification, exact pending Nature specimen under matched conditions, all-eight Apply, actual Wine saver and native theme saves. Fullscreen taskbar overlap and unthemed Save frame remain product defects. The previous build is checkpointed; this is not final Themes acceptance.
+
+
+## Fullscreen saver taskbar correction —19 December2026
+
+[Ownership correction](SCREENSAVER_TASKBAR_LAYER_2026-12-19.md) adds16 regressions and passes147 existing/new tests, both-size25-state X11 suites and focus/task regressions. The corrected source still needs real Wine guest replay and native fullscreen evidence. No whole-applet acceptance.
