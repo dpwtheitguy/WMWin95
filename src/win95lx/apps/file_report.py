@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from gi.repository import Gdk, Gtk, GLib
+from gi.repository import Gdk, GdkPixbuf, Gtk, GLib
 from win95lx.control_panel.regional_preferences import RegionalPreferences
 from win95lx.shell.scrollbar import VerticalScrollbar, draw_scrollbar_face
 
@@ -120,15 +120,44 @@ class Viewport:
 
     def divider(self, x, y, offset):
         if 0 <= y < 17 and 0 <= x < self.width:
-            for i, right in enumerate(self.right):
-                if abs(x + offset - right) <= 3:
-                    return i
+            # The native header splits a shared edge between the previous
+            # column's sizing grip and the hidden column's reopen grip.
+            point = int(x) + offset
+            choices = [(abs(point - edge), i) for i, edge in enumerate(self.right)
+                       if -8 <= point - edge < 8]
+            if choices:
+                _, i = min(choices)
+                if i + 1 < len(self.widths) and not self.widths[i + 1] and point > self.right[i]:
+                    return i + 1
+                return i
         return None
 
     def resized(self, column, width):
         widths = list(self.widths)
-        widths[column] = min(4096, max(28 if column == 0 else 12, int(width)))
+        widths[column] = min(4096, max(0, int(width)))
         return tuple(widths)
+
+
+@lru_cache(maxsize=4)
+def header_divider_cursor(display, assets, collapsed):
+    """COMCTL32 groups 106 and 107 are independent of the user's resize pointer scheme."""
+    if collapsed:
+        name = 'comctl32-header-divider-open.png'
+        digest = '03439b7fe81813a9bdd7cba56cd631b49f7fbf898c5d4c802b610271c830be9b'
+    else:
+        name = 'comctl32-header-divider.png'
+        digest = '7b4ecff0fce2967f5b93e029020ab5033dc1656da332cb40c6eeb0e14177b19d'
+    try:
+        with (assets / name).open('rb') as stream:
+            data = stream.read(4097)
+        if sha256(data).hexdigest() != digest:
+            return None
+        loader = GdkPixbuf.PixbufLoader.new_with_type('png')
+        loader.write(data)
+        loader.close()
+        return Gdk.Cursor.new_from_pixbuf(display, loader.get_pixbuf(), 9, 9)
+    except (OSError, GLib.Error):
+        return None
 
 
 class FileReport:
@@ -140,7 +169,10 @@ class FileReport:
         self.height = view.geometry.row_height
         self.x = self.top = 0
         self.resizing = None
-        self.hover = False
+        self.hover = 0
+        self.last_header_point = None
+        self.dividers = tuple(header_divider_cursor(view.get_display(), dialog.theme_parent.assets, hidden)
+                              for hidden in (False, True))
         self.reflow(getattr(view, 'column_widths', DEFAULT_WIDTHS))
         self.pressed = self.drag = self.repeat = None
         self.column = None
@@ -186,19 +218,38 @@ class FileReport:
             widths = (font.width(title) + 24 for title in self.view.labels)
         self.resize(column, max(minimum, max(widths, default=0)))
 
+    def grip(self, x, y):
+        i = self.viewport.divider(x, y, self.x)
+        if i is None:
+            return 0
+        if not self.viewport.widths[i]:
+            return 2 if int(x) + self.x > self.viewport.right[i] else 1
+        return 1
+
+    def update_grip(self, x, y):
+        # In the Plus header, a one-pixel horizontal sweep displays the
+        # preceding point's cursor. Clicking always uses the current point.
+        x, y = int(x), int(y)
+        previous = self.last_header_point
+        self.last_header_point = (x, y) if 0 <= y < 17 else None
+        if previous and previous[1] == y and abs(previous[0] - x) == 1:
+            x = previous[0]
+        self.cursor(self.grip(x, y))
+
     def cursor(self, over):
         if over == self.hover:
             return
         win = self.view.get_window()
         if win and not win.is_destroyed():
             shell = self.view.dialog.theme_parent.shell
-            win.set_cursor(shell.cursor_for('size3') if over else None)
+            win.set_cursor((self.dividers[over - 1] or shell.cursor_for('size3')) if over else None)
         self.hover = over
 
     def cancel_resize(self):
         if self.resizing is None:
             return False
         self.resizing = None
+        self.last_header_point = None
         self.cursor(False)
         self.view.queue_draw()
         return True
@@ -306,11 +357,12 @@ class FileReport:
         if divider is not None and event.button == 1:
             self.end()
             if event.type == Gdk.EventType.DOUBLE_BUTTON_PRESS:
-                self.autofit(divider)
+                if self.grip(x, y) == 1:
+                    self.autofit(divider)
                 self.view.grab_focus()
             else:
                 self.resizing = divider, int(x), self.viewport.widths[divider], int(x)
-                self.cursor(True)
+                self.cursor(self.grip(x, y))
                 self.view.queue_draw()
             return True
         if y >= self.bottom and x >= self.width:
@@ -367,7 +419,7 @@ class FileReport:
             self.resizing = i, start, width, int(event.x)
             self.resize(i, width + int(event.x) - start)
             return True
-        self.cursor(self.viewport.divider(event.x,event.y,self.x) is not None)
+        self.update_grip(event.x, event.y)
         if self.drag is None:
             return False
         vertical, delta, _ = self.drag
@@ -376,6 +428,7 @@ class FileReport:
         return True
 
     def end(self, event=None):
+        self.last_header_point = None
         self.cursor(False)
         if self.resizing is not None:
             i, start, width, _ = self.resizing
@@ -383,6 +436,7 @@ class FileReport:
             if event and event.type == Gdk.EventType.BUTTON_RELEASE and event.button == 1:
                 self.resize(i, width + int(event.x) - start)
                 self.view.grab_focus()
+                self.update_grip(event.x, event.y)
             else:
                 self.resize(i, width)
             self.view.queue_draw()
@@ -410,26 +464,59 @@ class FileReport:
         x = -self.x
         for j,(label,_) in enumerate(COLUMNS):
             width = self.viewport.widths[j]
+            if not width:
+                # The zero-width header leaves its leading bevel across
+                # the top and lower corner of the preceding column.
+                if x > 0 and not (self.resizing and self.resizing[0] == j and self.resizing[2]):
+                    p.fill(x-1, 0, 1, 1, 'ButtonHilight')
+                    p.fill(x-2, 1, 2, 1, 'ButtonLight')
+                    p.fill(x-1, 15, 1, 1, 'ButtonShadow')
+                continue
             down = self.pressed == j
+            if width < 4:
+                p.fill(x, 0, width, 17, 'ButtonShadow')
+                x += width
+                continue
             p.bevel(x, 0, width, 17, sunken=down)
             left = width-6-v.font.width(label) if j==1 else 6
             ctx.save()
-            ctx.rectangle(x+2, 1, width-4, 14)
+            ctx.rectangle(x+2, 1, max(0, width-4), 14)
             ctx.clip()
             p.text(label, x+left+down, 2+down, 'ButtonText')
             ctx.restore()
             x += width
         if x < self.width:
             p.bevel(x, 0, self.width-x+3, 17)
+        if self.resizing is not None:
+            column, _, original, _ = self.resizing
+            current = self.viewport.widths[column]
+            if (original == 0) != (current == 0):
+                edge = self.viewport.right[column] - self.x
+                if edge > 0:
+                    p.fill(edge, 2, 1, 13, 'ButtonFace')
+                if original == 0 and edge > current:
+                    start = edge - current
+                    p.fill(start-1, 0, 1, 1, 'ButtonHilight')
+                    p.fill(start-2, 1, 2, 1, 'ButtonLight')
+                    p.fill(start-1, 15, 1, 1, 'ButtonShadow')
         for i in range(self.top,min(self.top+self.page+1,len(v.labels))):
             x = -self.x
             y = 17 + self.height*(i-self.top)
             title = fit(font, v.labels[i], self.viewport.widths[0]-22)
-            v.paint_item(p, i, x+2, y, title, self.viewport.widths[0]-2)
+            ctx.save()
+            ctx.rectangle(x, y, self.viewport.widths[0], self.height)
+            ctx.clip()
+            if self.viewport.widths[0] > 18:
+                v.paint_item(p, i, x+2, y, title, self.viewport.widths[0]-2)
+            elif v.images[i] is not None:
+                p.image(v.images[i], x+2, y)
+            ctx.restore()
             cells = self.cells[v.dialog.files[i][1]]
             text_y = y + (self.height-font.height)//2
             for j,cell in enumerate(cells):
                 left, width = self.viewport.right[j], self.viewport.widths[j+1]
+                if not width:
+                    continue
                 x0 = x+left
                 ctx.save()
                 ctx.rectangle(x0, y, width, self.height)

@@ -433,3 +433,7 @@ The private189-source/2993-asset candidate matches57 List/Details/filename state
 ### 19 December — durable Themes QA and measured desktop label width
 
 The separate1280×720 eight-provider rerun finishes30 distinct scenarios/30 unique payloads with durable child exit0 and independent systemd success; all12 user preference files unchanged. The earlier143 run remains a preserved held attempt, not retroactively accepted. Desktop-only label capacity71 corrects a native-measured shortcut wrapping defect; eight fresh plus32 retained native label regions are exact. Source regression checks pass11/11. Prepared V21 integration passes144 units with one licensed-font skip; guest/activation acceptance remains pending. Details and evidence are in `THEMES_EIGHT_COMPONENT_QA_2026-12-19.md` and `DESKTOP_LABELS_2026-12-19.md`. These scoped results do not establish whole Themes, desktop or Control Panel parity.
+
+## Desktop Themes file dividers, 19 December 2026
+
+[The divider check](THEME_FILE_DIVIDER_2026-12-19.md) covers the Details header in Save Theme and Open. The hosted Linux candidate matched all 144 measured cursor images and hotspots at both sizes. Name and Size can collapse to zero and reopen by dragging. Complete window comparisons still show differences in narrow labels, retained text after resizing, and the contents of Linux folders. These changes have no development guest acceptance yet.

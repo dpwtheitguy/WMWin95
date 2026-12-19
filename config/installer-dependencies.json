@@ -615,6 +615,36 @@
       "acceptance_receipt": "private/theme-file-factory-20261219/accepted.json",
       "acceptance_receipt_sha256": "f8736829de7b0986219e8819272b069f194c83f5bd04b6a4c85bbffb9152dd29",
       "scope": "Two independently reproduced private setup builds; no public setup promotion, guest installation or whole Themes acceptance."
+    },
+    {
+      "kind": "theme-header-divider-cursors",
+      "private_inputs": [
+        "private/cabsets/windows95/comctl32.dll"
+      ],
+      "source_sha256": "414ad041beda71f38aadf843b18e994d2a5c1f18d606be4a40c893f971896dca",
+      "producer": "tools/stage_header_cursor.py",
+      "producer_sha256": "a68bd40d28d79ecea7e786dd44f98999452e5345e65c13a624816a90d6dcbe98",
+      "outputs": {
+        "comctl32-header-divider.png": "7b4ecff0fce2967f5b93e029020ab5033dc1656da332cb40c6eeb0e14177b19d",
+        "comctl32-header-divider-open.png": "03439b7fe81813a9bdd7cba56cd631b49f7fbf898c5d4c802b610271c830be9b"
+      },
+      "resources": "COMCTL32 GROUP_CURSOR 106 / CURSOR 4 and GROUP_CURSOR 107 / CURSOR 5, language 1033, 32x32, hotspot 9,9.",
+      "setup_only": true,
+      "runtime_packages_added": [],
+      "optional_services_added": [],
+      "new_architecture_requirements": [],
+      "installation": "The original asset build stages both files from authorized local media. At runtime the Details header falls back to the sizing pointer if either requested image is unavailable or fails verification.",
+      "private_factory": {
+        "recipe": "private/theme-dialog-cursor-20261219/v6/kit/config/factory-v12.json",
+        "recipe_sha256": "b506309c95791c6af90a62e0035063944896d381f1c7ff3c027a565d35528935",
+        "producer_sha256": "22d5ff09305d7a775a54f301bded44894c3c4c70cf0ea13090c23196ec02d8d5",
+        "output_inventory": "private/theme-dialog-cursor-20261219/v6/candidate/assets-manifest.json",
+        "output_inventory_sha256": "04125311fbec72b1a2d9d66ae582c23d3c4fcb6dd7b76cd818cb3d1efd754790"
+      },
+      "evidence": [
+        "reports/THEME_FILE_DIVIDER_2026-12-19.md",
+        "private/theme-dialog-cursor-20261219/v6/verified.json"
+      ]
     }
   ],
   "installer_requirements": [

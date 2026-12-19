@@ -80,9 +80,11 @@ class FileColumnList(Gtk.DrawingArea):
         self.set_size_request(404,134)
         self.set_can_focus(True)
         self.get_accessible().set_role(Atk.Role.LIST)
-        self.add_events(Gdk.EventMask.LEAVE_NOTIFY_MASK | Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.BUTTON_RELEASE_MASK
+        self.add_events(Gdk.EventMask.LEAVE_NOTIFY_MASK | Gdk.EventMask.ENTER_NOTIFY_MASK
+                        | Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.BUTTON_RELEASE_MASK
                         | Gdk.EventMask.POINTER_MOTION_MASK | Gdk.EventMask.SCROLL_MASK)
         self.connect('draw',self.paint)
+        self.connect('enter-notify-event',self.enter)
         self.connect('leave-notify-event',self.leave)
         self.connect('button-press-event',self.press)
         self.connect('button-release-event',self.end)
@@ -240,8 +242,19 @@ class FileColumnList(Gtk.DrawingArea):
         if event.type==Gdk.EventType.DOUBLE_BUTTON_PRESS:self.activate()
         return True
 
+    def enter(self, widget, event):
+        if self.report and self.report.resizing is None:
+            # Crossing the left window boundary first displays the prior
+            # arrow. Press handling still tests the current coordinates.
+            if event.x < 1:
+                self.report.last_header_point = (0, int(event.y))
+            else:
+                self.report.update_grip(event.x, event.y)
+        return False
+
     def leave(self, widget, event):
         if self.report and self.report.resizing is None:
+            self.report.last_header_point = None
             self.report.cursor(False)
         return False
 

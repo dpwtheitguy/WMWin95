@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-18",
+  "updated_local_date": "2026-12-19",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -1329,6 +1329,40 @@
         "General arbitrary X11 window management and broad DPI/modal groups not accepted"
       ],
       "variants": {}
+    },
+    {
+      "id": "THEME-FILE-DIVIDERS",
+      "title": "Desktop Themes Save and Open Details column dividers",
+      "owner": "root",
+      "implementation": "Ordinary and reopen cursors, zero-width resizing, hit testing and selection recovery",
+      "validation": "Hosted 800x600 and 1280x720. All 144 cursor planes and hotspots matched per size. Full windows matched 20/20 ordinary, 24/86 collapse and 14/38 edge states at measured caret phases.",
+      "delivery": "Source and private setup candidate only. Guest acceptance pending.",
+      "source_files": [
+        "src/win95lx/apps/file_columns.py",
+        "src/win95lx/apps/file_report.py"
+      ],
+      "source_hashes": {
+        "src/win95lx/apps/file_columns.py": "87db7b62588ca71a00684a9172d46e5351e8f7a520dedbb2caaa7556233d25a6",
+        "src/win95lx/apps/file_report.py": "26f8733bb91845308fbd34bc9878107093da8154a8c244be430c5626fb03e26e"
+      },
+      "evidence": [
+        "reports/THEME_FILE_DIVIDER_2026-12-19.md",
+        "private/dialog-divider-a6bbe9a-20261219/receipt.json"
+      ],
+      "blockers": [
+        "Narrow columns and stale GDI text after resizing differ from the reference."
+      ],
+      "next_action": "Confirm integrated guest interaction, qualify adjacent hidden columns and account for path-dependent retained pixels in complete window comparisons.",
+      "variants": {
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Original US English Plus, 800x600, 96 dpi, 8-bit. Save Theme and Open only. Other profiles remain untested.",
+          "evidence": [
+            "reports/THEME_FILE_DIVIDER_2026-12-19.md",
+            "private/dialog-divider-a6bbe9a-20261219/receipt.json"
+          ]
+        }
+      }
     },
     {
       "id": "THEME-SOUND-EVENTS",

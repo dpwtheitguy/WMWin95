@@ -70,6 +70,22 @@
         "tools/stage_mouse_animation.py"
       ]
     },
+    "stage_header_cursor": {
+      "private_inputs": [
+        "private/cabsets/windows95/comctl32.dll"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "src/win95lx/assets/bitmap.py",
+        "src/win95lx/assets/cursors.py",
+        "tools/pixels.py",
+        "tools/resources.py",
+        "tools/stage_header_cursor.py"
+      ],
+      "notes": [
+        "The original-asset build requires the verified 95 CAB member. The file dialog can fall back to the chosen sizing pointer if these optional runtime images are unavailable."
+      ]
+    },
     "stage_pointer_schemes": {
       "private_inputs": [
         "private/cabsets/windows95",
