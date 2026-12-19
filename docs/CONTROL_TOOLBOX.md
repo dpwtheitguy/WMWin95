@@ -388,3 +388,12 @@ the socket. Direct foreign windows bypass our palette renderer; the isolated
 Wine/XComposite/Cairo prototype fixes the named Nature device-color case using
 the existing VGA6 conversion, with independent native evidence. See
 reports/SCREENSAVER_EMBEDDING_2026-12-19.md for its ownership and delivery gates.
+
+Preview companion ownership: `WineScreenSaverRuntime.launch(identity,'preview',
+companion=parent)` owns one prefix lease before `parent.start(env)` and retains
+it until renderer, parent and Wine-server cleanup succeed. Parent controllers
+are fresh, internal worker objects with process/start/stop, and must publish
+an owned process before startup can raise. Stop failure is not permission to
+forget the parent or release the lease. Keep direct HWND and XID separate and
+use atomic ready-file publication. See SCREENSAVER_PREVIEW_SESSION_2026-12-19.md;
+the fixed-name QA helper is not the product controller.

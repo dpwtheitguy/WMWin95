@@ -115,7 +115,7 @@ class WineScreenSaverRuntime:
         self.catalog,self.state_dir=catalog,Path(state_dir).absolute()
         self.wine,self.wineserver,self.wineboot=wine,wineserver,wineboot
         self.runner_version=runner_version;self._lease=None;self._popen,self._run=popen,run
-        self._lock=threading.RLock();self._process=None;self._active=None;self._closed=False
+        self._lock=threading.RLock();self._process=None;self._active=None;self._companion=None;self._closed=False
 
     def prefix(self,identity):
         group=self.catalog.group(identity)
@@ -134,7 +134,7 @@ class WineScreenSaverRuntime:
         return environment
 
     def environment(self,identity):
-        """No lease is acquired here. Companion hosts require future operation ownership."""
+        """Unowned tool environment. Preview parents must use launch(companion=...)."""
         return self._environment(identity)
 
     def _binary(self):
@@ -269,6 +269,7 @@ class WineScreenSaverRuntime:
             if self._closed:raise RuntimeError('Screensaver runtime is closed.')
             row=self.catalog.validate(identity);profile=self.catalog.profile(identity,validate=True)
             if self.ready(identity):return
+            if self._companion is not None:raise RuntimeError('Close the screen saver preview before preparation.')
             if self._process is not None:
                 if self._process.poll()is None:raise RuntimeError('Close the running screensaver before preparation.')
                 self.stop()
@@ -298,17 +299,26 @@ class WineScreenSaverRuntime:
                 self._write_marker(marker,self._fingerprint(identity),self.state_dir)
             finally:lease.close()
 
-    def launch(self,identity,mode='fullscreen',*,parent_hwnd=None):
+    def launch(self,identity,mode='fullscreen',*,parent_hwnd=None,companion=None):
+        """Worker-only launch; a preview companion shares the renderer's lease.
+
+        A fresh internal parent controller exposes process=None, start(env)->HWND
+        and bounded/idempotent stop(). It must publish its child before raising
+        on startup failure, so cleanup can retain ownership until a retry.
+        """
         with self._lock:
             if self._closed:raise RuntimeError('Screensaver runtime is closed.')
             row=self.catalog.validate(identity)
             if mode not in MODES or mode not in row.get('modes',()):raise ValueError('Unsupported screensaver operation.')
-            if mode=='preview'and(type(parent_hwnd)is not int or not 0<parent_hwnd<=0xffffffffffffffff):raise ValueError('Preview requires a Win32 parent window handle.')
+            if companion is not None and (mode!='preview' or parent_hwnd is not None):raise ValueError('A preview companion cannot be combined with an explicit parent or another mode.')
+            if mode=='preview'and companion is None and(type(parent_hwnd)is not int or not 0<parent_hwnd<=0xffffffff):raise ValueError('Preview requires a Win32 parent window handle.')
             if mode!='preview'and parent_hwnd is not None:raise ValueError('A parent window is only valid for preview.')
+            if self._companion is not None:raise RuntimeError('A screen saver preview parent is already running.')
+            if companion is not None and (not callable(getattr(companion,'start',None))or not callable(getattr(companion,'stop',None))or not hasattr(companion,'process')or companion.process is not None):raise ValueError('A fresh preview parent controller is required.')
             if self._process is not None:
                 if self._process.poll()is None:raise RuntimeError('A screensaver is already running.')
                 self.stop()
-            lease=self._acquire(identity)
+            lease=self._acquire(identity);parent_attempted=False
             try:
                 if not self.ready(identity):raise RuntimeError('Prepare the screensaver compatibility component first.')
                 self.catalog.profile(identity,validate=True)
@@ -316,10 +326,18 @@ class WineScreenSaverRuntime:
                 for name,digest in row['files'].items():
                     path=folder/name
                     if path.is_symlink()or not path.is_file()or not path.resolve().is_relative_to(folder.resolve())or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:raise ValueError('The prepared screensaver package has changed.')
+                if companion is not None:
+                    self._lease=lease;self._active=identity;self._companion=companion;parent_attempted=True
+                    parent_hwnd=companion.start(self._environment(identity))
+                    if type(parent_hwnd)is not int or not 0<parent_hwnd<=0xffffffff:raise ValueError('Preview requires a Win32 parent window handle.')
+                    if companion.process is None or companion.process.poll()is not None:raise RuntimeError('The screen saver preview parent closed before startup.')
                 command=[self.wine,str(folder/row['executable']),MODES[mode]]
                 if mode=='preview':command.append(str(parent_hwnd))
                 process=self._popen(command,cwd=folder,env=self._environment(identity),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
-            except BaseException:lease.close();raise
+            except BaseException:
+                if parent_attempted:self.stop()
+                else:lease.close()
+                raise
             self._lease=lease;self._process,self._active=process,identity
             return process
 
@@ -327,8 +345,8 @@ class WineScreenSaverRuntime:
         """Bounded cleanup while retaining group ownership; idle instances never kill."""
         with self._lock:
             process,identity=self._process,self._active
-            if process is None:return
-            if process.poll()is None:
+            if process is None and self._companion is None:return
+            if process is not None and process.poll()is None:
                 try:
                     process.terminate()
                     try:process.wait(timeout=2)
@@ -336,8 +354,12 @@ class WineScreenSaverRuntime:
                 except ProcessLookupError:pass
             # If cleanup fails, retain process/lease so another owner cannot be
             # admitted into a possibly live session. A later stop can retry.
+            if self._companion is not None:
+                self._companion.stop()
+                child=self._companion.process
+                if child is not None and child.poll()is None:raise RuntimeError('The screen saver preview parent is still running.')
             self._server_stop(identity)
-            self._process,self._active=None,None
+            self._process,self._active,self._companion=None,None,None
             if self._lease is not None:self._lease.close();self._lease=None
 
     def close(self):

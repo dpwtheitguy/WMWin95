@@ -37,3 +37,5 @@ Two orchestration failures are preserved separately: an old transient-unit name 
 5. Independently qualify remaining engines, palette/depth profiles, settings and native monitor behavior. Keep Nature static; do not invent animation as an acceptance requirement.
 
 Themes and the Screen Saver applet remain incomplete. Product runtime architecture is unchanged in this increment.
+
+Historical fixture note: the9f02c59e helper above is preserved by this packet and source commit e6b2d03. The successor builder now uses atomic ready-file publication and produces cc349882...; see SCREENSAVER_PREVIEW_SESSION_2026-12-19.md. Reproducing an older sealed packet requires its recorded helper source/version, not silently substituting the latest artifact.

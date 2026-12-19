@@ -63,7 +63,8 @@
           "Owned Win32 HWND is distinct from Gtk.Socket XID; verify actual X11 parent before child exits.",
           "Actual /p frames, clipping/move/resize, focus and both process exits.",
           "Nature live composed152x112 region exact after existing measured VGA6 DAC conversion; no all-saver/hardware/profile acceptance.",
-          "Product session ownership, unique IPC, compositor coexistence and all-engine matrix remain pending."
+          "Product session ownership, unique IPC, compositor coexistence and all-engine matrix remain pending.",
+          "Candidate runtime acquires one group lease before parent.start and retains it through parent/renderer cleanup; actual startup/stop-failure/retry checks pass800/1280; not product GUI registration."
         ]
       }
     },
@@ -140,9 +141,10 @@
           "source": "tools/native/saver_preview_qa_host.c",
           "builder": "dev/build_saver_preview_qa_host.py",
           "architecture": "Win32 i386, CRT-free; existing staged MinGW13-posix toolchain",
-          "source_sha256": "d083cc54f9944336da9c8688a7abfd140da73e16086b91c954f098652492e941",
-          "binary_sha256": "9f02c59ece0a76ca448f33c053644528ddbdd77e2de7ff26c38b3d32133afe51",
-          "scope": "Owned isolated152x112 preview bridge fixture;20-second watchdog. Not a product runtime artifact or new package install."
+          "source_sha256": "de410f75cb64dfcd7b79ece687a4debba0b02eb38d12f2c1c126114716874ab2",
+          "binary_sha256": "cc349882c8f4855cba52afee4a48ecb298f5dd4c245e481cabf23659b2e99bc3",
+          "scope": "Owned isolated152x112 preview bridge fixture;20-second watchdog. Not a product runtime artifact or new package install.",
+          "publication": "Flush a temporary HWND file then atomic MoveFileA; fixed marker names remain isolated QA-only."
         }
       ]
     },
