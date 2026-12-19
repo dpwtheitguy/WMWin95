@@ -318,3 +318,15 @@ relative to its actual visible owner as well as its full raster: a correct crop
 can conceal wrong placement. Verify logical owner caption state while the popup
 holds input, Escape focus return, and real X11 focus after accessory destruction.
 Never raise the desktop merely to restore keyboard focus.
+
+## Font inventory refresh must preserve the session
+
+A Fonts test must start after the normal session has registered its bundled/theme
+font collections. Exercise installation and removal, then verify every preexisting
+face remains discoverable in the same process as well as checking the new personal
+file with external `fc-list`. Fontconfig reinitialization can discard application
+font registrations while still reporting successful installation. Empty catalogs
+and isolated personal directories cannot detect that failure. Include failed
+installation, rollback and repeated refresh; do not accept a fix solely because
+the new font appears. Keep fixtures disposable and prove removal preserves the
+source of a linked registration.
