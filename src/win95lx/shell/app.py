@@ -12,6 +12,7 @@ import gi
 
 gi.require_version('Gtk','3.0')
 from gi.repository import Gtk,Gdk,GLib,GdkPixbuf,Gio
+from win95lx.apps.reserved_shortcuts import bind as bind_reserved_shortcuts
 import cairo
 from win95lx.assets.bitmap import BitmapFont
 from win95lx.shell.model import DesktopState
@@ -240,7 +241,7 @@ class Shell(Gtk.Window):
         from win95lx.control_panel.theme_appearance import load_session
         for component, error in load_session(Path.home()/'.config/win95lx', assets/'font-library'):
             print('Appearance preference unavailable:', component, error)
-        self.area=Gtk.DrawingArea();self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK);self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.connect('key-press-event',self.key);self.connect('destroy',Gtk.main_quit)
+        self.area=Gtk.DrawingArea();self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK);self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.connect('key-press-event',self.key);bind_reserved_shortcuts(self,None);self.connect('destroy',Gtk.main_quit)
         screen = self.get_screen()
         self.area.add_events(Gdk.EventMask.SCROLL_MASK)
         self.area.connect('scroll-event', self.scroll_wallpaper)
@@ -599,13 +600,15 @@ class Shell(Gtk.Window):
             window.connect('notify::title', lambda *_: self.area.queue_draw())
             window.connect('notify::is-active', lambda *_: self.area.queue_draw())
         window.show_all()
+        native=window.get_window()
+        window._win95_close_xid=native.get_xid() if native is not None else None
         window.present()
 
     def accessory_closed(self, window, kind):
         play_event(self.assets,'Close')
         del self.accessory_windows[kind]
-        if self.get_window():
-            self.get_window().focus(Gdk.CURRENT_TIME)
+        from win95lx.shell.close_activation import focus_after_close
+        focus_after_close(self,window)
         self.area.queue_draw()
 
     def draw(self,area,cr):
@@ -629,6 +632,10 @@ class Shell(Gtk.Window):
             cr.paint()
 
         if hasattr(self,'taskbar_layer'):self.taskbar_layer.sync()
+        if self.state.dialog=='run' and not hasattr(self,'run_surface'):
+            from win95lx.shell.run_surface import RunSurface
+            self.run_surface=RunSurface(self)
+        if hasattr(self,'run_surface'):self.run_surface.sync()
 
     def draw_desktop(self, p, width, height):
         self.width, self.height = width, height
@@ -1402,7 +1409,6 @@ class Shell(Gtk.Window):
     def dialog(self,p):
         kind = self.state.dialog
         if kind == 'run':
-            self.run_dialog.draw(self, p)
             return
         if kind == 'resolution-confirm':
             seconds = max(0, round(self.resolution_trial[3]-time.monotonic()))
@@ -1490,7 +1496,7 @@ class Shell(Gtk.Window):
                 self.shutdown_button(action[1])
             self.area.queue_draw()
             return
-        if self.state.dialog == 'run':
+        if self.state.dialog == 'run' and kind in ('run-field','run-panel','run-choice','dialog-submit','cancel'):
             if self.run_dialog.handle_action(self, action):
                 self.area.queue_draw()
             return
@@ -1498,7 +1504,7 @@ class Shell(Gtk.Window):
             if kind == 'resolution-confirm':
                 self.finish_resolution_trial(action[1])
             return
-        if self.state.dialog and kind not in ('exit','cancel','dialog-submit'):return
+        if self.state.dialog and self.state.dialog!='run' and kind not in ('exit','cancel','dialog-submit'):return
         if kind=='start-command':
             from win95lx.shell.run_dialog import resolve_command
             target=resolve_command(action[1])
@@ -1605,6 +1611,7 @@ class Shell(Gtk.Window):
             self.menu_path.clear()
             self.state.dialog=kind
             if kind == 'run':
+                self.address_focused=False;self.popup=None;self.start_context=None
                 self.run_dialog.reset()
             self.dialog_input=''
             self.dialog_error=''
@@ -2342,7 +2349,9 @@ class Shell(Gtk.Window):
             event = ScaledPointer(event, self.pointer_scale)
         if hasattr(self,'screen_saver_host') and self.screen_saver_host.dismiss_idle_input():return True
         if event.button == 1 and not getattr(self,'taskbar_input',False):
-            self.get_window().focus(event.time)
+            if self.state.dialog=='run' and hasattr(self,'run_surface'):
+                self.run_surface.focus_desktop(event.time)
+            else:self.get_window().focus(event.time)
         pointer_hits=self.hits
         if not (self.state.start_open or self.popup or self.start_context or self.state.dialog):
             front=next((w for w in reversed(self.state.windows) if not w.minimized and w.x<=event.x<w.x+w.width and w.y<=event.y<w.y+w.height),None)
@@ -2943,10 +2952,16 @@ class Shell(Gtk.Window):
 
     def key(self,window,event):
         if hasattr(self,'screen_saver_host') and self.screen_saver_host.dismiss_idle_input():return True
+        from win95lx.apps.reserved_shortcuts import dispatch
+        if dispatch(self,event):return True
         name=Gdk.keyval_name(event.keyval)
         ctrl=event.state&Gdk.ModifierType.CONTROL_MASK
         alt=event.state&Gdk.ModifierType.MOD1_MASK
-        if self.state.active and self.state.active.kind=='display' and self.display_tab=='screensaver' and not self.state.start_open and not self.start_context and not self.window_operation:
+        if self.state.start_open and name=='Escape' and not ctrl:
+            if self.menu_path:self.menu_path.pop()
+            else:self.state.start_open=False
+            self.area.queue_draw();return True
+        if self.state.active and self.state.active.kind=='display' and self.display_tab=='screensaver' and not self.state.start_open and not self.start_context and not self.window_operation and self.state.dialog is None:
             from win95lx.control_panel import screen_saver
             if screen_saver.key(self,event):return True
         if self.suspended:
@@ -3008,8 +3023,9 @@ class Shell(Gtk.Window):
                 self.address_text=self.address_entry.text
         elif self.state.dialog == 'shutdown':
             self.shutdown_dialog.key(self, name, bool(event.state & Gdk.ModifierType.SHIFT_MASK))
-        elif self.state.dialog == 'run':
-            self.run_dialog.handle_key(self, event)
+        elif self.state.dialog == 'run' and not self.state.start_open:
+            # RunSurface owns its field; desktop/dock input must not edit it.
+            pass
         elif self.state.dialog == 'resolution-confirm':
             if name in ('Escape', 'Return', 'KP_Enter', 'n', 'N'):
                 self.finish_resolution_trial(False)
@@ -3028,10 +3044,12 @@ class Shell(Gtk.Window):
             self.icon_drag = self.icon_drag_point = None
             if self.state.start_open and self.menu_path:
                 self.menu_path.pop()
+            elif self.state.start_open:
+                self.state.start_open=False;self.menu_path.clear()
             else:
                 self.state.escape()
                 self.popup=None
-        elif self.state.dialog:
+        elif self.state.dialog and not self.state.start_open:
             if name=='Return':
                 self.submit_dialog()
             elif self.state.dialog == 'find' and not ctrl and not alt:

@@ -17,12 +17,12 @@ FIELDS={
  1:(('decimal',(174,129,120,21)),('digits',(174,157,120,21)),('grouping',(174,184,120,21)),('group_size',(174,212,120,21)),
     ('negative_sign',(174,254,120,21)),('negative_format',(174,282,120,21)),('leading_zero',(174,309,120,21)),('measurement',(174,337,120,21)),('list_separator',(174,365,120,21))),
  2:(('currency',(174,153,120,21)),('currency_position',(174,181,120,21)),('currency_negative',(174,209,120,21)),('currency_decimal',(174,251,120,21)),('currency_digits',(174,279,120,21)),('currency_grouping',(174,324,120,21)),('currency_group_size',(174,352,120,21))),
- 3:(('time_style',(111,111,253,21)),('time_separator',(111,140,74,21)),('am',(111,188,74,21)),('pm',(111,217,74,21))),
- 4:(('short_date',(125,150,239,21)),('date_separator',(125,179,75,21)),('long_date',(125,271,239,21))),
+ 3:(('time_style',(111,111,255,21)),('time_separator',(111,140,75,21)),('am',(111,188,75,21)),('pm',(111,217,75,21))),
+ 4:(('short_date',(126,150,240,21)),('date_separator',(126,179,75,21)),('long_date',(127,272,240,21))),
 }
 CHOICES={
  'decimal':('.',','),'grouping':(',','.',' '),'negative_sign':('-',),
- 'negative_format':('(1.1)','-1.1','- 1.1','1.1-','1.1 -'),'leading_zero':('0.7','.7'),'measurement':('Metric','U.S.'),'list_separator':(',',';'),
+ 'negative_format':('(1.1)','-1.1','- 1.1','1.1-','1.1 -'),'leading_zero':('.7','0.7'),'measurement':('Metric','U.S.'),'list_separator':(',',';'),
  'currency':('$','£','€','¥'),'currency_position':('$1.1','1.1$','$ 1.1','1.1 $'),
  'currency_negative':('($1.1)','-$1.1','$-1.1','$1.1-','(1.1$)','-1.1$','1.1-$','1.1$-','-1.1 $','-$ 1.1','1.1 $-','$ 1.1-','$ -1.1','1.1- $','($ 1.1)','(1.1 $)'),
  'currency_decimal':('.',','),'currency_grouping':(',','.',' '),
@@ -40,6 +40,16 @@ EDIT_LIMITS={'decimal':3,'grouping':3,'negative_sign':4,'list_separator':3,
              'time_style':80,'time_separator':3,'am':8,'pm':8,
              'short_date':80,'date_separator':3,'long_date':80}
 
+# Native traversal follows dialog order, which differs from the visual Time layout.
+NAVIGATION={page:tuple(key for key,_ in fields) for page,fields in FIELDS.items()}
+NAVIGATION[3]=('am','pm','time_separator','time_style')
+ACCESS_KEYS={page:dict(zip(keys,NAVIGATION[page],strict=True))
+             for page,keys in ((1,'dtgiefzml'),(2,'scfdtgi'),(3,'mpst'),(4,'sdl'))}
+# The disabled Gregorian selector's label advances to the next enabled control.
+ACCESS_KEYS[4]['c']='long_date'
+STYLES=('time_style','short_date','long_date')
+
+
 def format_label(key,text):
     # The pattern uses the universal sign. The formatter still uses its $ token.
     return text.replace('$','¤') if key in ('currency_position','currency_negative') else text
@@ -55,7 +65,24 @@ def numeric_key(name,current):
     return None
 
 
-class NumericPopup(ChoicePopup):
+class RegionalPopup(ChoicePopup):
+    def __init__(self,parent,*args):
+        super().__init__(parent,*args)
+        parent.caption_focus(True)
+
+    def finish(self,value,*,restore_focus=True):
+        if self.finished:return False
+        owner=self.parent
+        result=super().finish(value,restore_focus=restore_focus)
+        # Key bursts can create and dismiss a popup before its first focus-in.
+        # Present alone may then leave the owner without keyboard focus. Never
+        # reclaim focus on an outside click, broken grab or owner teardown.
+        if restore_focus and owner.get_mapped() and not Gtk.grab_get_current():
+            owner.get_window().focus(Gdk.CURRENT_TIME)
+        return result
+
+
+class NumericPopup(RegionalPopup):
     """List-only Regional combos track keyboard selection before dismissal."""
     def draw(self,_area,cr):
         combo=ComboBox(self.choices,self.value)
@@ -89,7 +116,7 @@ def region_index(name,char,choices,index,page):
     return None
 
 
-class RegionPopup(ChoicePopup):
+class RegionPopup(RegionalPopup):
     """The locale list exposes thirteen rows and a proportional scrollbar."""
     max_rows=13
 
@@ -164,7 +191,27 @@ class RegionPopup(ChoicePopup):
         return super().key(window,event)
 
 
+class FormatPopup(RegionPopup):
+    """The short format lists and the scrollable sixteen-pattern currency list."""
+    max_rows=10
+
+    def draw(self,area,cr):
+        if self.visible<len(self.choices):return super().draw(area,cr)
+        # Editable combo lists have a plain highlight. The focus caret stays
+        # in the edit, so these rows do not have a list-only focus rectangle.
+        if self.parent and self.parent.editing_key:return ChoicePopup.draw(self,area,cr)
+        combo=ComboBox(self.choices,self.value)
+        combo.draw_list(Painter(cr,self.shell.font),0,-combo.height,self.width)
+        return False
+
+    def press(self,area,event):
+        if self.visible==len(self.choices):return ChoicePopup.press(self,area,event)
+        return super().press(area,event)
+
+
 class RegionalWindow(PropertySheet):
+    native_tab_navigation=True
+    tab_focus_rects=((12,32,93,16),(107,32,47,16),(156,32,52,16),(210,32,40,16),(252,32,40,16))
     title='Regional Settings Properties';asset_prefix='regional'
     tabs=('regional','number','currency','time','date')
     tab_rects=((10,29,94,22),(104,29,51,22),(155,29,54,22),(209,29,42,22),(251,29,44,22))
@@ -173,6 +220,8 @@ class RegionalWindow(PropertySheet):
         self.editing_key=None;self.entry=TextEntry();self.focus_action=('tab',0)
         self.paste_request=None;self.list_popup=None
         self.sample_numbers={}
+        self.sample_time=datetime.now()
+        self.edit_drag=None
         self.connect('focus-out-event',self.invalidate_paste)
         self.connect('destroy',self.invalidate_paste)
 
@@ -240,7 +289,7 @@ class RegionalWindow(PropertySheet):
         self.controller.edited=None
         self.editing_key=None;return True
     def draw_content(self,p):
-        prefs=self.controller.pending;now=datetime.now()
+        prefs=self.controller.pending;now=self.sample_time
         if self.tab==0:
             self.hit((42,108,318,21),('region',))
             focused=self.caption_active and self.focus_action==('region',) and self.list_popup is None
@@ -249,30 +298,26 @@ class RegionalWindow(PropertySheet):
                 p.fill(45,111,296,15,BLACK)
                 p.fill(46,112,294,13,NAVY)
             p.text(prefs.region,46,112,LIGHT if focused else BLACK)
-            if self.focus_action==('tab',0) and self.caption_active:
-                p.fill(12,32,93,1,BLACK);p.fill(12,47,93,1,BLACK)
-                p.fill(12,32,1,16,BLACK);p.fill(104,32,1,16,BLACK)
         else:
             for key,(x,y,w,h) in FIELDS[self.tab]:
-                if key in NUMERIC:
+                if key in FIXED:
                     focused=self.focus_action==('field',key) and self.list_popup is None and self.caption_active
                     p.fill(x+2,y+2,w-20,17,LIGHT)
                     if focused:
                         p.fill(x+3,y+3,w-22,15,BLACK)
                         p.fill(x+4,y+4,w-24,13,NAVY)
-                    p.text(self.text_value(key),x+4,y+4,LIGHT if focused else BLACK)
+                    p.text(format_label(key,self.text_value(key)),x+4,y+4,LIGHT if focused else BLACK)
                     self.hit((x,y,w,h),('field',key))
                     continue
                 p.fill(x+2,y+2,w-20,17,LIGHT)
                 text=self.entry.text if self.editing_key==key else self.text_value(key)
                 p.cr.save();p.cr.rectangle(x+2,y+2,w-20,17);p.cr.clip()
-                if self.editing_key==key:
+                if self.editing_key==key and self.caption_active:
                     a,b=self.entry.selection
                     if a!=b:p.fill(x+3+p.font.width(text[:a]),y+3,p.font.width(text[a:b]),13,NAVY)
                     for index,char in enumerate(text):p.text(char,x+3+p.font.width(text[:index]),y+3,LIGHT if a<=index<b else BLACK)
                     caret=(255,255,0) if key in EDIT_LIMITS and self.entry.cursor<b else BLACK
                     p.fill(x+3+p.font.width(text[:self.entry.cursor]),y+3,1,13,caret)
-                elif key in FIXED:p.text(format_label(key,text),x+4,y+4)
                 else:p.text(text,x+3,y+3)
                 p.cr.restore();self.hit((x,y,w-17,h),('field',key));self.hit((x+w-17,y,17,h),('choices',key))
             if self.tab in (1,2):
@@ -285,47 +330,101 @@ class RegionalWindow(PropertySheet):
                     p.cr.save();p.cr.rectangle(x+2,y+2,w-3,h-3);p.cr.clip()
                     p.text(sample.number(sign*123456789,currency),x+3,y+3,SHADOW);p.cr.restore()
             elif self.tab==3:
-                p.fill(113,85,251,17,FACE);p.text(prefs.time(now),113,85,SHADOW)
+                p.fill(113,85,251,17,FACE);p.text(self.controller.applied.time(now),114,85,SHADOW)
             elif self.tab==4:
-                for rect,text in (((128,125,235,17),prefs.date(now)),((128,246,235,17),prefs.date(now,prefs.long_date))):
+                sample=self.controller.applied
+                for rect,text in (((129,124,235,17),sample.date(now)),((129,246,235,17),sample.date(now,sample.long_date))):
                     x,y,w,h=rect;p.fill(*rect,FACE);p.cr.save();p.cr.rectangle(*rect);p.cr.clip();p.text(text,x,y,SHADOW);p.cr.restore()
-                self.disabled.append(((108,69,271,21),'Gregorian Calendar is the supported calendar for this regional-formatting implementation. Additional calendar systems are unfinished.'))
-    def choose(self,key):
-        if not self.commit_entry():return
-        locale=LOCALES.get(self.controller.pending.region)
-        choices=getattr(locale,key) if locale and key in ('short_date','long_date','time_style') else CHOICES[key]
-        value=self.text_value(key)
+                self.disabled.append(((108,69,272,21),'Gregorian Calendar is the supported calendar for this regional-formatting implementation. Additional calendar systems are unfinished.'))
+    def field_choices(self,key,*,opening=False):
+        value=self.entry.text if self.editing_key==key else self.text_value(key)
+        if key in STYLES:
+            locale=LOCALES.get(self.controller.pending.region)
+            choices=getattr(locale,key) if locale else CHOICES[key]
+            # CB_FINDSTRING first matches a case-insensitive prefix on reopen.
+            if opening:
+                for index,label in enumerate(choices):
+                    if label.casefold().startswith(value.casefold()):return choices,index
+        elif key in EDIT_LIMITS:
+            # The measured editable symbol lists contain just the current value.
+            choices=(value,)
+        else:choices=CHOICES[key]
         if value not in choices:choices=(value,)+choices
-        rect=dict(FIELDS[self.tab])[key]
-        def select(index):self.selected(key,choices[index])
-        if key in NUMERIC:
-            self.focus_action=('field',key)
-            self.list_popup=NumericPopup(self,self.logical_to_physical(rect),choices,choices.index(value),select)
-            self.list_popup.connect('destroy',self.list_closed)
-            self.area.queue_draw()
-        else:
-            labels=tuple(format_label(key,choice) for choice in choices)
-            ChoicePopup(self,rect,labels,choices.index(value),select)
+        return choices,choices.index(value)
+
+    def choose(self,key):
+        if self.list_popup is not None:return
+        if self.editing_key!=key and not self.commit_entry():return
+        self.focus_action=('field',key)
+        if key in EDIT_LIMITS:
+            if self.editing_key!=key:self.start_entry(key)
+            self.entry.select_all()
+        choices,index=self.field_choices(key,opening=True)
+        rect=self.logical_to_physical(dict(FIELDS[self.tab])[key])
+        labels=tuple(format_label(key,choice) for choice in choices)
+        popup=NumericPopup if key in NUMERIC else FormatPopup
+        self.list_popup=popup(self,rect,labels,index,lambda i:self.selected(key,choices[i]))
+        self.list_popup.connect('destroy',self.list_closed)
+        self.area.queue_draw()
+
     def selected(self,key,value):
-        if key in NUMERIC:
-            self.sample_numbers.setdefault(key,getattr(self.controller.pending,key))
-            value=int(value)
+        previous=getattr(self.controller.pending,key)
+        if key in NUMERIC:value=int(value)
         elif key=='leading_zero':value=value=='0.7'
-        try:self.controller.pending=replace(self.controller.pending,**{key:value}).validate()
+        try:
+            updated=replace(self.controller.pending,**{key:value}).validate()
         except ValueError as error:
             if self.list_popup is not None:self.list_popup.finish(None)
             self.error(error)
-        self.editing_key=None;self.area.queue_draw()
+            return
+        if key in FIXED:self.sample_numbers.setdefault(key,previous)
+        if value!=previous:self.controller.edited=key
+        self.controller.pending=updated
+        if key in EDIT_LIMITS:self.start_entry(key)
+        else:self.editing_key=None
+        self.area.queue_draw()
+
+    def caret_at(self,x):
+        left=dict(FIELDS[self.tab])[self.editing_key][0]+3
+        for i,char in enumerate(self.entry.text):
+            width=self.shell.font.width(char)
+            if x<left+width/2:return i
+            left+=width
+        return len(self.entry.text)
+
     def press(self,area,event):
-        # A rejected tab change must leave the outgoing field focused.
+        # A first click entering a different field selects all. An existing
+        # edit keeps its object and supports caret placement and dragging.
+        self.edit_drag=None
+        if event.button==1 and self.editing_key and self.focus_action==('field',self.editing_key):
+            x,y,w,h=dict(FIELDS[self.tab])[self.editing_key]
+            if self.contains((x,y,w-17,h),event.x,event.y):
+                self.invalidate_paste()
+                self.entry.cursor=self.caret_at(event.x)
+                if not event.state&Gdk.ModifierType.SHIFT_MASK:self.entry.anchor=self.entry.cursor
+                self.edit_drag=self.entry
+                self.area.queue_draw()
+                return True
         previous=self.focus_action
         handled=super().press(area,event)
         if handled and self.pressed and self.pressed[0]=='tab':self.focus_action=previous
         return handled
 
+    def motion(self,area,event):
+        if self.edit_drag is self.entry and self.editing_key and event.state&Gdk.ModifierType.BUTTON1_MASK:
+            self.entry.cursor=self.caret_at(event.x)
+            self.area.queue_draw()
+            return True
+        return super().motion(area,event)
+
+    def release(self,area,event):
+        self.edit_drag=None
+        return super().release(area,event)
+
+
     def focus_order(self):
         # A Ctrl+Tab followed immediately by Tab can precede the next paint.
-        rows=[('field',name) for name,_ in FIELDS[self.tab]] if self.tab else [('region',)]
+        rows=[('field',name) for name in NAVIGATION[self.tab]] if self.tab else [('region',)]
         rows.extend([('ok',),('cancel',)])
         if self.controller.pending!=self.controller.applied or self.controller.edited is not None:
             rows.append(('apply',))
@@ -353,6 +452,8 @@ class RegionalWindow(PropertySheet):
             self.area.queue_draw()
             return False
         self.sample_numbers.clear()
+        self.sample_time=datetime.now()
+        self.controller.edited=None
         if changed:
             # The taskbar reads current() in draw. Calculator caches its readout.
             self.shell.area.queue_draw()
@@ -407,11 +508,23 @@ class RegionalWindow(PropertySheet):
         if self.focus_action and self.focus_action[0]=='field' and self.focus_action[1] not in FIXED:
             self.start_entry(self.focus_action[1])
     def tab_changed(self):
-        self.focus_action=('region',) if self.tab==0 else ('field',FIELDS[self.tab][0][0]);self.focus_changed()
+        self.sample_time=datetime.now()
+        self.focus_action=('region',) if self.tab==0 else ('field',NAVIGATION[self.tab][0])
+        self.focus_changed()
     def key(self,window,event):
         self.invalidate_paste()
         name=Gdk.keyval_name(event.keyval);ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK);shift=bool(event.state&Gdk.ModifierType.SHIFT_MASK)
         alt=bool(event.state&Gdk.ModifierType.MOD1_MASK)
+        if alt and not ctrl:
+            target=ACCESS_KEYS.get(self.tab,{}).get((name or '').casefold())
+            if target:
+                if self.editing_key==target:
+                    self.entry.select_all()
+                elif self.commit_entry():
+                    self.focus_action=('field',target)
+                    self.focus_changed()
+                self.area.queue_draw()
+                return True
         if alt and name in ('a','A'):
             # The last painted Apply state may predate a queued edit.
             if self.controller.pending!=self.controller.applied or getattr(self.controller,'edited',None) is not None:
@@ -426,12 +539,19 @@ class RegionalWindow(PropertySheet):
             if value is not None:
                 self.region_selected(value)
                 return True
-        if self.focus_action and self.focus_action[0]=='field' and self.focus_action[1] in NUMERIC and not (alt or ctrl):
+        if self.focus_action and self.focus_action[0]=='field' and not (alt or ctrl):
             field=self.focus_action[1]
-            value=numeric_key(name,getattr(self.controller.pending,field))
-            if value is not None:
-                self.selected(field,str(value))
-                return True
+            if field in NUMERIC:
+                value=numeric_key(name,getattr(self.controller.pending,field))
+                if value is not None:
+                    self.selected(field,str(value))
+                    return True
+            elif field in FIXED or name in ('Up','Down'):
+                choices,value=self.field_choices(field)
+                index=region_index(name,chr(Gdk.keyval_to_unicode(event.keyval)),choices,value,FormatPopup.max_rows)
+                if index is not None:
+                    if index!=value:self.selected(field,choices[index])
+                    return True
         if self.editing_key and not alt and name not in ('Escape','Tab','ISO_Left_Tab','Return','KP_Enter','F1'):
             char=chr(Gdk.keyval_to_unicode(event.keyval)) if Gdk.keyval_to_unicode(event.keyval) else ''
             if name=='F4':self.choose(self.editing_key);return True
@@ -444,4 +564,6 @@ class RegionalWindow(PropertySheet):
         if self.focus_action and self.focus_action[0] in ('choices','field','region'):
             if (name=='F4' and not alt) or (name=='Down' and alt):
                 self.action(('region',) if self.focus_action[0]=='region' else ('choices',self.focus_action[1]));return True
-        return super().key(window,event)
+        handled=super().key(window,event)
+        if self.focus_action==('tab',self.tab):self.editing_key=None
+        return handled

@@ -46,18 +46,21 @@ def resolve_command(value):
 
 
 class RunDialog:
-    WIDTH = 346
+    WIDTH = 347
     HEIGHT = 163
     FIELD = 0
     OK = 1
     CANCEL = 2
     BROWSE = 3
 
-    def __init__(self):
+    def __init__(self,profile='ie4'):
+        if profile not in ('classic','ie4','plus'):raise ValueError('Unsupported Run reference profile')
+        self.profile=profile
         self.history = []
         self.reset()
 
     def reset(self):
+        self.position=None;self.caption_active=True;self.executed=False
         self.generation = getattr(self, 'generation', 0) + 1
         self.text = ''
         self.caret = 0
@@ -68,7 +71,7 @@ class RunDialog:
         self.error = ''
 
     def geometry(self, shell):
-        return 5, max(0, shell.height - self.HEIGHT - 32)
+        return self.position if self.position is not None else (5, max(0, shell.height - self.HEIGHT - 32))
 
     def edit(self, replacement, *, backspace=False, delete=False):
         if self.selected:
@@ -118,6 +121,7 @@ class RunDialog:
             return
         command = self.text.strip()
         self.history = [command] + [item for item in self.history if item.casefold() != command.casefold()][:5]
+        self.executed=True
         shell.state.dialog = None
         shell.action(target)
 
@@ -219,12 +223,10 @@ class RunDialog:
         x, y = self.geometry(shell)
         w, h = self.WIDTH, self.HEIGHT
         p.window_frame(x, y, w, h)
-        p.fill(x+w-1, y+1, 1, h-2, SHADOW)
-        p.fill(x+w-2, y+1, 1, 1, LIGHT)
-        p.fill(x+w-2, y+2, 1, h-4, FACE)
-        p.fill(x, y+h-1, w, 1, BLACK)
-        p.fill(x+3, y+3, w-5, 18, NAVY)
-        p.text('Run', x+5, y+5, LIGHT, bold=True)
+        p.fill(x+w-1,y,1,1,BLACK)
+        p.fill(x,y+h-1,w,1,BLACK)
+        p.fill(x+3,y+3,w-6,18,NAVY if self.caption_active else SHADOW)
+        p.text('Run', x+5, y+5, LIGHT if self.caption_active else FACE, bold=True)
         p.bevel(x+308, y+5, 16, 14)
         for dy, segments in enumerate((((1, 4),), ((0, 2), (4, 2)), ((0, 2), (4, 2)),
                                        ((3, 2),), ((2, 2),), ((2, 2),), (), ((2, 2),), ((2, 2),))):
@@ -235,8 +237,8 @@ class RunDialog:
         shell.hit(x+326, y+5, 16, 14, ('cancel',))
         if 160 in shell.images:
             p.image(shell.images[160], x+14, y+40)
-        p.text('Type the name of a program, folder, document, or Internet', x+57, y+40)
-        p.text('resource, and Windows will open it for you.', x+57, y+53)
+        lines=('Type the name of a program, folder, or document, and','Windows will open it for you.') if self.profile=='classic' else ('Type the name of a program, folder, document, or Internet','resource, and Windows will open it for you.')
+        for index,line in enumerate(lines):p.text(line,x+57,y+40+13*index)
         p.text('Open:', x+14, y+85)
         p.fill(x+14, y+97, p.font.width('O'), 1, BLACK)
         self.draw_field(shell, p, x, y)
@@ -268,11 +270,11 @@ class RunDialog:
         p.cr.rectangle(x+59, y+84, 255, 17)
         p.cr.clip()
         caret = p.font.width(self.text[:self.caret])
-        text_x = x+61 - max(0, caret-250)
-        if self.selected and self.focus == self.FIELD:
-            p.fill(text_x, y+85, p.font.width(self.text), 14, NAVY)
-        p.text(self.text, text_x, y+85, LIGHT if self.selected and self.focus == self.FIELD else BLACK)
-        if self.focus == self.FIELD and not self.selected and self.text:
+        text_x = x+60 - max(0, caret-250)
+        if self.selected and self.caption_active and self.focus == self.FIELD:
+            p.fill(text_x, y+85, p.font.width(self.text), 13, NAVY)
+        p.text(self.text, text_x, y+85, LIGHT if self.selected and self.caption_active and self.focus == self.FIELD else BLACK)
+        if self.caption_active and self.focus == self.FIELD and not self.selected and self.text:
             p.fill(text_x+caret, y+86, 1, 13, BLACK)
         p.cr.restore()
 
@@ -282,7 +284,7 @@ class RunDialog:
             ('Cancel', 177, ('cancel',)),
             ('Browse...', 258, ('run-panel', 'browse')),
         ), 1):
-            if index == self.OK:
+            if index == self.OK and self.caption_active:
                 p.fill(x+left, y+124, 75, 23, BLACK)
                 p.bevel(x+left+1, y+125, 73, 21)
             else:
@@ -297,7 +299,7 @@ class RunDialog:
                 shell.hit(x+left, y+124, 75, 23, action)
             if index == self.BROWSE:
                 p.fill(tx, ty+12, p.font.width('B'), 1, BLACK)
-            if index == self.focus:
+            if index == self.focus and self.caption_active:
                 for fx in range(x+left+4, x+left+71, 2):
                     p.fill(fx, y+127, 1, 1, BLACK)
                     p.fill(fx, y+143, 1, 1, BLACK)

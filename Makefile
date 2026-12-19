@@ -266,3 +266,9 @@ check-regional-formats:
 	$(PYTHON) dev/check_regional_formats.py --output private/screenshots/regional-formats-$$(date +%s%N)
 
 check-cpl-parity: check-regional-formats
+
+.PHONY: check-gtk-geometry
+check-gtk-geometry:
+	$(PYTHON) dev/check_gtk_geometry.py
+
+check-cpl-parity: check-gtk-geometry

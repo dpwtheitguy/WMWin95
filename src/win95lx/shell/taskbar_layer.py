@@ -28,6 +28,8 @@ class OffsetPointer:
 class TaskbarLayer(Gtk.Window):
     def __init__(self,shell):
         super().__init__(type=Gtk.WindowType.POPUP)
+        from win95lx.apps.reserved_shortcuts import bind
+        bind(self,None,shell)
         self.shell=shell;self.hits=[];self.menu_hit_start=0;self.hooks=[];self.syncing=False;self.menu_focus=False;self.menu_kind=None;self.start_escape_pending=False;self.retained_start_focus=False;self.return_focus=None;self.surface=None;self.last_shape=None;self.origin=(0,0)
         self.set_title('Win95LX taskbar surface');self.set_decorated(False)
         self.set_accept_focus(False);self.set_focus_on_map(False)
@@ -52,6 +54,8 @@ class TaskbarLayer(Gtk.Window):
         shell.connect('destroy',self.closed)
 
     def key(self,_widget,event):
+        from win95lx.apps.reserved_shortcuts import dispatch
+        if dispatch(self.shell,event):return True
         name=Gdk.keyval_name(event.keyval)
         ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK)
         shortcut=name in ('Super_L','Super_R') or ctrl and name=='Escape'
@@ -90,17 +94,17 @@ class TaskbarLayer(Gtk.Window):
         self.syncing=True
         try:
             shell=self.shell
-            visible=(shell.taskbar_preferences.always_on_top or shell.state.start_open or shell.start_context is not None or self.retained_start_focus) and not shell.state.dialog
+            visible=(shell.taskbar_preferences.always_on_top or shell.state.start_open or shell.start_context is not None or self.retained_start_focus) and (not shell.state.dialog or shell.state.dialog=='run')
             menu_open=shell.state.start_open or shell.start_context is not None
             if not menu_open and self.menu_focus:
                 # The non-topmost/auto-hide stack gate is held; preserve its legacy closure.
                 retain=(self.menu_kind=='start' and self.start_escape_pending
                         and shell.taskbar_preferences.always_on_top and not shell.taskbar_preferences.auto_hide
-                        and not shell.state.dialog and self.stacking.has_input_focus())
+                        and (not shell.state.dialog or shell.state.dialog=='run') and self.stacking.has_input_focus())
                 self.menu_focus=False;self.retained_start_focus=retain;self.set_accept_focus(retain)
                 if not retain and self.return_focus and self.return_focus.get_realized():self.return_focus.get_window().focus(Gdk.CURRENT_TIME)
                 self.return_focus=None;self.menu_kind=None;self.start_escape_pending=False
-            if self.retained_start_focus:visible=not shell.state.dialog
+            if self.retained_start_focus:visible=not shell.state.dialog or shell.state.dialog=='run'
             if not visible:self.hide();return
             scale=shell.display_preferences.dpi/96
             rects=rectangles(shell)

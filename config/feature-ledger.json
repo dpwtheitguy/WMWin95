@@ -977,6 +977,25 @@
           ]
         }
       }
+    },
+    {
+      "id": "CPL-RUN-REGIONAL-FOCUS-20261218",
+      "title": "Run, Regional navigation and popup/close focus delivery",
+      "owner": "root",
+      "implementation": "implemented bounded controls",
+      "validation": "scoped physical/native/actual guest gates pass; applets incomplete",
+      "delivery": "deployed:6981203218213665; 161 source hashes verified",
+      "next_action": "Complete measured property-sheet taskbar ownership and remaining Run/Regional workflows; RTM/OSR1 evidence not_tested",
+      "source_files": [
+        "src/win95lx/apps/applet_system_menu.py",
+        "src/win95lx/apps/regional.py",
+        "src/win95lx/shell/run_surface.py",
+        "src/win95lx/shell/close_activation.py"
+      ],
+      "evidence": [
+        "reports/RUN_REGIONAL_FOCUS_DELIVERY_2026-12-18.md",
+        "private/cpl-run-regional-delivery-20261218/candidate-v3/guest-source-verification.json"
+      ]
     }
   ],
   "dimensions": {

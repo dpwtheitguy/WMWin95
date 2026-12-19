@@ -303,3 +303,13 @@ Release99a09cadaf3760ce corrects Date/Time Alt+A interception and Accessibility 
 ## 18 December: System tree, radio and Keyboard navigation
 
 Current8414088e24dd3fd4 delivers the bounded System category/radio/queued-key and Keyboard native tab/modifier fixes. All149 installed hashes are verified with recovery/working snapshots. Native and actual guest evidence, exact regions, inherited-disabled command differences and remaining gaps are in reports/SYSTEM_KEYBOARD_DELIVERY_2026-12-18.md. No complete applet or release parity is claimed.
+
+
+## 18 December: Run, Regional navigation and focus delivery
+
+Release6981203218213665 passes the scoped Run, popup-origin/caption and
+close-focus gates. All161 installed source hashes match; actual guest Cancel
+preserves Regional preferences and a working checkpoint is verified. The native
+CPL taskbar audit found remaining membership/selection differences; no whole-
+applet or release parity is claimed. See
+reports/RUN_REGIONAL_FOCUS_DELIVERY_2026-12-18.md for exact counts and limits.

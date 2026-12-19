@@ -5,6 +5,7 @@ import cairo
 import gi
 gi.require_version('Gtk','3.0');gi.require_version('PangoCairo','1.0')
 from gi.repository import Gtk,Gdk,GLib,GdkPixbuf,Pango,PangoCairo
+from win95lx.apps.reserved_shortcuts import bind as bind_reserved_shortcuts
 from win95lx.control_panel.font_catalog import FontCatalog,FontFace,font_metadata,fontconfig,EXTENSIONS
 from win95lx.shell.widgets import Painter,FACE,BLACK,LIGHT,NAVY,SHADOW
 from win95lx.shell.scrollbar import VerticalScrollbar
@@ -20,7 +21,7 @@ class FontMenu(Gtk.Window):
     def __init__(self,parent,rows,x,width,top=42):
         super().__init__(type=Gtk.WindowType.POPUP);self.parent=parent;parent.menu_popup=self;self.shell=parent.shell;self.rows=rows;self.width=width;self.value=next((i for i,row in enumerate(rows) if row and row[2]),-1);self.hits=[];self.closed=False
         height=5+sum(9 if row is None else 17 for row in rows);self.height=height;px,py=parent.get_position();self.move(px+x,py+top);self.set_transient_for(parent)
-        self.area=Gtk.DrawingArea();self.area.set_size_request(width,height);self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.POINTER_MOTION_MASK);self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('motion-notify-event',self.motion);self.connect('key-press-event',self.key);self.connect('focus-out-event',lambda *_:self.finish(restore_focus=False));self.connect('button-press-event',self.press);self.connect('grab-broken-event',lambda *_:self.finish(restore_focus=False));self.connect('destroy',self.cleanup);self.parent_destroy=parent.connect('destroy',lambda *_:self.finish(restore_focus=False));self.show_all();self.grab_add();self.get_window().focus(Gdk.CURRENT_TIME)
+        self.area=Gtk.DrawingArea();self.area.set_size_request(width,height);self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.POINTER_MOTION_MASK);self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('motion-notify-event',self.motion);bind_reserved_shortcuts(self,self.key,parent,popup=True);self.connect('focus-out-event',lambda *_:self.finish(restore_focus=False));self.connect('button-press-event',self.press);self.connect('grab-broken-event',lambda *_:self.finish(restore_focus=False));self.connect('destroy',self.cleanup);self.parent_destroy=parent.connect('destroy',lambda *_:self.finish(restore_focus=False));self.show_all();self.grab_add();self.get_window().focus(Gdk.CURRENT_TIME)
     def draw(self,area,cr):
         p=Painter(cr,self.shell.font);p.bevel(0,0,self.width,area.get_allocated_height());self.hits=[];y=3
         for index,row in enumerate(self.rows):
@@ -81,7 +82,7 @@ class FontWindow(Gtk.Window):
         super().__init__(title=title);self.shell=shell;self.assets=self.dialog_assets=shell.assets;self.native_size=size;self.title=title;self.frame=cairo.ImageSurface.create_from_png(str(self.assets/frame_name));self.caption_active=True;self.drag=None;self.sizing=None;self.restored=None;self.operation=None;self.menu_popup=None;self.hits=[]
         self.set_transient_for(shell);self.set_decorated(False);self.set_resizable(True);self.set_default_size(*size);self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
         self.area=Gtk.DrawingArea();self.area.set_size_request(320,180);self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK|Gdk.EventMask.SCROLL_MASK)
-        self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.area.connect('scroll-event',self.wheel);self.connect('key-press-event',self.key);self.connect('map-event',self.mapped)
+        self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.area.connect('scroll-event',self.wheel);bind_reserved_shortcuts(self,self.key);self.connect('map-event',self.mapped)
         self.connect('focus-in-event',lambda *_:self.caption_focus(True));self.connect('focus-out-event',lambda *_:self.caption_focus(False));self.connect('realize',lambda *_:self.get_window().set_cursor(shell.cursor_for('arrow')))
         from win95lx.control_panel.display_preferences import install_palette_filter
         install_palette_filter(self,lambda:shell.display_preferences.palette)

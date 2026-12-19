@@ -1,6 +1,7 @@
 """Native drawn dropdown popup and small reusable property-sheet selectors."""
 import cairo
 from gi.repository import Gtk,Gdk
+from win95lx.apps.reserved_shortcuts import bind as bind_reserved_shortcuts
 from win95lx.shell.widgets import Painter,BLACK,LIGHT,NAVY,FACE,SHADOW
 from win95lx.shell.scrollbar import VerticalScrollbar
 from win95lx.shell.command_button import draw_command_button
@@ -9,10 +10,10 @@ from win95lx.apps.popup_events import dismiss_and_replay,local_point
 class ChoicePopup(Gtk.Window):
     max_rows=12
 
-    def __init__(self,parent,rect,choices,value,callback):
+    def __init__(self,parent,rect,choices,value,callback,*,max_rows=None):
         super().__init__(type=Gtk.WindowType.POPUP)
         self.set_transient_for(parent);self.set_decorated(False);self.parent=parent;self.shell=parent.shell
-        self.choices=tuple(choices);self.value=value;self.callback=callback;self.visible=min(self.max_rows,len(choices));self.scroll=max(0,min(value,len(choices)-self.visible))
+        self.choices=tuple(choices);self.value=value;self.callback=callback;self.visible=min(self.max_rows if max_rows is None else max_rows,len(choices));self.scroll=max(0,min(value,len(choices)-self.visible))
         self.width=rect[2];self.height=self.visible*13+2;self.drag=None;self.finished=False
         x,y=parent.get_position();screen=parent.get_screen();left=min(x+rect[0],screen.get_width()-self.width)
         top=y+rect[1]+rect[3]
@@ -24,7 +25,7 @@ class ChoicePopup(Gtk.Window):
         # GTK redirects an outside click to the grabbed Window, not its child
         # DrawingArea. Listening only on the area leaves the popup trapped.
         self.connect('button-press-event',self.press)
-        self.connect('key-press-event',self.key)
+        bind_reserved_shortcuts(self,self.key,parent,popup=True)
         self.connect('focus-out-event',lambda *_:self.finish(None,restore_focus=False))
         self.connect('grab-broken-event',lambda *_:self.finish(None,restore_focus=False))
         self.connect('destroy',self.cleanup)

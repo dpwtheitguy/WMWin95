@@ -46,20 +46,20 @@ class StartMenuWizard(PropertySheet):
         else:
             p.fill(192,285,239,28,FACE)
             if self.tab==0:
-
+                
                 self.entry(p,(153,95,276,23),self.command,('entry','command'))
                 self.button(p,'B&rowse...',(153,124,75,23),('browse',))
             elif self.tab==1:
-
+                
                 self.rows=[('desktop','Desktop',0),('start-root','Start Menu',0)]+[(key,label,depth+1)for key,label,depth in self.store.folders()];self.tree(p,(153,53,276,176),self.rows,self.folder)
                 self.button(p,'New &Folder...',(153,238,90,23),('new-folder',))
             else:
-
+                
                 self.entry(p,(153,55,276,23),self.name,('entry','name'))
             self.button(p,'< &Back',(194,287,75,23),('back',),self.tab>0)
             self.button(p,'&Finish'if self.tab==2 else'&Next >',(269,287,75,23),('finish',)if self.tab==2 else('next',))
             self.button(p,'Cancel',(354,287,75,23),('cancel',))
-
+        
         enabled={action:active for _,_,action,active in self.button_specs}
         default=resolve_default(('remove',)if self.removing else('finish',)if self.tab==2 else('next',),self.focus_action,enabled)
         for label,rect,action,active in self.button_specs:

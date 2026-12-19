@@ -5,6 +5,7 @@ from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS, D
 import cairo
 import subprocess
 from gi.repository import Gtk,Gdk,GLib,GdkPixbuf
+from win95lx.apps.reserved_shortcuts import bind as bind_reserved_shortcuts
 from win95lx.shell.widgets import Painter,FACE,BLACK,LIGHT,NAVY,SHADOW
 from win95lx.shell.command_button import draw_command_button,parse_label,resolve_default
 
@@ -30,7 +31,7 @@ class PropertySheet(Gtk.Window):
         self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK|Gdk.EventMask.SCROLL_MASK)
         for signal,handler in (('draw',self._appearance_draw),('button-press-event',lambda a,e:self._appearance_event(self.press,a,e)),('button-release-event',lambda a,e:self._appearance_event(self.release,a,e)),('motion-notify-event',lambda a,e:self._appearance_event(self.motion,a,e))):
             self.area.connect(signal,handler)
-        self.connect('key-press-event',self.key)
+        bind_reserved_shortcuts(self,self.key)
         self.connect('focus-in-event',lambda *_:self.caption_focus(True));self.connect('focus-out-event',lambda *_:self.caption_focus(False))
         self.connect('realize',lambda *_:self.get_window().set_cursor(shell.cursor_for('arrow')))
         self.connect('map-event',self.mapped)

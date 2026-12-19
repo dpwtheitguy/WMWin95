@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import cairo
 from gi.repository import Gtk,Gdk,GdkPixbuf,GLib
+from win95lx.apps.reserved_shortcuts import bind as bind_reserved_shortcuts
 from win95lx.control_panel.mouse_preferences import MouseController,MousePreferences,X11Mouse,SCHEMES,ROLES
 from win95lx.shell.widgets import Painter,FACE,BLACK,LIGHT,NAVY,SHADOW
 from win95lx.shell.combo_box import ComboBox
@@ -24,7 +25,7 @@ class MouseWindow(Gtk.Window):
         self.area=Gtk.DrawingArea();self.area.set_size_request(404,448);self.add(self.area)
         self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK|Gdk.EventMask.SCROLL_MASK)
         self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.area.connect('scroll-event',self.wheel)
-        self.connect('key-press-event',self.key);self.connect('destroy',self.cleanup)
+        bind_reserved_shortcuts(self,self.key);self.connect('destroy',self.cleanup)
         from win95lx.control_panel.display_preferences import install_palette_filter
         install_palette_filter(self,lambda:shell.display_preferences.palette)
         self.set_icon(GdkPixbuf.Pixbuf.new_from_file(str(self.assets/'mouse-icon.png')))

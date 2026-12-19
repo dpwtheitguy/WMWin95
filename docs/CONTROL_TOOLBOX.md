@@ -308,3 +308,13 @@ Captured frames can retain a focus border or caret. Remove that state when focus
 Use normal Win32 APIs and marshalled standard messages for native introspection. Pointer-bearing custom control messages such as TVM_GETITEM do not marshal across processes and can fault the reference process. The recorded failed probe was restored from its checkpoint. Prefer registry/Properties text, measured raster bounds and safe APIs; keep failures and verify reference restoration.
 
 Evidence and reusable gates: reports/SYSTEM_KEYBOARD_DELIVERY_2026-12-18.md, reports/KEYBOARD_TAB_MODIFIERS_2026-12-18.md, dev/check_keyboard_tabstrip.py and dev/check_system_device_tree.py. These are bounded control checks, not all-applet acceptance.
+
+## Popup origin and boxed GTK geometry
+
+Use `Gdk.Rectangle()` followed by explicit `x`, `y`, `width` and `height`
+assignments. Constructor arguments may be silently ignored by PyGObject.
+`dev/check_gtk_geometry.py` rejects this recurring hazard. Compare popup origin
+relative to its actual visible owner as well as its full raster: a correct crop
+can conceal wrong placement. Verify logical owner caption state while the popup
+holds input, Escape focus return, and real X11 focus after accessory destruction.
+Never raise the desktop merely to restore keyboard focus.
