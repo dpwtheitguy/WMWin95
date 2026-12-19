@@ -37,7 +37,7 @@ def draw(p, x, y, rows, highlight, check, hit, win):
         else:p.menu_text(row.label,x+24,top+1,color,row.mnemonic)
         if row.checked:
             if check is not None:
-                p.cr.save();p.cr.set_source_rgb(*(v/255 for v in appearance.color(color)));p.cr.mask_surface(check,x+9,top+5);p.cr.restore()
+                p.cr.save();p.source(color);p.cr.mask_surface(check,x+9,top+5);p.cr.restore()
             else:
                 for dx,dy in ((0,2),(1,3),(2,4),(3,3),(4,2),(5,1),(6,0)):
                     p.fill(x+7+dx,top+4+dy,1,2,color)

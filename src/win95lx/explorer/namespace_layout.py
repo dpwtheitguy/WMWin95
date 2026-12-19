@@ -13,11 +13,11 @@ class Layout:
     cell:tuple
     header:int
 
-def arrange(count,width,height,mode='large',scroll=(0,0),*,auto=True,positions=None,label_width=120):
+def arrange(count,width,height,mode='large',scroll=(0,0),*,auto=True,positions=None,label_width=120,font_height=13):
     if mode not in MODES:raise ValueError('Unknown namespace view')
     if min(count,width,height)<0:raise ValueError('Negative layout size')
-    header=17 if mode=='details' else 0
-    cw,ch=(75,75) if mode=='large' else (max(140,label_width+22),17)
+    header=font_height+4 if mode=='details' else 0
+    cw,ch=(75,75) if mode=='large' else (max(140,label_width+22),max(17,font_height+1))
     def calculate(vw,vh):
         if mode=='details':pts=tuple((0,header+i*ch) for i in range(count));ew=max(vw,420);eh=header+count*ch
         elif mode=='list':

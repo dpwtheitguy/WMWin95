@@ -162,7 +162,9 @@ class ThemeController:
         """Treat saved metadata as history, not proof session settings match it."""
         if self.applied is not None:
             theme = self.themes[self.applied.name]
-            if any(not matches[name](theme[name]) for name in self.applied.components):
+            checker=getattr(self,'component_matches',None)
+            owned=checker(theme,self.applied.components,self.providers)if checker is not None else {}
+            if any(not (owned[name]if name in owned else matches[name](theme[name])) for name in self.applied.components):
                 self.applied = self.pending = None
 
     def cancel(self):
@@ -191,6 +193,8 @@ class ThemeController:
         if hasattr(self,'store'):
             if builtins is not None:self.store.builtins=deepcopy(builtins)
             values=self.store.catalog()
+            history=getattr(self,'session_history',None)
+            if history is not None:values=history.merge_catalog(values)
             self.themes.clear();self.themes.update(values)
         if self.pending is not None and self.pending.name not in self.themes:self.pending=None
         if self.applied is not None and self.applied.name not in self.themes:self.applied=None
@@ -206,6 +210,8 @@ class ThemeController:
         return validate_definition(value)
 
     def _save_selection(self, selection):
+        history=getattr(self,'session_history',None)
+        if history is not None:return history.save_selection(selection)
         self.path.parent.mkdir(parents=True,exist_ok=True)
         temp=self.path.with_suffix('.tmp')
         try:
@@ -250,31 +256,58 @@ class ThemeController:
         # current desktop's preference files or implicitly apply another theme.
 
     def apply(self):
+        if getattr(self,'_applying',False):raise ValueError('A theme change is already in progress.')
+        self._applying=True
+        try:return self._apply_components()
+        finally:
+            self._applying=False
+            history=getattr(self,'session_history',None)
+            if history is not None and history.closed:history.detach()
+
+    def _apply_components(self):
         if self.pending is None:
             raise ValueError('Choose a desktop theme.')
         self.pending.validate()
+        # Freeze the requested definition before provider callbacks. Metadata
+        # must describe the effects we actually applied, not a reentrant edit.
+        selection=self.pending
+        theme=deepcopy(self.themes[selection.name])
+        effects=tuple((name,theme[name])for name in selection.components)
+        planner=getattr(self,'component_effects',None)
+        if planner is not None:effects=tuple(planner(theme,selection.components,self.providers))
+        names=tuple(name for name,value in effects)
+        if len(set(names))!=len(names)or any(name not in COMPONENTS or name not in self.providers for name in names):raise ValueError('Invalid theme component effect plan.')
         if hasattr(self, 'preflight'):
-            self.preflight(self.pending.components)
-        theme = self.themes[self.pending.name]
-        snapshots = [(name, self.providers[name].snapshot()) for name in self.pending.components]
+            self.preflight(names)
+        history=getattr(self,'session_history',None)
+        history_token=history.prepare_apply()if history is not None else None
+        snapshots=[(name,value,self.providers[name].snapshot())for name,value in effects]
         touched = []
         try:
-            for name, previous in snapshots:
+            for name,value,previous in snapshots:
                 touched.append((name, previous))
-                self.providers[name].apply(theme[name])
-            self._save_selection(self.pending)
+                self.providers[name].apply(value)
+            self._save_selection(selection)
+            if history is not None:history.commit(history_token)
         except Exception as failure:
+            if history is not None:history.note_failure(failure)
             errors = []
             for name, previous in reversed(touched):
                 try:
                     self.providers[name].restore(previous)
                 except Exception as error:
+                    if history is not None:history.note_failure(error)
                     errors.append(name + ': ' + str(error))
+            if history is not None:
+                try:history.rollback(history_token)
+                except Exception as error:errors.append('theme selection: '+str(error))
             if errors:
+                if history is not None:history.recovery_required=True
                 raise RuntimeError('Theme application failed and some settings could not be restored: ' + '; '.join(errors)) from failure
             raise
-        self.applied = self.pending
-        self.edited = None
+        self.applied = selection
+        self.effect_generation=getattr(self,'effect_generation',0)+1
+        if self.pending==selection:self.edited = None
 
 
 class PreferenceProvider:
@@ -316,48 +349,132 @@ class PreferenceProvider:
 
 
 class WallpaperProvider:
-    """Use the existing Wallpaper persistence/render model and refresh hook."""
-    def __init__(self, wallpaper, refresh, assets=None):
+    """Apply original intent through an optional pure image preparation callback.
+
+    The callback receives a complete wallpaper definition and returns its actual
+    image path. It runs only during Apply. Persisted source association preserves
+    original art across save/reopen; resolution-only redraws never invoke it.
+    """
+    def __init__(self, wallpaper, refresh, assets=None, *, prepare_wallpaper=None, descriptor_path=None):
         self.wallpaper, self.refresh = wallpaper, refresh
         self.assets=Path(assets) if assets is not None else None
+        self.prepare_wallpaper=prepare_wallpaper
+        self.descriptor_path=Path(descriptor_path) if descriptor_path is not None else wallpaper.path.with_name('theme-wallpaper-source.json')
 
-    def export_current(self):
+    @staticmethod
+    def _digest(path):
+        import hashlib
+        digest=hashlib.sha256();count=0
+        with Path(path).open('rb') as stream:
+            while True:
+                chunk=stream.read(1024*1024)
+                if not chunk:break
+                count+=len(chunk)
+                if count>257*1024*1024:raise ValueError('The theme wallpaper is too large.')
+                digest.update(chunk)
+        return digest.hexdigest()
+
+    @staticmethod
+    def _bytes(path):
+        return path.read_bytes() if path.exists() else None
+
+    @staticmethod
+    def _write(path,contents):
+        if contents is None:
+            path.unlink(missing_ok=True)
+        else:
+            if path.is_file() and path.read_bytes()==contents:return
+            from win95lx.control_panel.theme_wallpaper_bake import _atomic
+            path.parent.mkdir(parents=True,exist_ok=True)
+            _atomic(path,contents)
+
+    @staticmethod
+    def _definition(value):
+        from win95lx.control_panel.theme_store import validate_wallpaper_conversion
+        if not isinstance(value,dict) or not {'file','mode'}<=set(value):raise ValueError('Invalid theme wallpaper settings.')
+        filename=value['file'];mode=value['mode'];rows=value.get('pattern_rows',[0]*8)
+        if not isinstance(filename,str) or len(filename)>4096 or '\0' in filename or filename and not Path(filename).is_absolute():raise ValueError('Invalid theme wallpaper filename.')
+        if mode not in ('center','tile'):raise ValueError('Unsupported wallpaper placement.')
+        if not isinstance(rows,(list,tuple)) or len(rows)!=8 or any(type(n)is not int or not 0<=n<=255 for n in rows):raise ValueError('Invalid desktop pattern data.')
+        pattern=value.get('pattern','(None)')
+        if not isinstance(pattern,str) or len(pattern)>100 or '\0'in pattern:raise ValueError('Invalid desktop pattern.')
+        result={'file':str(Path(filename).resolve()) if filename else '', 'mode':mode,'pattern':pattern,'pattern_rows':list(rows)}
+        if 'conversion'in value:
+            if not filename:raise ValueError('Wallpaper conversion needs an original source.')
+            result['conversion']=validate_wallpaper_conversion(value['conversion'])
+        return result
+
+    def _actual_file(self):
         from win95lx.control_panel.wallpaper import BITMAPS
         w=self.wallpaper
-        if w.name=='(None)':filename=''
-        elif w.name in w.custom:filename=w.custom[w.name]
-        elif self.assets is not None and w.name in BITMAPS:filename=str((self.assets/('wallpaper-'+BITMAPS[w.name])).resolve())
-        else:raise ValueError('The current wallpaper cannot be saved.')
-        return {'file':filename,'mode':w.mode,'pattern':w.pattern,'pattern_rows':list(w.pattern_rows)}
+        if w.name=='(None)':return ''
+        if w.name in w.custom:return str(Path(w.custom[w.name]).resolve())
+        if self.assets is not None and w.name in BITMAPS:return str((self.assets/('wallpaper-'+BITMAPS[w.name])).resolve())
+        raise ValueError('The current wallpaper cannot be saved.')
+
+    def _association(self,actual):
+        try:
+            if self.descriptor_path.stat().st_size>131072:return None
+            with self.descriptor_path.open('rb')as stream:raw=stream.read(131073)
+            if len(raw)>131072:return None
+            value=json.loads(raw)
+            if not isinstance(value,dict)or set(value)!={'schema','definition','applied_file','applied_sha256'}or type(value['schema'])is not int or value['schema']!=1:return None
+            definition=self._definition(value['definition'])
+            if value['applied_file']!=actual or not actual or self._digest(actual)!=value['applied_sha256']:return None
+            return definition
+        except (OSError,ValueError,TypeError,KeyError,RecursionError):return None
+
+    def export_current(self):
+        w=self.wallpaper;actual=self._actual_file()
+        definition=self._association(actual) or {'file':actual}
+        return {**deepcopy(definition),'mode':w.mode,'pattern':w.pattern,'pattern_rows':list(w.pattern_rows)}
+
+    def matches(self,value):
+        try:
+            expected=self._definition(value);actual=self._actual_file()
+            if 'conversion'in expected:
+                # A missing/tampered association is not evidence that the
+                # original source is the currently displayed baked image.
+                if self._association(actual)is None:return False
+            return self.export_current()==expected
+        except (OSError,ValueError,TypeError,KeyError,RecursionError):return False
 
     def snapshot(self):
-        w = self.wallpaper
-        return deepcopy({key: value for key, value in vars(w).items() if key != 'path'}), w.path.read_bytes() if w.path.exists() else None
+        w=self.wallpaper
+        return (deepcopy({key:value for key,value in vars(w).items()if key!='path'}),self._bytes(w.path),self._bytes(self.descriptor_path))
 
-    def apply(self, value):
-        w = self.wallpaper
-        path = Path(value['file']) if value['file'] else None
-        if path is not None and not path.is_file():
-            raise ValueError('The theme wallpaper cannot be found.')
-        if value['mode'] not in ('center', 'tile'):
-            raise ValueError('Unsupported wallpaper placement.')
-        rows=value.get('pattern_rows',(0,)*8)
-        if len(rows)!=8 or any(type(n) is not int or not 0<=n<=255 for n in rows):raise ValueError('Invalid desktop pattern data.')
-        label = w.register(path) if path is not None else '(None)'
-        w.apply(label, value['mode'], value.get('pattern','(None)'), rows)
-        self.refresh()
+    def apply(self,value):
+        definition=self._definition(value);w=self.wallpaper
+        source=Path(definition['file'])if definition['file']else None
+        if source is not None and not source.is_file():raise ValueError('The theme wallpaper cannot be found.')
+        conversion=definition.get('conversion')
+        if conversion is not None and self._digest(source)!=conversion['source_sha256']:raise ValueError('The original theme wallpaper has changed.')
+        if conversion and conversion['master_stretch'] and self.prepare_wallpaper is None:raise ValueError('The theme wallpaper converter is unavailable.')
+        effective=source
+        if source is not None and self.prepare_wallpaper is not None:
+            effective=Path(self.prepare_wallpaper(deepcopy(definition))).resolve()
+            if not effective.is_file():raise ValueError('The prepared theme wallpaper cannot be found.')
+        association=None
+        if conversion is not None:
+            association={'schema':1,'definition':definition,'applied_file':str(effective),'applied_sha256':self._digest(effective)}
+        before=self.snapshot()
+        try:
+            label=w.register(effective)if effective is not None else'(None)'
+            w.apply(label,definition['mode'],definition['pattern'],definition['pattern_rows'])
+            self.refresh()
+            self._write(self.descriptor_path,(json.dumps(association,sort_keys=True)+'\n').encode()if association else None)
+        except Exception:
+            self.restore(before)
+            raise
 
-    def restore(self, state):
-        values, contents = state
-        w = self.wallpaper
+    def restore(self,state):
+        values,contents,descriptor=state
+        w=self.wallpaper
         for key in tuple(vars(w)):
-            if key != 'path':
-                delattr(w, key)
+            if key!='path':delattr(w,key)
         vars(w).update(deepcopy(values))
-        if contents is None:
-            w.path.unlink(missing_ok=True)
-        else:
-            w.path.write_bytes(contents)
+        self._write(w.path,contents)
+        self._write(self.descriptor_path,descriptor)
         self.refresh()
 
 

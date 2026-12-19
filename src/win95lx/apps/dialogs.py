@@ -76,7 +76,9 @@ def install_style(dialog, css):
     while parent is not None and not hasattr(parent,'display_preferences'):
         parent = parent.get_transient_for()
     if parent is not None:
-        install_palette_filter(dialog,lambda: parent.display_preferences.palette)
+        regions = getattr(dialog, '_qualified_palette_regions', None)
+        options = {} if regions is None else dict(qualified_regions=lambda: regions, begin_frame=regions.clear)
+        install_palette_filter(dialog, lambda: parent.display_preferences.palette, **options)
     style = Gtk.CssProvider()
     style.load_from_data(css)
     screen = dialog.get_screen()

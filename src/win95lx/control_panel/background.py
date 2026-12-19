@@ -40,9 +40,6 @@ def draw(p, win, shell):
 
     if frame:
         p.image(frame, x, y)
-        if win is not shell.state.active:
-            p.fill(x+3, y+3, 361, 18, SHADOW)
-            p.text(win.title, x+5, y+5, LIGHT, bold=True)
     else:
         p.bevel(x+9, y+49, 386, 360)
         p.bevel(x+110, y+60, 184, 146)
@@ -106,6 +103,8 @@ def draw(p, win, shell):
     shell.hit(x+382, y+3, 17, 16, ('close', win))
     if selected != '(None)' and combo.expanded and win is shell.state.active:
         combo.draw_list(p, x+MODE_X, y+MODE_Y, MODE_WIDTH)
+    from win95lx.control_panel.display_caption import draw as draw_caption
+    draw_caption(p,win,shell)
 
 
 def draw_list(p, shell, x, y, frame, static):

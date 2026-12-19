@@ -56,6 +56,8 @@ def draw(p,win,shell):
         shell.hit(x+left,y+29,width,21,('saver-reason',win,label+' settings are not implemented on this page yet.'))
     shell.hit(x+364,y+3,17,16,('saver-reason',win,'Select a screen saver, adjust Wait, then choose Apply. Preview and Settings prepare compatibility components in the background.'))
     shell.hit(x+382,y+3,17,16,('close',win))
+    from win95lx.control_panel.display_caption import draw as draw_caption
+    draw_caption(p,win,shell)
 
 
 def action(shell,action):

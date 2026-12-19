@@ -69,13 +69,14 @@ def outline(p,rect,color):
     p.fill(x,y,w,1,color);p.fill(x,y+h-1,w,1,color);p.fill(x,y,1,h,color);p.fill(x+w-1,y,1,h,color)
 
 
-def draw_command_button(p,label,rect,*,default=False,focused=False,pressed=False,enabled=True,mnemonic=None):
+def draw_command_button(p,label,rect,*,default=False,focused=False,pressed=False,enabled=True,mnemonic=None,font=None):
     """Draw native states; return measured text/focus/hit geometry.
 
     `rect` is the actual HWND/hit rectangle. A default outline is painted
     INSIDE it. The painter's original bitmap font must match the reference.
     """
-    font=appearance.font('message',p.font)
+    preview_font=font is not None
+    if font is None:font=appearance.font('message',p.font)
     state=metrics(font,label,rect,default=default,focused=focused,pressed=pressed,enabled=enabled,mnemonic=mnemonic)
     x,y,w,h=state.rect;p.cr.save();p.cr.rectangle(x,y,w,h);p.cr.clip();p.fill(x,y,w,h,FACE)
     if state.pressed:
@@ -92,6 +93,8 @@ def draw_command_button(p,label,rect,*,default=False,focused=False,pressed=False
         p.fill(bx,by,bw,1,LIGHT);p.fill(bx,by,1,bh,LIGHT)
         p.fill(bx+bw-1,by,1,bh,BLACK);p.fill(bx,by+bh-1,bw,1,BLACK)
         if bw>2 and bh>2:
+            if preview_font:
+                p.fill(bx+1,by+1,bw-3,1,'ButtonLight');p.fill(bx+1,by+1,1,bh-3,'ButtonLight')
             p.fill(bx+bw-2,by+1,1,bh-2,SHADOW);p.fill(bx+1,by+bh-2,bw-2,1,SHADOW)
     tx,ty=state.text_origin
     def text(color,dx=0,dy=0):

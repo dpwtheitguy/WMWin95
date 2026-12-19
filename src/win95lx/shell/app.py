@@ -40,6 +40,7 @@ from win95lx.control_panel.wallpaper import BITMAPS, Wallpaper, paint_wallpaper,
 from win95lx.recent_documents import RecentDocuments
 from win95lx.sound import play_startup,play_event
 from win95lx.control_panel.theme_appearance import appearance
+from win95lx.assets.live_regions import tagged_context, present
 from win95lx.shell.widgets import Painter, LIGHT, BLACK, menu_frame, uses_standard_colors
 RECYCLE_TARGET = '::recycle-bin::'
 
@@ -244,7 +245,7 @@ class Shell(Gtk.Window):
         from win95lx.control_panel.theme_icons import load_icons
         load_icons(self)
         from win95lx.control_panel.theme_appearance import load_session
-        for component, error in load_session(Path.home()/'.config/win95lx', assets/'font-library'):
+        for component, error in load_session(Path.home()/'.config/win95lx', assets/'font-library',display=self.display_preferences):
             print('Appearance preference unavailable:', component, error)
         self.area=Gtk.DrawingArea();self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK);self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.connect('key-press-event',self.key);bind_reserved_shortcuts(self,None);self.connect('destroy',Gtk.main_quit)
         screen = self.get_screen()
@@ -302,13 +303,27 @@ class Shell(Gtk.Window):
         self._watch_appearance()
 
     def _watch_appearance(self):
+        from win95lx.control_panel.system_colors import css_colors
+        style=Gtk.CssProvider()
+        screen=self.get_screen()
+        Gtk.StyleContext.add_provider_for_screen(screen,style,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION+4)
+        previous=None
+        def sync_style():
+            nonlocal previous
+            data=css_colors(appearance)
+            if data!=previous:
+                style.load_from_data(data)
+                previous=data
+        sync_style()
         def redraw():
+            sync_style()
             self.area.queue_draw()
             layer=getattr(self,'taskbar_layer',None)
             if layer is not None:layer.area.queue_draw()
             surfaces=getattr(self,'namespace_surfaces',None)
             if surfaces is not None:surfaces.invalidate()
         def cleanup(*_):
+            Gtk.StyleContext.remove_provider_for_screen(screen,style)
             if redraw in appearance.listeners:appearance.listeners.remove(redraw)
         appearance.listeners.append(redraw)
         self.connect('destroy',cleanup)
@@ -390,7 +405,7 @@ class Shell(Gtk.Window):
         target=Path(link.target)
         return 4 if target.is_dir() else self.drive_file_icon(target.name)
 
-    def icon(self,p,ident,label,x,y,action,selected=False,*,image_offset=0,label_offset=0):
+    def icon(self,p,ident,label,x,y,action,selected=False,*,image_offset=0,focused=False,active=True):
         shortcut=label.casefold().endswith('.desktop')
         if shortcut:
             if action[0]=='item' and action[1].kind=='drive':
@@ -403,21 +418,19 @@ class Shell(Gtk.Window):
         if shortcut and 30 in self.images:p.image(self.images[30],x+16+image_offset,y)
         if image is None and ident in self.small_images:p.image(self.small_images[ident],x+24,y+8)
         from win95lx.explorer.namespace import display_name
-        if action[0]=='item' and action[1].kind=='control':
-            from win95lx.shell.icon_labels import wrap_label
-            lines=wrap_label(display_name(label),self.font)
-            for row,line in enumerate(lines):
-                width=self.font.width(line);left=x+(64-width)//2+label_offset;top=y+36+13*row
-                if selected:p.fill(left-1,top+1,width+2,13,'Hilight')
-                p.text(line,left,top,'HilightText' if selected else 'WindowText')
-            self.hit(x,y,70,max(54,36+13*len(lines)),action);return
+        if action[0]=='item' and action[1].kind in ('computer','control','printers'):
+            from win95lx.shell.icon_labels import draw_icon_label
+            image_x=x+16+image_offset
+            result=draw_icon_label(p,display_name(label),image_x+16,y+36,
+                                   selected=selected,focused=focused,active=active)
+            self.hit(image_x-8,y-2,48,38,action)
+            self.hit(*result['rect'],action)
+            return
         label = taskbar.title_that_fits(self.font, display_name(label), ICON_WIDTH-4, False)
         width=self.font.width(label)
         if selected:
-            if action[0]=='item' and action[1].kind=='computer' and action[1].focus_item in (None,action[3]):
-                p.fill(x+(64-width)//2-2+label_offset,y+36,width+4,15,(255,255,0))
-            p.fill(x+(64-width)//2-1+label_offset,y+37,width+2,13,'Hilight')
-        p.text(label,x+(64-width)//2+label_offset,y+36,'HilightText' if selected else 'WindowText');self.hit(x,y,70,54,action)
+            p.fill(x+(64-width)//2-1,y+37,width+2,13,'Hilight')
+        p.text(label,x+(64-width)//2,y+36,'HilightText' if selected else 'WindowText');self.hit(x,y,70,54,action)
     @property
     def drive(self):
         win = self.state.active
@@ -642,7 +655,7 @@ class Shell(Gtk.Window):
             target = cr
         else:
             frame = cairo.ImageSurface(cairo.FORMAT_RGB24,pixel_width,pixel_height)
-            target = cairo.Context(frame)
+            target = tagged_context(cairo.Context(frame),pixel_width,pixel_height,appearance.color_state)
         target.save()
         target.scale(self.pointer_scale,self.pointer_scale)
         try:
@@ -650,7 +663,7 @@ class Shell(Gtk.Window):
         finally:
             target.restore()
         if palette != 3:
-            cr.set_source_surface(color_surface(frame,palette),0,0)
+            cr.set_source_surface(present(frame,color_surface(frame,palette),palette,target),0,0)
             cr.paint()
 
         if hasattr(self,'taskbar_layer'):self.taskbar_layer.sync()
@@ -913,7 +926,7 @@ class Shell(Gtk.Window):
                 # The pressed focus line crosses the bottom of the flag.
                 p.cr.rectangle(7,y+18,16,1)
                 p.cr.clip()
-                p.cr.set_source_rgb(*(v/255 for v in appearance.color('ButtonFace')))
+                p.source('ButtonFace')
                 p.cr.mask_surface(self.images['start-mask'],7,bar+8)
             p.cr.restore()
         elif 'start' in self.images:
@@ -941,7 +954,10 @@ class Shell(Gtk.Window):
         p.cr.save()
         p.cr.rectangle(x+(24 if resizable else 7),y+4,w-(85 if resizable else 32),18)
         p.cr.clip()
-        p.text(win.title,x+(24 if resizable else 7),y+(6 if resizable else 4),caption_ink,bold=True)
+        caption_font=appearance.font('caption',p.font)
+        caption_top=y+4+max(0,(18-caption_font.height)//2) if resizable else y+4
+        p.text(win.title,x+(24 if resizable else 7),caption_top,caption_ink,
+               bold=caption_font is p.font,role='caption')
         p.cr.restore()
         ident = {'computer':'computer' if 'computer' in self.images else 16,'control':36,
                  'printers':'cpl-printers','drive':9,'notepad':2,'recycle':32,'start-folder':4}.get(win.kind)
@@ -2258,19 +2274,61 @@ class Shell(Gtk.Window):
             combo.expanded = combo.focused = False
 
     def commit_display_preferences(self):
-        if self.display_preferences == self.pending_display:
+        """Commit the palette, text scale and tray choice as one operation."""
+        from win95lx.control_panel.display_preferences import display_file, restore_display_file
+        old, target = self.display_preferences, self.pending_display
+        if old == target:
+            self.resolution_error = ''
             return True
+        path = self.display_preferences_path
         try:
-            self.pending_display.save(self.display_preferences_path)
-        except OSError:
-            self.resolution_error = 'Could not save the display preferences.'
+            stored = display_file(path)
+            screen = self.get_screen()
+            settings = Gtk.Settings.get_for_screen(screen)
+            old_dpi = settings.get_property('gtk-xft-dpi')
+            windows = [(w,w.x,w.y,w.width,w.height) for w in self.state.windows]
+        except Exception:
+            self.resolution_error = 'Could not read the current display settings.'
             return False
-        self.display_preferences = self.pending_display
-        Gtk.Settings.get_for_screen(self.get_screen()).set_property(
-            'gtk-xft-dpi', self.display_preferences.dpi*1024)
-        self.resize_to_display(self.get_screen())
-        for window in Gtk.Window.list_toplevels():
-            window.queue_draw()
+        colors = appearance.color_snapshot()
+        saving = False
+        try:
+            self.display_preferences = target
+            appearance.set_stock_display(target.palette==1 and target.dpi==96,notify=False)
+            settings.set_property('gtk-xft-dpi',target.dpi*1024)
+            self.resize_to_display(screen)
+            if appearance.color_state is not colors[1]:
+                for listener in tuple(appearance.listeners):
+                    listener()
+            for window in Gtk.Window.list_toplevels():
+                window.queue_draw()
+            # No listener or layout work after the durable replacement.
+            saving = True
+            target.save(path)
+        except Exception:
+            self.display_preferences = old
+            appearance.restore_colors(colors,notify=False)
+            recovered = True
+            if saving:
+                try:restore_display_file(path,stored)
+                except Exception:recovered = False
+            try:
+                settings.set_property('gtk-xft-dpi',old_dpi)
+            except Exception:
+                recovered = False
+            for w,x,y,width,height in windows:
+                w.x,w.y,w.width,w.height = x,y,width,height
+            refreshed = appearance.notify_restored_colors()
+            if not recovered:
+                self.resolution_error = 'Display recovery failed. Check your settings.'
+            elif not refreshed:
+                self.resolution_error = 'Previous mode restored. Display refresh failed.'
+            elif saving:
+                self.resolution_error = 'Could not save the display preferences.'
+            else:
+                self.resolution_error = 'Could not apply these display settings. Try again.'
+            return False
+        self.resolution_error = ''
         return True
 
     def select_display_combo(self, name, value):
@@ -2551,7 +2609,7 @@ class Shell(Gtk.Window):
             if x<=event.x<x+w and y<=event.y<y+h:self.action(action,event);return True
         for win in reversed(self.state.windows):
             if not win.minimized and win.x <= event.x < win.x+win.width and win.y <= event.y < win.y+win.height:
-                if win.kind=='computer':
+                if win.kind in ('computer','control','printers'):
                     self.item_selection=None
                     self.state.windows.remove(win)
                     self.state.windows.append(win)

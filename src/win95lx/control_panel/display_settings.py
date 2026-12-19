@@ -43,9 +43,6 @@ def draw(p, win, shell):
     center = slider_center(index, len(modes),modes.index((800,600)) if (800,600) in modes else 0)
     if frame:
         p.image(frame, x, y)
-        if win is not shell.state.active:
-            p.fill(x+3, y+3, 398, 17, SHADOW)
-            p.text(win.title, x+5, y+4, LIGHT, bold=True)
     else:
         p.bevel(x+9, y+49, 386, 360)
         p.bevel(x+110, y+60, 184, 146)
@@ -99,6 +96,8 @@ def draw(p, win, shell):
     shell.hit(x+364, y+3, 17, 16, ('resolution-help',))
     shell.hit(x+382, y+3, 17, 16, ('close', win))
     draw_options(p, win, shell)
+    from win95lx.control_panel.display_caption import draw as draw_caption
+    draw_caption(p,win,shell)
 
 
 def draw_options(p, win, shell):

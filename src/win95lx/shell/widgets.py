@@ -1,8 +1,33 @@
 """Shared classic controls drawn on integer pixels with original bitmap glyphs."""
 import cairo
+from dataclasses import dataclass
 from functools import lru_cache
-from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS
+from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS, RoleRGB
+from win95lx.assets.live_regions import LiveContext
 FACE=(192,192,192);LIGHT=(255,255,255);SHADOW=(128,128,128);BLACK=(0,0,0);NAVY=(0,0,128);TEAL=(0,128,128)
+@dataclass(frozen=True)
+class CaptionGlyph:
+    """Prepared normal-state control glyph; coordinates include its button box.
+
+    Source/API provenance is established by the private asset preparation gate.
+    A glyph is not resized into a different native control rectangle.
+    """
+    symbol:str
+    width:int
+    height:int
+    points:tuple
+    def __post_init__(self):
+        if (self.symbol not in ('close','minimize','maximize','restore')
+                or any(type(n)is not int or not 6<=n<=128 for n in (self.width,self.height))
+                or not isinstance(self.points,tuple)):
+            raise ValueError('Invalid prepared caption glyph.')
+        for point in self.points:
+            if (not isinstance(point,tuple)or len(point)!=2
+                    or any(type(n)is not int for n in point)
+                    or not 0<=point[0]<self.width or not 0<=point[1]<self.height):
+                raise ValueError('Caption glyph exceeds its control bounds.')
+
+
 @lru_cache(maxsize=8)
 def drag_mask(width,height):
     stride=cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8,width)
@@ -44,15 +69,28 @@ def menu_frame(p,x,y,width,height):
 
 class Painter:
     def __init__(self,cr,font):self.cr=cr;self.font=font;cr.set_antialias(cairo.ANTIALIAS_NONE)
+    def source(self,color,*,brush=False):
+        role=color if isinstance(color,str) else color.role if isinstance(color,RoleRGB) else None
+        state=appearance.color_state
+        if role is None or state is None:
+            rgb=appearance.color(role) if role is not None else color
+            self.cr.set_source_rgb(*(v/255 for v in rgb))
+            return
+        value=state.brushes[role] if brush else state.display[role]
+        if isinstance(value,tuple):self.cr.set_source_rgb(*(v/255 for v in value))
+        else:self.cr.set_source(value)
+        if isinstance(self.cr,LiveContext) and role not in state.unqualified:
+            self.cr.qualify()
+
     def fill(self,x,y,w,h,color):
-        self.cr.set_source_rgb(*(v/255 for v in (appearance.color(color) if isinstance(color,str) else color)));self.cr.rectangle(int(x),int(y),int(w),int(h));self.cr.fill()
+        self.source(color,brush=True);self.cr.rectangle(int(x),int(y),int(w),int(h));self.cr.fill()
     def selected_image(self,image,x,y,*,phase=0):
         self.image(image,x,y)
-        self.cr.save();self.cr.set_source_rgb(*(v/255 for v in appearance.color("Hilight")));self.cr.mask_surface(selected_icon_mask(image,phase),x,y);self.cr.restore()
+        self.cr.save();self.source('Hilight');self.cr.mask_surface(selected_icon_mask(image,phase),x,y);self.cr.restore()
 
     def text(self,text,x,y,color=BLACK,bold=False,role=None):
         font=appearance.font(role,self.font) if role else self.font
-        self.cr.set_source_rgb(*(v/255 for v in (appearance.color(color) if isinstance(color,str) else color)))
+        self.source(color)
         for char in text:
             width,points=font.glyph(char)
             for xx,yy in points:self.cr.rectangle(int(x+xx),int(y+yy),2 if bold else 1,1)
@@ -85,8 +123,24 @@ class Painter:
         self.fill(x+width-1, y+1, 1, height-1, 'ButtonDkShadow')
         self.fill(x+1, y+height-1, width-1, 1, 'ButtonDkShadow')
 
-    def caption_button(self, symbol, x, y):
-        self.bevel(x, y, 16, 14)
+    def caption_button(self, symbol, x, y, *, width=16, height=14, glyph=None):
+        """Paint a caption command, keeping the established16×14 default.
+
+        Native variable-size acceptance requires the matching prepared glyph.
+        Without it, a larger frame centers the legacy glyph as a fallback;
+        the return value is False for that unqualified size.
+        """
+        if any(type(n)is not int or not 6<=n<=128 for n in(width,height)):
+            raise ValueError('Invalid caption button dimensions.')
+        if glyph is not None and (type(glyph)is not CaptionGlyph
+                or(glyph.symbol,glyph.width,glyph.height)!=(symbol,width,height)):
+            raise ValueError('Caption glyph and command bounds differ.')
+        self.cr.save();self.cr.rectangle(x,y,width,height);self.cr.clip()
+        self.bevel(x, y, width, height)
+        if glyph is not None:
+            for xx,yy in glyph.points:self.fill(x+xx,y+yy,1,1,BLACK)
+            self.cr.restore();return True
+        x+=(width-16)//2;y+=(height-14)//2
         if symbol == 'minimize':
             self.fill(x+4, y+9, 6, 2, 'ButtonText')
         elif symbol == 'maximize':
@@ -101,6 +155,8 @@ class Painter:
             for row, offset in enumerate((0, 1, 2, 3, 2, 1, 0)):
                 self.fill(x+4+offset, y+3+row, 2, 1, 'ButtonText')
                 self.fill(x+10-offset, y+3+row, 2, 1, 'ButtonText')
+        self.cr.restore()
+        return(width,height)==(16,14)
 
     def button(self,label,x,y,w,h,pressed=False,default=False):
         if default:self.fill(x-1,y-1,w+2,h+2,'ButtonDkShadow')

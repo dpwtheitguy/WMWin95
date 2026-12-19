@@ -48,6 +48,19 @@ def theme_name(value):
     return value
 
 
+def validate_wallpaper_conversion(value):
+    if not isinstance(value, dict) or set(value) != {'master_stretch','source_sha256','theme_image_bpp','dither'}:
+        raise ValueError('Invalid theme wallpaper conversion settings.')
+    if type(value['master_stretch']) is not bool or not isinstance(value['source_sha256'],str) or len(value['source_sha256'])!=64 or any(c not in '0123456789abcdef' for c in value['source_sha256']):
+        raise ValueError('Invalid original wallpaper identity.')
+    bpp,dither=value['theme_image_bpp'],value['dither']
+    if bpp is not None and (type(bpp) is not int or bpp not in (1,4,8,16,24,32)):
+        raise ValueError('Unsupported theme image depth.')
+    if dither is not None and (type(dither) is not int or not 0<=dither<=255):
+        raise ValueError('Invalid theme image dither setting.')
+    return deepcopy(value)
+
+
 def validate_definition(value):
     """Validate supported values without opening/launching external resources."""
     from win95lx.control_panel.mouse_preferences import MousePreferences
@@ -55,13 +68,16 @@ def validate_definition(value):
     if not isinstance(value, dict) or not set(('wallpaper','pointers','sounds')) <= set(value) or set(value) - set(COMPONENTS):
         raise ValueError('The theme definition is incomplete or unsupported.')
     wall = value['wallpaper']
-    if not isinstance(wall, dict) or set(wall) - {'file', 'mode', 'pattern', 'pattern_rows'}:
+    if not isinstance(wall, dict) or set(wall) - {'file', 'mode', 'pattern', 'pattern_rows', 'conversion'}:
         raise ValueError('Invalid theme wallpaper settings.')
     filename = wall.get('file')
     if not isinstance(filename, str) or '\0' in filename or len(filename) > 4096 or filename and not Path(filename).is_absolute():
         raise ValueError('Invalid theme wallpaper filename.')
     if wall.get('mode') not in ('center', 'tile'):
         raise ValueError('Unsupported wallpaper placement.')
+    if 'conversion' in wall:
+        if not filename:raise ValueError('Wallpaper conversion needs an original source.')
+        validate_wallpaper_conversion(wall['conversion'])
     pattern = wall.get('pattern', '(None)')
     rows = wall.get('pattern_rows', [0] * 8)
     if not isinstance(pattern, str) or len(pattern) > 100 or '\0' in pattern:
@@ -118,6 +134,11 @@ def encode_theme(name, value):
     parser['Control Panel\\Desktop'] = {'Wallpaper': wall['file'],
         'TileWallpaper': '1' if wall['mode'] == 'tile' else '0',
         'Pattern': ' '.join(map(str, wall['pattern_rows']))}
+    if 'conversion' in wall:
+        conversion=wall['conversion']
+        parser['MasterThemeSelector']={'Stretch':'1' if conversion['master_stretch'] else '0'}
+        for key,field in (('ThemeImageBPP','theme_image_bpp'),('Dither','dither')):
+            if conversion[field] is not None:parser['MasterThemeSelector'][key]=str(conversion[field])
     parser['Control Panel\\Cursors'] = dict(value['pointers']['overrides'])
     for event, filename in sorted(value['sounds']['events'].items()):
         parser['AppEvents\\Schemes\\Apps\\.Default\\' + event + '\\.Current'] = {'DefaultValue': filename}

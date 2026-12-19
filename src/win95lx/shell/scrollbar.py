@@ -25,14 +25,18 @@ def draw_track(p,x,y,width,height,style="classic"):
     if appearance.color('Scrollbar')!=appearance.color('ButtonFace'):
         p.fill(x,y,width,height,'Scrollbar');return
     import cairo
-    pattern=cairo.SurfacePattern(_track_tile(appearance.color('ButtonFace'),appearance.color('ButtonHilight')));pattern.set_extend(cairo.EXTEND_REPEAT);pattern.set_filter(cairo.FILTER_NEAREST)
+    pattern=cairo.SurfacePattern(_track_tile(appearance.display_color('ButtonFace'),appearance.display_color('ButtonHilight')));pattern.set_extend(cairo.EXTEND_REPEAT);pattern.set_filter(cairo.FILTER_NEAREST)
     pattern.set_matrix(cairo.Matrix(x0=-x,y0=-y))
-    p.cr.save();p.cr.set_source(pattern);p.cr.rectangle(x,y,width,height);p.cr.fill();p.cr.restore()
+    p.cr.save();p.cr.set_source(pattern)
+    if hasattr(p.cr,'qualify'):p.cr.qualify()
+    p.cr.rectangle(x,y,width,height);p.cr.fill();p.cr.restore()
 
 
-def draw_scrollbar_face(p,x,y,width,height):
+def draw_scrollbar_face(p,x,y,width,height,*,light_outer=False):
     """Native scrollbar bevel has a FACE outer band, unlike a push button."""
     p.fill(x,y,width,height,'ButtonFace')
+    if light_outer:
+        p.fill(x,y,width-1,1,'ButtonLight');p.fill(x,y,1,height-1,'ButtonLight')
     p.fill(x+width-1,y,1,height,'ButtonDkShadow');p.fill(x,y+height-1,width,1,'ButtonDkShadow')
     p.fill(x+1,y+1,width-3,1,'ButtonHilight');p.fill(x+1,y+1,1,height-3,'ButtonHilight')
     p.fill(x+width-2,y+1,1,height-2,'ButtonShadow');p.fill(x+1,y+height-2,width-2,1,'ButtonShadow')

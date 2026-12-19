@@ -167,6 +167,23 @@ def appearance_components(sections,baseline_colors=None):
     return value
 
 
+def read_wallpaper_conversion(data, source):
+    """Preserve bounded original Plus conversion intent without converting it."""
+    settings=_ini(data).get('masterthemeselector',{})
+    if 'stretch' not in settings:return None
+    if settings['stretch'].strip() not in ('0','1') or source is None:
+        raise ValueError('Invalid theme wallpaper stretch setting.')
+    value={'master_stretch':settings['stretch'].strip()=='1',
+           'source_sha256':hashlib.sha256(_read_asset(source,64*1024*1024)).hexdigest(),
+           'theme_image_bpp':None,'dither':None}
+    for native,key in (('themeimagebpp','theme_image_bpp'),('dither','dither')):
+        if native in settings:
+            try:value[key]=int(settings[native].strip())
+            except (ValueError,TypeError):raise ValueError('Invalid theme wallpaper conversion setting.')from None
+    from win95lx.control_panel.theme_store import validate_wallpaper_conversion
+    return validate_wallpaper_conversion(value)
+
+
 def read_legacy_appearance(data):
     """Build-time reuse of the exact typed native color/metric decoder."""
     return appearance_components(_ini(data))
@@ -194,6 +211,8 @@ def import_theme(data,path,baseline,cache,assets=None):
         except ValueError:raise ValueError('Invalid theme desktop pattern.')from None
         if len(rows)!=8 or any(not 0<=item<=255 for item in rows):raise ValueError('Invalid theme desktop pattern.')
     value['wallpaper']={'file':str(wall)if wall else'','mode':'tile'if mode=='1'else'center','pattern':'(None)'if not any(rows)else'Custom','pattern_rows':rows}
+    conversion=read_wallpaper_conversion(data,wall)
+    if conversion is not None:value['wallpaper']['conversion']=conversion
     overrides={}
     for native,role in CURSORS.items():
         filename=cursors[native].strip()

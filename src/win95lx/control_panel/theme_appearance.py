@@ -79,10 +79,64 @@ def parse_metrics(nonclient,icon):
 VALIDATORS={'colors':validate_colors,'fonts':validate_fonts,'metrics':validate_metrics}
 DEFAULTS={'colors':DEFAULT_COLORS,'fonts':DEFAULT_FONTS,'metrics':DEFAULT_METRICS}
 
+class RoleRGB(tuple):
+    '''A logical GetSysColor value that retains its drawing role.'''
+    def __new__(cls,role,color):
+        value=super().__new__(cls,color)
+        value.role=role
+        return value
+    def __reduce__(self):return (type(self),(self.role,tuple(self)))
+
+
 class Appearance:
     """Process-local live values. Callback failure restores prior live state."""
-    def __init__(self):self.values=deepcopy(DEFAULTS);self.listeners=[];self.font_resolver=None
-    def color(self,role):return tuple(self.values['colors'][role])
+    def __init__(self):
+        self.values=deepcopy(DEFAULTS)
+        self.listeners=[]
+        self.font_resolver=None
+        self.color_state=None
+        self.tiles={}
+        self.color_intent=deepcopy(DEFAULT_COLORS)
+
+    def color(self,role):return RoleRGB(role,self.values['colors'][role])
+
+    def display_color(self,role):
+        if self.color_state is not None:return self.color_state.display[role]
+        return tuple(self.values['colors'][role])
+
+    def set_stock_display(self,enabled,*,notify=True):
+        from win95lx.control_panel.system_colors import SystemColors
+        if bool(enabled)==(self.color_state is not None):return
+        state=SystemColors.prepare(self.color_intent,self.tiles) if enabled else None
+        self._install_colors(self.color_intent,state,notify=notify)
+
+    def color_snapshot(self):
+        # Color realization replaces these objects instead of mutating them.
+        return self.color_intent,self.color_state,self.values['colors']
+
+    def restore_colors(self,snapshot,*,notify=True):
+        """Rollback is authoritative even if another redraw callback fails."""
+        self.color_intent,self.color_state,self.values['colors']=snapshot
+        return self.notify_restored_colors() if notify else True
+
+    def notify_restored_colors(self):
+        refreshed=True
+        for listener in tuple(self.listeners):
+            try:listener()
+            except Exception:refreshed=False
+        return refreshed
+
+    def _install_colors(self,intent,state,*,notify=True):
+        before=self.color_snapshot()
+        self.color_intent=intent
+        self.color_state=state
+        self.values['colors']={k:list(v)for k,v in state.effective.items()} if state is not None else deepcopy(intent)
+        if notify:
+            try:
+                for listener in tuple(self.listeners):listener()
+            except Exception:
+                self.restore_colors(before)
+                raise
     def metric(self,name):return self.values['metrics'][name]
     def font(self,role,fallback):
         record=self.values['fonts'][role]
@@ -91,6 +145,11 @@ class Appearance:
         return self.font_resolver(record,fallback)
     def update(self,component,value):
         candidate=VALIDATORS[component](value);old=self.values[component]
+        if component=='colors':
+            from win95lx.control_panel.system_colors import SystemColors
+            state=SystemColors.prepare(candidate,self.tiles,self.color_state) if self.color_state is not None else None
+            self._install_colors(candidate,state)
+            return
         if component=='fonts' and candidate!=DEFAULT_FONTS:
             if self.font_resolver is None:raise ValueError('The selected system fonts are unavailable.')
             for record in candidate.values():self.font_resolver(record,None)
@@ -106,11 +165,19 @@ class Appearance:
 
 appearance=Appearance()
 
-def load_session(config, font_library, runtime=None):
+def load_session(config, font_library, runtime=None, *, display=None):
     """Recover each saved component independently without blocking desktop startup."""
     runtime=runtime or appearance
     runtime.values=deepcopy(DEFAULTS)
+    runtime.color_intent=deepcopy(DEFAULT_COLORS)
+    runtime.color_state=None
+    runtime.tiles={}
     errors=[]
+    if display is not None:
+        from win95lx.control_panel.system_colors import load_tiles
+        try:runtime.tiles=load_tiles(Path(font_library).parent/'stock-brush-tiles.json')
+        except (OSError,ValueError) as error:errors.append(('stock-brush-tiles',str(error)))
+        runtime.set_stock_display(display.palette==1 and display.dpi==96,notify=False)
     try:
         runtime.font_resolver=FontLibrary(font_library)
     except (OSError,ValueError,KeyError,TypeError) as error:
@@ -170,7 +237,11 @@ class AppearanceProvider:
         self.component=component;self.path=Path(path);self.runtime=runtime or appearance
     def export_current(self):return deepcopy(self.runtime.values[self.component])
     capture=export_current
-    def snapshot(self):return self.export_current(),self.path.read_bytes() if self.path.exists() else None
+    def snapshot(self):
+        stored=self.path.read_bytes() if self.path.exists() else None
+        if self.component=='colors':
+            return deepcopy(self.runtime.color_intent),stored,self.runtime.color_state
+        return self.export_current(),stored
     def apply(self,value):
         candidate=VALIDATORS[self.component](value);old=self.snapshot()
         try:
@@ -178,12 +249,29 @@ class AppearanceProvider:
             _replace_appearance_bytes(self.path, (json.dumps(candidate,sort_keys=True)+'\n').encode('utf-8'))
         except Exception:self.restore(old);raise
     def restore(self,snapshot):
-        value,stored=snapshot;self.runtime.update(self.component,value)
-        if stored is None:self.path.unlink(missing_ok=True)
-        elif not self.path.exists() or self.path.read_bytes()!=stored:_replace_appearance_bytes(self.path,stored)
+        changed=False
+        if self.component=='colors':
+            value,stored,state=snapshot
+            changed=self.runtime.color_state is not state or self.runtime.color_intent!=value
+            if changed:
+                self.runtime._install_colors(deepcopy(value),state,notify=False)
+        else:
+            value,stored=snapshot
+            self.runtime.update(self.component,value)
+        try:
+            if stored is None:self.path.unlink(missing_ok=True)
+            elif not self.path.exists() or self.path.read_bytes()!=stored:_replace_appearance_bytes(self.path,stored)
+        finally:
+            if changed:
+                refreshed=self.runtime.notify_restored_colors()
+        if changed and not refreshed:
+            raise RuntimeError('Previous colors restored. Display refresh failed.')
     def load(self):
         if self.path.exists():self.runtime.update(self.component,json.loads(self.path.read_text()))
-    def matches(self,value):return self.export_current()==VALIDATORS[self.component](value)
+    def matches(self,value):
+        candidate=VALIDATORS[self.component](value)
+        if self.component=='colors':return self.runtime.color_intent==candidate
+        return self.export_current()==candidate
 
 class RasterFont:
     """Monochrome Cairo/FreeType glyph adapter for installed original TTF faces.

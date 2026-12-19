@@ -11,7 +11,9 @@ from win95lx.assets.gdi_font import GDIAtlasFont
 
 # Exact measured catalogs: original46, expanded49 and proven53 records.
 # New identities require a regenerated, independently qualified catalog pin.
+ADVANCE_CATALOG='50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b'
 QUALIFIED_CATALOGS=frozenset((
+    ADVANCE_CATALOG,
     '92f486d0f8998da20c6670daa3a9aeeaa5e74649dfbd487677be1b79d5fc3d87',
     'bab1c1537f5ec02c03169401081af0f1b8579aecf9a7c6bf8fc04bc75c657b88',
     '241856df0845ab95374b0e08f9c9c155c9b44deae49f41e62cd93fb5db597f1f',
@@ -20,10 +22,54 @@ CACHE_LIMIT=128
 MAX_CATALOG_BYTES=262144
 MAX_ATLAS_BYTES=65536
 
-def _read_bounded(path,limit,label):
-    with path.open('rb')as stream:raw=stream.read(limit+1)
-    if len(raw)>limit:raise ValueError('Oversized '+label+'.')
-    return raw
+MAX_LABEL_BYTES=2*1024*1024
+
+
+def read_bounded(path,limit,label):
+    with path.open('rb') as stream:
+        data=stream.read(limit+1)
+    if len(data)>limit:
+        raise ValueError('Oversized '+label+'.')
+    return data
+
+
+def read_font_asset(root,name,limit,label,expected):
+    """Read a single bounded local asset. Never parse or hash oversized data."""
+    if not isinstance(name,str) or not name or Path(name).name!=name:
+        raise ValueError('Invalid '+label+' filename.')
+    root=Path(root).resolve()
+    path=(root/name).resolve()
+    if path.parent!=root:
+        raise ValueError('Invalid '+label+' path.')
+    data=read_bounded(path,limit,label)
+    if hashlib.sha256(data).hexdigest()!=expected:
+        raise ValueError('Native font hash mismatch for '+name+'.')
+    return data
+
+
+def read_catalog(root):
+    """Both live and preview readers accept only qualified byte streams."""
+    raw=read_bounded(Path(root)/'catalog.json',MAX_CATALOG_BYTES,'native font catalog')
+    if hashlib.sha256(raw).hexdigest() not in QUALIFIED_CATALOGS:
+        raise ValueError('Unqualified native font catalog.')
+    try:
+        value=json.loads(raw)
+    except (ValueError,RecursionError) as error:
+        raise ValueError('Invalid font catalog.') from error
+    if (not isinstance(value,dict) or type(value.get('schema')) is not int or value['schema']!=1
+            or not isinstance(value.get('fonts'),list) or not 1<=len(value['fonts'])<=128
+            or not all(isinstance(row,dict) for row in value['fonts'])):
+        raise ValueError('Invalid font catalog.')
+    return value
+
+
+def read_glyphs(root,row,*,check_extents=True):
+    name=row['file']
+    if not isinstance(name,str) or not name.endswith('.BIN'):
+        raise ValueError('Invalid native font path.')
+    raw=read_font_asset(root,name,MAX_ATLAS_BYTES,'native glyph atlas',row['sha256'])
+    return GDIAtlasFont(raw,advances=row.get('advances'),check_extents=check_extents)
+
 
 class NativeASCII:
     def __init__(self,native,fallback):
@@ -40,22 +86,14 @@ class NativeASCII:
 class QualifiedFonts:
     def __init__(self,root,fallback):
         from win95lx.control_panel.theme_appearance import validate_fonts,FONT_ROLES
-        root=Path(root).resolve();raw_catalog=_read_bounded(root/'catalog.json',MAX_CATALOG_BYTES,'native font catalog')
-        # Reject unknown bytes before parsing, including deeply nested JSON.
-        if hashlib.sha256(raw_catalog).hexdigest()not in QUALIFIED_CATALOGS:raise ValueError('Unqualified native font catalog.')
-        try:value=json.loads(raw_catalog)
-        except (ValueError,RecursionError)as error:raise ValueError('Invalid font catalog.')from error
-        if not isinstance(value,dict)or type(value.get('schema'))is not int or value['schema']!=1 or not isinstance(value.get('fonts'),list)or not 1<=len(value['fonts'])<=128:raise ValueError('Invalid font catalog.')
+        root=Path(root).resolve()
+        value=read_catalog(root)
         self.fallback=fallback;self.fonts={};self.cache=OrderedDict();self.excluded=[]
         for row in value['fonts']:
             if 'font'not in row:continue
             record=validate_fonts({role:row['font']for role in FONT_ROLES})['caption']
             if row.get('generic_positioning_qualified')is not True:self.excluded.append(record);continue
-            path=(root/row['file']).resolve()
-            if not path.is_relative_to(root)or path.suffix!='.BIN':raise ValueError('Invalid native font path.')
-            raw=_read_bounded(path,MAX_ATLAS_BYTES,'native glyph atlas')
-            if hashlib.sha256(raw).hexdigest()!=row['sha256']:raise ValueError('Native font hash mismatch.')
-            font=GDIAtlasFont(raw,check_extents=True)
+            font=read_glyphs(root,row)
             key=json.dumps(record,sort_keys=True)
             if key in self.fonts:raise ValueError('Duplicate font identity.')
             self.fonts[key]=font

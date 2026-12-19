@@ -39,10 +39,24 @@ class PropertySheet(Gtk.Window):
         self.connect('destroy',self._appearance_destroyed)
         self._appearance_changed()
         from win95lx.control_panel.display_preferences import install_palette_filter
-        install_palette_filter(self,lambda:shell.display_preferences.palette)
+        self._qualified_palette_regions=[]
+        install_palette_filter(self,lambda:shell.display_preferences.palette,
+            qualified_regions=lambda:tuple(self._qualified_palette_regions),
+            begin_frame=self._qualified_palette_regions.clear)
 
     def load_frames(self):
         return [cairo.ImageSurface.create_from_png(str(self.assets/f'{self.asset_prefix}-{tab}-frame.png')) for tab in self.tabs]
+
+    def qualify_palette_region(self,region):
+        """Register already-resolved pixels in physical window coordinates.
+
+        Frame storage is cleared before every draw, including truecolor frames.
+        Producers must account for body_offset just as their actual painting does.
+        """
+        from win95lx.assets.qualified_surface import PreparedRegion
+        if type(region)is not PreparedRegion:raise TypeError('A prepared qualified region is required.')
+        self._qualified_palette_regions.append(region)
+
 
     @property
     def body_offset(self):return max(0,appearance.metric('caption_height')-18)
@@ -71,6 +85,10 @@ class PropertySheet(Gtk.Window):
             result=self.draw(area,cr)
         else:
             w,h=self.size;surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h);ctx=cairo.Context(surface)
+            from win95lx.assets.live_regions import LiveContext
+            if isinstance(cr,LiveContext):
+                ctx=LiveContext(ctx,w,h)
+                cr.register(surface,ctx.region.mask)
             result=self.draw(area,ctx)
             cr.save();cr.rectangle(0,0,w,22);cr.clip();cr.set_source_surface(surface,0,0);cr.paint();cr.restore()
             cr.save();cr.rectangle(0,22+delta,w,h-22);cr.clip();cr.set_source_surface(surface,0,delta);cr.paint();cr.restore()

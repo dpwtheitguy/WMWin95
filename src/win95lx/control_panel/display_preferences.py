@@ -27,10 +27,34 @@ class DisplayPreferences:
         return cls()
 
     def save(self, path):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix('.tmp')
-        temporary.write_text(json.dumps(asdict(self))+'\n')
-        temporary.replace(path)
+        # Use the same unique, mode-preserving staging as system appearance.
+        from win95lx.control_panel.theme_appearance import _replace_appearance_bytes
+        _replace_appearance_bytes(path, (json.dumps(asdict(self))+'\n').encode('utf-8'))
+
+
+def display_file(path):
+    """Keep absent, malformed and noncanonical preferences distinct."""
+    import stat
+    try:
+        meta = path.lstat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(meta.st_mode):
+        raise OSError('Display settings must be a regular file.')
+    return path.read_bytes(),stat.S_IMODE(meta.st_mode)
+
+
+def restore_display_file(path, stored):
+    """A pre-replacement failure needs no second write on a full disk."""
+    if display_file(path) == stored:
+        return
+    if stored is None:
+        path.unlink(missing_ok=True)
+        return
+    from win95lx.control_panel.theme_appearance import _replace_appearance_bytes
+    data, mode = stored
+    _replace_appearance_bytes(path, data)
+    path.chmod(mode)
 
 
 def color_surface(surface, palette):
@@ -82,12 +106,13 @@ def color_256(value):
     return min(options,key=lambda candidate:sum((before-after)**2 for before,after in zip(color,candidate)))
 
 
-def install_palette_filter(widget, preferences):
+def install_palette_filter(widget, preferences, *, qualified_regions=None, begin_frame=None):
     """Quantize GTK accessory/dialog contents after children have rendered."""
     import cairo
     state = []
 
     def before(_widget, context):
+        if begin_frame is not None:begin_frame()
         palette = preferences()
         state.append(palette)
         if palette != 3:
@@ -103,7 +128,11 @@ def install_palette_filter(widget, preferences):
         canvas = cairo.Context(image)
         canvas.set_source(pattern)
         canvas.paint()
-        context.set_source_surface(color_surface(image,palette),0,0)
+        converted=color_surface(image,palette)
+        if qualified_regions is not None:
+            from win95lx.assets.qualified_surface import preserve_qualified
+            converted=preserve_qualified(converted,palette,qualified_regions(),original=image)
+        context.set_source_surface(converted,0,0)
         context.paint()
         return False
 

@@ -144,7 +144,9 @@ class TaskbarLayer(Gtk.Window):
         width,height=self.get_size()
         if self.surface is None or (self.surface.get_width(),self.surface.get_height())!=(width,height):
             self.surface=cairo.ImageSurface(cairo.FORMAT_RGB24,width,height)
-        surface=self.surface;ctx=cairo.Context(surface);ctx.translate(-self.origin[0],-self.origin[1]);ctx.scale(scale,scale)
+        from win95lx.assets.live_regions import tagged_context,present
+        from win95lx.control_panel.theme_appearance import appearance
+        surface=self.surface;ctx=tagged_context(cairo.Context(surface),width,height,appearance.color_state);ctx.translate(-self.origin[0],-self.origin[1]);ctx.scale(scale,scale)
         for x,y,w,h in rectangles(shell):ctx.rectangle(x,y,w,h)
         ctx.clip();p=Painter(ctx,shell.font)
         previous=shell.hits;previous_menu=getattr(shell,'menu_hit_start',0);shell.hits=[]
@@ -156,7 +158,8 @@ class TaskbarLayer(Gtk.Window):
             if shell.start_context:shell.start_context.draw(p)
             self.hits=list(shell.hits)
         finally:shell.hits=previous;shell.menu_hit_start=previous_menu
-        cr.set_source_surface(color_surface(surface,shell.display_preferences.palette),0,0);cr.paint()
+        palette=shell.display_preferences.palette
+        cr.set_source_surface(present(surface,color_surface(surface,palette),palette,ctx),0,0);cr.paint()
         return False
 
     def forward(self,area,event,handler):
