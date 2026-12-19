@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "scope": "OSR2.5 classic, IE4 Desktop Update and Plus prepared configurations; not RTM/SP1/OSR1 acceptance. At800x600,96dpi,8bpp,LCID1033. Fonts/metrics unchanged. Native SetSysColors calibration, not Theme Apply.",
+  "native_roles": [
+    "Scrollbar",
+    "Background",
+    "ActiveTitle",
+    "InactiveTitle",
+    "Menu",
+    "Window",
+    "WindowFrame",
+    "MenuText",
+    "WindowText",
+    "TitleText",
+    "ActiveBorder",
+    "InactiveBorder",
+    "AppWorkspace",
+    "Hilight",
+    "HilightText",
+    "ButtonFace",
+    "ButtonShadow",
+    "GrayText",
+    "ButtonText",
+    "InactiveTitleText",
+    "ButtonHilight",
+    "ButtonDkShadow",
+    "ButtonLight",
+    "InfoText",
+    "InfoWindow"
+  ],
+  "font": {
+    "path": "private/shell-assets/ms-sans-serif-8.fnt",
+    "sha256": "b025245ebc5dca6592eaa09883fc96ad42ea8235221dbc585880f39b2487ef1a"
+  },
+  "art": {
+    "start": {
+      "path": "private/shell-assets/start-flag.png",
+      "sha256": "04d2e9036b12ac489ccd725c771bf0dbf9aa2648863263cda7a501bc5214d78c"
+    },
+    "start-mask": {
+      "path": "private/desktop-theme-colors-20261218/assets-delivery/start-flag-mask.png",
+      "sha256": "2ba560f99e14502d80e20196f546ef63a1f8ad8b1e96e20016d4e2d40634688d"
+    }
+  },
+  "cases": [
+    {
+      "id": "classic-01-start-up",
+      "profile": "classic",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s01.json",
+        "sha256": "d452a97d761cf4865cc908e1bd7ac5086064ef2c7c0d1c426572564e1f0b7e0a"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s01.png",
+        "sha256": "77fb8fdb3bc58e45d9a646350c38b46550cd2d81f9e5670b31cd4105e4e3a197"
+      }
+    },
+    {
+      "id": "classic-02-edit",
+      "profile": "classic",
+      "control": "edit",
+      "rect": [
+        132,
+        106,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s02.json",
+        "sha256": "27cbcc32ee87671d91d254c5a63600fe7dcf63de6afb8bd8c7dd588647816944"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s02.png",
+        "sha256": "07931ad17ccd2316343b842e1df79f548ec8dcee41564380fbae255ec2c80105"
+      }
+    },
+    {
+      "id": "classic-03-start-down",
+      "profile": "classic",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s03.json",
+        "sha256": "327b361cac2357cf9a185998b5d1f9c0c5ca1571fd17ffa956aa3d1f0a63f400"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s03.png",
+        "sha256": "266ac90810fd8adddb99f6f1a2a9b2a5edb5ba03653a33c7e9d12537cd0b7434"
+      }
+    },
+    {
+      "id": "classic-04-start-up",
+      "profile": "classic",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s04.json",
+        "sha256": "0e3437cc62001e20c56a267995eee3f87b98df773237b4abc666f51f163307e2"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s04.png",
+        "sha256": "769e7b27e916930a405d275991094b52bcde40742c7177fb187e8c0d85675fc6"
+      }
+    },
+    {
+      "id": "classic-05-edit",
+      "profile": "classic",
+      "control": "edit",
+      "rect": [
+        132,
+        106,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s05.json",
+        "sha256": "123517765d59c4f24bd854c661db7bca55c84c9e7a23bfcd94b340e5b56bbe75"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s05.png",
+        "sha256": "957b8dbecb58d026ae16e8dbc797b8305a17832693e7c9ab704162c5cd429433"
+      }
+    },
+    {
+      "id": "classic-06-start-down",
+      "profile": "classic",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s06.json",
+        "sha256": "d3936802272bc2e3dce6cd00b3b88b54a2bcc67b703da80b93690fc85aaaf46f"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s06.png",
+        "sha256": "9326adddc2008f96398129930b757fa9c89f93361acb92fc4c022c3805b9146e"
+      }
+    },
+    {
+      "id": "classic-07-start-up",
+      "profile": "classic",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s07.json",
+        "sha256": "291406f1985252d17df6c986a90c423a225aa08dc5630987f09bdca11e9b35b6"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s07.png",
+        "sha256": "68b5c60300ab14179ca96fdd72dc4ea4e041e6796c2a068f962922ad1eb69eec"
+      }
+    },
+    {
+      "id": "classic-08-edit",
+      "profile": "classic",
+      "control": "edit",
+      "rect": [
+        132,
+        106,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s08.json",
+        "sha256": "e804f9c91e415be35e6f24a7761159d765ddd547a61da5691cb42d24647d4289"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s08.png",
+        "sha256": "6eefc25afe6e5f9cd81673f08d76a0391c23760d875f05f450b0208bdb820372"
+      }
+    },
+    {
+      "id": "classic-09-start-down",
+      "profile": "classic",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s09.json",
+        "sha256": "8e0740b6a685ca1d0ae698d68dc9ad799dd0af40425638feb12323598dd07622"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/classic-cal1/s09.png",
+        "sha256": "f39d5d7cd0db4d5b94c4cd4f55064655941d17f9610a61a7abe27775cc1c4d7b"
+      }
+    },
+    {
+      "id": "ie4-01-start-up",
+      "profile": "ie4",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s01.json",
+        "sha256": "79fc9f48bd233fcd57c54a082ac8aedcf603bb64a987913474f7d5d06b75af3a"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s01.png",
+        "sha256": "6c208cbb2545893c3886b08fda5ef1bdbcd6368e94cd752d13d2cded70de9df0"
+      }
+    },
+    {
+      "id": "ie4-02-edit",
+      "profile": "ie4",
+      "control": "edit",
+      "rect": [
+        147,
+        110,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s02.json",
+        "sha256": "b32051d63a8c114c1c1b93f6da13c60b83d67cb9807d017e984467370c7f0d9a"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s02.png",
+        "sha256": "c2b72d2a07af0964a8089063fba17c3e51715247300af157a7c260aeb93a56fc"
+      }
+    },
+    {
+      "id": "ie4-03-start-down",
+      "profile": "ie4",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s03.json",
+        "sha256": "335bec041c93424d09bda54c96301b12685f5d6d55ef21447e821926a7c37275"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s03.png",
+        "sha256": "85a9ff242e678d486970f06d1c4329c3466aafaa4b056fdca23bd221c1402427"
+      }
+    },
+    {
+      "id": "ie4-04-start-up",
+      "profile": "ie4",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s04.json",
+        "sha256": "253f1f918f17e41a5dfca64b369538a836a362ea036bfe08e90590189d8bae28"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s04.png",
+        "sha256": "6854acb1f34383af0b2c081549470a8fa24a7913921a7665dd4169626fb25ae3"
+      }
+    },
+    {
+      "id": "ie4-05-edit",
+      "profile": "ie4",
+      "control": "edit",
+      "rect": [
+        147,
+        110,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s05.json",
+        "sha256": "5e56b01081e6d4e91b68624703031593b236cdab7366a15c474eb4c1ea6590ba"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s05.png",
+        "sha256": "21335e09c2c65263b132bbbc2a324a1a996d35515e9aa99279edf81e1355b3e9"
+      }
+    },
+    {
+      "id": "ie4-06-start-down",
+      "profile": "ie4",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s06.json",
+        "sha256": "b0ef09ff64dd8c3c973909079099e3a5a81e4ed26885f6d3d1a6a8c34e82bffc"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s06.png",
+        "sha256": "5eec2cc578e0182b097c6c266da482bfc7f1216ca9be6dba86b6a773d55f6d90"
+      }
+    },
+    {
+      "id": "ie4-07-start-up",
+      "profile": "ie4",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s07.json",
+        "sha256": "74b3a4a22ffd6cc3872cab52c59bbc4367787434790503e90368f7b693b372fd"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s07.png",
+        "sha256": "cfd319dc6cbf216f8a93af95e7b5556f68237a56fd5fc59c61eaa609041f68b4"
+      }
+    },
+    {
+      "id": "ie4-08-edit",
+      "profile": "ie4",
+      "control": "edit",
+      "rect": [
+        147,
+        110,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s08.json",
+        "sha256": "5e6d6cfbec61dfb72d5c7aafa6594d74fa4e9342b9a6f99c6a1da19a868f95f5"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s08.png",
+        "sha256": "a53b3969e4ba9b3cc854be0b9f836f31204d6f429d54d5d4c58a6f03b5404031"
+      }
+    },
+    {
+      "id": "ie4-09-start-down",
+      "profile": "ie4",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s09.json",
+        "sha256": "cc797ae5ff9bf5c7baa1b0cc1df1c68f4f047a4e2cab8e34f833d3b78b92b1cc"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/ie4-cal1/s09.png",
+        "sha256": "e14c145097c97932a6f97789062a5f38d140da1dc373531e34d06d3a2640c786"
+      }
+    },
+    {
+      "id": "plus-01-start-up",
+      "profile": "plus",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s01.json",
+        "sha256": "0aadb3a2f7fc0df8236b8cd712d011ca8d3465c25731ae3453943ba1e5eb1854"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s01.png",
+        "sha256": "927f11d3864ab29bfe14cb248c3c22d1c84005f19eb3797393f270243c2a676f"
+      }
+    },
+    {
+      "id": "plus-02-edit",
+      "profile": "plus",
+      "control": "edit",
+      "rect": [
+        147,
+        110,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s02.json",
+        "sha256": "7fee6504605eba951fe42badda50b7ef2d033b5c6f9fa2ef643a30adba2e6632"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s02.png",
+        "sha256": "2f4435d56e611c7bad5fcf8ae94a4de095b8dc8bdf8e39c7ac24f6eeb486e399"
+      }
+    },
+    {
+      "id": "plus-03-start-down",
+      "profile": "plus",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s03.json",
+        "sha256": "60045b2ea463a1fb8ca0ccf6b7050935038df7ffdb0a7daa5d41c51f58bbbcdd"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s03.png",
+        "sha256": "bcfa5c677312092148b56a391d549328849723793f8ca92000113d2914404672"
+      }
+    },
+    {
+      "id": "plus-04-start-up",
+      "profile": "plus",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s04.json",
+        "sha256": "df1ea00501b1993df8b5247f8705bbd130def635063479f07455ea5785f5077b"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s04.png",
+        "sha256": "e7ad1d003bd79a54511af2014c0f2a1275166bec1dcd15f9c402f17e8e7ac76d"
+      }
+    },
+    {
+      "id": "plus-05-edit",
+      "profile": "plus",
+      "control": "edit",
+      "rect": [
+        147,
+        110,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s05.json",
+        "sha256": "b8484141c205164dc45c803913903aac7e97af5389c4a7c4030312eca8147d12"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s05.png",
+        "sha256": "e32ecfdf4cce1a65e1c177454e065c6a6b442f0929126f43446f6349dd93ebf6"
+      }
+    },
+    {
+      "id": "plus-06-start-down",
+      "profile": "plus",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s06.json",
+        "sha256": "bc24f18b684bb691e7879515294fbac8dfb9486aa5a7bb95c6ba2705a76f48f6"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s06.png",
+        "sha256": "e0d53e4f804025bf7404d6bc360725131c6a1692f1193399986d430a2e9f5b24"
+      }
+    },
+    {
+      "id": "plus-07-start-up",
+      "profile": "plus",
+      "control": "start-up",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s07.json",
+        "sha256": "73f90235e98be183a189fd713640d5e00bf1e9d5fe4933c632b4c4d95eab9289"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s07.png",
+        "sha256": "25e70c22fc2a40572172cd7874897143d0f07e07f4aa4e8e86d1f19f9df20f9e"
+      }
+    },
+    {
+      "id": "plus-08-edit",
+      "profile": "plus",
+      "control": "edit",
+      "rect": [
+        147,
+        110,
+        156,
+        143
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s08.json",
+        "sha256": "b520e3857597151cafadd2a96d4834c40e349c3d4553fa31c8ab8c7d98eca026"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s08.png",
+        "sha256": "5c12f6688ddcd156df15dfd91b447df80341d25825bd980212c873557b49f120"
+      }
+    },
+    {
+      "id": "plus-09-start-down",
+      "profile": "plus",
+      "control": "start-down",
+      "rect": [
+        2,
+        576,
+        54,
+        22
+      ],
+      "metadata": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s09.json",
+        "sha256": "bd8cdcd18b297b10ac257fc8b8c2fc82e3a4449747d7262f495533aca0c1485f"
+      },
+      "capture": {
+        "path": "private/appearance-semantic-color-20261218/native/plus-cal1/s09.png",
+        "sha256": "daa8ae7a89f9eca6ca679dcea9339aad8ca1a1726a7875768ea8cfdc73f5cbca"
+      }
+    }
+  ]
+}

@@ -252,3 +252,15 @@ asset, and run a separately named aligned fixture. If temporarily changing a tes
 VM preference, preserve and verify the original bytes/ownership/mode and restore
 it after the run. Never replace the reference or mask the cursor-edge discrepancy
 to make an unaligned comparison pass.
+
+## Live system-color painter gate
+
+Run `make check-theme-colors` (also in `check-ui`) with the usual UI-capable
+Python runtime. `dev/check_theme_colors.py --src PATH --output private/UNIQUE`
+compares27 pinned Start up/down and disabled-Undo Edit regions across the
+prepared classic, IE4 and Plus OSR2.5 configurations, including two distinct
+25-role color signatures. Inputs are declared in `config/theme-color-reference.json`.
+Changed inputs fail before rendering; preserve and requalify evidence explicitly.
+This offline gate does not accept physical menu input, Theme Apply, fonts, DPI,
+other releases or whole windows. Exact RGB regions use native PNG decoding and
+no rescaling, masking, tolerance or replacement of expected files.

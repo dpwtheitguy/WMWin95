@@ -291,3 +291,8 @@ check-file-drag:
 	$(PYTHON) dev/check_file_drag.py --size 800x600 --output private/screenshots/file-drag-$$(date +%s%N)-800.json
 	$(PYTHON) dev/check_file_drag.py --size 1280x720 --output private/screenshots/file-drag-$$(date +%s%N)-1280.json
 check-ui: check-file-drag
+
+.PHONY: check-theme-colors
+check-ui: check-theme-colors
+check-theme-colors:
+	$(PYTHON) dev/check_theme_colors.py --output private/theme-color-check-$$(date +%s%N)

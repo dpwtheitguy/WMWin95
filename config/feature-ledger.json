@@ -1208,10 +1208,11 @@
       "owner": "root",
       "implementation": "partial: fourteen-path candidate",
       "validation": "bounded Colors-only workflows and control comparisons; incomplete applet",
-      "delivery": "test VM eb43dd94bcc55aa2; source promotion pending",
-      "next_action": "Consolidate source and asset preparation; bind remaining surfaces and qualify ownership",
+      "delivery": "test VM eb43dd94bcc55aa2; main a253b85",
+      "next_action": "Bind remaining CPL surfaces after native color/geometry gate; qualify caption ownership",
       "evidence": [
-        "reports/DESKTOP_THEME_COLORS_2026-12-18.md"
+        "reports/DESKTOP_THEME_COLORS_2026-12-18.md",
+        "config/theme-color-reference.json"
       ],
       "blockers": [
         "Fixed-color applet bodies and toolbar/address/Web View surfaces remain"

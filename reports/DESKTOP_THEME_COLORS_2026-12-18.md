@@ -55,3 +55,27 @@ focus is a known discrepancy. Whole-window pixel identity, native DPI behavior,
 performance improvements, and all other component effects are not claimed.
 RTM, retail SP1 and OSR1 remain not tested; prepared OSR2.5 configurations do not
 establish those releases. Continue bindings and independent appearance-page work.
+
+## Reusable native gate and discovery follow-up
+
+`make check-theme-colors` now runs the public offline painter gate against27
+pinned native Start up/down and Edit regions from the three prepared OSR2.5
+configurations. It verifies every capture, metadata, font and artwork hash before
+painting and records imported source hashes. The delivered candidate passes27/27;
+the prior165-file baseline passes3/27, detecting24 differing regions. These are
+rendering cases, not24 independently discovered product defects or input tests.
+The gate is included in `check-ui`; it never rewrites expected images.
+
+Native decoding was changed from a Python whole-image pixel expansion to Cairo
+PNG decoding followed by exact RGB comparison of the same bounded regions.
+Both implementations produced identical27-case receipts. One sequential warm-cache
+measurement on this development host was12.271s versus0.223s, including process
+startup. `private/desktop-theme-colors-20261218/color-hook-timing.json` retains
+conditions and results. This is test-tool speed, not measured desktop latency.
+
+A new native discovery pass identified a separate Desktop Themes defect: the
+actual Plus HWND is591x451, whereas the old applet/frame is591x449 and omits two
+top rows. The previous source capture also contained focus/cursor differences;
+a retained independent clean591x451 capture matches the new native idle state
+on every pixel. A corrected frame, control offsets and state/color validation
+are being prepared privately; that correction is not yet deployed or accepted.
