@@ -232,8 +232,8 @@
       "id": "THEME-PREVIEW",
       "title": "Dynamic themed preview",
       "owner": "themes_native_ui",
-      "implementation": "Integrated private187 source with actual guest QA; incomplete applet",
-      "validation": "Private187 postmerge11-state history at both sizes;22 native specimen regions exact,6 Current fullwindows exact; other fullwindows held for absent fixture saver controls. Full applet and guest delivery incomplete.",
+      "implementation": "Private189-source/2993-asset combined Themes and measured List/Details dialogs; incomplete applet",
+      "validation": "V16 combined source:57 List/Details/filename states and8 default/Nature dialogs exact at each800x600/1280x720;17 file/Details workflow groups each.11 asset-bundle regression tests reject discovered stalecount. No complete Themes acceptance.",
       "delivery": "Advanced187/2991 QA checkpoint theme-saver-layer-v14-20261219; user166/2817 release8f0814011e917d3c only receives saver ownership fix. Themes integration incomplete.",
       "next_action": "Integrate measured Themes dialogs and setup outputs; qualify Current palettes and generic wallpaper device RGB; finish remaining native workflows and final guest acceptance",
       "source_files": [
@@ -244,7 +244,9 @@
         "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md",
         "reports/THEME_PREVIEW_MATRIX_2026-12-19.md",
         "reports/THEME_COMBINED_GATES_2026-12-19.md",
-        "reports/THEMES_GUEST_QA_2026-12-19.md"
+        "reports/THEMES_GUEST_QA_2026-12-19.md",
+        "reports/THEMES_DIALOG_INTEGRATION_2026-12-19.md",
+        "private/theme-dialog-integration-v16-20261219/root-combined-checks.json"
       ],
       "blockers": [
         "Current palettes and generic stretched-wallpaper realization remain unqualified",
@@ -270,8 +272,8 @@
         "folder_web_view",
         "capture_conditions"
       ],
-      "candidate_source_manifest_sha256": "a9dc8cdc58771db161df0b2baccb435ac45ca0200fd499ecaf681979b5bc41a2",
-      "candidate_assets_manifest_sha256": "238822e025fa633e254d9fe6fb5d99ff933ce916dca8341754abd7baa4eaa0b7"
+      "candidate_source_manifest_sha256": "152b48a447e4a3e84f30d6ae7564bd064cf06458475b033031c23df00ea5e1b8",
+      "candidate_assets_manifest_sha256": "bc18fc267210cfaaf35f6daabe8b8c63cfbc55dfb7b134c1d96f0f2e25f0d25e"
     },
     {
       "id": "INSTALL-DEPS",
