@@ -272,3 +272,8 @@ old artifacts, isolate them from the new run and record full source hashes/modes
 before and after. A `.py` module filename alone does not prove that its current
 source supplied the executed code. The public theme-color gate enforces an
 empty read prefix and source-content stability itself.
+
+
+## Reviewed source-only delivery
+
+Use `tools/release_archive.py --source <frozen-src> --manifest <reviewed-source-manifest.json> --output <new-private-archive.tar>` for a source-only release. This packages exactly the inventory, verifies hashes/modes and refuses overwrite. Never archive the tree recursively after running Python: caches can otherwise accompany a source manifest that intentionally excludes them. Run `python3 -B -m unittest discover -s tests -p test_release_archive.py` with a fresh absent bytecode-cache prefix. Retain guest-side exact-member verification; this builder does not replace it or the guest's visual/input gates.

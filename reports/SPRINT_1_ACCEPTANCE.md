@@ -411,3 +411,10 @@ See [combined gates](THEME_COMBINED_GATES_2026-12-19.md): private187-source cand
 ## Fullscreen saver taskbar correction —19 December2026
 
 [Ownership correction](SCREENSAVER_TASKBAR_LAYER_2026-12-19.md) adds16 regressions and passes147 existing/new tests, both-size25-state X11 suites and focus/task regressions. The corrected source still needs real Wine guest replay and native fullscreen evidence. No whole-applet acceptance.
+
+
+## Themes delivered saver fix and release guard —19 December2026
+
+The user VM now runs `8f0814011e917d3c`:166 reviewed source files, all2817 assets unchanged, all12 top-level preferences unchanged. The two-file fullscreen saver fix passes147 regressions and both-size focus/task suites. Actual Wine Nature at800×600 hides the taskbar, exits on Escape and restores owner keyboard input. A working checkpoint is verified. Ten source-archive regressions prevent stale bytecode and unreviewed files from entering a delivery. See [saver delivery](SCREENSAVER_TASKBAR_LAYER_2026-12-19.md) and [release guard](THEMES_RELEASE_GUARDS_2026-12-19.md).
+
+Themes remains incomplete. The newer file-dialog candidate has exact recorded states but still needs remaining behavior and guest integration. Original Plus reference Apply testing was interrupted by a host QEMU crash; recovery is running with58 cursor-only differing pixels, so full-frame restoration is held. See [incident evidence](PLUS_REFERENCE_RECOVERY_2026-12-19.md). No RTM/OSR1 acceptance is inferred.
