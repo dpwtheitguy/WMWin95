@@ -40,3 +40,20 @@ class CloseKeyboard(unittest.TestCase):
   w=subject();w.key(None,event());self.assertTrue(w.held('close'));self.assertFalse(w.held('play'))
  def test_focus_loss_removes_pressed_painter_state(self):
   w=subject();w.key(None,event());w.active(None,SimpleNamespace(in_=False));self.assertFalse(w.held('close'))
+
+
+class CloseFocusRaster(unittest.TestCase):
+ def painter(self,rect):
+  tree=ast.parse((ROOT/'src/win95lx/apps/theme_previews.py').read_text())
+  cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='ThemePreviews')
+  method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='draw_close')
+  calls=[]
+  ns={'CLOSE':(179,367,75,23),'draw_command_button':lambda *a,**kw:SimpleNamespace(focus_rect=rect)}
+  exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),'<real-close-painter>','exec'),ns)
+  w=SimpleNamespace(focus='close',held=lambda _t:True)
+  ns['draw_close'](w,SimpleNamespace(fill=lambda *args:calls.append(args)))
+  return calls
+ def test_measured_even_phase_clears_exact_eighty_border_pixels(self):
+  cells=self.painter((183,371,67,15));self.assertEqual(len(cells),80)
+  self.assertTrue(all((x+y)%2==0 and (x in (183,249)or y in (371,385)) and (w,h,color)==(1,1,'ButtonFace')for x,y,w,h,color in cells))
+ def test_unfocused_button_does_not_change_face(self):self.assertEqual(self.painter(None),[])

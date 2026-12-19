@@ -569,6 +569,18 @@ class ThemePreviews(Gtk.Window):
     def held(self,target):
         return (target=='close' and self.close_space_armed) or self.pressed==target and self.inside
 
+    def draw_close(self,p):
+        state=draw_command_button(p,'Close',CLOSE,default=True,
+                                  focused=self.focus=='close',pressed=self.held('close'))
+        # This Plus preview uses the measured alternating focus border. Keep
+        # its exception scoped until other command-button consumers are gated.
+        if state.focus_rect:
+            x,y,w,h=state.focus_rect
+            for py in range(y,y+h):
+                for px in range(x,x+w):
+                    if (px in (x,x+w-1) or py in (y,y+h-1)) and (px+py)%2==0:
+                        p.fill(px,py,1,1,'ButtonFace')
+
     def draw_tabs(self,p):
         p.bevel(9,49,326,312)
         for i in [j for j in range(3) if j!=self.tab]+[self.tab]:
@@ -696,6 +708,6 @@ class ThemePreviews(Gtk.Window):
                     for dx,dy in self.art['1']:p.fill(x+dx+1,y+dy+1,1,1,'ButtonHilight')
                 for dx,dy in self.art['1']:p.fill(x+dx,y+dy,1,1,'ButtonText' if enabled else 'ButtonShadow')
             if self.focus=='play':outline(p,(115,288,17,15),'ButtonText')
-        draw_command_button(p,'Close',CLOSE,default=True,focused=self.focus=='close',pressed=self.held('close'))
+        self.draw_close(p)
         draw_command_button(p,'Cancel',CANCEL,enabled=False)
         return False
