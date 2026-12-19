@@ -58,25 +58,30 @@
       "id": "SAVER-RUNTIME",
       "title": "Original95/Plus runtime and idle coordination",
       "owner": "root",
-      "implementation": "Public fullscreen lifecycle/layer correction; actual Wine replay pending",
-      "validation": "Actual QA Nature.scr fullscreen launch and Escape pass; taskbar overlays saver, fix pending. Prior bounded lifecycle evidence retained.",
-      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
-      "next_action": "Replay corrected source with real Wine guest and native fullscreen evidence; retain pending applet settings and dialog color gates",
+      "implementation": "Public two-file fullscreen ownership/layer correction; actual Wine verified",
+      "validation": "147 lifecycle regressions;12 focus and10 task scenarios at each of800x600/1280x720. Actual Wine Nature on delivered166-source build passes800x600 fullscreen, Escape, owner focus and Tab; native Plus fullscreen ownership measured separately.",
+      "delivery": "User release8f0814011e917d3c;166 source/2817 unchanged assets;12 top-level preferences unchanged; working checkpoint saver-layer-r3-validated-20261219 verified",
+      "next_action": "Complete embedded monitor preview, remaining Settings workflows and all-saver/native visual matrices; no whole-applet acceptance",
       "source_files": [
         "src/win95lx/control_panel/screensaver_runtime.py",
-        "src/win95lx/apps/screensaver_ownership.py"
+        "src/win95lx/apps/screensaver_ownership.py",
+        "src/win95lx/apps/screensaver_host.py",
+        "src/win95lx/shell/taskbar_layer.py"
       ],
       "source_sha256": "3f5beb2db1d44d290dcbc4065adba88cda4ea0fabe282e82d31e56085f5ae07e",
       "evidence": [
         "reports/SCREENSAVER_RUNTIME_GROUPS_2026-11-27.md",
         "reports/SCREENSAVER_OWNERSHIP_2026-11-27.md",
         "reports/THEMES_GUEST_QA_2026-12-19.md",
-        "reports/SCREENSAVER_TASKBAR_LAYER_2026-12-19.md"
+        "reports/SCREENSAVER_TASKBAR_LAYER_2026-12-19.md",
+        "private/saver-user-release-20261219/verified.json",
+        "private/saver-user-release-20261219/live-result.json",
+        "private/saver-user-release-20261219/checkpoint-verified.json",
+        "private/theme-dialog-color-20261219/saver/accepted.json"
       ],
       "blockers": [
         "Embedded monitor preview incomplete",
-        "Not every Settings option or pixel state accepted",
-        "Taskbar surface overlays real fullscreen saver"
+        "Not every Settings option or pixel state accepted"
       ],
       "variants": {
         "osr2_5-ie4-plus95": {
@@ -229,8 +234,8 @@
       "owner": "themes_native_ui",
       "implementation": "Integrated private187 source with actual guest QA; incomplete applet",
       "validation": "Private187 postmerge11-state history at both sizes;22 native specimen regions exact,6 Current fullwindows exact; other fullwindows held for absent fixture saver controls. Full applet and guest delivery incomplete.",
-      "delivery": "QA checkpoint themes-all8-qa-f6af-20261219; visible VM restored509d60525fa74342; final acceptance held",
-      "next_action": "Fix fullscreen saver layering and themed dialogs; qualify arbitrary Current palettes, generic wallpaper, full setup integration and cold guest persistence",
+      "delivery": "Advanced187/2991 QA checkpoint theme-saver-layer-v14-20261219; user166/2817 release8f0814011e917d3c only receives saver ownership fix. Themes integration incomplete.",
+      "next_action": "Integrate measured Themes dialogs and setup outputs; qualify Current palettes and generic wallpaper device RGB; finish remaining native workflows and final guest acceptance",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
         "src/win95lx/apps/desktop_themes.py"
@@ -1471,7 +1476,16 @@
       "folder_web_view": null,
       "reference_status": "prepared_reference",
       "reference": "private/run/windows95-plus-reference.qmp",
-      "plus_components": null
+      "plus_components": null,
+      "runtime_recovery": {
+        "status": "running_full_frame_restore_held",
+        "different_pixels": 58,
+        "scope": "Cursor-only difference after owned checkpoint recovery; no reference baseline replacement; further input held",
+        "evidence": [
+          "reports/PLUS_REFERENCE_RECOVERY_2026-12-19.md",
+          "private/plus-reference-recovery-20261219/restoration-compared.json"
+        ]
+      }
     },
     "rtm-classic-plus95": {
       "windows_release": "rtm",
