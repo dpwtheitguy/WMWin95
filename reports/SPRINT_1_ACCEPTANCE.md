@@ -380,3 +380,8 @@ no whole Themes, desktop font/metric or release-profile acceptance follows.
 ## Theme event preservation — 19 December 2026
 
 Three previously dropped Plus! sound aliases now survive staging and backend loading. Ten new tests pass; a separate frozen-source run passed 141 existing regressions. Existing assignments and WAV bytes are preserved. Playback and user-VM delivery remain unaccepted. See [scoped evidence](THEME_SOUND_EVENTS_2026-12-19.md).
+
+
+## Live theme font prototype — 19 December 2026
+
+Original GDI record lookup corrects the measured bitmap-strike and FreeType differences in a private candidate. Six focused tests,576 exact whole-text samples and the existing both-viewport Themes preview/dialog gates pass. Independent review and actual desktop Apply/layout/restart gates remain; no user-VM deployment or complete applet acceptance. See [live-font evidence](THEME_LIVE_FONTS_2026-12-19.md).

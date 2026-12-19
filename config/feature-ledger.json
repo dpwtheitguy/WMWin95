@@ -1329,6 +1329,26 @@
         "Native Sounds tree visual inventory"
       ],
       "profiles": {}
+    },
+    {
+      "id": "THEME-LIVE-FONTS",
+      "title": "Original GDI live theme font rendering",
+      "owner": "root",
+      "implementation": "private prototype; shared runtime not promoted",
+      "validation": "48 measured ASCII records; 4560 glyph tests; 576 original whole-string masks exact; preview90 states and #210 both viewports pass",
+      "delivery": "not deployed",
+      "evidence": [
+        "reports/THEME_LIVE_FONTS_2026-12-19.md",
+        "private/theme-live-font-prototype-v2-20261219/source-manifest.json",
+        "private/theme-live-font-native-20261219/adapter-proof.json"
+      ],
+      "remaining": [
+        "Independent review",
+        "Actual desktop/Explorer applied-font layout and restart",
+        "Lucida bold italic positioning",
+        "Non-ASCII parity and actual Apply component ownership"
+      ],
+      "profiles": {}
     }
   ],
   "dimensions": {
