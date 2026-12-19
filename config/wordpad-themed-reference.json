@@ -1,0 +1,23 @@
+{
+  "reference": "../private/theme-wordpad-audit-20261219/plus-compare1/state-themed.png",
+  "reference_sha256": "4abcaa8190b7000897b9890e493b2f68500fe0e50be12239860c088567b09274",
+  "actual": "../private/theme-wordpad-audit-20261219/v3-evidence/capture/themed-repainted.png",
+  "region": {
+    "reference_rect": [
+      80,
+      65,
+      600,
+      411
+    ],
+    "actual_origin": [
+      80,
+      65
+    ]
+  },
+  "masks": [],
+  "scope": "Known failing V28 full WordPad window: existing-window Dangerous Creatures Colors+Fonts+Metrics. Capture a fresh implementation result for future source validation; this frozen baseline alone does not test changed code.",
+  "profile": "osr2_5-ie4-plus95",
+  "actual_release": "4939c5d652850654",
+  "native_metadata": "../private/theme-wordpad-audit-20261219/plus-compare1/themed.json",
+  "actual_metadata": "../private/theme-wordpad-audit-20261219/v3-evidence/capture/themed-repainted.json"
+}

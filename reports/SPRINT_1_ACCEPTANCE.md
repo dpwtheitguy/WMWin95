@@ -546,3 +546,8 @@ User-authorized test release4939c5d652850654 is active with198 source/3038 asset
 ### Theme inheritance skill and coverage guard
 
 Added the automatically discoverable `win95lx-themes` skill, installed under the host skills directory and versioned in .agents/skills/win95lx-themes/SKILL.md. AGENTS.md routes all visible UI changes to it. The coverage guard inventories33 current GUI modules, caught six missing shared entry points in the initial27-app index, and has six meaningful regressions for omitted windows/dialogs/factories, unsupported statuses and redirected sources. `check-theme-consumers` participates in check-ui. The guard does not accept pixels or theme effects; every consumer still needs native/live evidence. Both skill copies validate.
+
+
+### WordPad theme audit: failed baseline
+
+Original and actual V28 guest WordPad captured at matched600×411 bounds with the same Dangerous Creatures color/font/metric records. Existing, repainted and fresh Linux windows retain stock styling; full unmasked comparison fails222,341/246,600pixels. The native capture completes and restores0pixels/equal media/running. A fixture's raw-theme icon-spacing assumption is rejected; the corrected comparison uses native readback. This is failure evidence and next work, not an accepted feature. See THEME_WORDPAD_AUDIT_2026-12-19.md and config/wordpad-themed-reference.json.

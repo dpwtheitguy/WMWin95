@@ -51,7 +51,8 @@
         "reports/THEME_EXPLORER_FONTS_2026-12-19.md",
         "reports/THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md",
         "reports/THEME_TEST_BUILD_V28_2026-12-19.md",
-        "config/theme-consumer-audit.json"
+        "config/theme-consumer-audit.json",
+        "reports/THEME_WORDPAD_AUDIT_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -234,7 +235,18 @@
           "Notepad, Calculator, Event Viewer and remaining reproduced apps"
         ],
         "skill": ".agents/skills/win95lx-themes/SKILL.md",
-        "coverage_guard": "tools/theme_consumer_audit.py"
+        "coverage_guard": "tools/theme_consumer_audit.py",
+        "wordpad": {
+          "status": "failed",
+          "profile": "osr2_5-ie4-plus95",
+          "release": "4939c5d652850654",
+          "different_pixels": 222341,
+          "compared_pixels": 246600,
+          "evidence": [
+            "reports/THEME_WORDPAD_AUDIT_2026-12-19.md",
+            "config/wordpad-themed-reference.json"
+          ]
+        }
       }
     },
     {

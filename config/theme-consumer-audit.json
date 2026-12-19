@@ -605,7 +605,7 @@
       ],
       "explicitly_requested": true,
       "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
-      "status": "not_tested",
+      "status": "failed",
       "required_regions": [
         "caption",
         "menus",
@@ -617,7 +617,11 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/THEME_WORDPAD_AUDIT_2026-12-19.md",
+        "config/wordpad-themed-reference.json",
+        "private/theme-wordpad-audit-20261219/comparison.json"
+      ]
     },
     {
       "id": "win95lx.apps.dialogs",
