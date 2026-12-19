@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "scope": "24 named normal-state caption title/command regions: Classic active/inactive normal, IE4 active/inactive maximized, Plus default/Golden Era fonts+metrics. Golden Era primitive only; no whole window, icon, pressed command, arbitrary title clipping, other release/DPI or live variable-metric acceptance.",
+  "assets": [
+    {
+      "path": "ms-sans-serif-8.fnt",
+      "sha256": "b025245ebc5dca6592eaa09883fc96ad42ea8235221dbc585880f39b2487ef1a"
+    },
+    {
+      "path": "caption-glyphs.json",
+      "sha256": "86ef1a01106477c83c35bdae2197b33f5cedf195cc54a66b9aae8e05e1226de8"
+    },
+    {
+      "path": "theme-font-atlas/catalog.json",
+      "sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b"
+    },
+    {
+      "path": "font-library/inventory.json",
+      "sha256": "283752ee4fbc6d332f5a94039274bfa4f21a58070e85808b0ba7509bbbe3702a"
+    }
+  ],
+  "profile_evidence": [
+    {
+      "path": "private/theme-live-icon-geometry-20261219/windows.json",
+      "sha256": "49b066fa089a54a6cafe9a413276ccbbcd802c058c4ecd628ae0a542374e7b8a"
+    },
+    {
+      "path": "private/explorer-role-cal-20261219/plus-full1/s01.json",
+      "sha256": "0a613a6b44948dd581535890875515d32f17e7abc2fb90c3c7f89ee3c19626f4"
+    },
+    {
+      "path": "private/theme-window-metrics-native-20261219/plus-golden3/choice.json",
+      "sha256": "57e228988763badbbd91b9c03cb7f3b9861bbe200299c535037514c9008576ea"
+    },
+    {
+      "path": "private/theme-window-metrics-native-20261219/plus-golden3/restore-diff.json",
+      "sha256": "9ad62345467eebcfd2b3dac4231fe88c7059c02a4d0755536abfa1047a5024e2"
+    }
+  ],
+  "cases": [
+    {
+      "name": "classic-icons2-s06",
+      "profile": "osr2_5-classic",
+      "format": "folder",
+      "window": [
+        132,
+        132,
+        265,
+        219
+      ],
+      "reference": {
+        "path": "private/theme-live-icon-geometry-20261219/native/classic-icons2/s06.png",
+        "sha256": "1baf97baaf6b3bd1466e9ac47d67867fc111c88caeb9e6ebff1d585b1107feb2"
+      },
+      "metadata": {
+        "path": "private/theme-live-icon-geometry-20261219/native/classic-icons2/s06.json",
+        "sha256": "01484e1072d6a37abcd878e4a91fc3334db978fb5713a412b745af8d8f22c5ff"
+      },
+      "regions": [
+        {
+          "name": "title",
+          "rect": [
+            156,
+            136,
+            179,
+            18
+          ]
+        },
+        {
+          "name": "close",
+          "rect": [
+            375,
+            138,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "minimize",
+          "rect": [
+            341,
+            138,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "maximize",
+          "rect": [
+            357,
+            138,
+            16,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "classic-icons2-s08",
+      "profile": "osr2_5-classic",
+      "format": "folder",
+      "window": [
+        132,
+        132,
+        265,
+        219
+      ],
+      "reference": {
+        "path": "private/theme-live-icon-geometry-20261219/native/classic-icons2/s08.png",
+        "sha256": "ed46dc2bab617e4c24e4ccdb8bc19313e17f2f755ff318bdd059518eea1b4aa9"
+      },
+      "metadata": {
+        "path": "private/theme-live-icon-geometry-20261219/native/classic-icons2/s08.json",
+        "sha256": "ff038825753dd6bcbf69bba554bb55470bc609d854e043017d422f0665ca1c61"
+      },
+      "regions": [
+        {
+          "name": "title",
+          "rect": [
+            156,
+            136,
+            179,
+            18
+          ]
+        },
+        {
+          "name": "close",
+          "rect": [
+            375,
+            138,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "minimize",
+          "rect": [
+            341,
+            138,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "maximize",
+          "rect": [
+            357,
+            138,
+            16,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ie4-icons2-s06",
+      "profile": "osr2_5-ie4",
+      "format": "folder",
+      "window": [
+        -4,
+        -4,
+        808,
+        580
+      ],
+      "reference": {
+        "path": "private/theme-live-icon-geometry-20261219/native/ie4-icons2/s06.png",
+        "sha256": "b33861114462a925cd02f8124c1a8e5159054e90582fe44d16e28168dcd68540"
+      },
+      "metadata": {
+        "path": "private/theme-live-icon-geometry-20261219/native/ie4-icons2/s06.json",
+        "sha256": "7a099e6ddb310719864141e94f82dcb7c7042b82b1d2e35e242ec5cd2fb12fd8"
+      },
+      "regions": [
+        {
+          "name": "title",
+          "rect": [
+            20,
+            0,
+            722,
+            18
+          ]
+        },
+        {
+          "name": "close",
+          "rect": [
+            782,
+            2,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "minimize",
+          "rect": [
+            748,
+            2,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "restore",
+          "rect": [
+            764,
+            2,
+            16,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ie4-icons2-s08",
+      "profile": "osr2_5-ie4",
+      "format": "folder",
+      "window": [
+        -4,
+        -4,
+        808,
+        580
+      ],
+      "reference": {
+        "path": "private/theme-live-icon-geometry-20261219/native/ie4-icons2/s08.png",
+        "sha256": "65a5860dbf5d920647b41dc417adfb3929d6010b3d87fbc58982c2583f53614d"
+      },
+      "metadata": {
+        "path": "private/theme-live-icon-geometry-20261219/native/ie4-icons2/s08.json",
+        "sha256": "a544abc8072d05ade31cbf03f69567e9d9cfde11f4f66488b37ece0f31de8c04"
+      },
+      "regions": [
+        {
+          "name": "title",
+          "rect": [
+            20,
+            0,
+            722,
+            18
+          ]
+        },
+        {
+          "name": "close",
+          "rect": [
+            782,
+            2,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "minimize",
+          "rect": [
+            748,
+            2,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "restore",
+          "rect": [
+            764,
+            2,
+            16,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plus-before",
+      "profile": "osr2_5-ie4-plus95",
+      "format": "metrics",
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "reference": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/state-before.png",
+        "sha256": "4b049e0140cb0cf53e335882ab0edee441cbf8e9f0f4fccdfd4747ab58f3112c"
+      },
+      "metadata": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/before.json",
+        "sha256": "7f5815bc03b718ba6acfb0a6254cd03791ee181d623d658a4e86fcbbd87b8f5d"
+      },
+      "regions": [
+        {
+          "name": "title",
+          "rect": [
+            124,
+            69,
+            426,
+            18
+          ]
+        },
+        {
+          "name": "close",
+          "rect": [
+            590,
+            71,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "minimize",
+          "rect": [
+            556,
+            71,
+            16,
+            14
+          ]
+        },
+        {
+          "name": "maximize",
+          "rect": [
+            572,
+            71,
+            16,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plus-after",
+      "profile": "osr2_5-ie4-plus95",
+      "format": "metrics",
+      "window": [
+        100,
+        65,
+        512,
+        466
+      ],
+      "reference": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/state-after.png",
+        "sha256": "6557047de366bf0c9342e83aab8eb9febd84630c58f28478d1f73d9566384b26"
+      },
+      "metadata": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/after.json",
+        "sha256": "6abdb08bc758ca233934d008326bd2ebb86f24e60d8fac35455a6c949956b970"
+      },
+      "regions": [
+        {
+          "name": "title",
+          "rect": [
+            129,
+            69,
+            406,
+            23
+          ]
+        },
+        {
+          "name": "close",
+          "rect": [
+            585,
+            71,
+            21,
+            19
+          ]
+        },
+        {
+          "name": "minimize",
+          "rect": [
+            541,
+            71,
+            21,
+            19
+          ]
+        },
+        {
+          "name": "maximize",
+          "rect": [
+            562,
+            71,
+            21,
+            19
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -312,3 +312,11 @@ EXPLORER_BAND_SOURCE ?= src
 check-ui: check-explorer-band-colors
 check-explorer-band-colors:
 	$(PYTHON) dev/check_explorer_band_colors.py --source $(EXPLORER_BAND_SOURCE) --assets $(EXPLORER_BAND_ASSETS) --output private/explorer-band-check-$$(date +%s%N)
+
+.PHONY: check-window-caption
+WINDOW_CAPTION_SOURCE ?= src
+WINDOW_CAPTION_ASSETS ?= private/shell-assets
+WINDOW_CAPTION_REFERENCE_ROOT ?= .
+check-ui: check-window-caption
+check-window-caption:
+	$(PYTHON) dev/check_window_caption.py --source $(WINDOW_CAPTION_SOURCE) --assets $(WINDOW_CAPTION_ASSETS) --reference-root $(WINDOW_CAPTION_REFERENCE_ROOT) --output private/window-caption-check-$$(date +%s%N)

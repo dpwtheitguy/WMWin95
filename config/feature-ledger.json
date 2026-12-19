@@ -43,7 +43,8 @@
         "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md",
         "reports/THEME_EXPLORER_BANDS_2026-12-19.md",
         "reports/THEME_WINDOW_ICON_SOURCE_2026-12-19.md",
-        "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md"
+        "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md",
+        "reports/THEME_CAPTION_GEOMETRY_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -128,6 +129,19 @@
         "artwork": "different prepared IE4 and Plus HICON bitmaps; no universal offset correction",
         "default_icon": "IE4 Explorer.exe,0; Plus cool.dll,16; cause of HICON choice not isolated",
         "evidence": "reports/THEME_WINDOW_ICON_SOURCE_2026-12-19.md"
+      },
+      "caption_geometry": {
+        "implementation": "Shared realized-caption primitive; stock18px command paint/input geometry integrated in shell; full variable theme client layout incomplete",
+        "new_unit_tests": 10,
+        "existing_themes_units": 260,
+        "native_regions_passing": 24,
+        "actual_guest_edge_cases": 6,
+        "resolution_runs": 12,
+        "actual_gdk_native_command_regions_passing": 12,
+        "actual_normal_strip_different_pixels": 0,
+        "native_larger_caption_scope": "Golden Era primitive only; WM_GETICON16 vs system small-icon20 recorded; icon/client migration not accepted",
+        "delivery": "candidate only; V27 and12 user preferences unchanged",
+        "evidence": "reports/THEME_CAPTION_GEOMETRY_2026-12-19.md"
       }
     },
     {

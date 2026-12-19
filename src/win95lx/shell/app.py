@@ -985,16 +985,18 @@ class Shell(Gtk.Window):
         self.hit(x,y,w,22,('drag',win))
         if ident is not None:
             self.hit(x+4,y+4,18,18,('system-menu',win))
-        buttons = [(w-21,'close','close')]
         if resizable:
-            buttons.extend((
-                (w-55,'minimize','minimize'),
-                (w-39,'restore' if win.restored_bounds else 'maximize','maximize'),
-            ))
-        for offset, symbol, action in buttons:
-            if win.kind in ('computer','control','printers') and win.restored_bounds is not None:offset-=1
-            p.caption_button(symbol,x+offset,y+6)
-            self.hit(x+offset,y+6,16,14,(action,win))
+            from win95lx.shell.window_caption import CaptionMetrics
+            # Fixed18px chrome remains until the whole client layout consumes
+            # realized theme metrics. Share measured normal/maximized command
+            # rectangles now; no per-window minus-one adjustment is needed.
+            caption=CaptionMetrics().layout(x,y,w,restored=bool(win.restored_bounds))
+            for symbol,(bx,by,bw,bh),action in caption.buttons:
+                p.caption_button(symbol,bx,by,width=bw,height=bh)
+                self.hit(bx,by,bw,bh,(action,win))
+        else:
+            p.caption_button('close',x+w-21,y+6)
+            self.hit(x+w-21,y+6,16,14,('close',win))
         if explorer:
             if win.kind in ('control','printers') or win.kind=='computer' and (win.toolbar or win.address_bar or win.web_view):
                 from copy import copy
