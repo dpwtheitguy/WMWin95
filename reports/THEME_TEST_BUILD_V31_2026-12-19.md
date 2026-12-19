@@ -1,0 +1,11 @@
+# V31 shared accessory caption color delivery
+
+Live incremental release9ce2bf5b0a936fd4 changes only shell/accessories.py relative to V30. Source manifest4d5d43ee552a9acab60914123793432c4b48a7acfe1eff931cd8a6988cdd1cf7 (198 files); asset manifestcc401585b2c4789dab4368fd9eca12396c9f91bc6b8c496828a1e9605e50916d (3042 files, unchanged).
+
+Active/inactive caption backgrounds use system roles; resolved paint survives GTK palette conversion, live theme changes repaint existing windows, and listeners are removed on destruction.37 relevant unit tests and280 authenticated graphical-session guest color/focus/fresh cases pass across five apps,13 color-only presets and two viewports. Native WordPad role evidence is separate across classic/IE4/Plus prepared OSR2.5 configurations. These are scoped color cases, not whole-window native pixel matches, font/metric acceptance or all display modes. RTM/retailSP1/OSR1 remain not_tested.
+
+Temporary Start-menu launchers were created/removed using normal UI; existing user menu organization is semantically preserved. Service authorization and real protected Calculator/Event Viewer factories remain in effect. No runtime package, architecture or asset input is added. Failed occluded/unauthenticated fixtures are preserved and superseded for this delivery by the source-identical authenticated gate. Full host make check-ui stops on a missing production bundle and is not reported passing.
+
+Post-promotion readback verifies PID261546,exact source/assets,no runtime bytecode and31 unchanged configuration entries. Before checkpointtheme-v31-before-20261219-b611cc is saved. Working checkpoint `theme-v31-visible-20261219` saved successfully with the VM running. Actual Run→Calculator succeeds. Post-promotion archive9f3881c4892e77d34ae6910c56528f2d6018801a967d6fc09c67c2c6d6aeb05a; authenticated evidence archives and remaining limits are listed in THEME_ACCESSORY_CAPTION_2026-12-19.md.
+
+The reported Themes Pointers,Sounds,etc→Visuals view is now reproduced in this build, with Current Windows settings selected. Current wallpaper has no assigned file and the Network Neighborhood row has no icon. Original Plus comparison is next; no blank-state defect is accepted by inference. Screen-saver animation preview remains separately deferred. WordPad/app bodies,fonts/metrics and dynamic wizard titles remain unfinished.

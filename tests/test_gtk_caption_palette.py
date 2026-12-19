@@ -50,6 +50,11 @@ class CaptionPaletteTests(unittest.TestCase):
         self.window.before(self.window,self.context);self.assertFalse(self.regions)
         self.context.set_source_rgb(0,0,1);self.context.paint();self.after()
         self.assertEqual(self.pixel(5,6),(255,255,255))
+    def test_sixteen_color_conversion_is_not_overridden_by_live_tags(self):
+        self.palette=0
+        self.window.before(self.window,self.context);self.caption();self.assertTrue(self.regions);self.after()
+        self.assertEqual(self.pixel(5,6),(255,255,255))
+
     def test_truecolor_frame_clears_regions_without_quantizing(self):
         self.window.before(self.window,self.context);self.caption();self.after();self.palette=3
         self.window.before(self.window,self.context);self.assertFalse(self.regions)

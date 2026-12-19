@@ -96,7 +96,7 @@
       ],
       "explicitly_requested": true,
       "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
-      "status": "not_tested",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -111,7 +111,7 @@
       "evidence": [
         "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
       ],
-      "caption_scope": "Not tested through authenticated packaged-app entry; isolated service-session denial diagnosed. No evidence inheritance."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
     {
       "id": "choice_dialog",
@@ -187,7 +187,7 @@
       ],
       "explicitly_requested": true,
       "reference": "Separate period Event Viewer design; no original Win95 Event Viewer inheritance.",
-      "status": "not_tested",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -199,7 +199,10 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
+      ],
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
     {
       "id": "fonts",
@@ -270,7 +273,7 @@
       "evidence": [
         "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
       ],
-      "caption_scope": "13 color-only presets,live active/inactive/fresh and cleanup at two sizes; body/font/metric/whole-app parity unaccepted. Candidate held."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
     {
       "id": "mouse",
@@ -362,7 +365,7 @@
       "evidence": [
         "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
       ],
-      "caption_scope": "13 color-only presets,live active/inactive/fresh and cleanup at two sizes; body/font/metric/whole-app parity unaccepted. Candidate held."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
     {
       "id": "package_dialog",
@@ -632,7 +635,7 @@
         "private/theme-wordpad-audit-20261219/comparison.json",
         "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
       ],
-      "caption_scope": "13 color-only presets,live active/inactive/fresh and cleanup at two sizes; body/font/metric/whole-app parity unaccepted. Candidate held."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
     {
       "id": "win95lx.apps.dialogs",

@@ -1,6 +1,6 @@
 # Shared accessory caption theme candidate
 
-Incomplete; visible VM remains V30. Candidate9ce2bf5b0a936fd4 changes only shell/accessories.py relative to the frozen198-file V30 source. Assets remain byte-identical (3042 files). Original and implementation evidence remain separate.
+Scoped caption-color delivery is active as V31; complete app/theming parity remains incomplete. Candidate9ce2bf5b0a936fd4 changes only shell/accessories.py relative to the frozen198-file V30 source. Assets remain byte-identical (3042 files). Original and implementation evidence remain separate.
 
 Native active/inactive WordPad background/ink roles were calibrated independently in classic,IE4 andPlus prepared OSR2.5 configurations. New inactive9-state evidence identifies InactiveTitle3 and InactiveTitleText19 with observed foreground ownership and no unknown pixels in the representative title region; all references restore exactly. See THEME_WORDPAD_AUDIT_2026-12-19.md.
 
@@ -29,3 +29,20 @@ Next:run adopted Calculator from an actual authenticated graphical-session entry
 The full host make check-ui was attempted and stops at check-themes with Production asset bundle missing in this isolated worktree. That command is not passing; the actual guest cases above use the sealed frozen candidate/asset manifests. No native full-window acceptance is inferred from the36 unit checks or168 scoped caption cases. No runtime package, architecture or private runtime asset input was added by the caption implementation.
 
 Integration caution:the user's primary working tree contains older unfinished qualified-surface/filter overlays. The frozen candidate and clean branch include the required original-image/live-region API. Preserve and reconcile those overlays before building a release from the primary working tree; do not silently substitute its unqualified filter for the tested candidate.
+
+
+## Authenticated desktop gate and V31
+
+The normal Start-menu shortcut wizard created a temporary validated executable entry, which physically launched a pinned, root-owned QA runner asUID1001 in active local graphical sessionc12. Its owned Xvfb children retained that actual session cgroup; every run independently passed the real PackageClient idle-status authorization. No service policy, active_local_peer check or component launch gate was changed, and no package state was substituted. Calculator and Event Viewer opened through their protected installed factories.
+
+Four-app matrix104 cases per viewport and fresh8 per viewport pass for Notepad,WordPad,Calculator,Minesweeper. Separate Event Viewer matrix26 and fresh2 per viewport also pass. Total280 scoped actual guest cases at800×600 and1280×720; this supersedes the earlier168-case isolated subset rather than adding duplicate cases to it. All13 color-only presets are tested with active/inactive focus; fresh nondefault windows, editor buffer retention where applicable and listener teardown are checked. It is still not caption font/geometry/button/whole-app/native-window acceptance.
+
+Four-app workflow times10.967/11.034 seconds (matrix) and2.795/2.795 (fresh); Event Viewer3.278/3.280 and1.240/1.240 seconds. These are workload times, not click latency. Native role qualification remains the independently captured classic/IE4/Plus WordPad data; no original Win95 Event Viewer is fabricated.
+
+Both QA shortcuts were removed through the real Remove UI and confirmation. All original menu entries/folders/placement choices remain semantically unchanged; the first wizard save changes JSON formatting only, while the second returns byte-identical to its own baseline. A generated Event Viewer shortcut label lost its final character during timed input; readback rejected the assumed label before execution. The owned entry's exact observed label and pinned executable command were verified before launch; this is not acceptance of the wizard's long-label typing. Batched UI clicks also failed to reach expected dialogs and were excluded in favor of observed-state steps. The Remove wizard's themed outer caption still reads Create Shortcut; record that separate discrepancy for Themes/property-sheet review.
+
+Evidence archives:desktop-evidence.tar SHA256049bec8dde55f8edf2df277b47987ef09f2c90b58e9ff9cd80a98610df3a3eeb;eventvwr-evidence.tar SHA25671a3d0aad85c7be642b74a541f26901f79297ebf6b9b981bf2fd7ddcb5c78c18, underprivate/theme-accessory-caption-20261219/. Inputs and real user configuration remain unchanged during the authenticated runs. The palette boundary suite now has4 tests, adding16-color non-override;37 relevant unit tests pass with the33 earlier caption/activation/palette/audit tests.
+
+Promotion verifies the exact same candidate9ce2bf5b0a936fd4 source/asset inventories against those authenticated runs. Actual current shell PID261546 binds its198-file source and3042-file unchanged assets. All31 promotion-time configuration entries survive restart unchanged. Before checkpointtheme-v31-before-20261219-b611cc is verified. Actual Run→Calculator opens successfully after restart. See THEME_TEST_BUILD_V31_2026-12-19.md for the scoped release receipt. Host make check-ui remains blocked by the isolated worktree's missing production asset bundle.
+
+Primary-tree integration:three stale paint-interface rollbacks were reconciled with scoped edits and backups (semantic Painter,live original-image coverage,GTK filter forwarding);19 root Explorer-color tests pass. Unrelated Display persistence overlays remain preserved. Receipt:private/theme-accessory-caption-20261219/root-paint-compat/receipt.json. The accepted runtime remains the frozen source, not an assumption about every unfinished primary-tree overlay.
