@@ -295,6 +295,8 @@ class Shell(Gtk.Window):
         self.connect('destroy',lambda *_:GLib.source_remove(self.taskbar_timer))
         from win95lx.shell.taskbar_layer import TaskbarLayer
         self.taskbar_layer=TaskbarLayer(self)
+        from win95lx.shell.canvas_activation import CanvasActivation
+        self.canvas_activation=CanvasActivation(self)
         from win95lx.apps.screensaver_host import host_for
         GLib.idle_add(lambda:(host_for(self),False)[1])
         self._watch_appearance()
@@ -658,6 +660,10 @@ class Shell(Gtk.Window):
         if hasattr(self,'run_surface'):self.run_surface.sync()
 
     def draw_desktop(self, p, width, height):
+        with self.canvas_activation.frame():
+            return self._draw_desktop(p,width,height)
+
+    def _draw_desktop(self, p, width, height):
         self.width, self.height = width, height
         self.hits = []
         p.fill(0,0,width+1,height+1,'Background')
@@ -865,8 +871,7 @@ class Shell(Gtk.Window):
                            if any(window is task for task in open_tasks)]
         self.task_order.extend(window for window in open_tasks
                                if not any(window is task for task in self.task_order))
-        active_native = next((window for window in native if window.is_active()), None)
-        self.active_task = active_native if active_native is not None else self.state.active
+        self.active_task = self.canvas_activation.task(native)
         width = taskbar.button_width(len(self.task_order), right_edge)
         if width < 5:
             return
@@ -923,7 +928,7 @@ class Shell(Gtk.Window):
         x, y, w, h = computer_view.geometry(win) if win.kind in ('computer','control','printers') else (win.x,win.y,win.width,win.height)
         explorer = win.kind in ('computer','control','printers','drive','recycle','start-folder')
         resizable = explorer or win.kind == 'notepad'
-        active = win is self.state.active
+        active = win is self.state.active and self.canvas_activation.canvas_active()
         p.window_frame(x,y,w,h)
         border='ActiveBorder' if active else 'InactiveBorder'
         if resizable:
@@ -1530,6 +1535,10 @@ class Shell(Gtk.Window):
             self.state.dialog=None
 
     def action(self,action,event=None):
+        # GTK emits an additional notification after the ordinary press of
+        # physical double/triple clicks; a task button toggles only once.
+        if (action[0] in ('task','accessory-task') and event is not None
+                and event.type in (Gdk.EventType._2BUTTON_PRESS,Gdk.EventType._3BUTTON_PRESS)):return
         if action[0]=='desktop':self.desktop_focus=True
         elif action[0] in ('open','accessory') or len(action)>1 and hasattr(action[1],'kind'):self.desktop_focus=False
         kind=action[0]
@@ -1695,12 +1704,14 @@ class Shell(Gtk.Window):
         elif kind=='accessory':self.launch_accessory(action[1])
         elif kind=='accessory-task':
             window = action[1]
-            if window.is_active():
+            if window.get_visible() and self.canvas_activation.query_focused() is window:
                 window.hide()
                 self.get_window().focus(Gdk.CURRENT_TIME)
             else:
                 window.show_all()
                 window.present()
+                window.get_window().focus(Gdk.CURRENT_TIME)
+                window.get_display().sync()
         elif kind=='item':
             win, target, label, point = action[1:]
             previous=self.item_selection
@@ -1870,8 +1881,15 @@ class Shell(Gtk.Window):
             action[1].minimized=True
         elif kind=='task':
             win=action[1]
-            if win is self.active_task:win.minimized=True
-            else:self.state.windows.remove(win);win.minimized=False;self.state.windows.append(win)
+            if win is self.state.active and self.canvas_activation.canvas_active(self.canvas_activation.query_focused()):win.minimized=True
+            else:
+                self.state.windows.remove(win);win.minimized=False;self.state.windows.append(win)
+                grab=Gtk.grab_get_current()
+                if grab is not None and grab.get_toplevel() is not self:
+                    grab.get_toplevel().present()
+                else:
+                    self.get_window().focus(Gdk.CURRENT_TIME)
+                    self.get_display().sync()
         elif kind in ('drag','maximize'):
             win=action[1]
             self.state.windows.remove(win)

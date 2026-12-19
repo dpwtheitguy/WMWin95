@@ -366,3 +366,12 @@ See [bounded delivery and evidence](DESKTOP_THEME_COLORS_2026-12-18.md).
 Guest eb43dd94bcc55aa2 and working checkpoint verified; whole Themes applet
 remains incomplete. Colors-only effects, Save/Delete/Cancel and165 installed
 source files checked. No cross-release or complete DPI acceptance.
+
+## December19 caption/task input delivery and complete stock preview matrix
+
+[Canvas R2](CANVAS_ACTIVATION_2026-12-19.md) is deployed as509d60525fa74342,
+including the live-discovered rapid-click regression fix and verified recovery
+checkpoint. [All-theme preview comparison](THEME_PREVIEW_MATRIX_2026-12-19.md)
+records current0/13 and separate recovered private52/52 exact stock samples.
+The private renderer is held for component toggles and remaining applet gates;
+no whole Themes, desktop font/metric or release-profile acceptance follows.

@@ -296,3 +296,11 @@ check-ui: check-file-drag
 check-ui: check-theme-colors
 check-theme-colors:
 	$(PYTHON) dev/check_theme_colors.py --output private/theme-color-check-$$(date +%s%N)
+
+.PHONY: check-canvas-activation
+check-ui: check-canvas-activation
+check-canvas-activation:
+	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --output private/canvas-focus-800-$$(date +%s%N)
+	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --size 1280x720 --output private/canvas-focus-1280-$$(date +%s%N)
+	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --task-clicks --output private/canvas-task-800-$$(date +%s%N)
+	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --task-clicks --size 1280x720 --output private/canvas-task-1280-$$(date +%s%N)

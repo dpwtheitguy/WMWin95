@@ -225,27 +225,29 @@
       "title": "Dynamic themed preview",
       "owner": "themes_native_ui",
       "implementation": "candidate implemented",
-      "validation": "functional tests pass; native256 pixel gate FAILED",
-      "delivery": "HELD: do not release this candidate",
-      "next_action": "Diagnose shared256 palette before expanding preview work",
+      "validation": "Delivered166/held167 both0/13exact; recovered private176 a9dc8cdc passes52/52 stock cold/warm samples at both sizes. Nature Colors-off still fails.",
+      "delivery": "HELD: recover and verify advanced renderer; no preview acceptance inheritance",
+      "next_action": "Fix component-checkbox preview changes; integrate89 asset inputs and R2 focus; qualify30 customization workflows and actual guest Apply/desktop/Explorer",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
         "src/win95lx/apps/desktop_themes.py"
       ],
-      "source_sha256": "280207d355d3b8cb594e6b72308c702772cc2a1d09b963f6796a6f75bd721881",
       "evidence": [
-        "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md"
+        "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md",
+        "reports/THEME_PREVIEW_MATRIX_2026-12-19.md"
       ],
       "blockers": [
-        "126433/130869 mismatching pixels versus prior108900/130869 in measured Nature case",
-        "Palette and GDI geometry mismatch"
+        "Recovered stock preview renderer is private; deployed runtime still generic",
+        "Nature Colors-off preview remains unchanged despite39142 native changed pixels",
+        "89 asset installer inputs, R2 merge,30 customization scenarios and live desktop/Explorer effects not accepted"
       ],
       "variants": {
         "osr2_5-ie4-plus95": {
           "status": "failed",
-          "scope": "Nature pending preview,800x600,8bpp: recorded full-region pixel comparison fails; remaining geometry differences also open.",
+          "scope": "Delivered pending previews0/13; separate pinned private176 stock samples52/52exact. Component toggle and complete workflow gates fail/remain untested; no delivery inheritance.",
           "evidence": [
-            "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md"
+            "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md",
+            "reports/THEME_PREVIEW_MATRIX_2026-12-19.md"
           ]
         }
       },
@@ -257,7 +259,9 @@
         "active_desktop",
         "folder_web_view",
         "capture_conditions"
-      ]
+      ],
+      "candidate_source_manifest_sha256": "a9dc8cdc58771db161df0b2baccb435ac45ca0200fd499ecaf681979b5bc41a2",
+      "candidate_assets_manifest_sha256": "238822e025fa633e254d9fe6fb5d99ff933ce916dca8341754abd7baa4eaa0b7"
     },
     {
       "id": "INSTALL-DEPS",
@@ -1291,6 +1295,22 @@
           "evidence": []
         }
       }
+    },
+    {
+      "id": "CANVAS-ACTIVATION",
+      "title": "Canvas caption and task input ownership",
+      "owner": "root",
+      "implementation": "implemented: bounded R2",
+      "validation": "20 burst+24 focus+8 Start+18 native caption+12unit; actual guest source/prefs/assets and mouse states verified",
+      "delivery": "test VM509d60525fa74342",
+      "evidence": [
+        "reports/CANVAS_ACTIVATION_2026-12-19.md"
+      ],
+      "next_action": "Retain accepted scope while qualifying grouped foreign/modal and wider DPI/popup behavior",
+      "blockers": [
+        "General arbitrary X11 window management and broad DPI/modal groups not accepted"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {
