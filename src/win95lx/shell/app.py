@@ -176,6 +176,7 @@ class Shell(Gtk.Window):
         self.drive_selection = set()
         self.drive_anchor = None
         self.file_drag = None
+        self.file_drag_source = None
         self.file_drag_origin = None
         self.file_drag_toggle = False
         self.file_drag_point = None
@@ -1671,6 +1672,7 @@ class Shell(Gtk.Window):
             if event and event.button==1 and event.type == Gdk.EventType._2BUTTON_PRESS and target:
                 self.namespace_item_drag=self.namespace_item_point=self.namespace_pointer_point=None
                 self.file_drag = None
+                self.file_drag_source = None
                 self.shortcut_drag = self.shortcut_drag_point = None
                 if isinstance(target, tuple):
                     self.action(target)
@@ -1687,6 +1689,8 @@ class Shell(Gtk.Window):
                 self.file_drag_point = None
                 self.file_drag_origin = label, point, event.x, event.y
                 self.file_drag = win, label, event.x, event.y
+                from win95lx.shell.file_drag_source import FileDragSource
+                self.file_drag_source = FileDragSource.capture(self.browser_for(win))
             elif event and event.button in (1,3) and win.kind in ('computer','control','printers'):
                 self.namespace_item_drag=(win,label,point,event.x,event.y,win.namespace_scroll)
                 self.namespace_drag_button=event.button
@@ -2670,9 +2674,19 @@ class Shell(Gtk.Window):
             message_box(self, 'Error Copying or Moving File', '\n'.join(errors), Gtk.MessageType.ERROR)
         return remaining
 
-    def drop_drive_selection(self, win, event):
+    def cancel_file_drag(self):
+        self.file_drag = self.file_drag_source = self.file_drag_origin = self.file_drag_point = self.file_hover = None
+        self.file_drag_toggle = False
+        self.area.queue_draw()
+
+    def valid_file_drag_source(self, win):
+        source = self.file_drag_source
+        return bool(source is not None and win in self.state.windows and win.kind == 'drive'
+                    and source.matches(self.browser_for(win)))
+
+    def drop_drive_selection(self, win, event, *, sources=None):
         browser = self.browser_for(win)
-        sources = tuple(browser.directory/name for name in sorted(browser.selection))
+        sources = tuple(sources) if sources is not None else tuple(browser.directory/name for name in sorted(browser.selection))
         destination = self.file_drop_destination(event.x,event.y,sources)
         if destination is None:
             return
@@ -2766,14 +2780,19 @@ class Shell(Gtk.Window):
             self.wallpaper_drag = self.drive_scroll_drag = self.resolution_drag = None
         if event.button == 1 and self.file_drag:
             win, label, start_x, start_y = self.file_drag
-            self.file_drag = None
+            if not self.valid_file_drag_source(win):
+                self.cancel_file_drag()
+                return True
+            source = self.file_drag_source
+            self.file_drag = self.file_drag_source = None
             if self.file_drag_point is not None or drag_started(event.x-start_x,event.y-start_y):
-                self.drop_drive_selection(win, event)
+                self.drop_drive_selection(win, event, sources=source.sources)
             elif self.file_drag_toggle:
                 self.browser_for(win).selection.discard(label)
             elif not getattr(event,'state',0) & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK):
                 self.edit_drive_selection(label, 0)
             self.file_drag_origin = self.file_drag_point = self.file_hover = None
+            self.area.queue_draw()
         if event.button == 1 and self.shortcut_drag:
             win, label, target, point, start_x, start_y = self.shortcut_drag
             if self.shortcut_drag_point is not None:
@@ -2864,7 +2883,10 @@ class Shell(Gtk.Window):
             self.browser_for(win).scroll = bar.value_at(event.y-offset-win.y-explorer_chrome.PANE_Y)
             self.area.queue_draw()
         elif self.file_drag:
-            _,_,start_x,start_y = self.file_drag
+            win,_,start_x,start_y = self.file_drag
+            if not self.valid_file_drag_source(win):
+                self.cancel_file_drag()
+                return True
             if self.file_drag_point is not None or drag_started(event.x-start_x,event.y-start_y):
                 self.file_drag_point = event.x,event.y
                 win,_,_,_ = self.file_drag
@@ -3061,7 +3083,7 @@ class Shell(Gtk.Window):
         elif name=='Escape' and not ctrl:
             self.namespace_item_drag=self.namespace_item_point=self.namespace_pointer_point=None
             self.shortcut_drag = self.shortcut_drag_point = self.shortcut_drop = None
-            self.file_drag = self.file_drag_origin = self.file_drag_point = self.file_hover = None
+            self.file_drag = self.file_drag_source = self.file_drag_origin = self.file_drag_point = self.file_hover = None
             self.icon_drag = self.icon_drag_point = None
             if self.state.start_open and self.menu_path:
                 self.menu_path.pop()

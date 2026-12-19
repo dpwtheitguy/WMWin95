@@ -351,3 +351,11 @@ input-grab/owner/listener defects and passing bounded169-file checks. The
 candidate is not deployed: cross-window drag/drop/ghost/occlusion is a required
 release gate. Prior P1 Computer fixtures that imported the wrong source are
 explicitly unqualified. No complete applet/profile acceptance follows.
+
+## December18 file-drag source delivery
+
+[The source-guard delivery](FILE_DRAG_SOURCE_DELIVERY_2026-12-18.md) fixes
+unintended file moves after held keyboard/navigation/owner closure and stale
+release repaint.12unit tests,72 physical hook cases and actual guest bytes/
+preferences pass within scope. Current165-file guest is86e2ebd6772100fb with
+a verified working checkpoint. No whole-applet/native drag policy acceptance.

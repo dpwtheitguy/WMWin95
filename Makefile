@@ -285,3 +285,9 @@ check-fonts: check-add-fonts check-font-session
 check-explorer-edit-menu:
 	$(PYTHON) dev/check_explorer_edit_menu.py --size 800x600 --output private/screenshots/explorer-edit-$$(date +%s%N)-800.json
 	$(PYTHON) dev/check_explorer_edit_menu.py --size 1280x720 --output private/screenshots/explorer-edit-$$(date +%s%N)-1280.json
+
+.PHONY: check-file-drag
+check-file-drag:
+	$(PYTHON) dev/check_file_drag.py --size 800x600 --output private/screenshots/file-drag-$$(date +%s%N)-800.json
+	$(PYTHON) dev/check_file_drag.py --size 1280x720 --output private/screenshots/file-drag-$$(date +%s%N)-1280.json
+check-ui: check-file-drag

@@ -1184,6 +1184,23 @@
       ],
       "next_action": "Preserve held169, reproduce/fix DND in successor, repeat affected input/native/source gates before actualguest delivery; complete Display capability inventory",
       "variants": {}
+    },
+    {
+      "id": "FILE-DRAG-SOURCE-GUARD-20261218",
+      "title": "Frozen UI file-drag source and immediate release repaint",
+      "implementation": "Captured press payload; canceled changed browser/view/path/selection/closed owner; explicit release repaint",
+      "validation": "12unit tests;72 standalone physical checks at2sizes plus retained ordinary28 checks; actualguest unsafe selection/navcancel+validmove verified;165hash/modes and14prefs verified",
+      "delivery": "deployed:86e2ebd6772100fb; verified file-drag-source-validated-20261218 checkpoint",
+      "source_files": [
+        "src/win95lx/shell/app.py",
+        "src/win95lx/shell/file_drag_source.py"
+      ],
+      "evidence": [
+        "reports/FILE_DRAG_SOURCE_DELIVERY_2026-12-18.md",
+        "private/file-drag-source-v2-20261218/guest/source-verified.json"
+      ],
+      "next_action": "Preserve in P3 rebase; qualify native drag keyboard policy, independent-surface geometry and nondefault-DPI feedback; not an inode/content lock",
+      "variants": {}
     }
   ],
   "dimensions": {
