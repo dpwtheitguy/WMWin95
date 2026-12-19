@@ -198,7 +198,10 @@ def import_theme(data,path,baseline,cache,assets=None):
     sections=_ini(data);path=Path(path);resolver=LocalAssets(path.parent,assets)
     desktop=sections.get('control panel\\desktop');cursors=sections.get('control panel\\cursors')
     event_sections={name:values for name,values in sections.items()if name.startswith('appevents\\schemes\\apps\\')and name.endswith('\\.current')}
-    if desktop is None or cursors is None or not event_sections:raise ValueError('The theme must include desktop, pointer and sound settings.')
+    if desktop is None:raise ValueError('The theme must include desktop settings.')
+    # Original Plus accepts an absent Cursors block and resets the selected
+    # pointer component. A present but incomplete block retains its old guard.
+    if cursors is None:cursors=dict.fromkeys(CURSORS,'')
     if not set(CURSORS)<=set(cursors):raise ValueError('The theme must include all Windows95 pointer roles.')
     value={key:deepcopy(baseline[key])for key in ('wallpaper','pointers','sounds')}
     filename=desktop.get('wallpaper','').strip();mode=desktop.get('tilewallpaper','0').strip()
@@ -223,6 +226,9 @@ def import_theme(data,path,baseline,cache,assets=None):
             overrides[role]=str(cursor)
     value['pointers']={'scheme':'(None)','overrides':overrides}
     events=dict(value['sounds']['events']);keys={key.casefold():key for key in KEYS};recognized=0
+    # Absence resets known native slots, rather than inheriting current paths.
+    # Unknown baseline aliases remain subject to typed validation.
+    if not event_sections:events.update(dict.fromkeys(KEYS,''))
     for section,settings in event_sections.items():
         parts=section.split('\\');event=parts[-2].casefold();application=parts[-3].casefold()
         if event not in keys or not(application=='.default'and event!='emptyrecyclebin' or application=='explorer'and event=='emptyrecyclebin'):continue
@@ -233,7 +239,7 @@ def import_theme(data,path,baseline,cache,assets=None):
             try:wave_details(sound)
             except (ValueError,struct.error):raise ValueError('The theme sound file cannot be read.')from None
         events[keys[event]]=str(sound)if sound else''
-    value['sounds']={'scheme':''if recognized else value['sounds']['scheme'],'events':events}
+    value['sounds']={'scheme':''if recognized or not event_sections else value['sounds']['scheme'],'events':events}
     value.update(appearance_components(sections,baseline.get('colors')))
     prepared=[];icons={};resets=0
     for role,(clsid,key,default_index)in ICONS.items():

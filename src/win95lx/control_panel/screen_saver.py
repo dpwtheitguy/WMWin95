@@ -14,25 +14,31 @@ def frame_for(shell):
 
 def draw(p,win,shell):
     host=host_for(shell);x,y=win.x,win.y;frame=frame_for(shell)
-    if frame:p.image(frame,x,y)
+    if frame:
+        from win95lx.control_panel.display_body import draw as paint_frame
+        paint_frame(p,frame,x,y,shell,'saver')
+        # The legacy stock PNG clipped39navycaptionpixels into its left rim.
+        # Keep the native3Dframe already measured for these exact coordinates.
+        for offset,role in enumerate(('ButtonLight','ButtonHilight','ButtonFace')):
+            p.fill(x+offset,y+5,1,13,role)
     else:
         p.bevel(x+9,y+49,386,360);p.text('Screen Saver',x+32,y+242)
     selected=host.pending.saver!='';label=host.names[host.ids.index(host.pending.saver)] if host.pending.saver in host.ids else '(Unavailable)'
-    p.cr.save();p.cr.rectangle(x+35,y+263,153,17);p.cr.clip();p.fill(x+35,y+263,153,17,LIGHT)
+    p.cr.save();p.cr.rectangle(x+35,y+263,153,17);p.cr.clip();p.fill(x+35,y+263,153,17,'Window')
     focused=host.focus=='selection' and win is shell.state.active
     if focused:
-        p.fill(x+36,y+264,151,15,BLACK);p.fill(x+37,y+265,149,13,NAVY)
-    p.text(label,x+(37 if focused else 36),y+(265 if focused else 264),LIGHT if focused else BLACK);p.cr.restore()
+        p.fill(x+36,y+264,151,15,BLACK);p.fill(x+37,y+265,149,13,'Hilight')
+    p.text(label,x+(37 if focused else 36),y+(265 if focused else 264),'HilightText' if focused else 'WindowText');p.cr.restore()
     shell.hit(x+33,y+261,173,21,('saver-select',win))
     for label,mode,rect in (('Se&ttings...','configure',(211,259,75,23)),('Pre&view','fullscreen',(292,259,75,23))):
         available,reason=host.available(mode)
-        bx,by,w,h=rect;draw_command_button(p,label,(x+bx,y+by,w,h),enabled=available,focused=host.focus==mode,default=host.focus==mode)
+        bx,by,w,h=rect;draw_command_button(p,label,(x+bx,y+by,w,h),enabled=available,focused=host.focus==mode,default=host.focus==mode,native_colors=True)
         shell.hit(x+bx,y+by,w,h,('saver-launch',win,mode))
     # Native authenticated locking is not delegated to an original Win32 saver.
     shell.hit(x+33,y+288,199,23,('saver-reason',win,'Password protection is managed by the session lock service. It is not provided by a legacy screen saver.'))
     if selected:
-        p.fill(x+244,y+293,26,15,FACE);p.text('Wait:',x+244,y+293);p.fill(x+244,y+305,p.font.width('W'),1,BLACK)
-    p.fill(x+275,y+292,26,16,LIGHT if selected else FACE);p.text(str(host.pending.wait_minutes),x+276,y+293,BLACK if selected else SHADOW)
+        p.fill(x+244,y+293,26,15,'ButtonFace');p.text('Wait:',x+244,y+293,'ButtonText');p.fill(x+244,y+305,p.font.width('W'),1,BLACK)
+    p.fill(x+275,y+292,26,16,'Window' if selected else 'ButtonFace');p.text(str(host.pending.wait_minutes),x+276,y+293,'WindowText' if selected else 'GrayText')
     shell.hit(x+273,y+290,28,20,('saver-wait-focus',win))
     if selected:
         if not hasattr(shell,'screen_saver_spin'):
@@ -41,15 +47,15 @@ def draw(p,win,shell):
     for upper,rect in ((True,(301,290,17,10)),(False,(301,300,17,10))):
         bx,by,w,h=rect;shell.hit(x+bx,y+by,w,h,('saver-wait',win,1 if upper else -1))
     if selected:
-        p.fill(x+324,y+293,42,15,FACE);p.text('minutes',x+324,y+293)
+        p.fill(x+324,y+293,42,15,'ButtonFace');p.text('minutes',x+324,y+293,'ButtonText')
     # Keep native disabled monitor-power controls; expose their limitation.
     shell.hit(x+24,y+324,357,70,('saver-reason',win,'Monitor standby and power-off settings are managed by the Power Properties applet.'))
     for label,bx,command,enabled in (('OK',158,'ok',True),('Cancel',239,'cancel',True),('&Apply',320,'apply',host.dirty)):
-        draw_command_button(p,label,(x+bx,y+415,75,23),default=host.focus==command or host.focus not in ('ok','cancel','apply','fullscreen','configure') and command=='ok',focused=host.focus==command,enabled=enabled)
+        draw_command_button(p,label,(x+bx,y+415,75,23),default=host.focus==command or host.focus not in ('ok','cancel','apply','fullscreen','configure') and command=='ok',focused=host.focus==command,enabled=enabled,native_colors=True)
         if enabled:shell.hit(x+bx,y+415,75,23,('saver-command',win,command))
     text=host.error or host.status
     if text:
-        p.fill(x+16,y+395,370,13,FACE);p.cr.save();p.cr.rectangle(x+16,y+395,370,13);p.cr.clip();p.text(text,x+17,y+395);p.cr.restore()
+        p.fill(x+16,y+395,370,13,'ButtonFace');p.cr.save();p.cr.rectangle(x+16,y+395,370,13);p.cr.clip();p.text(text,x+17,y+395);p.cr.restore()
     shell.hit(x+9,y+29,72,21,('display-tab','background'))
     shell.hit(x+270,y+29,49,21,('display-tab','settings'))
     for left,width,label in ((159,67,'Appearance'),(226,43,'Web')):

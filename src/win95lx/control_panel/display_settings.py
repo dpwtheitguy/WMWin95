@@ -32,7 +32,7 @@ def slider_index(x, count, reference_index=1):
 
 def draw(p, win, shell):
     from win95lx.control_panel.background import copy_rect
-    from win95lx.shell.widgets import BLACK, FACE, LIGHT, SHADOW, TEAL
+    from win95lx.shell.widgets import BLACK, FACE, TEAL
 
     x, y = win.x, win.y
     frame = shell.settings_frame
@@ -42,7 +42,8 @@ def draw(p, win, shell):
     changed = mode != shell.applied_resolution or shell.pending_display != shell.display_preferences
     center = slider_center(index, len(modes),modes.index((800,600)) if (800,600) in modes else 0)
     if frame:
-        p.image(frame, x, y)
+        from win95lx.control_panel.display_body import draw as paint_frame
+        paint_frame(p,frame,x,y,shell,'settings')
     else:
         p.bevel(x+9, y+49, 386, 360)
         p.bevel(x+110, y+60, 184, 146)
@@ -57,8 +58,9 @@ def draw(p, win, shell):
             p.text('More', x+343, y+top-2)
         if not frame or center != MIN_CENTER:
             track_x, track_width = (275, 11) if frame else (255, 72)
-            p.fill(x+track_x, y+top, track_width, 21, FACE)
-            for row, color in enumerate((SHADOW, BLACK, FACE, LIGHT), 7):
+            p.fill(x+track_x, y+top, track_width, 21, 'ButtonFace')
+            track = ('ButtonShadow', 'ButtonDkShadow', 'ButtonLight', 'ButtonHilight')
+            for row, color in enumerate(track, 7):
                 p.fill(x+track_x, y+top+row, track_width, 1, color)
             if frame:
                 copy_rect(p, frame, x+center-5, y+top, THUMB)
@@ -66,8 +68,10 @@ def draw(p, win, shell):
                 p.bevel(x+center-5, y+top, 11, 21)
         if not frame or mode != (800, 600):
             text = f'{mode[0]} by {mode[1]} pixels'
-            p.fill(x+213, y+top+25, 162, 17, FACE)
-            p.text(text, x+293-p.font.width(text)//2, y+top+26)
+            p.fill(x+213, y+top+25, 162, 17, 'ButtonFace')
+            # Static controls 1206/1215 use WindowText. Match the stock label's
+            # measured baseline and center when the resolution changes.
+            p.text(text, x+292-p.font.width(text)//2, y+top+27, 'WindowText')
         if shell.resolution_focus == top and win is shell.state.active:
             for dot in range(253, 329, 2):
                 p.fill(x+dot, y+top-1, 1, 1, BLACK)
@@ -124,7 +128,7 @@ def draw_options(p, win, shell):
                 for a,b in zip(base[hue], base[(hue+1)%6]))
             p.fill(x+34+column, y+277, 1, 14, color)
     if options.dpi != 96:
-        p.fill(x+33, y+347, 159, 15, FACE)
+        p.fill(x+33, y+347, 159, 15, 'ButtonFace')
         p.text(f'{options.dpi*100//96}% of normal size ({options.dpi} dpi)', x+33, y+347)
     if options.tray:
         if shell.settings_checked:

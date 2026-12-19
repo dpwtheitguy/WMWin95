@@ -79,3 +79,10 @@ Component combinations,89-asset installer integration, merging the current R2
 focus source, #210 actual Previews workflow, source normalization, actual guest
 Apply/restart and desktop/Explorer effects remain required. Existing fixture
 #200/#300 state discrepancies are not silently classified as hardware limits.
+
+
+## Current integrated source qualification
+
+A new execution on source193 `40bb71afc2bfa111088d4bcee2c8dbf33efad890554a0cad822e9bc9da060a82` and3004 assets `cddf8978ae5344ca6d961b16b61a0bfb24724ae6a912eba89b078c0e31537e5d` matches all52 preset first/repeat samples plus4 Current samples at800×600/1280×720. Actual XTest chooser Down/Return, settled GDK captures, clean fatal-callback logs, loaded source paths and complete before/after inventories are recorded in `private/theme-preview-v24-20261219/acceptance.json` (693a6e8fb7ec906a1a61198b24808e46e5d4fc484d02c0408d5948124317d612). The original references are unchanged.
+
+This replaces the historical delivered0/13 as the current pending-preview result for that bound source, while preserving the old failures above. Qualification is the393×333 preview region, native OSR2.5 Plus800×600/8bpp/96dpi versus owned24-bit Xvfb/logical256. It is not native1280 hardware, full-applet, all-palette or applied-desktop acceptance. V25 changes only Run input handling; preview dependencies/assets are unchanged.

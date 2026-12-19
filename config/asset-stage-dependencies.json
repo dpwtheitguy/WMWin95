@@ -334,6 +334,32 @@
         "tools/stage_screen_saver_ui.py"
       ]
     },
+    "stage_display_roles": {
+      "private_inputs": [
+        "private/display-body-roles-v1-20261219/role-stage.json",
+        "private/display-body-roles-v1-20261219/assets/display-background-base-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-background-base-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-background-enabled-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-background-enabled-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-settings-base-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-settings-base-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-saver-base-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-saver-base-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-role-planes.json"
+      ],
+      "upstream_outputs": [
+        "background-frame-clean.png",
+        "background-frame-clouds.png",
+        "display-settings.png",
+        "display-screen-saver.png"
+      ],
+      "conservative_code_closure": [
+        "tools/stage_display_roles.py"
+      ],
+      "notes": [
+        "The sealed index binds eight private coordinate planes to four exact frame PNGs from prepare_base_assets and stage_screen_saver_ui. Calibration is a separate private operation."
+      ]
+    },
     "stage_screensaver_assets": {
       "private_inputs": [
         "private/cabsets/windows95",

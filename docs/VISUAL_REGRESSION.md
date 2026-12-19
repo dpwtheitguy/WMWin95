@@ -287,3 +287,27 @@ Validate a schema2 bundled asset manifest with `python3 -B tools/check_asset_bun
 A successful Apply and a saved definition round trip do not prove every selected component changed its consumer. Require an explicit per-component effect oracle and assert that its covered-component set equals the selected set (including documented coupled effects). An empty or partial result map must fail rather than passing an empty assertion loop. Compare independently normalized expected settings with the active consumer, and inspect actual rendered/device behavior where applicable; preference files alone are insufficient.
 
 For each component, use a contrast fixture and inject a no-op Apply to prove the oracle detects failure. A genuine already-matching target may correctly remain unchanged, so a blanket before/after inequality is also insufficient. Record file/CRUD workflow checks separately from effect acceptance, native pixels and real hardware behavior. Stop redundant long checks when review establishes an oracle gap, preserve their results and rerun the corrected gate.
+
+## Durable guest-job status
+
+A collected or nonexistent transient service can report default Result=success
+and ExecMainStatus=0. These fields alone do not prove a job ran. Preserve the
+actual tested-child return code atomically together with source/assets/input
+receipts. Do not convert missing observation into success or restart a job only
+because an observation timed out.
+
+For an independent retained service receipt, launch the owned QA job with
+RemainAfterExit=yes and capture Id, LoadState, ActiveState, SubState, MainPID,
+Result, ExecMainCode, ExecMainStatus, ExecMainStartTimestamp and
+ExecMainExitTimestamp. `tools/guest_qa_status.py` verifies loaded identity, a
+terminal state, CLD_EXITED/zero status and real timestamps. An unavailable service
+record means no independent service corroboration; a separately recorded tested
+child exit remains its own evidence. After preserving receipts, stop only the
+exact owned QA unit to clean up its cgroup. Never use a global Wine kill.
+
+Palette/control checks must distinguish source RGB from native ownership. Use
+separate native color vectors plus a held-out vector, preserve fixed artwork,
+and bind any coordinate-role plane to source hashes. Existing-window pending
+state, page-entry/CPL-creation snapshots and invalid-input retries are acceptance
+states, not just render-cache implementation details. Open a fresh native target
+applet for post-Apply readback rather than inspecting a stale nested window.

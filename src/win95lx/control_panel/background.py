@@ -26,7 +26,8 @@ def copy_rect(p, image, x, y, rect):
     p.cr.save()
     p.cr.rectangle(x, y, width, height)
     p.cr.clip()
-    p.image(image, x-left, y-top)
+    from win95lx.control_panel.display_body import image as paint_image
+    paint_image(p,image,x-left,y-top)
     p.cr.restore()
 
 
@@ -39,7 +40,8 @@ def draw(p, win, shell):
              (shell.wallpaper.name,shell.wallpaper.mode,shell.wallpaper.pattern_rows))
 
     if frame:
-        p.image(frame, x, y)
+        from win95lx.control_panel.display_body import draw as paint_frame
+        paint_frame(p,frame,x,y,shell,'background')
     else:
         p.bevel(x+9, y+49, 386, 360)
         p.bevel(x+110, y+60, 184, 146)
@@ -52,7 +54,7 @@ def draw(p, win, shell):
         p.button('Settings', x+270, y+30, 50, 20)
 
     if selected != '(None)' or frame is None or any(shell.pending_pattern_rows):
-        p.fill(x+125, y+76, 153, 113, TEAL)
+        p.fill(x+125, y+76, 153, 113, 'Background')
         p.cr.save()
         p.cr.translate(x+125, y+76)
         p.cr.scale(153/shell.width, 113/shell.height)
@@ -74,11 +76,11 @@ def draw(p, win, shell):
             p.bevel(cx, cy, MODE_WIDTH, combo.height, sunken=True)
             p.button('▼', cx+57, cy+2, 16, 17)
         focused = combo.focused and not combo.expanded and win is shell.state.active
-        p.fill(cx+3, cy+2, 54, 17, LIGHT)
+        p.fill(cx+3, cy+2, 54, 17, 'Window')
         if focused:
             p.fill(cx+3, cy+3, 53, 15, BLACK)
-            p.fill(cx+4, cy+4, 51, 13, NAVY)
-        p.text(mode.title(), cx+4, cy+4, LIGHT if focused else BLACK)
+            p.fill(cx+4, cy+4, 51, 13, 'Hilight')
+        p.text(mode.title(), cx+4, cy+4, 'HilightText' if focused else 'WindowText')
         shell.hit(cx, cy, MODE_WIDTH, combo.height, ('wallpaper-mode',))
     elif not frame:
         p.button('Center', x+MODE_X, y+MODE_Y, MODE_WIDTH, combo.height)
@@ -109,7 +111,7 @@ def draw(p, win, shell):
 
 def draw_list(p, shell, x, y, frame, static):
     if not static:
-        p.fill(x+LIST_X, y+LIST_Y, LIST_WIDTH, LIST_HEIGHT, LIGHT)
+        p.fill(x+LIST_X, y+LIST_Y, LIST_WIDTH, LIST_HEIGHT, 'Window')
         p.cr.save()
         p.cr.rectangle(x+LIST_X, y+LIST_Y, LIST_WIDTH, LIST_HEIGHT)
         p.cr.clip()
@@ -122,8 +124,8 @@ def draw_list(p, shell, x, y, frame, static):
                 row = 287 if name == '(None)' else 304
                 copy_rect(p, frame, x+37, yy, (37,row,17,17))
             if active:
-                p.fill(x+55, yy+1, p.font.width(name)+4, 15, NAVY)
-            p.text(name, x+57, yy+1, LIGHT if active else BLACK)
+                p.fill(x+55, yy+1, p.font.width(name)+4, 15, 'Hilight')
+            p.text(name, x+57, yy+1, 'HilightText' if active else 'WindowText')
         height = min(ROW_HEIGHT, y+LIST_Y+LIST_HEIGHT-yy)
         shell.hit(x+LIST_X, yy, LIST_WIDTH, height, ('wallpaper-select', name))
     if not static:

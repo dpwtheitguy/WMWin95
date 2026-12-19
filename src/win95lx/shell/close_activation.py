@@ -1,7 +1,7 @@
 """Return desktop ownership without raising it or stealing unrelated focus."""
 import ctypes
 
-def focus_after_close(shell,closing):
+def focus_after_close(shell,closing,*,allow_root_reversion=False):
     if not shell.get_realized() or shell.get_window() is None:return None
     peer=shell.taskbar_layer.stacking
     if peer.display is None:return None
@@ -15,7 +15,8 @@ def focus_after_close(shell,closing):
     if focus.value!=closing_xid:
         # GTK/server teardown can already have reverted focus. Only these
         # neutral targets admit the retained active flag; another client never does.
-        if focus.value not in (0,1,desktop) or not closing.is_active():return None
+        neutral=(0,1,desktop)+( (peer.root,)if allow_root_reversion else() )
+        if focus.value not in neutral or not closing.is_active():return None
     peer.x.XSetInputFocus.argtypes=[ctypes.c_void_p,ctypes.c_ulong,ctypes.c_int,ctypes.c_ulong]
     peer.x.XSetInputFocus(peer.display,desktop,2,0)
     peer.x.XFlush(peer.display)

@@ -516,6 +516,11 @@ class Shell(Gtk.Window):
             self.item_selection=None;win.focus_item=None;self.popup=None
 
     def open(self,kind,folder=None):
+        if kind=='display':
+            from win95lx.control_panel import display_body
+            try:display_body.warm(self)
+            except ValueError as error:
+                display_body.show_error(self,error);return
         self.desktop_focus=False
         if kind in cpl_catalog.targets().values() and kind not in ('display','printers'):
             self.launch_accessory(kind);return
@@ -535,8 +540,9 @@ class Shell(Gtk.Window):
         if kind == 'drive':
             if existing is None:
                 self.navigate_drive(self.state.active, folder)
-        if kind=='display':
+        if kind=='display' and existing is None:
             from win95lx.apps.screensaver_host import host_for
+            display_body.begin(self)
             host_for(self).cancel()
             self.display_tab = 'background'
             self.state.active.width, self.state.active.height = display_settings.FRAME_SIZE
@@ -556,6 +562,7 @@ class Shell(Gtk.Window):
         if kind=='printers':self.refresh_printers()
         self.resize_to_display(self.get_screen())
         self.area.queue_draw()
+        if kind=='display':return self.state.active
     def printer_namespace(self):
         if not hasattr(self,'printer_provider'):
             from win95lx.apps.printers import PrinterNamespace
@@ -1859,8 +1866,8 @@ class Shell(Gtk.Window):
                     from win95lx.apps.dialogs import message_box
                     message_box(self,'Volume Control',str(error),Gtk.MessageType.ERROR)
         elif kind == 'display-tray-open':
-            self.open('display')
-            self.display_tab = 'settings'
+            if self.open('display') is not None and self.display_tab != 'settings':
+                self.action(('display-tab', 'settings'))
         elif kind == 'display-advanced':
             self.resolution_focus = 'advanced'
             self.open_advanced_display()

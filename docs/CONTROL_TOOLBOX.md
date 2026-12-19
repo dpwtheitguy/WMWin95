@@ -349,3 +349,28 @@ negative SelectionData length as unavailable and a valid zero length as empty.
 A reported QMP click or an injected None-only clipboard stub is insufficient
 acceptance. Long-input rendering must measure advances once and draw only the
 visible glyphs; never measure every growing prefix inside the paint loop.
+
+## Theme roles and existing property sheets
+
+Stock gray aliases several roles. Qualify theme-sensitive controls with distinct
+native role colors and an independent held-out vector, including disabled text
+and inner bevels. In the measured IE4 Display sheet, dynamic resolution labels
+use WindowText; the grooves use ButtonShadow, ButtonDkShadow, ButtonLight and
+ButtonHilight. Do not extrapolate these roles to unrelated controls. Shared
+command colors remain opt-in until their consumers have native evidence.
+
+Use `display_body.warm` for atomic source-bound asset validation and cache
+preparation, then `display_body.begin` once per newly created Display sheet.
+Reactivation preserves the existing tab, pending edits and monitor snapshot.
+Background page entry and Settings/Screen Saver creation have different native
+bitmap lifetimes. Dynamic bitmap clips must use `display_body.image`, including
+moved slider thumbs; copying the original RGB source bypasses semantic colors.
+Painting performs no asset I/O or decompression.
+
+Test existing-window reactivation after a real color Apply, close/new, all input
+failure/retry paths and tray activation while Display is already active. Check
+both X11 focus and the desktop keyboard-selection model. A failed preflight must
+not fall through to a tab change. After original-VM Apply, close nested applets
+and inspect a fresh instance: existing Sounds property windows can be stale.
+
+RunSurface uses Shell.hit flat five-field records; property-sheet nested rectangle/action records are a different contract. Exercise actual pointer OK/Cancel, not only keyboard submit. A reused hidden Run window needs measured server input ownership and timestamp-safe handoff, with external-client race tests.

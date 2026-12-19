@@ -645,6 +645,50 @@
         "reports/THEME_FILE_DIVIDER_2026-12-19.md",
         "private/theme-dialog-cursor-20261219/v6/verified.json"
       ]
+    },
+    {
+      "kind": "display-role-planes",
+      "private_inputs": [
+        "private/display-body-roles-v1-20261219/role-stage.json",
+        "private/display-body-roles-v1-20261219/assets/display-background-base-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-background-base-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-background-enabled-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-background-enabled-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-settings-base-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-settings-base-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-saver-base-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-saver-base-preview-validated.zlib",
+        "private/display-body-roles-v1-20261219/assets/display-role-planes.json"
+      ],
+      "receipt_sha256": "5c6595a1f439cd73a7131311ca548e079da584617ee6530ec6602af325707bf8",
+      "producer": "tools/stage_display_roles.py",
+      "producer_sha256": "0cc9025008597c2b562a89131fa26827211a5efb8891b8d79afeff8af749d7df",
+      "outputs": {
+        "display-background-base-validated.zlib": "aaabf62b163e6efe3d27666cc633f1749f131502280c9831caf9f83014f8310b",
+        "display-background-base-preview-validated.zlib": "939b360b8f04f56107f145c58fe2efd52ff708bf8f196be82b3a81ce90972d2d",
+        "display-background-enabled-validated.zlib": "8f26772fae579d98e4b46f0b814ce10456ad00dc47890d513c1a44e59109e8c9",
+        "display-background-enabled-preview-validated.zlib": "c7776af670577727baa1fe7f08d8b4fce091b07eb2840b53946c90d603025c49",
+        "display-settings-base-validated.zlib": "c72ed8b10d9eb85e42f895216b922570aed491f024a114a4667e0d3efaa6c214",
+        "display-settings-base-preview-validated.zlib": "b2ee8349bb8355c256dccdda1e9673a01248358fcd21885763108ae1d14e6291",
+        "display-saver-base-validated.zlib": "ebc1967915dd8a6f670ee2180e85aa9e332389072ff67030a97c50c6133527f0",
+        "display-saver-base-preview-validated.zlib": "939b360b8f04f56107f145c58fe2efd52ff708bf8f196be82b3a81ce90972d2d",
+        "display-role-planes.json": "8b27321e291ef22336667b8fd41200fb410241caae2529ac4489ce9ad2f25967"
+      },
+      "upstream_sha256": {
+        "background-frame-clean.png": "a8c354a22a23703972ddadc260b18cf62d97c10414cf166bb81b41af9bdc32f8",
+        "background-frame-clouds.png": "ddfc87b32a8908fe637f582ef5fbfb8d1128e65b767aabb3296552aa946bb3ae",
+        "display-settings.png": "c3acfbdc39aca3feadb553e8f2e65a745fcfdda1a58e13c6038105b9cb865824",
+        "display-screen-saver.png": "130b53b3ca264fdaa80e784ae5f1d2e8c52a8db9b45c49ee1e35a690262f528d"
+      },
+      "setup_only": true,
+      "runtime_packages_added": [],
+      "optional_services_added": [],
+      "new_architecture_requirements": [],
+      "installation": "Setup verifies the private IE4 Desktop Update Display index and eight coordinate planes against the installed stock PNGs before publishing any of the nine required files. Recalibration requires separate authorized native evidence.",
+      "evidence": [
+        "reports/DISPLAY_ROLE_SETUP_2026-12-19.md",
+        "private/display-role-setup-20261219/candidate/increment.json"
+      ]
     }
   ],
   "installer_requirements": [

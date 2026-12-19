@@ -11,8 +11,9 @@ from win95lx.shell.accessories import SCROLLBAR_STYLE,style_scrollbars
 from win95lx.shell.widgets import BLACK, FACE, LIGHT, NAVY, Painter
 
 
-def run_dialog(dialog):
+def run_dialog(dialog, *, return_focus=None):
     """Keep keyboard focus with the modal on the standalone X11 desktop."""
+    if return_focus is not None and not callable(return_focus):raise TypeError('A focus-return callback is required.')
     parent = dialog.get_transient_for()
     dialog.set_destroy_with_parent(True)
     dialog.present()
@@ -20,7 +21,9 @@ def run_dialog(dialog):
     try:
         return dialog.run()
     finally:
-        if parent and parent.get_window():
+        if return_focus is not None:
+            return_focus(parent,dialog)
+        elif parent and parent.get_window():
             parent.get_window().focus(Gdk.CURRENT_TIME)
 
 
@@ -590,7 +593,7 @@ class NamespaceDropDialog(Gtk.Dialog):
         return True
 
 
-def native_prompt(parent, title, text, buttons, default, art, kind=Gtk.MessageType.WARNING, profile=None):
+def native_prompt(parent, title, text, buttons, default, art, kind=Gtk.MessageType.WARNING, profile=None, *, return_focus=None):
     from win95lx.sound import notify
     notify(parent,{Gtk.MessageType.ERROR:'SystemHand',Gtk.MessageType.WARNING:'SystemExclamation',Gtk.MessageType.QUESTION:'SystemQuestion',Gtk.MessageType.INFO:'SystemAsterisk'}.get(kind,'.Default'))
     assets, frame, font = art
@@ -699,16 +702,17 @@ def native_prompt(parent, title, text, buttons, default, art, kind=Gtk.MessageTy
         if response == default:
             button.grab_focus()
     try:
-        return run_dialog(dialog)
+        return run_dialog(dialog) if return_focus is None else run_dialog(dialog,return_focus=return_focus)
     finally:
         dialog.destroy()
 
 
 def message_box(parent, title, text, kind, buttons=(('OK', Gtk.ResponseType.OK),),
-                default=Gtk.ResponseType.OK, *, profile=None):
+                default=Gtk.ResponseType.OK, *, profile=None, return_focus=None):
     art = dialog_art(parent, 'close')
     if art:
-        return native_prompt(parent, title, text, buttons, default, art, kind, profile)
+        if return_focus is None:return native_prompt(parent,title,text,buttons,default,art,kind,profile)
+        return native_prompt(parent,title,text,buttons,default,art,kind,profile,return_focus=return_focus)
     from win95lx.sound import notify
     notify(parent,{Gtk.MessageType.ERROR:'SystemHand',Gtk.MessageType.WARNING:'SystemExclamation',Gtk.MessageType.QUESTION:'SystemQuestion',Gtk.MessageType.INFO:'SystemAsterisk'}.get(kind,'.Default'))
     dialog = Gtk.Dialog(title=title, transient_for=parent, modal=True)
@@ -740,7 +744,7 @@ def message_box(parent, title, text, kind, buttons=(('OK', Gtk.ResponseType.OK),
     dialog.set_default_response(default)
     content.show_all()
     try:
-        return run_dialog(dialog)
+        return run_dialog(dialog) if return_focus is None else run_dialog(dialog,return_focus=return_focus)
     finally:
         dialog.destroy()
         Gtk.StyleContext.remove_provider_for_screen(screen, style)

@@ -432,7 +432,7 @@ The private189-source/2993-asset candidate matches57 List/Details/filename state
 
 ### 19 December — durable Themes QA and measured desktop label width
 
-The separate1280×720 eight-provider rerun finishes30 distinct scenarios/30 unique payloads with durable child exit0 and independent systemd success; all12 user preference files unchanged. The earlier143 run remains a preserved held attempt, not retroactively accepted. Desktop-only label capacity71 corrects a native-measured shortcut wrapping defect; eight fresh plus32 retained native label regions are exact. Source regression checks pass11/11. Prepared V21 integration passes144 units with one licensed-font skip; guest/activation acceptance remains pending. Details and evidence are in `THEMES_EIGHT_COMPONENT_QA_2026-12-19.md` and `DESKTOP_LABELS_2026-12-19.md`. These scoped results do not establish whole Themes, desktop or Control Panel parity.
+The separate1280×720 eight-provider rerun finishes30 distinct scenarios/30 unique payloads with durable child exit0 with a durable tested-child exit record; all12 user preference files unchanged. The earlier143 run remains a preserved held attempt, not retroactively accepted. Desktop-only label capacity71 corrects a native-measured shortcut wrapping defect; eight fresh plus32 retained native label regions are exact. Source regression checks pass11/11. Prepared V21 integration passes144 units with one licensed-font skip; guest/activation acceptance remains pending. Details and evidence are in `THEMES_EIGHT_COMPONENT_QA_2026-12-19.md` and `DESKTOP_LABELS_2026-12-19.md`. These scoped results do not establish whole Themes, desktop or Control Panel parity.
 
 ## Desktop Themes file dividers, 19 December 2026
 
@@ -442,3 +442,18 @@ The separate1280×720 eight-provider rerun finishes30 distinct scenarios/30 uniq
 ### 19 December — V21 actual guest delivery
 
 V21 `f0cdf21567009707` is active:192source/2995assets, retained newer file-operation API, measured desktop71 label width and control-owned Details divider pointers. Before activation, the real non-admin800 matrix passed30 distinct eight-provider Themes workflows with durable exit0. Actual visible QMP drag collapses Name to zero, reopens it and returns keyboard focus correctly through Escape/Tab; exact source/art inventories and12 original preference files are unchanged. Verified before and working checkpoints are preserved. See `THEMES_EIGHT_COMPONENT_QA_2026-12-19.md`; native collapsed/narrow full-window discrepancies and incomplete Display body/theme migration remain explicit. No whole-applet or all-profile acceptance is asserted.
+
+### 19 December — Display role setup
+
+[Display role setup](DISPLAY_ROLE_SETUP_2026-12-19.md) reproduced four stock frames and all nine private role assets. Two independent additions to the verified V21 bundle matched across 3,004 files. The setup checks rejected each altered input and restored damaged cache outputs. This covers the IE4 calibration and asset delivery path only. Display behavior and full installation still require their own checks.
+
+
+## V25 delivered increment — 19 December 2026
+
+The visible non-admin test VM now runs release9b1fc41305e526fc (193 runtime source files,3004 assets). Final byte/mode inventories match, no runtime bytecode is present, and all12 user preference files remain unchanged. The running working checkpoint `themes-v25-validated-20261219` was verified in3.92seconds.
+
+Display bodies now use measured semantic colors and preserve applet-creation/page-entry color lifetimes. Reopening an existing Display window preserves pending edits; failed tray launches cannot change its tab. Actual V24 guest checks cover body/lifetime at800×600 and1280×720, two native missing-section imports with real rollback/retry, and malformed-file recovery. V25 fixes Run pointer hit-record unpacking and focus handoff;33 actual input checks pass at each guest size, including zero-event-time focus races. Visible keyboard and pointer launches activate Display, and pointer Cancel closes it.
+
+The selected public suite has391 tests:384 pass,3 explicit private-media skips,4 expected failures documenting measured native import gaps. These are not whole-project totals. Current pinned V24 preview evidence is56/56 exact393×333 regions; it does not establish complete applied-desktop parity. Native calibration gives20 full windows exact and4 larger Settings windows differing only in the recorded resolution-data area. See DISPLAY_BODY_COLORS, RUN_FOCUS, THEME_PARTIAL_IMPORT and THEME_PREVIEW_MATRIX reports dated2026-12-19.
+
+Themes remains incomplete: four native partial-import behaviors, named workflow-plan coverage, arbitrary wallpaper/device color realization, full font ownership/non-ASCII, per-saver presentation and actual audio playback still require acceptance. RTM/SP1/OSR1 evidence is not inherited from prepared OSR2.5 configurations. Older collected systemd units cannot independently corroborate exits: only durable child records support those runs. New retained units were verified before exact owned-unit cleanup.

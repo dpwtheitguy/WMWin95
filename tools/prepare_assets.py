@@ -130,6 +130,7 @@ def main():
     jobs=[('prepare_base_assets','stage'),('stage_start_flag_mask','stage'),('stage_mouse_animation',mouse),('stage_pointer_schemes',pointers)]
     jobs.append(('stage_header_cursor','stage'))
     jobs += [(name,'stage')for name in ('stage_control_panel_assets','stage_multimedia_assets','stage_sound_library','stage_command_button_assets','stage_accessibility_assets','stage_namespace_drop_assets','stage_printers_assets','stage_theme_assets','stage_theme_icons','stage_theme_appearance','stage_theme_customization_assets','stage_screen_saver_ui')]
+    jobs.append(('stage_display_roles','stage'))
     jobs += [('stage_screensaver_assets',savers),('theme_descriptions',descriptions),('stage_fonts_assets','stage'),('collect_font_library',fonts)]
     records=[];upstream=set();report=[];started=time.perf_counter()
     jobs.append(('stage_addremove_assets','stage'))
@@ -140,6 +141,8 @@ def main():
     jobs.append(('stage_calculator_assets','stage'))
     for name,entry in jobs:
         if name not in dependencies:raise ValueError('Missing stage dependency declaration: '+name)
+        if name=='stage_display_roles':
+            upstream.update(output/p for p in dependencies[name]['upstream_outputs'])
         roots=[ROOT/p for p in dependencies[name]['private_inputs']]
         module=name if name!='theme_descriptions'else 'prepare_assets'
         code=code_dependencies(module)+[Path(__file__).resolve(),ROOT/'config/asset-stage-dependencies.json']

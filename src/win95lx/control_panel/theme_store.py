@@ -163,7 +163,7 @@ def decode_theme(data):
         if section.get('schema') != '1' or set(section) != {'schema', 'name', 'settings'}:
             raise ValueError('Unsupported theme definition version.')
         return theme_name(section['name']), validate_definition(json.loads(section['settings']))
-    except (UnicodeError, configparser.Error, KeyError, TypeError) as error:
+    except (UnicodeError, configparser.Error, KeyError, TypeError, RecursionError) as error:
         raise ValueError('The theme definition cannot be read.') from error
 
 
@@ -229,7 +229,10 @@ class ThemeStore:
         path = self.directory / '.hidden.json'
         if not path.exists() and not path.is_symlink():
             return set()
-        data = json.loads(self._read(path))
+        try:
+            data = json.loads(self._read(path))
+        except RecursionError as error:
+            raise ValueError('The theme catalog cannot be read.') from error
         if not isinstance(data, list) or any(not isinstance(n, str) for n in data):
             raise ValueError('The theme catalog cannot be read.')
         return set(data)
