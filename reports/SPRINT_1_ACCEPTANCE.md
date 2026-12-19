@@ -437,3 +437,8 @@ The separate1280×720 eight-provider rerun finishes30 distinct scenarios/30 uniq
 ## Desktop Themes file dividers, 19 December 2026
 
 [The divider check](THEME_FILE_DIVIDER_2026-12-19.md) covers the Details header in Save Theme and Open. The hosted Linux candidate matched all 144 measured cursor images and hotspots at both sizes. Name and Size can collapse to zero and reopen by dragging. Complete window comparisons still show differences in narrow labels, retained text after resizing, and the contents of Linux folders. These changes have no development guest acceptance yet.
+
+
+### 19 December — V21 actual guest delivery
+
+V21 `f0cdf21567009707` is active:192source/2995assets, retained newer file-operation API, measured desktop71 label width and control-owned Details divider pointers. Before activation, the real non-admin800 matrix passed30 distinct eight-provider Themes workflows with durable exit0. Actual visible QMP drag collapses Name to zero, reopens it and returns keyboard focus correctly through Escape/Tab; exact source/art inventories and12 original preference files are unchanged. Verified before and working checkpoints are preserved. See `THEMES_EIGHT_COMPONENT_QA_2026-12-19.md`; native collapsed/narrow full-window discrepancies and incomplete Display body/theme migration remain explicit. No whole-applet or all-profile acceptance is asserted.

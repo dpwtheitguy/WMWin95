@@ -22,7 +22,7 @@
       "owner": "root",
       "implementation": "implemented",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger child exit0 +systemd success. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved.",
-      "delivery": "Visible guest QA release2a39249c2268c4be (192source/2993assets); fresh before-themes-v20-20261219 checkpoint verified; incompleteThemes.",
+      "delivery": "Visible guestQA f0cdf21567009707 source192/assets2995; real800 eightprovider30 cases exit0; before/workingV21 checkpoints verified. Themes incomplete.",
       "next_action": "Qualify integrated V21 guest/source delivery, remaining Display body/currentpalette/native cursor and generic wallpaper states; retain per-program saver presentation gates.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
@@ -236,7 +236,7 @@
       "owner": "themes_native_ui",
       "implementation": "Combined192-source/2993-asset Themes candidate active for visible guestQA; V5 files/native placement/Display title ink; incompleteapplet",
       "validation": "V16 combined source:57 List/Details/filename states and8 default/Nature dialogs exact at each800x600/1280x720;17 file/Details workflow groups each.11 asset-bundle regression tests reject discovered stalecount. No complete Themes acceptance.",
-      "delivery": "VisibleguestQA2a39249c2268c4be source192/assets2993;before-themes-v20 checkpoint verified;800real8pass;1280outerexit143held. Reviewedsource191(excludesgenerated.so) publishedmain ed18f02 withnewerHEADfileopsAPIretained.",
+      "delivery": "VisibleguestQA f0cdf21567009707 source192/assets2995; before/workingV21 snapshots verified; V21real800 and V20durable1280 each30 eightprovider cases exit0. Source191published withnewerHEADFileOpsAPI retained. Displaybody successor private/incomplete.",
       "next_action": "Integrate measured Themes dialogs and setup outputs; qualify Current palettes and generic wallpaper device RGB; finish remaining native workflows and final guest acceptance",
       "source_files": [
         "src/win95lx/apps/theme_preview.py",
@@ -1336,7 +1336,7 @@
       "owner": "root",
       "implementation": "Ordinary and reopen cursors, zero-width resizing, hit testing and selection recovery",
       "validation": "Hosted 800x600 and 1280x720. All 144 cursor planes and hotspots matched per size. Full windows matched 20/20 ordinary, 24/86 collapse and 14/38 edge states at measured caret phases.",
-      "delivery": "Source and private setup candidate only. Guest acceptance pending.",
+      "delivery": "V21visible guest f0cdf21567009707: actualQMP Details/collapsezero/reopen/Escape/Tab passes;12prefs unchanged; workingcheckpoint verified. Narrow/collapsed fullwindow discrepancies remain.",
       "source_files": [
         "src/win95lx/apps/file_columns.py",
         "src/win95lx/apps/file_report.py"
