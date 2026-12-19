@@ -57,3 +57,12 @@ These prepared references are configurations of OSR2.5. They do not establish
 RTM, retailSP1 or OSR1 acceptance. Record unavailable release/profile evidence as
 not_tested in the feature ledger, with a follow-up instead of silently inheriting
 acceptance from OSR2.5.
+
+
+## Theme inheritance for every UI change
+
+For new or changed visible apps, applets, controls and artwork, apply
+[win95lx-themes](.agents/skills/win95lx-themes/SKILL.md). Register new GUI entry
+points in config/theme-consumer-audit.json and run tools/theme_consumer_audit.py.
+The registration guard is coverage metadata, not visual/effect acceptance.
+A caption-only or stock-theme pass does not establish whole-app theme support.

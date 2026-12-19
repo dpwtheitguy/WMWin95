@@ -12,7 +12,11 @@
     },
     {
       "path": "theme-font-atlas/catalog.json",
-      "sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b"
+      "sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b",
+      "accepted_sha256": [
+        "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad",
+        "e8c02d47f16d8d3cdab0bfa5bf375f5e16f0128586382309682926a35b5a888b"
+      ]
     },
     {
       "path": "font-library/inventory.json",

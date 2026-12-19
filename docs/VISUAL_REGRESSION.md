@@ -364,3 +364,10 @@ Do not substitute an offscreen GetDIBits conversion for visible pixels: four ext
 ### Control font extension gate
 
 `make check-explorer-control-fonts` exercises the real reader/painter against42 independently captured native font regions; override EXPLORER_FONT_SOURCE, EXPLORER_FONT_ASSETS and EXPLORER_FONT_REFERENCE_ROOT. The old atlas fails38regions. Native vector qualification additionally requires448 complete-string masks, printable-ASCII coverage, consistent GCP steps across strings and both DIB contexts, exact physical8-bit framebuffer regions and verified snapshot restoration. Never replace a failed fixed advance with a label-specific crop or offset. Public probe/stager commands and separate profile, mode-normalization and guest scope limits are in reports/THEME_EXPLORER_FONTS_2026-12-19.md.
+
+
+## Complete Explorer font ownership matrix
+
+`make check-explorer-font-ownership` replays26 sealed existing/reopened states from the Plus OSR2.5 IE4 reference, verifies130 font identities/cells/Address extents and26 English toolbar plans, and retains the failing next-layout diagnostic. Wrong pre-Apply selection, missing profiles/owners, hidden Favorites toolbars, ambiguous visible owners, changed capture hashes and incomplete restoration must fail. A later changed CPL label must not silently rename an Apply action. The missing italic asset negative and constant-width Sports negative remain under private/theme-explorer-font-ownership-20261219. Original glyphs require the whole-string/framebuffer gates; matching extents alone is insufficient.
+
+For additive font catalogs, preserve old rows/files and explicitly qualify the new catalog before extending a gate input pin. The caption gate now accepts the independently qualified53/65/66 catalogs while retaining unchanged native pixel regions. The legacy font stager reproduces the exact65-record result after its one-request extension was added.

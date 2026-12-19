@@ -50,7 +50,7 @@ def main():
                 if region['font']not in profile['accepted']:continue
                 x,y,w,h=region['rect'];difference=sum(rp[(y+j)*rw+x+k]!=ap[(y+j)*aw+x+k]for j in range(h)for k in range(w))
                 index=region['font'];results.append({'profile':profile['name'],'font':index,'label':config['labels'][region['label']],'rect':region['rect'],'different_pixels':difference,'cell_height':prepared[index].height,'address_width':prepared[index].width('Address')})
-        if len(results)!=42:raise ValueError('Incomplete runtime font matrix.')
+        if len(results)!=3*sum(len(p['accepted'])for p in config['profiles']):raise ValueError('Incomplete runtime font matrix.')
         assert inventory(a.source)==source_before and inventory(a.assets)==assets_before
         report={'passed':not any(r['different_pixels']for r in results),'regions':results,'source_inventory_sha256':hashlib.sha256(json.dumps(source_before,sort_keys=True).encode()).hexdigest(),'asset_inventory_sha256':hashlib.sha256(json.dumps(assets_before,sort_keys=True).encode()).hexdigest(),'scope':__doc__}
         (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'regions':len(results),'exact':sum(r['different_pixels']==0 for r in results),'passed':report['passed']}));return int(not report['passed'])

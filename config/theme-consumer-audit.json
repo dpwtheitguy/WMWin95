@@ -1,0 +1,773 @@
+{
+  "schema": 1,
+  "scope": "Planning index for33 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
+  "profiles": [
+    "osr2_5-classic",
+    "osr2_5-ie4",
+    "osr2_5-ie4-plus95"
+  ],
+  "release_evidence_policy": "Missing exact-profile state remains not_tested. No acceptance inheritance from a stock screenshot or another app.",
+  "states": [
+    "stock",
+    "nondefault-theme",
+    "live-theme-change",
+    "fresh-window",
+    "focused",
+    "disabled",
+    "open-menu",
+    "pending-Apply-Cancel",
+    "reopen-persistence"
+  ],
+  "theme_matrix": "All13 presets in config/explorer-font-ownership-reference.json; native variants and feasible customizations are separate.",
+  "consumers": [
+    {
+      "id": "accessibility",
+      "source": "src/win95lx/apps/accessibility.py",
+      "windows": [
+        "AccessibilityWindow",
+        "AccessSettings"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "add_fonts",
+      "source": "src/win95lx/apps/add_fonts.py",
+      "windows": [
+        "AddFonts"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "addremove",
+      "source": "src/win95lx/apps/addremove.py",
+      "windows": [
+        "AddRemoveWindow",
+        "ComponentDetails"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "calculator",
+      "source": "src/win95lx/apps/calculator.py",
+      "windows": [
+        "CalculatorWindow"
+      ],
+      "explicitly_requested": true,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "choice_dialog",
+      "source": "src/win95lx/apps/choice_dialog.py",
+      "windows": [
+        "ChoicePopup"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "datetime",
+      "source": "src/win95lx/apps/datetime.py",
+      "windows": [
+        "DateTimeWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "desktop_themes",
+      "source": "src/win95lx/apps/desktop_themes.py",
+      "windows": [
+        "DesktopThemesWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "event_viewer",
+      "source": "src/win95lx/apps/event_viewer.py",
+      "windows": [
+        "EventViewer"
+      ],
+      "explicitly_requested": true,
+      "reference": "Separate period Event Viewer design; no original Win95 Event Viewer inheritance.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "fonts",
+      "source": "src/win95lx/apps/fonts.py",
+      "windows": [
+        "FontMenu",
+        "FontsWindow",
+        "FontPreview"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "keyboard",
+      "source": "src/win95lx/apps/keyboard.py",
+      "windows": [
+        "KeyboardWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "minesweeper",
+      "source": "src/win95lx/apps/minesweeper.py",
+      "windows": [
+        "MinesweeperWindow"
+      ],
+      "explicitly_requested": true,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "mouse",
+      "source": "src/win95lx/apps/mouse.py",
+      "windows": [
+        "MouseWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "multimedia",
+      "source": "src/win95lx/apps/multimedia.py",
+      "windows": [
+        "MultimediaWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "network",
+      "source": "src/win95lx/apps/network.py",
+      "windows": [
+        "NetworkWindow",
+        "TCPIPWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "notepad",
+      "source": "src/win95lx/apps/notepad.py",
+      "windows": [
+        "NotepadWindow"
+      ],
+      "explicitly_requested": true,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "package_dialog",
+      "source": "src/win95lx/apps/package_dialog.py",
+      "windows": [
+        "PackageDialog"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "printer_wizard",
+      "source": "src/win95lx/apps/printer_wizard.py",
+      "windows": [
+        "PrinterWizardWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "printers",
+      "source": "src/win95lx/apps/printers.py",
+      "windows": [
+        "PrinterQueueWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "regional",
+      "source": "src/win95lx/apps/regional.py",
+      "windows": [
+        "RegionalWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "setup",
+      "source": "src/win95lx/apps/setup.py",
+      "windows": [
+        "Setup"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "sounds",
+      "source": "src/win95lx/apps/sounds.py",
+      "windows": [
+        "SoundsWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "start_customization",
+      "source": "src/win95lx/apps/start_customization.py",
+      "windows": [
+        "StartMenuWizard"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "system",
+      "source": "src/win95lx/apps/system.py",
+      "windows": [
+        "SystemWindow"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "taskbar",
+      "source": "src/win95lx/apps/taskbar.py",
+      "windows": [
+        "TaskbarProperties"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "theme_previews",
+      "source": "src/win95lx/apps/theme_previews.py",
+      "windows": [
+        "ThemePreviews"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "volume_popup",
+      "source": "src/win95lx/apps/volume_popup.py",
+      "windows": [
+        "VolumePopup"
+      ],
+      "explicitly_requested": false,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "wordpad",
+      "source": "src/win95lx/apps/wordpad.py",
+      "windows": [
+        "WordPad"
+      ],
+      "explicitly_requested": true,
+      "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "win95lx.apps.dialogs",
+      "source": "src/win95lx/apps/dialogs.py",
+      "windows": [
+        "window class FileDialog",
+        "window class NamespaceDropDialog",
+        "window/dialog constructor"
+      ],
+      "explicitly_requested": false,
+      "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "win95lx.apps.property_sheet",
+      "source": "src/win95lx/apps/property_sheet.py",
+      "windows": [
+        "window class PropertySheet"
+      ],
+      "explicitly_requested": false,
+      "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "win95lx.control_panel.pattern_dialog",
+      "source": "src/win95lx/control_panel/pattern_dialog.py",
+      "windows": [
+        "window class PatternDialog",
+        "window/dialog constructor"
+      ],
+      "explicitly_requested": false,
+      "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "win95lx.shell.app",
+      "source": "src/win95lx/shell/app.py",
+      "windows": [
+        "window class Shell",
+        "window/dialog constructor"
+      ],
+      "explicitly_requested": false,
+      "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "win95lx.shell.run_surface",
+      "source": "src/win95lx/shell/run_surface.py",
+      "windows": [
+        "window class RunSurface",
+        "window/dialog constructor"
+      ],
+      "explicitly_requested": false,
+      "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "win95lx.shell.taskbar_layer",
+      "source": "src/win95lx/shell/taskbar_layer.py",
+      "windows": [
+        "window class TaskbarLayer"
+      ],
+      "explicitly_requested": false,
+      "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
+    }
+  ],
+  "additional_shell_consumers": [
+    "desktop",
+    "taskbar",
+    "Explorer namespace views",
+    "Web View decoration",
+    "Display Properties"
+  ],
+  "reported_priorities": [
+    "Add/Remove Programs stock-gray body",
+    "Web View white-backed computer graphic and heading",
+    "WordPad native-versus-implementation comparison",
+    "Notepad, Calculator and Event Viewer explicit theme audits"
+  ]
+}

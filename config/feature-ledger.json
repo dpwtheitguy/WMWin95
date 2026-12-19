@@ -23,7 +23,7 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated.",
       "delivery": "Visible V27 4f240a1e2b87ff2a,193 source/3004 assets exact;12 preferences unchanged, no bytecode. Source-only Close release/pressed/dotted-focus fix. Working checkpoint theme-close-v27-qualified-20261219 verified. Themes remains incomplete.",
-      "next_action": "Themes first; saver preview deferred. Control-font extension qualified in source/assets and normal guest offscreen replay. Measure all13preset control font ownership (including italic captions), then connect live font/wrapping producer, caption/client allocations and profile icon palette; full pixels/input/Apply/Cancel/persistence still gate VM promotion.",
+      "next_action": "User test V28 is active. Themes first; saver preview deferred. Fix native-verified Web View decoration backgrounds and Add/Remove Programs/app body roles; audit all33 app/shared GUI modules including WordPad screenshots. Font ownership/English toolbar plan now pass all13 Plus presets; live layout is held at8/26 provisional allocations. Finish separate existing/reopened geometry, icon-palette ownership and full pixels/input/Apply/Cancel/persistence. Preserve unavailable release/profile evidence as not_tested.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py",
@@ -48,7 +48,10 @@
         "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md",
         "reports/THEME_CAPTION_GEOMETRY_2026-12-19.md",
         "reports/THEME_EXPLORER_LAYOUT_2026-12-19.md",
-        "reports/THEME_EXPLORER_FONTS_2026-12-19.md"
+        "reports/THEME_EXPLORER_FONTS_2026-12-19.md",
+        "reports/THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md",
+        "reports/THEME_TEST_BUILD_V28_2026-12-19.md",
+        "config/theme-consumer-audit.json"
       ],
       "blockers": [],
       "variants": {
@@ -193,6 +196,45 @@
           "private/theme-explorer-font-extension-20261219/staged-final/report.json",
           "private/theme-explorer-font-extension-20261219/guest-evidence/result/report.json"
         ]
+      },
+      "explorer_font_ownership": {
+        "status": "partial_evidence",
+        "profile": "osr2_5-ie4-plus95",
+        "states": 26,
+        "font_checks": 130,
+        "toolbar_plan_checks": 26,
+        "provisional_viewport_matches": 8,
+        "viewport_cases": 26,
+        "live_binding": false,
+        "evidence": [
+          "reports/THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md",
+          "config/explorer-font-ownership-reference.json",
+          "private/theme-explorer-font-ownership-20261219/host-check3/report.json"
+        ]
+      },
+      "v28_user_test_delivery": {
+        "status": "incremental_test_build",
+        "release": "4939c5d652850654",
+        "source_files": 198,
+        "asset_files": 3038,
+        "evidence": [
+          "reports/THEME_TEST_BUILD_V28_2026-12-19.md",
+          "private/theme-user-build-v28-20261219/evidence/job/final-readback.json",
+          "private/theme-user-build-v28-20261219/working-checkpoint.json"
+        ]
+      },
+      "theme_consumer_audit": {
+        "status": "not_tested",
+        "inventory": "config/theme-consumer-audit.json",
+        "modules": 33,
+        "priorities": [
+          "Web View white-backed art",
+          "Add/Remove Programs body colors",
+          "WordPad native screenshot comparison",
+          "Notepad, Calculator, Event Viewer and remaining reproduced apps"
+        ],
+        "skill": ".agents/skills/win95lx-themes/SKILL.md",
+        "coverage_guard": "tools/theme_consumer_audit.py"
       }
     },
     {
@@ -1597,6 +1639,20 @@
           "reports/THEME_EXPLORER_FONTS_2026-12-19.md",
           "private/theme-explorer-font-extension-20261219/staged-final/report.json",
           "private/theme-explorer-font-extension-20261219/guest-evidence/result/report.json"
+        ]
+      },
+      "explorer_italic_header": {
+        "status": "partial_evidence",
+        "catalog_records": 66,
+        "identified_requests": 62,
+        "new_request": "News Gothic MT -16 normal weight400 italic",
+        "native_whole_strings": 32,
+        "native_framebuffer_regions": 3,
+        "host_runtime_regions": 3,
+        "evidence": [
+          "config/explorer-italic-header-reference.json",
+          "private/theme-explorer-italic-header-20261219/staged/report.json",
+          "reports/THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md"
         ]
       }
     },

@@ -367,3 +367,8 @@ IE4 band allocation must consume separately realized control fonts and toolbar w
 ### Measured font records ready — 19 December
 
 The extended catalog now supplies the observed MS Sans Serif−16 and Century Gothic−11 header cells, plus ten candidate/customization variants. Actual runtime font specimens pass42native regions on host and normal guest account; old fallbacks pass4. Preserve Golden Era menu italics; do not infer regular menu/header ownership from a regular-font inventory. Verify all13preset control records before deriving the live font/wrapping producer. See reports/THEME_EXPLORER_FONTS_2026-12-19.md for source/asset, setup and remaining-window gates.
+
+
+### 19December: fonts, user test release and remaining consumers
+
+All13 Plus preset font owners and English toolbar button plans are measured for existing/reopened windows;66-record atlas includes the missing italic header. The broader provisional viewport gate still matches8/26: retain separate lifetime/history behavior before live binding. User-authorized V28 delivers validated colors/caption fixes while those experimental rules stay disconnected. New user defects: Web View artwork white rectangles and applet bodies remain stock gray. Audit WordPad, Notepad, Calculator, Event Viewer and all other reproduced windows via config/theme-consumer-audit.json, with distinct native reference scopes. Detailed source/native/delivery evidence: THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md and THEME_TEST_BUILD_V28_2026-12-19.md.

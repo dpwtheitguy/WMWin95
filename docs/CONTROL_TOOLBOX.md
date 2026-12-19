@@ -433,3 +433,10 @@ Use `shell/explorer_layout.py` with explicitly realized caption, header/menu/sta
 ## Explorer control font records
 
 The65-record qualified font catalog preserves all53 previous records and adds12 measured logical requests. Use actual FontLibrary/Painter glyphs; do not scale the old MS Sans Serif bitmap to approximate the observed20px cell or let FreeType's13px Century Gothic cell replace the native16px cell. Placement needs independent whole-string and framebuffer proof: GetCharWidth/single-character extents disagreed for normal Lucida Sans; measured GCP advances agree across95characters,32strings and1/32-bit DIBs. The42 actual guest offscreen font regions match, with no Python file reads during warm painting. Preserve per-control styles: Golden Era menu italics and regular header are different. Font availability does not establish role ownership. See reports/THEME_EXPLORER_FONTS_2026-12-19.md.
+
+
+## Prepared IE4 control font sets and consumer audit
+
+Use `shell/explorer_fonts.prepare` outside painting to resolve/warm immutable role records. The measured header changes caption weight to400 while preserving style; toolbar/address use icon font, menu/status their own records. The66-record atlas adds the italic News Gothic header used by Windows95/More Windows. All13 Plus presets pass130 font and26 button-plan checks; Sports wraps and shrinks to70px, rather than a constant76px cap. Layout is still held at8/26 provisional viewports; this is not permission to connect caption-only geometry. Native pre-Apply theme identity and post-Apply labels are separate readbacks; HWND reuse is legitimate after observed close. See THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md.
+
+The33-module `config/theme-consumer-audit.json` is a work index, not acceptance or a runtime dependency. Audit captions, menus, applet bodies, lists/editors, scrollbars, dialogs and states separately. Original icons can contain intentional fixed whites; source-bound independent color vectors must identify dynamic background pixels before a shared change. The current Web View white-backed illustration/title and Add/Remove Programs gray body are reported gaps.

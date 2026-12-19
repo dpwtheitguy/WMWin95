@@ -14,6 +14,21 @@ def samples():
 
 
 class PlacementTests(unittest.TestCase):
+    def test_italic_extension_has_one_exact_identity_and_one_plus_profile(self):
+        config=json.loads((ROOT/'config/explorer-italic-header-reference.json').read_text())
+        self.assertEqual(stager.qualification_shape(config),(1,True))
+        for field,value in [('italic',False),('weight',700),('height',-13)]:
+            bad=copy.deepcopy(config);bad['fonts'][0]['font'][field]=value
+            with self.assertRaises(ValueError):stager.qualification_shape(bad)
+        bad=copy.deepcopy(config);bad['profiles'].append(dict(bad['profiles'][0],name='classic'))
+        with self.assertRaises(ValueError):stager.qualification_shape(bad)
+
+    def test_legacy_manifest_shape_remains_twelve_faces_across_three_profiles(self):
+        config=json.loads((ROOT/'config/explorer-control-fonts-reference.json').read_text())
+        self.assertEqual(stager.qualification_shape(config),(12,False))
+        config['kind']='unknown'
+        with self.assertRaises(ValueError):stager.qualification_shape(config)
+
     def test_complete_context_independent_ascii_vector(self):
         self.assertEqual(stager.placement_vector(samples(),LABELS),[1]*95)
 

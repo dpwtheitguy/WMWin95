@@ -26,7 +26,7 @@ def main():
     inputs={}
     def verify(base,row):
         path=base/row['path'];assert not path.is_symlink()
-        raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest();assert digest==row['sha256'],str(path)
+        raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest();assert digest in [row['sha256'],*row.get('accepted_sha256',[])],str(path)
         inputs[str(path)]=digest;return path
     config=json.loads(a.references.read_text())
     if config.get('schema')!=1 or not isinstance(config.get('cases'),list)or not 1<=len(config['cases'])<=64:

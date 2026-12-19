@@ -344,3 +344,13 @@ EXPLORER_FONT_REFERENCE_ROOT ?= .
 check-ui: check-explorer-control-fonts
 check-explorer-control-fonts:
 	$(PYTHON) dev/check_explorer_font_runtime.py --source "$(EXPLORER_FONT_SOURCE)" --assets "$(EXPLORER_FONT_ASSETS)" --reference-root "$(EXPLORER_FONT_REFERENCE_ROOT)" --output "$(EXPLORER_FONT_REFERENCE_ROOT)/private/explorer-control-fonts-$$(date +%s%N)"
+
+.PHONY: check-explorer-font-ownership
+check-ui: check-explorer-font-ownership
+check-explorer-font-ownership:
+	$(PYTHON) dev/check_explorer_font_ownership.py --source "$(EXPLORER_FONT_SOURCE)" --assets "$(EXPLORER_FONT_ASSETS)" --reference-root "$(EXPLORER_FONT_REFERENCE_ROOT)" --output "$(EXPLORER_FONT_REFERENCE_ROOT)/private/explorer-font-ownership-$$(date +%s%N)"
+
+.PHONY: check-theme-consumers
+check-ui: check-theme-consumers
+check-theme-consumers:
+	$(PYTHON) tools/theme_consumer_audit.py

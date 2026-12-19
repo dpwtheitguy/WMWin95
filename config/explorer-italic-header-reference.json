@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "explorer-italic-header",
+  "scope": "One native Plus95/OSR2.5 IE4 italic News Gothic MT-16 normal-weight400 header request. Glyph/whole-string/framebuffer qualification only; no full Explorer or other-release acceptance.",
+  "fonts": [
+    {
+      "font": {
+        "family": "News Gothic MT",
+        "height": -16,
+        "width": 0,
+        "weight": 400,
+        "italic": true,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Windows 95 (256 color)",
+          "header-italic"
+        ],
+        [
+          "More Windows (high color)",
+          "header-italic"
+        ]
+      ]
+    }
+  ],
+  "labels": [
+    "Inactive Window",
+    "Active Window",
+    "Message Box",
+    "Normal",
+    "Disabled",
+    "Selected",
+    "Window Text",
+    "Message Text",
+    "OK",
+    "My Computer",
+    "Network Neighborhood",
+    "Recycle Bin",
+    "Address",
+    "File",
+    "Edit",
+    "View",
+    "Go",
+    "Favorites",
+    "Help",
+    "Back",
+    "Forward",
+    "Up",
+    "Properties",
+    "Select All",
+    "0123456789",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+    " !\"#$%&'()*+,-./",
+    ":;<=>?@[\\]^_`",
+    "{|}~",
+    "Narrow W i l",
+    "Current Windows settings"
+  ],
+  "base_catalog_sha256": "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad",
+  "base_tree_sha256": "5a49750c5b3bb8c7e55c6047a504dc985a1a40a94f51a7ca5f1541c0f09a8f1f",
+  "profiles": [
+    {
+      "name": "plus",
+      "folder": "private/theme-explorer-italic-header-20261219/plus-italic1",
+      "accepted": [
+        0
+      ],
+      "files": {
+        "FONT.BIN": "4ceacb3b3058a43908f1db80b86e4bb226d7faca7c579cf727393eca88958698",
+        "ADVANCES.BIN": "0946fa4a6bc0e5e14a531b40224e752c6e3111a53dece16c560d424937942420",
+        "capture.py": "9772af3a75dafbb35d1bde7140c4fedf16e0eb748cdba641fda5eb68b318de49",
+        "probe.c": "68eb468c11f072ec971b3c72f02f3937f4f80c22c6d0098249b30b778445936f",
+        "POSITION.JSN": "1249b44bfdc6e2183760cc24f98026d8749858cdacb4c5e60b5b417cbc9f7ca2",
+        "exports.json": "fd002d52f8fb207c9c73c779ee3140c38ab232c24e959b34ed0ee95f3b3b985e",
+        "build-receipt.json": "1ee0839d299fa7a22da77b37919b27602dd1b0991fcf6c71e38b8f702e0ab308",
+        "FONT.JSN": "8c831bae940d19258c4e8e8921cd4e63121490230ece482c8832d9882591453f",
+        "receipt.json": "0eb384e6beedc75fdec8d6796cced485aa7faf988f9cb334d1cb8d5e50a26151",
+        "F000.BIN": "7baadd1288fbb9a06c4ef7bd3a53f88de896444c26f54435f3af1eb0bf530092",
+        "build.py": "b7f74a7ba86e6c9f900e1e52a26413fd9867cbdd641933cef95713ad7bb86e74",
+        "restore-diff.json": "ec7ee03559f7e282775f5c4be51a8c191067f01f7bb5dad4cfc996d477259a27",
+        "final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+        "before.json": "6033ec8f1293d799f34322978ec47e56a62f6ce3aee05224d7bb189fca65295f",
+        "APPR.EXE": "9b9c4e5292168c19ab58a49fa8c833dd7622fdb19692d2c828e7d35eb267244c",
+        "screen.json": "4a5d3debcc20ef0a72dbc74f7c2d2d338907b4bb25ac5785ef39113ab209c7cc",
+        "state-screen.png": "aa1840cd4d8b9ded02b5fbd55e474fc50b7fe829abf8974850ea39f3b62dbaa8"
+      }
+    }
+  ]
+}

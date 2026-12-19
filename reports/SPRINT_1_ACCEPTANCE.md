@@ -534,3 +534,15 @@ Shared IE4 layout and renderer consumption saved: six explicit-native viewport c
 ## 19 December: Explorer/control font extension
 
 Twelve measured requests added without changing the53base records.448 whole strings and42native framebuffer regions match. Actual FontLibrary/Painter passes42/42 on host and UID1001 guest; old catalog4/42 with5,891differing pixels.420 selected unit tests pass.19current preference files/modes and visible V27 release remain unchanged; no full Themes/UI/input or new VM deployment acceptance. [Evidence, setup and next binding work](THEME_EXPLORER_FONTS_2026-12-19.md).
+
+
+## 19December: prepared Explorer fonts and V28 user test delivery
+
+Native26-state Plus font ownership/button-plan gate passes156 checks; one missing italic request is independently qualified by32 whole strings and3 framebuffer regions. The66 catalog preserves all65 predecessors, and the legacy stager remains byte-identical.384 selected unit tests pass; default-width and missing-italic negatives fail as intended. Provisional allocations still match8/26 and are not wired live.
+
+User-authorized test release4939c5d652850654 is active with198 source/3038 assets. Native band/caption gates pass22/24 regions respectively; actual normal guest26 preset runs and12 caption workflows pass at two sizes. All30 config entries match promotion-time state, and verified before/working checkpoints exist. Full Themes/app parity is not accepted. Web View/app body and all33 app/shared GUI theme audits are explicit remaining work. Reports: THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md; THEME_TEST_BUILD_V28_2026-12-19.md.
+
+
+### Theme inheritance skill and coverage guard
+
+Added the automatically discoverable `win95lx-themes` skill, installed under the host skills directory and versioned in .agents/skills/win95lx-themes/SKILL.md. AGENTS.md routes all visible UI changes to it. The coverage guard inventories33 current GUI modules, caught six missing shared entry points in the initial27-app index, and has six meaningful regressions for omitted windows/dialogs/factories, unsupported statuses and redirected sources. `check-theme-consumers` participates in check-ui. The guard does not accept pixels or theme effects; every consumer still needs native/live evidence. Both skill copies validate.

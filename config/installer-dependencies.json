@@ -627,10 +627,11 @@
         "theme-font-atlas/E008.BIN",
         "theme-font-atlas/E009.BIN",
         "theme-font-atlas/E010.BIN",
-        "theme-font-atlas/E011.BIN"
+        "theme-font-atlas/E011.BIN",
+        "theme-font-atlas/I000.BIN"
       ],
-      "catalog": "private/theme-explorer-font-extension-20261219/staged-final/theme-font-atlas/catalog.json",
-      "catalog_sha256": "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad",
+      "catalog": "private/theme-explorer-italic-header-20261219/staged/theme-font-atlas/catalog.json",
+      "catalog_sha256": "e8c02d47f16d8d3cdab0bfa5bf375f5e16f0128586382309682926a35b5a888b",
       "private_inputs": [
         "private/theme-factory-provenance-20261219/kit/config/factory-v12.json",
         "private/theme-font-atlas-20261128",
@@ -642,11 +643,13 @@
         "config/explorer-control-fonts-reference.json",
         "private/theme-explorer-font-extension-20261219/classic-fonts4",
         "private/theme-explorer-font-extension-20261219/ie4-fonts4",
-        "private/theme-explorer-font-extension-20261219/plus-fonts4"
+        "private/theme-explorer-font-extension-20261219/plus-fonts4",
+        "config/explorer-italic-header-reference.json",
+        "private/theme-explorer-italic-header-20261219/plus-italic1"
       ],
-      "installation": "One owner stages the existing53-record atlas and the12 measured Explorer/control variants using tools/stage_explorer_control_fonts.py, producing65 records (61 identified font requests and four preserved stock entries). Setup publishes the complete catalog and its files together; applet clicks never prepare/install fonts.",
+      "installation": "One owner stages the original53-record atlas, then12 Explorer/control variants, then the independently qualified italic header variant using tools/stage_explorer_control_fonts.py with the respective reference manifest. Publish all66 records (62 identified requests and four preserved stock entries) and glyphs together. Preparation is setup-only; no applet-time installation.",
       "runtime_packages": [],
-      "status": "Public standalone stager and original-VM/runtime raster qualification delivered. Automatic factory wiring, full live control ownership and user-VM delivery remain open.",
+      "status": "Public standalone setup stager, native whole-string/framebuffer proof and runtime ownership gate delivered; automatic factory wiring remains open.",
       "evidence": [
         "private/theme-factory-provenance-20261219/run/cold.json",
         "private/theme-factory-provenance-20261219/run/delete-all.json",
@@ -655,7 +658,13 @@
         "private/theme-explorer-font-extension-20261219/staged-final/report.json",
         "private/theme-explorer-font-extension-20261219/runtime-proof/report.json"
       ],
-      "base_catalog_sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b"
+      "base_catalog_sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b",
+      "previous_catalogs": [
+        {
+          "path": "private/theme-explorer-font-extension-20261219/staged-final/theme-font-atlas/catalog.json",
+          "sha256": "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad"
+        }
+      ]
     },
     {
       "kind": "desktop-themes-verified-setup-bundle",

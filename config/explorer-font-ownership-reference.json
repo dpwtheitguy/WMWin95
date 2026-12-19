@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "scope": "OSR2.5 Plus95 IE4,13 Fonts+Metrics choices; API font identity/cell/Address extent and English toolbar button plan. No full-control pixels, live binding, guest input or other release acceptance.",
+  "profile": "osr2_5-ie4-plus95",
+  "versions": [
+    {
+      "name": "GDI32.DLL",
+      "available": 1,
+      "file_version": [
+        4,
+        0,
+        0,
+        950
+      ]
+    },
+    {
+      "name": "USER32.DLL",
+      "available": 1,
+      "file_version": [
+        4,
+        0,
+        0,
+        950
+      ]
+    },
+    {
+      "name": "SHELL32.DLL",
+      "available": 1,
+      "file_version": [
+        4,
+        72,
+        2106,
+        4
+      ]
+    },
+    {
+      "name": "COMCTL32.DLL",
+      "available": 1,
+      "file_version": [
+        4,
+        72,
+        2106,
+        4
+      ]
+    },
+    {
+      "name": "EXPLORER.EXE",
+      "available": 1,
+      "file_version": [
+        4,
+        72,
+        2106,
+        4
+      ]
+    },
+    {
+      "name": "THEMES.CPL",
+      "available": 1,
+      "file_version": [
+        4,
+        40,
+        0,
+        310
+      ]
+    }
+  ],
+  "expected_states": 26,
+  "runs": [
+    {
+      "id": "pre0",
+      "profile": "osr2_5-ie4-plus95",
+      "first": 0,
+      "last": 1,
+      "receipt": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/receipt.json",
+        "sha256": "b6abb6119ac589d9d51f3a3ec8f4fcf9c926327b9ae038c198b738306a33d4d1"
+      },
+      "restore": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/restore-diff.json",
+        "sha256": "252155b3b251f0d858426864cfc74e36ccffe39e7130f51d4607a9e27cb71b57"
+      },
+      "status": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      },
+      "probe": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/probe.c",
+        "sha256": "8105b73fcabf7fa23aa67051ae28a8c108065e1dfaeff81533af82e6efe6cd5e"
+      },
+      "binary": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/APPR.EXE",
+        "sha256": "7c47b2b799771b39f1cefac727514bbf97bf51d8f25d138f26f0b3a0aa496183"
+      },
+      "capture": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/capture.py",
+        "sha256": "93a039f9381b823e118a45bc91ba5ac5dad6b7d6baa58ad8d05decdcc7efe466"
+      }
+    },
+    {
+      "id": "pre1",
+      "profile": "osr2_5-ie4-plus95",
+      "first": 1,
+      "last": 4,
+      "receipt": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/receipt.json",
+        "sha256": "4777548ec790f8cf35d775f2b5916697e17bb1cd01298542b70ce6c508874fd7"
+      },
+      "restore": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/restore-diff.json",
+        "sha256": "e322eaf1616a8386048da61aaf059d295912884d5c765418b52a7c904fc31f6c"
+      },
+      "status": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      },
+      "probe": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/probe.c",
+        "sha256": "8105b73fcabf7fa23aa67051ae28a8c108065e1dfaeff81533af82e6efe6cd5e"
+      },
+      "binary": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/APPR.EXE",
+        "sha256": "7c47b2b799771b39f1cefac727514bbf97bf51d8f25d138f26f0b3a0aa496183"
+      },
+      "capture": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/capture.py",
+        "sha256": "93a039f9381b823e118a45bc91ba5ac5dad6b7d6baa58ad8d05decdcc7efe466"
+      }
+    },
+    {
+      "id": "pre4",
+      "profile": "osr2_5-ie4-plus95",
+      "first": 4,
+      "last": 8,
+      "receipt": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/receipt.json",
+        "sha256": "c5056fa9e9ef37dcd0c66f80e2cb437d80b3db9310458647c202236845955c65"
+      },
+      "restore": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/restore-diff.json",
+        "sha256": "9fa4e04a650a1a6646b97c7bad0e8b0df6063b92df87331495749bf04a1b8207"
+      },
+      "status": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      },
+      "probe": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/probe.c",
+        "sha256": "8105b73fcabf7fa23aa67051ae28a8c108065e1dfaeff81533af82e6efe6cd5e"
+      },
+      "binary": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/APPR.EXE",
+        "sha256": "7c47b2b799771b39f1cefac727514bbf97bf51d8f25d138f26f0b3a0aa496183"
+      },
+      "capture": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/capture.py",
+        "sha256": "93a039f9381b823e118a45bc91ba5ac5dad6b7d6baa58ad8d05decdcc7efe466"
+      }
+    },
+    {
+      "id": "pre8",
+      "profile": "osr2_5-ie4-plus95",
+      "first": 8,
+      "last": 13,
+      "receipt": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/receipt.json",
+        "sha256": "bdd677085bbf87ba60978c56395a67ccbd9c266bc950424796d6492b92bcb048"
+      },
+      "restore": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/restore-diff.json",
+        "sha256": "9a551586d8fd6cdd7857348e2fbf94fb0c136bbf6f5796c398885c31aca8fc1f"
+      },
+      "status": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      },
+      "probe": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/probe.c",
+        "sha256": "8105b73fcabf7fa23aa67051ae28a8c108065e1dfaeff81533af82e6efe6cd5e"
+      },
+      "binary": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/APPR.EXE",
+        "sha256": "7c47b2b799771b39f1cefac727514bbf97bf51d8f25d138f26f0b3a0aa496183"
+      },
+      "capture": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/capture.py",
+        "sha256": "93a039f9381b823e118a45bc91ba5ac5dad6b7d6baa58ad8d05decdcc7efe466"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "preset": 0,
+      "name": "Dangerous Creatures (256 color)",
+      "lifetime": "existing",
+      "run": "pre0",
+      "state": "E00",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/e00.json",
+        "sha256": "a1dedc66bde1d575ae2faacdd11e95c7fe0257eca1376546aa6a661e2052e4f4"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/state-e00.png",
+        "sha256": "bc53bfd763168d99beea26eaae2aec8e9ae9334581b6902609f8b05ed10ed514"
+      }
+    },
+    {
+      "preset": 0,
+      "name": "Dangerous Creatures (256 color)",
+      "lifetime": "reopened",
+      "run": "pre0",
+      "state": "N00",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/n00.json",
+        "sha256": "9a7343689a87bc31af5be0fc0e5b1a5907e3e820df57d2d2ca7fd54568475adc"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre0/state-n00.png",
+        "sha256": "5650e2909055df7d1e5df7ee3b4cc53c08f3f34413878f484d7afd9649d76880"
+      }
+    },
+    {
+      "preset": 1,
+      "name": "Leonardo da Vinci (256 color)",
+      "lifetime": "existing",
+      "run": "pre1",
+      "state": "E01",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/e01.json",
+        "sha256": "81e98bbb975a51cd8cefb2971d6044f433716af6e2be2b64f20434cbebf0bd68"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/state-e01.png",
+        "sha256": "ce9062cf25ce9eea01c4c1e2ef1ea78c196bf7eb5844f1ea44cc7e6d9b4a54d2"
+      }
+    },
+    {
+      "preset": 1,
+      "name": "Leonardo da Vinci (256 color)",
+      "lifetime": "reopened",
+      "run": "pre1",
+      "state": "N01",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/n01.json",
+        "sha256": "e77fddec06c2aeba70e291a88b9f164f9542bf00b7bc56bb7b599869bb90132f"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/state-n01.png",
+        "sha256": "648dedebca018dd8c11463ce625b55d890ba48c828f12757ba17417b52ce919b"
+      }
+    },
+    {
+      "preset": 2,
+      "name": "The Golden Era (high color)",
+      "lifetime": "existing",
+      "run": "pre1",
+      "state": "E02",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/e02.json",
+        "sha256": "3dc55380a19aa0471d90798a17ad32419cf92a9dba8fe5a9129c407798796c5f"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/state-e02.png",
+        "sha256": "d2ce3dfd7eedc2f8ce74b790388d899eb8bd5d0357d4d435066dc965a713a96e"
+      }
+    },
+    {
+      "preset": 2,
+      "name": "The Golden Era (high color)",
+      "lifetime": "reopened",
+      "run": "pre1",
+      "state": "N02",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/n02.json",
+        "sha256": "95bc3eb3f8adfcb2b80eb4ab55fae1e347353a5bd79a9295b06c043c5b7d306a"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/state-n02.png",
+        "sha256": "4f770d8d84bdd074e6d68d448407b9f0b181d3c9f5558d555b44a7141735b6a0"
+      }
+    },
+    {
+      "preset": 3,
+      "name": "Mystery (high color)",
+      "lifetime": "existing",
+      "run": "pre1",
+      "state": "E03",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/e03.json",
+        "sha256": "e14b42da432bb9945f603c9068c93d581b82476e2a9e14123c20a6d5bd63f8f0"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/state-e03.png",
+        "sha256": "ff3448da5cbedf8a53149e4b6f8b21a144d675a3cf4c5ec323c945fde20cf956"
+      }
+    },
+    {
+      "preset": 3,
+      "name": "Mystery (high color)",
+      "lifetime": "reopened",
+      "run": "pre1",
+      "state": "N03",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/n03.json",
+        "sha256": "ea471bb2f913afaa2e537c6a51abbda47bcc7c4d4cc610003930724a91e10665"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre1/state-n03.png",
+        "sha256": "c88246458eb23a044f084ecd46c44633942dffd0efee4f04e8741051ef73493c"
+      }
+    },
+    {
+      "preset": 4,
+      "name": "Nature (high color)",
+      "lifetime": "existing",
+      "run": "pre4",
+      "state": "E04",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/e04.json",
+        "sha256": "e0b4e13ce2aaec216b13450f8bd3216e62060f5f3450a33b953b28cc6985a128"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-e04.png",
+        "sha256": "8d5390c0b28a2796514c221080bca0be11ef470f2efd1dfacc5f95fbd91720ba"
+      }
+    },
+    {
+      "preset": 4,
+      "name": "Nature (high color)",
+      "lifetime": "reopened",
+      "run": "pre4",
+      "state": "N04",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/n04.json",
+        "sha256": "3c55551e9be928a95cac9d13f9b37052f07d0431fbc2f04f65bca0ffd95592de"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-n04.png",
+        "sha256": "e3ea47534d502dcd009ce21e578ce43dab627c1035f05099a0f688859c290a3b"
+      }
+    },
+    {
+      "preset": 5,
+      "name": "Inside your Computer (high color)",
+      "lifetime": "existing",
+      "run": "pre4",
+      "state": "E05",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/e05.json",
+        "sha256": "82518fc78632aa1db8bf0ea396f1139fff9253ae2c8a21cf233ed34474ae6c8d"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-e05.png",
+        "sha256": "9d347eaa3895baf90b7d0c8f0a0245303e60f7b693c30e0825e382d308dbaef8"
+      }
+    },
+    {
+      "preset": 5,
+      "name": "Inside your Computer (high color)",
+      "lifetime": "reopened",
+      "run": "pre4",
+      "state": "N05",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/n05.json",
+        "sha256": "995e95b5a9c40f348752432f204153e2ca9b7a23000dfbc2e1ea3d393d3a7646"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-n05.png",
+        "sha256": "57291e872227b7c45e98b8aa26bfbc1ff37310ad6bcf3d7cfbd5fe10aea4e812"
+      }
+    },
+    {
+      "preset": 6,
+      "name": "Science (256 color)",
+      "lifetime": "existing",
+      "run": "pre4",
+      "state": "E06",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/e06.json",
+        "sha256": "67d975426ce1df9094095099a14000dbf7d35d2274c088401dd97b2272429c17"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-e06.png",
+        "sha256": "b6ef9cead959004713786ebcf6961d3e7b998266cea2417e931bff70a662dfa1"
+      }
+    },
+    {
+      "preset": 6,
+      "name": "Science (256 color)",
+      "lifetime": "reopened",
+      "run": "pre4",
+      "state": "N06",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/n06.json",
+        "sha256": "ac34256b726d89c8c84a8c8cfc21e2e9898f5ac8da766ea6ed18069333f23913"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-n06.png",
+        "sha256": "447e5e66b36bfad2809acf9acdfa214d8d2c3e83267886b372f8e821ab57f323"
+      }
+    },
+    {
+      "preset": 7,
+      "name": "The 60's USA (256 color)",
+      "lifetime": "existing",
+      "run": "pre4",
+      "state": "E07",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/e07.json",
+        "sha256": "be1c187b02968310903232ecb19f101f8a17cec1d543f843dd9fe4f460fa4d6a"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-e07.png",
+        "sha256": "91e38bfc34413791804d7d5e00c0b21ddefefe83aad59fa8390b94c0c4a85dd3"
+      }
+    },
+    {
+      "preset": 7,
+      "name": "The 60's USA (256 color)",
+      "lifetime": "reopened",
+      "run": "pre4",
+      "state": "N07",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/n07.json",
+        "sha256": "c2b70288752ca64ba9fc677fb6ad9177f2a161beb942fd965adc76d6a18385e5"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre4/state-n07.png",
+        "sha256": "6688680a65a1ac4c34e4beb8478119b516b577934de9cb3e4b8aaa26d70082d0"
+      }
+    },
+    {
+      "preset": 8,
+      "name": "Sports (256 color)",
+      "lifetime": "existing",
+      "run": "pre8",
+      "state": "E08",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/e08.json",
+        "sha256": "de7f0fa74fa34cbd65c9349debdb4961abaee5d42d38bb89f9e83eba89e48fa2"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-e08.png",
+        "sha256": "2dad5f2d103a1c7544d8f18387af4ca482ba6a70be1e4774eaf5c6fda94c3284"
+      }
+    },
+    {
+      "preset": 8,
+      "name": "Sports (256 color)",
+      "lifetime": "reopened",
+      "run": "pre8",
+      "state": "N08",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/n08.json",
+        "sha256": "682df530ae424d313c2bf3526fef00e91ef0128c8c9483676c461842cbc2c786"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-n08.png",
+        "sha256": "bdec8d3280000627e6101a5520562567d8456cca9336bbf8eba4eb340036ac00"
+      }
+    },
+    {
+      "preset": 9,
+      "name": "Travel (high color)",
+      "lifetime": "existing",
+      "run": "pre8",
+      "state": "E09",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/e09.json",
+        "sha256": "c1b631c79a60e59caf4a44b2f9ef8051d37fdebccad879a6d3850c1820a320ef"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-e09.png",
+        "sha256": "de3920569c69e1d79bad33d71237bff084fe5285a7ee94bd87a582bfaa9ced04"
+      }
+    },
+    {
+      "preset": 9,
+      "name": "Travel (high color)",
+      "lifetime": "reopened",
+      "run": "pre8",
+      "state": "N09",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/n09.json",
+        "sha256": "819655cba3b1629c19b25bfcdb9530e53fea4b5481fa5ff74f768b7d663a2fd1"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-n09.png",
+        "sha256": "d581ea17cf71c9fd2493a398dccec41c956de210d7189e09c1268c56ec4356cf"
+      }
+    },
+    {
+      "preset": 10,
+      "name": "Windows 95 (256 color)",
+      "lifetime": "existing",
+      "run": "pre8",
+      "state": "E10",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/e10.json",
+        "sha256": "1e3a95310daa39f4454f252e059a780b27251154c5d5d1a618163b3f65678812"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-e10.png",
+        "sha256": "2b7d674d59dfabaa6305d2b2170eb545091b49a6112e19c3dd451fe9dd2912ff"
+      }
+    },
+    {
+      "preset": 10,
+      "name": "Windows 95 (256 color)",
+      "lifetime": "reopened",
+      "run": "pre8",
+      "state": "N10",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/n10.json",
+        "sha256": "f6922d2aacbb028cd27c05c74284bc7e131136c97ad4e51adc903bec44078998"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-n10.png",
+        "sha256": "72ecffd9191c583fe3794d8364cc0c93e21e0a61b5c517c58b84857c8f54bbbc"
+      }
+    },
+    {
+      "preset": 11,
+      "name": "More Windows (high color)",
+      "lifetime": "existing",
+      "run": "pre8",
+      "state": "E11",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/e11.json",
+        "sha256": "ce891bd1753a3068432d8145d50eb0576b737bbad4d262836f1ad1cd1fdb4e19"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-e11.png",
+        "sha256": "09ea209a3a4445d26975b9fd1c6ebba46893ffff0843685692fcef71956141e9"
+      }
+    },
+    {
+      "preset": 11,
+      "name": "More Windows (high color)",
+      "lifetime": "reopened",
+      "run": "pre8",
+      "state": "N11",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/n11.json",
+        "sha256": "63df4a3824b5d119e4d8dc8d97d97c10f049a75a64f54ec06cbfe77c66c7a419"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-n11.png",
+        "sha256": "f7e71e0d3557e58a3bfdf594796d46b2c280befe72f512372da0742a601cfffe"
+      }
+    },
+    {
+      "preset": 12,
+      "name": "Windows Default",
+      "lifetime": "existing",
+      "run": "pre8",
+      "state": "E12",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/e12.json",
+        "sha256": "25630d611e37d5bf13ce692090c95d06c4eb2adbb3240b57db79b999b6b3e3e0"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-e12.png",
+        "sha256": "8bf509e25209162118be0f222ba23eb751ef80cc47b46b979fe2c09a438ee5c3"
+      }
+    },
+    {
+      "preset": 12,
+      "name": "Windows Default",
+      "lifetime": "reopened",
+      "run": "pre8",
+      "state": "N12",
+      "metadata": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/n12.json",
+        "sha256": "f38edee8398942c882008a3e5a5e1a3e42ace85ce57e6814ad1b393753d80d29"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-font-ownership-20261219/plus-pre8/state-n12.png",
+        "sha256": "2d23ae56f930536f4ba4eeb497471ccfeb2d040dd0edae98765e0bac13fe27c8"
+      }
+    }
+  ]
+}

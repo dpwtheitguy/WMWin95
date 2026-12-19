@@ -49,10 +49,22 @@ def compose(font,label,width,height,origin):
     return result
 
 
-def qualify(config,reference_root):
-    if (config.get('schema')!=1 or len(config['fonts'])!=12 or len(config['labels'])!=32
-            or [p['name']for p in config['profiles']]!=['classic','ie4','plus']):
+def qualification_shape(config):
+    if config.get('kind')not in(None,'explorer-italic-header'):raise ValueError('Unknown control-font qualification kind.')
+    italic=config.get('kind')=='explorer-italic-header'
+    count=1 if italic else 12
+    profiles=['plus'] if italic else ['classic','ie4','plus']
+    if (config.get('schema')!=1 or len(config['fonts'])!=count or len(config['labels'])!=32
+            or [p['name']for p in config['profiles']]!=profiles):
         raise ValueError('Incomplete control-font manifest.')
+    if italic and dict(FONT_DEFAULT,**config['fonts'][0]['font'])!=dict(
+            FONT_DEFAULT,family='News Gothic MT',height=-16,italic=True):
+        raise ValueError('Unexpected italic header identity.')
+    return count,italic
+
+
+def qualify(config,reference_root):
+    count,italic=qualification_shape(config)
     labels=config['labels'];report=[];new=[];inputs={};canonical_ms=None
     for profile in config['profiles']:
         folder=reference_root/profile['folder'];folder=folder.resolve()
@@ -69,21 +81,26 @@ def qualify(config,reference_root):
         load=lambda name:json.loads(raw[name])
         meta=load('before.json');receipt=load('receipt.json');restore=load('restore-diff.json')
         versions={v['name']:v for v in meta['versions']}
+        if (receipt['source']!=digest(raw['probe.c']) or receipt['binary']!=digest(raw['APPR.EXE'])
+                or receipt['states']['BEFORE']['meta_sha256']!=digest(raw['before.json'])
+                or receipt['states']['SCREEN']['meta_sha256']!=digest(raw['screen.json'])
+                or receipt['states']['SCREEN']['png_sha256']!=digest(raw['state-screen.png'])):
+            raise ValueError('Native font capture identity differs.')
         if ((meta['dpi'],meta['bpp'],meta['lcid'],meta['os'],meta['font_count'],meta['label_count'])
-                !=(96,8,1033,[4,0,1111],12,32) or not meta['no_setting_writes']
+                !=(96,8,1033,[4,0,1111],count,32) or not meta['no_setting_writes']
                 or any(not versions[n]['available']or versions[n]['file_version']!=[4,0,0,950]
                        for n in ('GDI32.DLL','USER32.DLL'))
                 or not receipt['done']['complete'] or set(receipt['states'])!={'BEFORE','SCREEN'}
                 or not restore['loaded'] or not restore['dimensions_match'] or restore['different_pixels']
                 or not restore['media_equal'] or not load('final-status.json')['running']):
             raise ValueError('Unqualified native environment or incomplete restoration.')
-        if profile['accepted']!=(list(range(12))if profile['name']=='plus'else[11]):
+        if profile['accepted']!=(list(range(count))if profile['name']=='plus'else[11]):
             raise ValueError('Native profile coverage must remain explicit.')
         for name,expected in load('exports.json').items():
             if digest(raw[name])!=expected:raise ValueError('Native export receipt differs.')
         positions=load('POSITION.JSN')['fonts'];whole=load('FONT.JSN');mask=raw['FONT.BIN'];scene=load('screen.json')
-        if (len(positions)!=12 or len(whole['fonts'])!=12 or len(mask)!=12*32*2400
-                or len(scene['regions'])!=36 or whole['width']!=400 or whole['height']!=48
+        if (len(positions)!=count or len(whole['fonts'])!=count or len(mask)!=count*32*2400
+                or len(scene['regions'])!=count*3 or whole['width']!=400 or whole['height']!=48
                 or whole['mask_bytes_per_string']!=2400):raise ValueError('Incomplete native raster evidence.')
         sw,sh,pixels=read(folder/'state-screen.png')
         if (sw,sh)!=(800,600)or scene['window']!=[8,32,780,480]:raise ValueError('Changed native screen bounds.')
@@ -122,10 +139,10 @@ def qualify(config,reference_root):
                 canonical_ms=glyphs
             report.append({'profile':profile['name'],'font':requested,'labels_exact':32,'framebuffer_regions_exact':3,'different_pixels':0,'cell_height':font.height,'address_width':font.width('Address')})
             if profile['name']=='plus':
-                new.append((data,{'font':requested,'file':'E%03d.BIN'%index,'sha256':digest(data),'realized_face':font.face,'cell_height':font.height,'ascent':font.ascent,'internal_leading':font.internal_leading,'source':str((folder/('F%03d.BIN'%index)).relative_to(reference_root)),'generic_positioning_qualified':True,'advances':advances,'font_data_size':metadata['font_data_size'],'font_data_crc32':metadata['font_data_crc32'],'profile':'prepared-plus-osr2_5-96dpi-8bpp-en-US'}))
-    if len(new)!=12 or len(report)!=14:raise ValueError('Incomplete accepted font matrix.')
+                new.append((data,{'font':requested,'file':('I%03d.BIN'if italic else'E%03d.BIN')%index,'sha256':digest(data),'realized_face':font.face,'cell_height':font.height,'ascent':font.ascent,'internal_leading':font.internal_leading,'source':str((folder/('F%03d.BIN'%index)).relative_to(reference_root)),'generic_positioning_qualified':True,'advances':advances,'font_data_size':metadata['font_data_size'],'font_data_crc32':metadata['font_data_crc32'],'profile':'prepared-plus-osr2_5-96dpi-8bpp-en-US'}))
+    if len(new)!=count or len(report)!=(1 if italic else 14):raise ValueError('Incomplete accepted font matrix.')
     if any(digest(Path(p).read_bytes())!=v for p,v in inputs.items()):raise ValueError('Input changed during qualification.')
-    return new,{'cases':report,'inputs':inputs,'whole_labels_exact':448,'framebuffer_regions_exact':42,'different_pixels':0,'scope':config['scope']}
+    return new,{'cases':report,'inputs':inputs,'whole_labels_exact':len(report)*32,'framebuffer_regions_exact':len(report)*3,'different_pixels':0,'scope':config['scope']}
 
 
 def main():
@@ -150,7 +167,8 @@ def main():
         for data,row in new:
             if(target/row['file']).exists():raise ValueError('Staged filename collision.')
             (target/row['file']).write_bytes(data);catalog['fonts'].append(row)
-        catalog['explorer_control_extension']={'records':12,'scope':config['scope'],'reference_manifest_sha256':digest(a.references.read_bytes()),'evidence_profiles':['classic MS Sans Serif','IE4 MS Sans Serif','Plus twelve faces']}
+        count,italic=qualification_shape(config)
+        catalog['explorer_italic_header_extension'if italic else'explorer_control_extension']={'records':count,'scope':config['scope'],'reference_manifest_sha256':digest(a.references.read_bytes()),'evidence_profiles':['Plus italic header']if italic else['classic MS Sans Serif','IE4 MS Sans Serif','Plus twelve faces']}
         raw=(json.dumps(catalog,indent=2)+'\n').encode();(target/'catalog.json').write_bytes(raw)
         if inventory(a.assets/'theme-font-atlas')!=base_tree:raise ValueError('Base atlas changed while staging.')
         report.update(catalog_sha256=digest(raw),records=len(catalog['fonts']),generic_records=sum(r.get('generic_positioning_qualified')is True for r in catalog['fonts']),requestable_font_records=sum(r.get('generic_positioning_qualified')is True and 'font'in r for r in catalog['fonts']))

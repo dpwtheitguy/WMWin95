@@ -80,3 +80,6 @@ Explorer semantic bands add20 coordinate planes and explorer-color-roles.json af
 ## Explorer font atlas extension
 
 The qualified-native-theme-font-atlas owner now declares the65-record extension (61 identified requests plus four preserved stock records). Its12 new E*.BIN files and final catalog must be published together. `tools/stage_explorer_control_fonts.py` validates the complete base inventory and original-VM glyph, placement, string and framebuffer evidence, then publishes a fresh output atomically. No new runtime packages, architecture or service are required. The standalone stager and guest offscreen proof are delivered; automatic factory wiring and clean-image acceptance remain outstanding. Keep original payloads private and never prepare fonts on a theme/menu click.
+
+
+The optional standalone control-font stage now also supports the exact italic-header manifest: config/explorer-italic-header-reference.json. It extends qualified65 to66 with I000.BIN, preserving all previous entries. The single font-atlas owner includes its private native capture and output hash. No new package, service or architecture is required; automatic factory-stage integration remains incomplete. Native ownership/audit manifests are validation metadata and are not loaded on applet clicks.

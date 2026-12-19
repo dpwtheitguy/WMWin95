@@ -1,0 +1,29 @@
+---
+name: win95lx-themes
+description: Build or review Win95LX apps, applets and controls that must follow system theme colors, fonts, metrics and live changes. Use for new UI and themed artwork fixes, alongside the shared control and visual regression workflows.
+---
+
+# Win95LX theme inheritance
+
+Apply this workflow to new or changed visible UI in the active Win95LX checkout. Read `docs/CONTROL_TOOLBOX.md` and `docs/VISUAL_REGRESSION.md` for the current APIs and captures. `config/theme-consumer-audit.json` tracks work; it does not establish acceptance.
+
+## Implementation decisions
+
+- Treat theme inheritance as colors, fonts, geometry, hit targets and lifetime together. Use `control_panel/theme_appearance.py` and shared Painter/control APIs for logical system roles. A correctly colored caption does not accept the body, menus, toolbar, editor, scrollbar or child dialogs.
+- Inventory every surface before editing. Include fixed artwork, CSS backgrounds/borders/shadows, text selections, disabled ink, tooltips, menus, open lists and popup ownership. Use contrasting Window and ButtonFace colors to expose baked white rectangles and stock-gray islands.
+- Identify each role from native evidence. Coordinate planes need independent native color vectors and source-art identity; matching an RGB value is insufficient. Preserve fixed icon/ruler/document colors only when the original shows that behavior. Native Notepad white scrollbar tracks are an explicit exception to blanket gray-track assumptions.
+- Resolve fonts per control. Preserve style flags, glyph placement and measured cell heights; caption, menu, toolbar, address and status need not use the same font. Enlarging only a caption or changing only glyphs leaves layout and hit maps wrong. Qualify missing requests rather than silently using a visually similar font.
+- Prepare and validate a complete candidate outside painting, then publish it coherently. Cache by source artwork, role values, physical palette, fonts and metrics as applicable. Invalidate affected surfaces on changes. Applet clicks do not install packages or extract assets; record setup inputs in the installer inventory.
+- Test an already-open window and a fresh/reopened one. Live refresh must preserve pending edits, selection and focus. Apply/Cancel, failed application, rollback and next-session persistence need actual effects, not only saved JSON. Preserve native lifetime differences instead of averaging them.
+
+## Required evidence for a changed consumer
+
+Use sealed original captures when their inputs still match. Check the prepared classic and IE4 references independently, adding Plus for theme-sensitive work; unavailable release/profile evidence remains not_tested. Record the actual versions, depth, DPI, fonts, theme components, focus and selection. Event Viewer uses its separate period design reference; do not invent original Win95 Event Viewer screenshots.
+
+Run stock and all13 shipped presets through the changed consumer at800×600 and a larger supported size. Include a custom contrasting role combination and relevant normal/focused/disabled/pressed/open states. Compare whole windows and named native regions, including adjacent padding and bevels. A reused font or color-region pass cannot establish an entire app or another profile. Keep remaining failures visible.
+
+Use normal guest entry points plus keyboard/pointer input for the affected controls, and read back the changed session behavior. Keep source/assets and user settings identified. Warm repaint must not perform font/asset preparation or disk reads; measure startup/preparation separately from click/frame latency.
+
+Run `python3 tools/theme_consumer_audit.py` and its unit tests when introducing a GUI entry point. Register new consumers and evidence in the audit/feature ledger. This guard detects missing coverage metadata; native pixels, live effects and input tests are still required. Update sprint evidence with actual results and unresolved discrepancies. A working subset remains incomplete.
+
+Known audit priorities and current evidence live in the repository reports, rather than this skill: Web View illustration/title backgrounds, applet body colors, WordPad, Notepad, Calculator, Event Viewer and the other reproduced apps.

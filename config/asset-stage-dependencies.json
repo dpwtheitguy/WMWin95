@@ -664,6 +664,25 @@
         "tools/candidate_scope.py",
         "tools/pixels.py"
       ]
+    },
+    "stage_explorer_italic_header_fonts": {
+      "private_inputs": [
+        "private/theme-explorer-font-extension-20261219/runtime-qa-assets/theme-font-atlas",
+        "private/theme-explorer-italic-header-20261219/plus-italic1"
+      ],
+      "notes": [
+        "Standalone setup invocation of stage_explorer_control_fonts.py with --references config/explorer-italic-header-reference.json. No applet-time work.",
+        "Input65-record catalog/path/mode/content fingerprint and native conditions are pinned; output66 preserves all65 previous rows and glyphs. Automatic factory wiring remains open."
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_explorer_control_fonts.py",
+        "config/explorer-italic-header-reference.json",
+        "src/win95lx/assets/gdi_font.py",
+        "src/win95lx/control_panel/theme_appearance.py",
+        "tools/candidate_scope.py",
+        "tools/pixels.py"
+      ]
     }
   },
   "notes": [
