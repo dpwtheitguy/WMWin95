@@ -996,6 +996,24 @@
         "reports/RUN_REGIONAL_FOCUS_DELIVERY_2026-12-18.md",
         "private/cpl-run-regional-delivery-20261218/candidate-v3/guest-source-verification.json"
       ]
+    },
+    {
+      "id": "ADD-FONTS-GUEST-20261218",
+      "title": "Native-style Add Fonts with copy and linked registration",
+      "owner": "root",
+      "implementation": "private candidate163; actual copy/link/remove effects verified",
+      "validation": "held: session font inventory drops733 to552 after cache refresh",
+      "delivery": "candidate41a02d51645e7b38 withdrawn; guest restored6981203218213665",
+      "next_action": "Preserve application font registrations during cache refresh; reproduce failing session-level regression and rerun guest gates",
+      "source_files": [
+        "src/win95lx/apps/add_fonts.py",
+        "src/win95lx/control_panel/font_catalog.py",
+        "src/win95lx/control_panel/font_sources.py"
+      ],
+      "evidence": [
+        "reports/ADD_FONTS_GUEST_HOLD_2026-12-18.md",
+        "private/fonts-add-20261218/rebase-v3/guest-delivery/cleanup-and-hold.json"
+      ]
     }
   ],
   "dimensions": {
