@@ -25,3 +25,7 @@ The visible VM remains V27 (`4f240a1e2b87ff2a`); 12 normal-user preferences and 
 ## Remaining Themes work
 
 Bind the prepared icon to runtime profile-specific stock sources and the full realized palette. Migrate Explorer client/menu/address/status sizing and hitmaps together with caption metrics; do not stretch a saved screenshot. Then test actual Themes Apply/Cancel, persistence, failures and focus using live windows and compare complete windows against each applicable reference. Preserve the existing Save As/Delete/import and 30-scenario evidence, rerunning affected checks after integration. No whole-applet completion is claimed.
+
+## Live client migration: reproduced defect
+
+`dev/check_explorer_client_allocations.py` executes the actual namespace renderer with native font/metric values installed and observes Cairo clipping. Pinned native HWND rectangles independently establish the expected interior. Stock passes exactly; Golden Era fails: expected `[106,193,500,308]`, actual `[106,185,500,320]`. The viewport starts8px too high and is12px too tall. The command deliberately returns1, preserving the held gate. Evidence: `private/theme-explorer-client-allocation-20261219-v2/report.json`. Fonts-only and Metrics-only native isolation is the next measurement; no theme-name offsets are introduced.

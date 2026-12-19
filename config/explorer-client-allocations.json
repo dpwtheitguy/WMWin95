@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "Executed IE4 Explorer namespace clipping vs native DefView interior in stock/Golden Era Plus OSR2.5; geometry only, no screenshot, input or other release acceptance. Known-failing migration gate, not a passing release check.",
+  "assets": [
+    {
+      "path": "ms-sans-serif-8.fnt",
+      "sha256": "b025245ebc5dca6592eaa09883fc96ad42ea8235221dbc585880f39b2487ef1a"
+    }
+  ],
+  "cases": [
+    {
+      "name": "plus-stock",
+      "metadata": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/before.json",
+        "sha256": "7f5815bc03b718ba6acfb0a6254cd03791ee181d623d658a4e86fcbbd87b8f5d"
+      },
+      "framebuffer": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/state-before.png",
+        "sha256": "4b049e0140cb0cf53e335882ab0edee441cbf8e9f0f4fccdfd4747ab58f3112c"
+      },
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ]
+    },
+    {
+      "name": "plus-golden-fonts-metrics",
+      "metadata": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/after.json",
+        "sha256": "6abdb08bc758ca233934d008326bd2ebb86f24e60d8fac35455a6c949956b970"
+      },
+      "framebuffer": {
+        "path": "private/theme-window-metrics-native-20261219/plus-golden3/state-after.png",
+        "sha256": "6557047de366bf0c9342e83aab8eb9febd84630c58f28478d1f73d9566384b26"
+      },
+      "window": [
+        100,
+        65,
+        512,
+        466
+      ]
+    }
+  ]
+}

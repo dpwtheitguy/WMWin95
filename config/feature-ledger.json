@@ -152,6 +152,12 @@
           "private/theme-icon-sprite-delivery-20261219/gdk-native-v2.json"
         ],
         "profiles": "Independent Classic/IE4/Plus OSR2.5 inputs; no RTM/SP1/OSR1 inheritance"
+      },
+      "explorer_client_allocations": {
+        "status": "known_failure",
+        "validation": "Executed namespace clip matches stock [106,185,500,315]; Golden Era expected [106,193,500,308], actual [106,185,500,320] with native font/metric values installed. Upper edge8px too high and height12px too large.",
+        "evidence": "private/theme-explorer-client-allocation-20261219-v2/report.json",
+        "next_action": "Isolate Fonts versus Metrics in original Plus before implementing whole client allocation; no theme-name offsets."
       }
     },
     {
