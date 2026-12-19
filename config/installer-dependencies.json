@@ -845,10 +845,15 @@
       "kind": "explorer-band-coordinate-roles",
       "catalog": "private/shell-assets/explorer-color-roles.json",
       "private_inputs": [
-        "private/theme-webview-folder-colors-20261219/planes-control-v1/explorer-color-roles.json"
+        "private/theme-mycomputer-colors-20261219/planes-ie4-v1/explorer-color-roles.json",
+        "private/theme-mycomputer-colors-20261219/planes-plus-v1/explorer-color-roles.json"
       ],
-      "installation": "Stage22 source-bound color planes and pinned index through tools/stage_explorer_roles.py after existing toolbar/address and Control Panel Web View PNGs. Control Panel adds two native color-vector qualified planes. Existing Python/Cairo/zlib only; no new package, architecture or service. No installation or conversion on an applet click.",
-      "source_index_sha256": "939b14a140c650c80ef38c4f1892d2a7fa6339c364cab4ef2980f82c20a2d668"
+      "installation": "Stage24 source-bound planes and pinned index with tools/stage_explorer_roles.py. Default prepared IE4 configuration; explicit reference_profile=plus selects independently qualified Plus-reference mask. Four differing My Computer pixels remain profile-specific. These two prepared configurations do not establish arbitrary icon settings or other Windows releases. Setup only; existing Python/Cairo/zlib, no new runtime packages or services.",
+      "source_index_sha256": "c6b02d82e5a235eb060f697bbd332a514b42397270692fa91c1e92b1b4a06604",
+      "reference_profile_indexes": {
+        "ie4": "c6b02d82e5a235eb060f697bbd332a514b42397270692fa91c1e92b1b4a06604",
+        "plus": "774dbdd8fa8493d1bbee0446e7f83546bdd90a57af572b8e227d300690c666be"
+      }
     }
   ],
   "installer_requirements": [

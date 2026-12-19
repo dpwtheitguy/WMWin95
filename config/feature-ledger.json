@@ -254,6 +254,14 @@
         "result": "Control Panel background integration passes24 native initial/held-out region comparisons,103 relevant unit tests and52 actual guest background checks at two sizes. V29 delivered. Whole-app theme/font/metric parity remains incomplete; classic Web View absent, Printers and My Computer source discrepancies held.",
         "delivery": "V29 ffd506d9028cac1d active;52 actual guest background checks pass across13 presets/two sizes,30 config entries preserved. Control Panel opened visibly. Full product theming incomplete.",
         "delivery_evidence": "reports/THEME_TEST_BUILD_V29_2026-12-19.md"
+      },
+      "mycomputer_background_profiles_2026_12_19": {
+        "status": "incomplete",
+        "implementation": "Source-bound24-part setup indexes preserve four measured My Computer pixels per prepared reference; no guessed universal Plus behavior.",
+        "validation": "24 native production-renderer comparisons exact;97 relevant tests pass. Guest matrix/promotion pending.",
+        "evidence": "reports/THEME_MYCOMPUTER_BACKGROUND_PROFILES_2026-12-19.md",
+        "delivery": "Not delivered; visible VM remains V29.",
+        "unavailable_releases": "RTM/retailSP1/OSR1 not_tested"
       }
     },
     {

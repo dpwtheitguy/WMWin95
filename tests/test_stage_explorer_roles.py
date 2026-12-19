@@ -17,6 +17,26 @@ class StageExplorerRolesTests(unittest.TestCase):
         p=self.packet/staging.INDEX;p.write_text(json.dumps(self.index));self.digest=self.sha(p)
     def stage(self):
         with patch.object(staging,'INDEX_SHA',self.digest):return staging.stage(self.output,root=self.root)
+    def test_explicit_plus_profile_has_its_own_pinned_planes_and_provenance(self):
+        plus=self.root/staging.PLUS_PACKET;plus.mkdir(parents=True)
+        other=json.loads(json.dumps(self.index));payload=zlib.compress(bytes((5,254)))
+        (plus/self.plane.name).write_bytes(payload)
+        other['parts']['toolbar-grip']['cells_sha256']=hashlib.sha256(payload).hexdigest()
+        raw=json.dumps(other).encode();(plus/staging.INDEX).write_bytes(raw)
+        with patch.object(staging,'PLUS_INDEX_SHA',hashlib.sha256(raw).hexdigest()):
+            records=staging.stage(self.output,root=self.root,reference_profile='plus')
+        self.assertEqual((self.output/self.plane.name).read_bytes(),payload)
+        self.assertTrue(all(r['source'].startswith(str(staging.PLUS_PACKET)+'/')for r in records))
+        self.stage();self.assertEqual((self.output/self.plane.name).read_bytes(),self.plane.read_bytes())
+    def test_missing_plus_evidence_never_inherits_default_profile(self):
+        with self.assertRaises(ValueError):staging.stage(self.output,root=self.root,reference_profile='plus')
+        self.assertFalse((self.output/staging.INDEX).exists())
+    def test_unqualified_profiles_fail_before_any_publication(self):
+        for profile in ('classic','rtm','osr1','PLUS',None,False):
+            with self.subTest(profile=profile),self.assertRaises(ValueError):
+                staging.stage(self.output,root=self.root,reference_profile=profile)
+        self.assertFalse((self.output/staging.INDEX).exists())
+
     def test_stages_verified_planes_and_publishes_index_last(self):
         original=self.png.read_bytes();records=self.stage();self.assertEqual([r['output']for r in records],['grip.zlib',staging.INDEX]);self.assertEqual(self.png.read_bytes(),original)
         self.assertEqual((self.output/self.plane.name).read_bytes(),self.plane.read_bytes());self.assertEqual((self.output/staging.INDEX).stat().st_mode&511,0o644)

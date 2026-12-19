@@ -557,3 +557,7 @@ Original and actual V28 guest WordPad captured at matched600×411 bounds with th
 Two native-qualified background planes integrated in the candidate;24 initial/held-out region comparisons and103 relevant unit tests pass. No full-window/guest promotion acceptance yet. See THEME_WEBVIEW_BACKGROUND_GATE_2026-12-19.md.
 
 V29 incremental delivery:Control Panel Web View background fix active in test VM;52 actual guest background checks pass across13 presets/two sizes.30 configuration entries preserved. See THEME_TEST_BUILD_V29_2026-12-19.md; remaining consumer failures are not accepted.
+
+### My Computer background profile candidate
+
+24 exact native region comparisons and97 relevant tests pass for separate prepared IE4/Plus artwork indexes. Guest promotion pending; V29 remains active. See THEME_MYCOMPUTER_BACKGROUND_PROFILES_2026-12-19.md.
