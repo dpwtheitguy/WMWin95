@@ -280,3 +280,10 @@ Use `tools/release_archive.py --source <frozen-src> --manifest <reviewed-source-
 
 
 Validate a schema2 bundled asset manifest with `python3 -B tools/check_asset_bundle.py --assets <frozen-assets> --inventory <external-assets-manifest.json>`. This checks complete member coverage, exact digests, the record count and owner bindings against the whole-tree inventory, including modes. Run `tests/test_asset_bundle_inventory.py` when changing that gate. This does not prove producer reproducibility or reference fidelity; rerun the setup producer and the affected applet checks independently.
+
+
+## Selected-component effect coverage
+
+A successful Apply and a saved definition round trip do not prove every selected component changed its consumer. Require an explicit per-component effect oracle and assert that its covered-component set equals the selected set (including documented coupled effects). An empty or partial result map must fail rather than passing an empty assertion loop. Compare independently normalized expected settings with the active consumer, and inspect actual rendered/device behavior where applicable; preference files alone are insufficient.
+
+For each component, use a contrast fixture and inject a no-op Apply to prove the oracle detects failure. A genuine already-matching target may correctly remain unchanged, so a blanket before/after inequality is also insufficient. Record file/CRUD workflow checks separately from effect acceptance, native pixels and real hardware behavior. Stop redundant long checks when review establishes an oracle gap, preserve their results and rerun the corrected gate.
