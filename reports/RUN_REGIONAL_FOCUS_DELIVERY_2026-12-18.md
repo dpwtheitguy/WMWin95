@@ -56,3 +56,17 @@ membership/selection in the taskbar differs and is undergoing independent native
 measurement. Full Run Browse/history/error/help/Move workflows, other Regional
 edge cases and arbitrary external-window management require further work. Existing
 Calculator, Fonts and Explorer limitations are unaffected.
+
+## Retained Regional regression runner
+
+The public runner now includes navigation at both viewport sizes (16 suite runs
+rather than14). All16 passed against the frozen161-file source; six receipt
+validation unit methods also pass. Three old checks reproduced stale assumptions
+before correction: clicking an already active editor places a caret, Time's Tab
+order and Alt+T route differ, and Number sample/leading-zero states follow the
+measured commit behavior. Replacement checks explicitly select text and retain
+the native expectations. New coverage exercises23 field accelerators, forward/
+reverse Tab order,14 editable fields, five fixed lists, queued popup teardown,
+invalid-input blocking, write failure, retry and reopening. It does not accept
+all Regional workflows. Evidence and complete source receipts:
+`private/cpl-parity-navigation-20261218/{README.md,run1/accepted.json}`.

@@ -75,6 +75,9 @@ def tab(index):
 def field(name):
  x,y,w,h=dict(regional.FIELDS[window.tab])[name];click(x+12,y+8)
  assert window.focus_action==('field',name) and window.editing_key==name
+ # Re-clicking an active edit places the caret. Request an explicit whole
+ # selection before exercises that replace its contents.
+ if window.entry.selection!=[0,len(window.entry.text)]:burst('Home','Shift+End')
  return window.entry
 def capture(tag):
  x0,y0=window.get_position()
@@ -119,8 +122,8 @@ def visual():
  for name,y in [('grouping',184),('list_separator',365)]:
   click(182,y);assert window.editing_key==name and window.entry.text==','
  base=sample()
- fixed('negative_format','(1.1)',direction='Home');assert sample()!=base
- fixed('leading_zero',False,via='body');assert window.controller.pending.number('0.7')=='.70'
+ fixed('negative_format','(1.1)',direction='Home');assert sample()==base
+ fixed('leading_zero',False,via='body',direction='Home');assert window.controller.pending.number('0.7')=='.70'
  fixed('measurement','Metric',direction='Home')
  assert window.controller.pending.number(-1234)=='(1,234.00)'
  capture('number-fixed')

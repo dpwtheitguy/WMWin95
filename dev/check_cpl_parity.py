@@ -28,9 +28,17 @@ def verify_source_receipt(name, destination, proof, before):
             sidecar = json.loads(Path(str(destination) + '.source.json').read_text())
             if sidecar != before:
                 raise RuntimeError(f'{name} tested a different source inventory')
-    elif not proof.get('modules') or any(before.get(key) != value
-                                         for key, value in proof['modules'].items()):
+        return
+    modules = proof.get('modules')
+    if (not isinstance(modules, dict) or 'win95lx/apps/regional.py' not in modules
+            or any(key not in before or before[key] != value for key, value in modules.items())):
         raise RuntimeError(f'{name} loaded unexpected Regional modules')
+    if name == 'regional_navigation':
+        if proof.get('source_inventory') != before:
+            raise RuntimeError('Regional navigation tested a different source inventory')
+        required = {'win95lx/control_panel/regional_preferences.py', 'win95lx/shell/text_entry.py'}
+        if not required.issubset(modules):
+            raise RuntimeError('Regional navigation is missing loaded module receipts')
 
 
 def main():
@@ -46,11 +54,12 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     before = inventory(source)
     environment = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
-    for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'PYTHONPATH'):
+    for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'PYTHONPATH', 'PYTHONOPTIMIZE'):
         environment.pop(key, None)
     cases = [(name, size) for name in
              ('regional_pages', 'regional_edit', 'regional_numeric',
-              'regional_visual', 'regional_roster', 'keyboard_tabstrip', 'keyboard_driver_info')
+              'regional_visual', 'regional_roster', 'regional_navigation',
+              'keyboard_tabstrip', 'keyboard_driver_info')
              for size in ('800x600', '1280x720')]
 
     def check(case):
@@ -75,6 +84,8 @@ def main():
         proof = json.loads(receipt.read_text())
         if not proof.get('passed') or Path(proof['source']).resolve() != source:
             raise RuntimeError(f'{tag} did not establish a passing source receipt')
+        if not keyboard and proof.get('size') != size:
+            raise RuntimeError(f'{tag} did not establish the requested display size')
         verify_source_receipt(name, destination, proof, before)
         return {'case': tag, 'script_sha256': hashlib.sha256(script.read_bytes()).hexdigest(),
                 'receipt': str(receipt.relative_to(output)),

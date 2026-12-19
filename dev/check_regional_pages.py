@@ -76,6 +76,9 @@ def tab(index):
 def field(name):
  x,y,w,h=dict(regional.FIELDS[window.tab])[name];click(x+12,y+8)
  assert window.focus_action==('field',name) and window.editing_key==name
+ # Re-clicking an active edit places the caret. Request an explicit whole
+ # selection before exercises that replace its contents.
+ if window.entry.selection!=[0,len(window.entry.text)]:burst('Home','Shift+End')
  return window.entry
 def capture(tag):
  x0,y0=window.get_position()
@@ -183,7 +186,7 @@ def failed_switches():
 def queued():
  reset();open_sheet();tab(3)
  with patch('win95lx.control_panel.preferences.save_preferences',wraps=save_preferences) as spy:
-  burst('h','Ctrl+Tab','Tab')
+  burst('Alt+t','h','Ctrl+Tab','Tab')
   assert window.tab==4 and window.editing_key=='date_separator' and current().time_style=='h'
   assert spy.call_count==1
   burst('Ctrl+Tab','Ctrl+Tab','Ctrl+Tab','Ctrl+Tab');assert window.tab==3

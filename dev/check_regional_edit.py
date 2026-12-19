@@ -77,6 +77,9 @@ def tab(index):
 def field(name):
  x,y,w,h=dict(regional.FIELDS[window.tab])[name];click(x+12,y+8)
  assert window.focus_action==('field',name) and window.editing_key==name
+ # Re-clicking an active edit places the caret. Request an explicit whole
+ # selection before exercises that replace its contents.
+ if window.entry.selection!=[0,len(window.entry.text)]:burst('Home','Shift+End')
  return window.entry
 def capture(tag):
  x0,y0=window.get_position()
@@ -145,8 +148,11 @@ def exercise_fields():
  proof['edits']=edits
  chord('Ctrl+Tab');assert window.tab==0
  chord('Ctrl+Shift+Tab');assert window.tab==4
- tab(3);field('time_style');key('Tab');assert window.editing_key=='time_separator'
- chord('Shift+Tab');assert window.editing_key=='time_style'
+ tab(3);assert window.editing_key=='am'
+ key('Tab');assert window.editing_key=='pm'
+ key('Tab');assert window.editing_key=='time_separator'
+ key('Tab');assert window.editing_key=='time_style'
+ chord('Shift+Tab');assert window.editing_key=='time_separator'
  cancel();assert not cfg.exists()
  checkpoint('All five tabs, 14 editable fields, tab order and Escape')
 def errors():
@@ -174,7 +180,7 @@ def errors():
  assert not window.get_mapped()and current().time_style=='h'
  open_sheet();tab(3);field('time_style');paste('hh:mm:ss tt');key('Return')
  assert not window.get_mapped()and current().time_style=='hh:mm:ss tt'
- open_sheet();tab(3);assert window.entry.text=='hh:mm:ss tt'
+ open_sheet();tab(3);burst('Alt+t');assert window.entry.text=='hh:mm:ss tt'
  click(302,426)
  assert not window.get_mapped()
  checkpoint('Immediate Alt+A, Alt+F4, default Return, reopen')
@@ -190,7 +196,7 @@ def pointer_apply():
  click(346,424);assert current().time_style=='H:mm:ss' and window.get_mapped()
  field('time_style');paste('hh:mm:ss tt')
  click(271,425);assert not window.get_mapped()and current().time_style=='H:mm:ss'
- open_sheet();tab(3);assert window.entry.text=='H:mm:ss'
+ open_sheet();tab(3);burst('Alt+t');assert window.entry.text=='H:mm:ss'
  field('time_style');paste('HH:mm');click(187,425)
  assert not window.get_mapped()and current().time_style=='HH:mm'
  checkpoint('Pointer Apply, Cancel, OK and reopen')
