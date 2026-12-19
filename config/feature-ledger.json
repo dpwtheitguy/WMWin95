@@ -1150,6 +1150,22 @@
           ]
         }
       }
+    },
+    {
+      "id": "EXPLORER-TRANSFER-RECEIPTS",
+      "title": "Observed per-item transfer receipts for future filesystem Undo",
+      "implementation": "Opt-in backend foundation; legacy API unchanged; no UI caller/Undo enabled",
+      "validation": "27 temporary-filesystem tests plus24 existing operation/small-win/EditContext tests pass; actual Undo/native UI not_tested",
+      "delivery": "source only; running guest remainsa7ae65ddafb243c4 without this API",
+      "source_files": [
+        "src/win95lx/explorer/file_operations.py"
+      ],
+      "evidence": [
+        "reports/EXPLORER_TRANSFER_RECEIPTS_2026-12-18.md",
+        "private/explorer-transfer-receipts-20261218/final-scope.json"
+      ],
+      "next_action": "Native disposable Undo workflow research, shared journal and safe inverse primitives before enabling commands",
+      "variants": {}
     }
   ],
   "dimensions": {
