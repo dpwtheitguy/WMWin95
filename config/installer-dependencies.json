@@ -529,6 +529,83 @@
         "private/theme-factory-provenance-20261219/run/tamper.json"
       ],
       "status": "Private seed-based setup proof, pending public factory promotion. Original media and native operation data stay private."
+    },
+    {
+      "kind": "desktop-themes-file-dialog-setup-extension",
+      "status": "private_reproduced_installer_promotion_pending",
+      "catalog": "private/theme-file-factory-20261219/assets/manifest.json",
+      "catalog_sha256": "197efae06eed3dcec221663e66b7556bbd64d48894f59a4c18755d4dff013eae",
+      "output_inventory": "private/theme-file-factory-20261219/assets-manifest.json",
+      "output_inventory_sha256": "4bcfc9012daa34b9b9623cf71749c082afb65ab615a5662fbffe744a3712e8ad",
+      "private_inputs": [
+        "private/cabsets/plus95/DANGER~1.THM",
+        "private/cabsets/plus95/DAVINCI.THM",
+        "private/cabsets/plus95/DEFAULT.THM",
+        "private/cabsets/plus95/MODERNE.THM",
+        "private/cabsets/plus95/MYSTERY.THM",
+        "private/cabsets/plus95/NATURE.THM",
+        "private/cabsets/plus95/PCINSIDE.THM",
+        "private/cabsets/plus95/SCIENCE.THM",
+        "private/cabsets/plus95/SIXTIES.THM",
+        "private/cabsets/plus95/SPORTS.THM",
+        "private/cabsets/plus95/TRAVEL.THM",
+        "private/cabsets/plus95/WIN95.THM",
+        "private/cabsets/plus95/WIN95HC.THM",
+        "private/reference/media/plus/PLUS.INF",
+        "private/theme-dialog-color-20261219/native/accepted.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s05.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s05.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s06.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s06.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s08.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s08.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s11.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s11.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s12.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s12.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s14.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s14.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s17.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s17.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s18.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s18.png",
+        "private/theme-dialog-color-20261219/native/plus-third/s20.json",
+        "private/theme-dialog-color-20261219/native/plus-third/s20.png",
+        "private/theme-file-details-20261219/setup-evidence.json"
+      ],
+      "input_hashes_and_modes": "private/theme-file-factory-20261219/installer-delta.json",
+      "input_hashes_and_modes_sha256": "fc6d7eb1aa73c3d997b18da7a5d0f2845f5bcac17318a90abfc8d8ee520e9632",
+      "producer_code_sha256": {
+        "private/theme-dialog-color-20261219/measure.py": "c97a77ba507ebdbc361bcdb2192a0ff364989206a68279bda8abc48f942745f0",
+        "private/theme-dialog-color-20261219/stage_dialog_roles.py": "5f514cc8a3957cb1990c04a1f2d4d5a5273171a6ab6bc7186ca6b78d03fd1331",
+        "private/theme-file-details-20261219/stage_theme_file_metadata.py": "5b67c3a9673a46dd17a9f1ed438cdd6e3860b81ef8dc066e73f001cc86a74a5a"
+      },
+      "outputs": {
+        "theme-definition-metadata.json": {
+          "mode": 420,
+          "owner": "themes-file-dialogs",
+          "sha256": "bb2905069051b4f0a532238f7b1b8ab450f0775c3c16f7191f18419555d4f503"
+        },
+        "theme-dialog-roles.bin.zlib": {
+          "mode": 420,
+          "owner": "themes-file-dialogs",
+          "sha256": "9099b720dc9b81a36a745a8ee385cfcae6b6290bb026062023e8b48dde93f614"
+        }
+      },
+      "upstream": {
+        "themes-library.json": {
+          "mode": 420,
+          "owner": "wallpaper",
+          "sha256": "4e511bc3ffeda5e391cf3aed854447eca896d05fe0dcfdff672cce0e3b2d5338"
+        }
+      },
+      "runtime_packages_added": [],
+      "optional_services_added": [],
+      "new_architecture_requirements": [],
+      "setup_only": true,
+      "acceptance_receipt": "private/theme-file-factory-20261219/accepted.json",
+      "acceptance_receipt_sha256": "f8736829de7b0986219e8819272b069f194c83f5bd04b6a4c85bbffb9152dd29",
+      "scope": "Two independently reproduced private setup builds; no public setup promotion, guest installation or whole Themes acceptance."
     }
   ],
   "installer_requirements": [

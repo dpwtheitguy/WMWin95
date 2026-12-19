@@ -13,3 +13,10 @@ V16 follow-up also passes12 real file/input workflow groups at each viewport: ac
 
 
 Bundle-guard discovery follow-up: the source-inventory helper intentionally excludes Python caches, which must not become an exception for published assets. The guard now rejects cache paths, links and nonregular asset members before checking coverage. Two added test methods fail against the prior guard (three cache/link cases) and pass after correction;13 tests now pass. The actual V16 bundle still passes. See `bundle-cache-negative.json` in the V16 private packet.
+
+
+## Reproducible private setup follow-up
+
+The dialog factory extension now independently reproduces all2992 content files and modes twice, including both new outputs. The only V16 difference is a newly generated manifest with the true upstream library binding and producer identities: SHA256 `197efae06eed3dcec221663e66b7556bbd64d48894f59a4c18755d4dff013eae`. Warm staging writes nothing; deleting all outputs restores2993 files, ten same-mtime input changes are rejected, and five single-file corruptions repair only their affected member. Root independently reran the sealed packet verification. `config/installer-dependencies.json` records the additional private inputs, producer pins and outputs; no new runtime package, service or architecture requirement is introduced.
+
+Packet: `private/theme-file-factory-20261219/accepted.json`, SHA256 `f8736829de7b0986219e8819272b069f194c83f5bd04b6a4c85bbffb9152dd29`. The private verified seed is still required. Public setup promotion and actual guest integration remain unaccepted; setup reproducibility is not UI acceptance.
