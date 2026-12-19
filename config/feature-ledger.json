@@ -1016,6 +1016,24 @@
         "reports/ADD_FONTS_DELIVERY_2026-12-18.md",
         "private/fonts-session-preservation-20261218/guest-v2/guest-source-verification.json"
       ]
+    },
+    {
+      "id": "KEYBOARD-SPEED-EDIT-20261218",
+      "title": "Keyboard Speed native accelerators and plain Edit behavior",
+      "owner": "root",
+      "implementation": "private candidates; shared plain-edit paste and linear renderer in progress",
+      "validation": "144 native/GDK states and 18 control suites pass before long-input expansion; paste capacity/viewport gates held",
+      "delivery": "candidate56ce444801cfd99f withdrawn; verified Fonts96d4b156f53ff1a0 restored",
+      "next_action": "Complete native paste/scroll policy, safe linear renderer, full final source and actual guest gate; no full Keyboard parity claim",
+      "source_files": [
+        "src/win95lx/apps/keyboard.py",
+        "src/win95lx/shell/text_entry.py"
+      ],
+      "evidence": [
+        "reports/KEYBOARD_SPEED_EDIT_GATE_2026-12-18.md",
+        "private/keyboard-speed-public-20261218/README-v3.md",
+        "private/keyboard-speed-keys-20261218/combined163/hold.json"
+      ]
     }
   ],
   "dimensions": {
