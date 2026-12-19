@@ -82,6 +82,25 @@ class AssetBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'producer'):
             self.check()
 
+    def test_source_cache_exclusion_is_not_an_asset_exception(self):
+        for name in ('old.pyc', '__pycache__/old.pyc'):
+            with self.subTest(name=name):
+                path = self.root / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b'cached')
+                with self.assertRaisesRegex(ValueError, 'cache or link'):
+                    self.check()
+                path.unlink()
+                if path.parent != self.root:
+                    path.parent.rmdir()
+
+    def test_cache_directory_cannot_hide_a_symlink(self):
+        cache = self.root / '__pycache__'
+        cache.mkdir()
+        (cache / 'link').symlink_to(self.root / 'icon.bin')
+        with self.assertRaisesRegex(ValueError, 'cache or link'):
+            self.check()
+
     def test_missing_member(self):
         (self.root / 'icon.bin').unlink()
         with self.assertRaisesRegex(ValueError, 'digest'):

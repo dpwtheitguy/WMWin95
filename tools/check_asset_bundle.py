@@ -12,9 +12,20 @@ from pathlib import Path, PurePosixPath
 from candidate_scope import inventory
 
 
+def published_inventory(root):
+    # Source inventories intentionally ignore Python caches. Published assets
+    # have no such exception: a cache or link is an unexpected bundle member.
+    for path in Path(root).rglob('*'):
+        if path.is_symlink() or '__pycache__' in path.relative_to(root).parts or path.suffix in ('.pyc', '.pyo'):
+            raise ValueError('Unexpected cache or link in published assets.')
+        if not path.is_dir() and not path.is_file():
+            raise ValueError('Unexpected nonregular asset member.')
+    return inventory(root)
+
+
 def validate_bundle(root, expected):
     root = Path(root)
-    before = inventory(root)
+    before = published_inventory(root)
     if before != expected:
         raise ValueError('Asset tree differs from its external inventory.')
     document = json.loads((root / 'manifest.json').read_bytes())
@@ -44,7 +55,7 @@ def validate_bundle(root, expected):
             raise ValueError('Asset digest mismatch: ' + name)
     if seen != set(before) - {'manifest.json'}:
         raise ValueError('Incomplete bundle member coverage.')
-    if inventory(root) != before:
+    if published_inventory(root) != before:
         raise ValueError('Asset tree changed during validation.')
     return {'status': 'pass', 'assets': len(rows), 'files': len(before),
             'manifest_sha256': hashlib.sha256((root / 'manifest.json').read_bytes()).hexdigest(),

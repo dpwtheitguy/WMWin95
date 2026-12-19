@@ -10,3 +10,6 @@ The guard proves consistency only. Full setup-factory reproduction, remaining po
 
 
 V16 follow-up also passes12 real file/input workflow groups at each viewport: actual Save As, user-file reopen, preset activation, entry editing/clipboard/259-character limit, stale selection, wildcard refresh, thumb/trough/arrow input, held-button teardown, nested-folder navigation and owned test-file deletion. Eight additional default/Nature Save/Open/Delete windows per size compare exactly. Source and asset inventories are unchanged after these runs; `root-combined-checks.json` records the exact candidate identities. The17 workflow groups per viewport are separate from visual state counts and do not establish30 distinct valid theme-customization scenarios.
+
+
+Bundle-guard discovery follow-up: the source-inventory helper intentionally excludes Python caches, which must not become an exception for published assets. The guard now rejects cache paths, links and nonregular asset members before checking coverage. Two added test methods fail against the prior guard (three cache/link cases) and pass after correction;13 tests now pass. The actual V16 bundle still passes. See `bundle-cache-negative.json` in the V16 private packet.
