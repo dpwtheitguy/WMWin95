@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "scope": "Keyboard Speed on prepared OSR2.5 classic, IE4 and Plus. Per profile, four empty mnemonic targets, three populated transitions, seventeen edit states and seventeen paste or navigation cases.",
+  "manifest": "private/keyboard-speed-mnemonics-20261218/accepted.json",
+  "manifest_sha256": "4b9009121580cb58f21e6634a342cb3f4b767d6f095424cdbdcc007f6a41494a",
+  "profiles": {
+    "classic": {
+      "window": [
+        0,
+        0,
+        404,
+        448
+      ],
+      "states": {
+        "keyboard-speed-AltD": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-v2/state-01.json",
+          "json_sha256": "be27e18c7226c66ddce5a673523a8cc5a65580c47bd6363ee4a42d33473cfd24",
+          "png_sha256": "48c681ae10af996281ea06c9523a33b267d6ea6637ade85177b2c2ef7341be4d"
+        },
+        "keyboard-speed-AltR": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-v2/state-02.json",
+          "json_sha256": "9523df615002877dce87058bac15a643e1c49cc6f61945ac2968ae591a46babe",
+          "png_sha256": "bfac922e24b3e82a34dac558ef2905b1b437cd31747b807eed9ae65c796e4e29"
+        },
+        "keyboard-speed-AltT": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-v2/state-03.json",
+          "json_sha256": "68e6efd6c7b9a806bc1edd364ae4b3fd436182505c151ac1b5a9fd1b5153c979",
+          "png_sha256": "2b6c6252f9e398f06e0e3896f7a86045e65f1d2025722b63d28f8924ec8e2af2"
+        },
+        "keyboard-speed-AltB": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-v2/state-04.json",
+          "json_sha256": "31d3b425bc578bbdc4039831a3155d61fc21aa12216a460ddd33d62c0f388e32",
+          "png_sha256": "d303562c07e4564c3bb6fa13426facc319a53aba05eb1390381a42f6864d7848"
+        },
+        "test-populated": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-short-v1/state-00.json",
+          "json_sha256": "f5b3119795be149492fa7c207a49bc3577f85dad588573e4d074ed22661e25b6",
+          "png_sha256": "c49691ff8e5c40c59b8a431fe3b0b1288ba3cc37f75a00eab1cc1f119c753ce0"
+        },
+        "test-away-AltD": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-short-v1/state-01.json",
+          "json_sha256": "b8654cdf29ceadcf776fa0cbf093d9100b7438ebf6531d6f24114caa0acc51ab",
+          "png_sha256": "3d484897ab1fe6a7ac6bee328057bf7885f3da3ce155e57351a445376df3457c"
+        },
+        "test-return-AltT": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/classic-short-v1/state-02.json",
+          "json_sha256": "1bc03c386c4c7832a6077950264673a1f5e72301690f383b0942387876c32dee",
+          "png_sha256": "18214a0f06c6252191470fa75459aa42e318bf082e0b669c21b5a154efbf148c"
+        }
+      }
+    },
+    "ie4": {
+      "window": [
+        44,
+        44,
+        404,
+        448
+      ],
+      "states": {
+        "keyboard-speed-AltD": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/ie4-mnemonics-v1/state-00.json",
+          "json_sha256": "aae4950058bd7c2611c1e57a75347e7f7902ad3af835437a48e9134ae47eff5d",
+          "png_sha256": "f8dc2ab1422aba57aa5b5c9c9bccde405ff29a27ab2cdde1f96074ad66c04a3d"
+        },
+        "keyboard-speed-AltR": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/ie4-mnemonics-v1/state-01.json",
+          "json_sha256": "75954d9e68c3ea30b7141a4bcee8ce958d8ec0e21bbc7fb4ea9e39a56a134880",
+          "png_sha256": "1c8245679f47214b43f02941e60aa07f7400edd87a50f5ccc01c813b227c2226"
+        },
+        "keyboard-speed-AltT": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/ie4-mnemonics-v1/state-02.json",
+          "json_sha256": "4a1df9b57cd59f8a8640a7a79ccc2cf05392d51f2a3e9643b0d02dd29758ccde",
+          "png_sha256": "7591bfef3e29359bf4d8dbb5a9199bcb906a8e3507213184eff6d139d819b394"
+        },
+        "keyboard-speed-AltB": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/ie4-mnemonics-v1/state-03.json",
+          "json_sha256": "667e3e342dada155cf5ffd47ab1d7c97b45b568830a8963e6c7289b566351660",
+          "png_sha256": "561431c037f7d305ce8973303ba3cad595c3f4a078f2123f9e61554a85f8ba77"
+        },
+        "test-populated": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/ie4-short-v1/state-00.json",
+          "json_sha256": "391da12904cee334713cdb883b63821c601399a78e5eb34463c27b6b0c9148a5",
+          "png_sha256": "48c3d8446a386183318f9e002b295f29e984d6a9b1d3e127ff35309dc90af3aa"
+        },
+        "test-away-AltD": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/ie4-short-v1/state-01.json",
+          "json_sha256": "ded410bf1b76063b8407969ab8768b9dbfbfec08fc631501eb2ef94199bfe4d7",
+          "png_sha256": "825fd88e01d7bb308e9ca7a1f37eb021b306fb8e822ca7aeb712cb6552c510f0"
+        },
+        "test-return-AltT": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/ie4-short-v1/state-02.json",
+          "json_sha256": "d733c97d62998a7ccca4b1b705745ce20582d86ced588e1220a01ca8ee0e1308",
+          "png_sha256": "e166fc3367c306df3c69808662b633136c31585fd3abde782ba21312ec7a26ce"
+        }
+      }
+    },
+    "plus": {
+      "window": [
+        110,
+        110,
+        404,
+        448
+      ],
+      "states": {
+        "keyboard-speed-AltD": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/plus-mnemonics-v1/state-00.json",
+          "json_sha256": "f9fc47d59e6fde66823adaa3e552939c66afba3982de30a3daf722d7812e058c",
+          "png_sha256": "df20ac6cdad5c21f89e8838221da9badc7bfba00199d025c5f2e9f984513be7f"
+        },
+        "keyboard-speed-AltR": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/plus-mnemonics-v1/state-01.json",
+          "json_sha256": "80ce18a0698dbc27f9418cdcd349b5babe71196cd2c0a36f2b80ebe576541404",
+          "png_sha256": "b70fba8c1715e781a03833671604028084e9b7952d5caac22726982b32d10c65"
+        },
+        "keyboard-speed-AltT": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/plus-mnemonics-v1/state-02.json",
+          "json_sha256": "0cef44b9a04895ae1d003430d9594d98f3bf30d169bf6e4e61ad484dd12df413",
+          "png_sha256": "74105dcae2f9a111e05d6bb21fd859187a9e2b368da217e0c1650d323498ca17"
+        },
+        "keyboard-speed-AltB": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/../cpl-keyboard-audit-20261218/plus-mnemonics-v1/state-03.json",
+          "json_sha256": "e8494d63a1f1b61f5d290fbf08fc835f7312bab7b52d7165c5a261e0e5ca4c5d",
+          "png_sha256": "f904ecd6b99ee75064a0c5be4a5c00d75bc870cf0ae67ea3f500cbda9fad479a"
+        },
+        "test-populated": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/plus-short-v1/state-00.json",
+          "json_sha256": "656872a3bf2900bbc916040ffe94c16926a517dddcf8dc8d6c00ca61c327c451",
+          "png_sha256": "8b2b960c504265c78a94bb09f0667beb69c8169c310dbfab819ca1b8740f1c2d"
+        },
+        "test-away-AltD": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/plus-short-v1/state-01.json",
+          "json_sha256": "6a545ed313078acce28b6a6058dc210f78c069c8281d7f3eec0a9409fae77185",
+          "png_sha256": "d1e88d603b0ab63f9dbad5521945ab3f65c5f3f555983205dfc17f24ccd362a3"
+        },
+        "test-return-AltT": {
+          "metadata": "private/keyboard-speed-mnemonics-20261218/plus-short-v1/state-02.json",
+          "json_sha256": "7bba9d14c8b063486e3180ba3f370f39acc010fd10f753254c35968cfda75db1",
+          "png_sha256": "6dd67e5de0b6b3cdfa9c6126169e7c3a6c3bfb8e18729d5dee7714107ef9d02f"
+        }
+      }
+    }
+  },
+  "populated_protocol": {
+    "path": "private/keyboard-speed-mnemonics-20261218/native-short.c",
+    "sha256": "2321f30ed3ad2ddf42252ac6d2367bcbc21f6a44268d42a25c7b18a2d3d30f12"
+  },
+  "edit_manifest": {
+    "path": "private/keyboard-edit-native-20261218/accepted.json",
+    "sha256": "1c039f7291ecc02dc435179418fad2e4197fb4a9eab2e85391d57cae9346d90b"
+  },
+  "edit_caret_off": {
+    "classic": [
+      "empty-own-clipboard-seed",
+      "CtrlA",
+      "CtrlInsert",
+      "CtrlC",
+      "full-limit-paste-XYZ",
+      "LF-paste-empty",
+      "52a-overflow"
+    ],
+    "ie4": [
+      "CtrlA",
+      "CtrlShiftLeft",
+      "CtrlInsert",
+      "CtrlC",
+      "CtrlV",
+      "CtrlV-restore",
+      "full-limit-paste-XYZ",
+      "30k-CtrlEnd",
+      "52a-overflow"
+    ],
+    "plus": [
+      "CtrlA",
+      "CtrlInsert",
+      "CtrlC",
+      "CtrlX",
+      "full-limit-paste-XYZ",
+      "CRLF-paste-empty",
+      "LF-paste-empty",
+      "30k-CtrlEnd",
+      "52a-overflow"
+    ]
+  },
+  "edit_states": [
+    "empty-own-clipboard-seed",
+    "typed-abc-def",
+    "CtrlA",
+    "CtrlHome",
+    "CtrlEnd",
+    "CtrlShiftLeft",
+    "CtrlInsert",
+    "CtrlC",
+    "replace-word-X",
+    "home-before-paste",
+    "CtrlV",
+    "programmatic-select-all-for-ShiftInsert",
+    "ShiftInsert-replace",
+    "ShiftDelete",
+    "ShiftInsert-restore",
+    "CtrlX",
+    "CtrlV-restore"
+  ],
+  "paste_manifest": {
+    "path": "private/keyboard-paste-native-20261218/accepted.json",
+    "sha256": "a7e31803bf676557daa7796d0a2d84ca84ff06b129cb23e4e3a6201a15db8996"
+  },
+  "paste_states": [
+    "CRLF-paste-empty",
+    "TAB-paste-empty",
+    "full-limit-paste-XYZ",
+    "last-one-selected-paste-XYZ",
+    "LF-paste-empty",
+    "CR-paste-empty",
+    "SOH-paste-empty",
+    "DEL-paste-empty",
+    "30k-CtrlEnd",
+    "30k-Left1",
+    "30k-Left51more",
+    "30k-Home",
+    "30k-Right1",
+    "30k-End",
+    "30k-ShiftHome",
+    "51a-End",
+    "52a-overflow"
+  ],
+  "final_manifest": {
+    "path": "private/keyboard-final-native-20261218/accepted.json",
+    "sha256": "ffdf43730913aeec6d9eab3801631de46861d3aaed590abb4d9c983c679e604e"
+  }
+}

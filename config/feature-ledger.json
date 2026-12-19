@@ -1021,10 +1021,10 @@
       "id": "KEYBOARD-SPEED-EDIT-20261218",
       "title": "Keyboard Speed native accelerators and plain Edit behavior",
       "owner": "root",
-      "implementation": "private candidates; shared plain-edit paste and linear renderer in progress",
-      "validation": "144 native/GDK states and 18 control suites pass before long-input expansion; paste capacity/viewport gates held",
-      "delivery": "candidate56ce444801cfd99f withdrawn; verified Fonts96d4b156f53ff1a0 restored",
-      "next_action": "Complete native paste/scroll policy, safe linear renderer, full final source and actual guest gate; no full Keyboard parity claim",
+      "implementation": "bounded native access-key/edit/clipboard/linear-viewport corrections implemented; full applet incomplete",
+      "validation": "18 suites pass;246 main+42 predictive full frames exact;42 inherited selection-history frames remain unaccepted",
+      "delivery": "deployed:9bd3ece629d6dacf;163 hashes/modes verified; working checkpoint verified; plain model434e34e",
+      "next_action": "Resolve inherited raster-history mismatch; pointer caret/drag/I-beam, Undo/context menu, focus selection visibility and native timing/application matrix remain incomplete",
       "source_files": [
         "src/win95lx/apps/keyboard.py",
         "src/win95lx/shell/text_entry.py"
@@ -1032,8 +1032,81 @@
       "evidence": [
         "reports/KEYBOARD_SPEED_EDIT_GATE_2026-12-18.md",
         "private/keyboard-speed-public-20261218/README-v3.md",
-        "private/keyboard-speed-keys-20261218/combined163/hold.json"
-      ]
+        "private/keyboard-speed-keys-20261218/combined163/hold.json",
+        "reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md",
+        "private/keyboard-speed-keys-20261218/combined-v8/guest-source-verification.json"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Named default-font Speed controls/edit states only; full Keyboard and inherited seven-width history remain incomplete.",
+          "conditions": {
+            "native_profile": "classic",
+            "native_resolution": "800x600",
+            "native_depth": 8,
+            "dpi": 96,
+            "locale": "en-US",
+            "implementation_viewports": [
+              "800x600",
+              "1280x720"
+            ],
+            "matching_primary_and_predictive_full_frames": 96,
+            "unaccepted_history_full_frames": 14
+          },
+          "evidence": [
+            "config/keyboard-speed-reference.json",
+            "private/keyboard-speed-public-20261218/run-v8/accepted.json",
+            "private/keyboard-speed-public-20261218/width-v8-audit.json",
+            "reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Named default-font Speed controls/edit states only; full Keyboard and inherited seven-width history remain incomplete.",
+          "conditions": {
+            "native_profile": "ie4",
+            "native_resolution": "800x600",
+            "native_depth": 8,
+            "dpi": 96,
+            "locale": "en-US",
+            "implementation_viewports": [
+              "800x600",
+              "1280x720"
+            ],
+            "matching_primary_and_predictive_full_frames": 96,
+            "unaccepted_history_full_frames": 14
+          },
+          "evidence": [
+            "config/keyboard-speed-reference.json",
+            "private/keyboard-speed-public-20261218/run-v8/accepted.json",
+            "private/keyboard-speed-public-20261218/width-v8-audit.json",
+            "reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Named default-font Speed controls/edit states only; full Keyboard and inherited seven-width history remain incomplete.",
+          "conditions": {
+            "native_profile": "plus",
+            "native_resolution": "800x600",
+            "native_depth": 8,
+            "dpi": 96,
+            "locale": "en-US",
+            "implementation_viewports": [
+              "800x600",
+              "1280x720"
+            ],
+            "matching_primary_and_predictive_full_frames": 96,
+            "unaccepted_history_full_frames": 14
+          },
+          "evidence": [
+            "config/keyboard-speed-reference.json",
+            "private/keyboard-speed-public-20261218/run-v8/accepted.json",
+            "private/keyboard-speed-public-20261218/width-v8-audit.json",
+            "reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {

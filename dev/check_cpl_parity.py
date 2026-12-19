@@ -28,6 +28,38 @@ def verify_source_receipt(name, destination, proof, before):
             sidecar = json.loads(Path(str(destination) + '.source.json').read_text())
             if sidecar != before:
                 raise RuntimeError(f'{name} tested a different source inventory')
+        if name == 'keyboard_speed_keys':
+            required = {'win95lx/apps/keyboard.py', 'win95lx/apps/property_sheet.py',
+                        'win95lx/control_panel/keyboard_preferences.py', 'win95lx/shell/text_entry.py'}
+            loaded = proof.get('modules')
+            if (not isinstance(loaded, dict) or set(loaded) != required
+                    or any(key not in before or value != before[key] for key, value in loaded.items())):
+                raise RuntimeError('Keyboard Speed loaded unexpected modules')
+            config = ROOT / 'config/keyboard-speed-reference.json'
+            if proof.get('config_sha256') != hashlib.sha256(config.read_bytes()).hexdigest():
+                raise RuntimeError('Keyboard Speed used a different reference configuration')
+            spec = json.loads(config.read_text())
+            profiles = spec['profiles']
+            expected = {(profile, label) for profile, row in profiles.items() for label in row['states']}
+            expected.update((profile, label) for profile in profiles for label in spec['edit_states'] + spec['paste_states'])
+            late = ['typing', 'same-edit-click', 'away-and-back', 'focus-out',
+                    'empty-reply', 'superseded', 'duplicate-reply', 'destroyed']
+            transports = ['UTF8_STRING', 'STRING', 'COMPOUND_TEXT', 'text/plain;charset=utf-8',
+                          'invalid UTF8_STRING']
+            edits = proof.get('edit_states')
+            pastes = proof.get('pastes')
+            if (proof.get('clipboard_transports') != transports
+                    or proof.get('external_copy') != 'abc def' or proof.get('late_pastes') != late
+                    or not isinstance(pastes, list) or any(not isinstance(r, dict) for r in pastes)
+                    or [r.get('label') for r in pastes] != spec['paste_states']
+                    or not isinstance(edits, list) or any(not isinstance(r, dict) for r in edits)
+                    or [r.get('label') for r in edits] != spec['edit_states']):
+                raise RuntimeError('Keyboard Speed edit receipts are incomplete')
+            rows = proof.get('comparisons')
+            if (not isinstance(rows, list) or len(rows) != len(expected)
+                    or any(not isinstance(row, dict) or row.get('different_pixels') != 0 for row in rows)
+                    or {(row.get('profile'), row.get('state')) for row in rows} != expected):
+                raise RuntimeError('Keyboard Speed comparisons are incomplete or differ')
         return
     modules = proof.get('modules')
     if (not isinstance(modules, dict) or 'win95lx/apps/regional.py' not in modules
@@ -59,7 +91,7 @@ def main():
     cases = [(name, size) for name in
              ('regional_pages', 'regional_edit', 'regional_numeric',
               'regional_visual', 'regional_roster', 'regional_navigation',
-              'keyboard_tabstrip', 'keyboard_driver_info')
+              'keyboard_tabstrip', 'keyboard_driver_info', 'keyboard_speed_keys')
              for size in ('800x600', '1280x720')]
 
     def check(case):
@@ -84,7 +116,7 @@ def main():
         proof = json.loads(receipt.read_text())
         if not proof.get('passed') or Path(proof['source']).resolve() != source:
             raise RuntimeError(f'{tag} did not establish a passing source receipt')
-        if not keyboard and proof.get('size') != size:
+        if (not keyboard or name == 'keyboard_speed_keys') and proof.get('size') != size:
             raise RuntimeError(f'{tag} did not establish the requested display size')
         verify_source_receipt(name, destination, proof, before)
         return {'case': tag, 'script_sha256': hashlib.sha256(script.read_bytes()).hexdigest(),

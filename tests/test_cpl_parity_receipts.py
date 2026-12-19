@@ -72,3 +72,50 @@ class SourceReceipts(unittest.TestCase):
             with self.subTest(modules=modules), self.assertRaises(RuntimeError):
                 checks.verify_source_receipt('regional_edit', Path('unused'),
                                              {'modules': modules}, self.before)
+
+    def test_speed_requires_full_inventory_loaded_modules_and_pinned_references(self):
+        import hashlib
+        config = checks.ROOT / 'config/keyboard-speed-reference.json'
+        spec = json.loads(config.read_text())
+        profiles = spec['profiles']
+        comparisons = [{'profile': profile, 'state': state, 'different_pixels': 0}
+                       for profile, row in profiles.items() for state in row['states']]
+        comparisons.extend({'profile': profile, 'state': label, 'different_pixels': 0}
+                           for profile in profiles for label in spec['edit_states'] + spec['paste_states'])
+        self.assertEqual(len(comparisons), 123)
+        loaded = {'win95lx/apps/keyboard.py': self.before['win95lx/apps/keyboard.py'],
+                  'win95lx/apps/property_sheet.py': {'sha256': 'sheet', 'mode': 420},
+                  'win95lx/control_panel/keyboard_preferences.py': {'sha256': 'prefs', 'mode': 420},
+                  'win95lx/shell/text_entry.py': {'sha256': 'edit', 'mode': 420}}
+        before = {**self.before, **loaded}
+        proof = dict(modules=loaded, comparisons=comparisons, external_copy='abc def',
+                     clipboard_transports=['UTF8_STRING', 'STRING', 'COMPOUND_TEXT',
+                                           'text/plain;charset=utf-8', 'invalid UTF8_STRING'],
+                     pastes=[{'label': label} for label in spec['paste_states']],
+                     edit_states=[{'label': label} for label in spec['edit_states']],
+                     late_pastes=['typing', 'same-edit-click', 'away-and-back', 'focus-out',
+                                  'empty-reply', 'superseded', 'duplicate-reply', 'destroyed'],
+                     config_sha256=hashlib.sha256(config.read_bytes()).hexdigest())
+        with tempfile.TemporaryDirectory() as folder:
+            destination = Path(folder) / 'receipt.json'
+            sidecar = Path(str(destination) + '.source.json')
+            sidecar.write_text(json.dumps(before))
+
+            def verify(value):
+                checks.verify_source_receipt('keyboard_speed_keys', destination, value, before)
+
+            verify(proof)
+            for missing in loaded:
+                with self.subTest(missing=missing), self.assertRaises(RuntimeError):
+                    verify({**proof, 'modules': {k: v for k, v in loaded.items() if k != missing}})
+            for invalid in (dict(config_sha256='stale'), dict(modules=None), dict(external_copy='old'),
+                            dict(edit_states=[]), dict(pastes=[]), dict(clipboard_transports=[]), dict(late_pastes=[]),
+                            dict(modules={**loaded, 'win95lx/apps/keyboard.py': {'sha256': 'old'}}),
+                            dict(comparisons=comparisons[:-1]),
+                            dict(comparisons=comparisons[1:] + [comparisons[-1]]),
+                            dict(comparisons=[{**comparisons[0], 'different_pixels': 1}] + comparisons[1:])):
+                with self.subTest(field=next(iter(invalid))), self.assertRaises(RuntimeError):
+                    verify({**proof, **invalid})
+            sidecar.write_text(json.dumps(loaded))
+            with self.assertRaises(RuntimeError):
+                verify(proof)

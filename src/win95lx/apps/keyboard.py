@@ -5,7 +5,7 @@ from gi.repository import Gtk,Gdk,GLib
 from win95lx.apps.property_sheet import PropertySheet
 from win95lx.control_panel.keyboard_preferences import KeyboardPreferences,X11Keyboard,LAYOUTS,LAYOUT_NAMES,LAYOUT_DESCRIPTIONS,available_layouts
 from win95lx.control_panel.preferences import PreferenceController
-from win95lx.shell.text_entry import TextEntry
+from win95lx.shell.text_entry import TextEntry,SingleLineEdit
 from win95lx.shell.widgets import FACE,BLACK,LIGHT,NAVY,SHADOW
 
 DRIVER_REASON='Change keyboard driver: Windows .DRV drivers cannot run in this session. Keyboard devices are managed by the running system; repeat speed and installed layouts work here.'
@@ -24,13 +24,18 @@ class KeyboardWindow(PropertySheet):
         if not self.controller.path.exists():
             self.controller.applied=replace(self.controller.applied,blink_ms=min(1200,settings.get_property('gtk-cursor-blink-time')//2) if settings.get_property('gtk-cursor-blink') else 0)
             self.controller.pending=self.controller.applied
-        self.test_entry=TextEntry();self.driver_entry=TextEntry('System keyboard');self.driver_scroll=0;self.language_selection=0
+        self.test_entry=SingleLineEdit(limit=30000);self.test_scroll=0;self.test_paste_request=None;self.driver_entry=TextEntry('System keyboard');self.driver_scroll=0;self.language_selection=0
         self.layouts_available=available_layouts();self.layout_names=dict((code,label) for label,code in self.layouts_available)
         self.focus_action=('slider','delay_ms')
         self.caret=True;self.caret_timer=GLib.timeout_add(100,self.blink);self.last_blink=GLib.get_monotonic_time()
         self.connect('destroy',self.cleanup)
+        self.connect('focus-out-event',self.invalidate_test_paste)
+
+    def invalidate_test_paste(self,*_):
+        self.test_paste_request=None;return False
 
     def cleanup(self,*_):
+        self.invalidate_test_paste()
         if self.caret_timer:GLib.source_remove(self.caret_timer);self.caret_timer=None
     def apply_session(self,prefs):
         from win95lx.control_panel.keyboard_preferences import apply_session
@@ -65,14 +70,34 @@ class KeyboardWindow(PropertySheet):
             self.hit((45,255,314,22),('entry','test'))
             if self.test_entry.text or self.focus_action==('entry','test'):
                 p.fill(47,257,309,18,LIGHT)
-                # Horizontal scrolling keeps the insertion point visible.
-                left=max(0,p.font.width(self.test_entry.text[:self.test_entry.cursor])-302)
+                # Measure once. Prefix measurement per glyph is quadratic at
+                # the native 30,000-character limit.
+                entry=self.test_entry;advances=[0]
+                for char in entry.text:advances.append(advances[-1]+p.font.width(char))
+                first=min(self.test_scroll,len(entry.text))
+                if entry.cursor<first:
+                    from bisect import bisect_left
+                    target=max(0,min(advances[entry.cursor],advances[first]-307/4))
+                    first=bisect_left(advances,target)
+                elif advances[entry.cursor]-advances[first]>307:
+                    first=entry.cursor
+                    while first and advances[entry.cursor]-advances[first-1]<=307:first-=1
+                self.test_scroll=first;left=advances[first]
                 p.cr.save();p.cr.rectangle(47,257,309,18);p.cr.clip()
-                a,b=self.test_entry.selection
-                if a!=b:p.fill(48+p.font.width(self.test_entry.text[:a])-left,258,p.font.width(self.test_entry.text[a:b]),13,NAVY)
-                for index,char in enumerate(self.test_entry.text):p.text(char,48+p.font.width(self.test_entry.text[:index])-left,258,LIGHT if a<=index<b else BLACK)
+                a,b=entry.selection
+                # The measured Win95 GDI extent considers at most 8192
+                # characters and sign-extends its 16-bit width. This affects
+                # painting only; keep the logical selected range intact.
+                extent=advances[min(b,a+8192)]-advances[a]
+                extent=(extent+32768)%65536-32768
+                show_selection=a!=b and extent>0
+                if show_selection:p.fill(48+advances[a]-left,257,extent,13,NAVY)
+                for index in range(first,len(entry.text)):
+                    x=48+advances[index]-left
+                    if 48+advances[index+1]-left>356:break
+                    p.text(entry.text[index],x,257,LIGHT if show_selection and a<=index<b else BLACK)
                 if self.focus_action==('entry','test') and self.caret:
-                    p.fill(48+p.font.width(self.test_entry.text[:self.test_entry.cursor])-left,258,1,13,BLACK)
+                    p.fill(48+advances[entry.cursor]-left,257,1,13,(255,255,0) if show_selection and a<=entry.cursor<b else BLACK)
                 p.cr.restore()
         elif self.tab==1:
             layouts=tuple(prefs.layouts);self.language_selection=min(self.language_selection,len(layouts)-1)
@@ -183,7 +208,11 @@ class KeyboardWindow(PropertySheet):
         if self.pressed==('entry','driver'):
             self.driver_entry.cursor=self.driver_index(event.x);self.caret=True;self.last_blink=GLib.get_monotonic_time();self.area.queue_draw()
         return super().motion(area,event)
+    def press(self,area,event):
+        self.invalidate_test_paste()
+        return super().press(area,event)
     def focus_changed(self):
+        self.invalidate_test_paste()
         if self.focus_action==('entry','driver'):self.driver_entry.select_all();self.caret=True;self.last_blink=GLib.get_monotonic_time()
     def focus_order(self):
         if self.tab==0:order=[('slider','delay_ms'),('slider','rate'),('entry','test'),('slider','blink_ms')]
@@ -199,11 +228,54 @@ class KeyboardWindow(PropertySheet):
         if self.controller.pending!=self.controller.applied:order+=[('apply',)]
         return order
     def tab_changed(self):
+        self.invalidate_test_paste()
         self.focus_action=(('slider','delay_ms'),('language',self.language_selection),('entry','driver'))[self.tab]
         if self.tab==2:self.driver_entry.select_all();self.caret=True;self.last_blink=GLib.get_monotonic_time()
         if hasattr(self,'driver_pointer'):self.update_driver_cursor(*self.driver_pointer)
+    def test_clipboard(self,command):
+        entry=self.test_entry
+        snapshot=(entry.text,entry.cursor,entry.anchor)
+        def received(_clipboard,text,token):
+            if self.test_paste_request is not token:return
+            self.invalidate_test_paste()
+            if not self.get_mapped() or self.tab!=0 or self.focus_action!=('entry','test'):return
+            if (entry.text,entry.cursor,entry.anchor)!=snapshot:return
+            try:entry.paste(text)
+            except ValueError:self.get_display().beep()
+            self.caret=True;self.last_blink=GLib.get_monotonic_time();self.area.queue_draw()
+        def raw_received(clipboard,selection,context):
+            token,encoding=context
+            if self.test_paste_request is not token:return
+            try:
+                data=selection.get_data()
+                if selection.get_length()<0 or data is None:
+                    if encoding=='utf-8':
+                        clipboard.request_contents(Gdk.Atom.intern('STRING',False),raw_received,(token,'latin-1'))
+                    else:clipboard.request_text(received,token)
+                    return
+                received(clipboard,bytes(data).decode(encoding),token)
+            except (GLib.Error,RuntimeError,OSError,UnicodeError,TypeError):
+                self.invalidate_test_paste();self.error('The Clipboard is unavailable. The entry has not been changed.')
+        try:
+            clipboard=Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+            if command=='paste':
+                self.test_paste_request=object()
+                clipboard.request_contents(Gdk.Atom.intern('UTF8_STRING',False),raw_received,(self.test_paste_request,'utf-8'))
+            else:
+                entry.copy(lambda text:clipboard.set_text(text,-1),cut=command=='cut')
+                self.caret=True;self.last_blink=GLib.get_monotonic_time();self.area.queue_draw()
+        except (GLib.Error,RuntimeError,OSError):
+            self.invalidate_test_paste();self.error('The Clipboard is unavailable. The entry has not been changed.')
+
     def key(self,window,event):
         name=Gdk.keyval_name(event.keyval);ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK)
+        self.invalidate_test_paste()
+        if self.tab==0 and not ctrl and event.state&Gdk.ModifierType.MOD1_MASK:
+            target={'d':('slider','delay_ms'),'r':('slider','rate'),'t':('entry','test'),'b':('slider','blink_ms')}.get((name or '').casefold())
+            if target is not None:
+                self.focus_action=target
+                if target==('entry','test'):self.test_entry.select_all();self.caret=True;self.last_blink=GLib.get_monotonic_time()
+                self.area.queue_draw();return True
         if self.focus_action==('entry','driver') and not event.state&Gdk.ModifierType.MOD1_MASK:
             entry=self.driver_entry;shift=bool(event.state&Gdk.ModifierType.SHIFT_MASK)
             if ctrl and name in ('c','C','Insert'):
@@ -227,6 +299,8 @@ class KeyboardWindow(PropertySheet):
             index=0 if name=='Home' else maximum if name=='End' else index+(1 if name in ('Right','Up') else -1)
             self.controller.pending=self.controller.pending.slider(field,index);self.area.queue_draw();return True
         if self.focus_action==('entry','test') and not event.state&Gdk.ModifierType.MOD1_MASK and not (ctrl and name=='Escape') and name not in ('Escape','Tab','ISO_Left_Tab','Return','KP_Enter','F1'):
+            command=self.test_entry.clipboard_command(name,ctrl,bool(event.state&Gdk.ModifierType.SHIFT_MASK))
+            if command:self.test_clipboard(command);return True
             char=chr(Gdk.keyval_to_unicode(event.keyval)) if Gdk.keyval_to_unicode(event.keyval) else ''
             if self.test_entry.key(name,char,ctrl,bool(event.state&Gdk.ModifierType.SHIFT_MASK)):self.caret=True;self.area.queue_draw();return True
         return super().key(window,event)

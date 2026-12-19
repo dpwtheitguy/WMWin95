@@ -1,3 +1,6 @@
+Bounded delivery update: see reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md.
+The historical holds below remain preserved; full applet parity is unaccepted.
+
 # Keyboard Speed edit-control gate — in progress, not delivered
 
 The verified guest remains Fonts release `96d4b156f53ff1a0`. Temporary Keyboard

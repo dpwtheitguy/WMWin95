@@ -323,3 +323,13 @@ copy/link/removal retain the Windows collections (733→734→733), decline is
 non-destructive, all163 installed source hashes/modes match and the working
 checkpoint is verified. Fonts remains incomplete. Full evidence and capability
 limits: reports/ADD_FONTS_DELIVERY_2026-12-18.md.
+
+
+## 18 December: bounded Keyboard edit delivery
+
+Release9bd3ece629d6dacf delivers measured access keys, caret/text alignment,
+plain Edit clipboard semantics and linear viewport painting. All163 installed
+source hashes/modes match and a working checkpoint is verified.18 Control Panel
+suites,246 primary and42 predictive full native comparisons pass. The separate
+42-frame native selection-history raster series remains unaccepted, along with
+other whole-applet capabilities. See reports/KEYBOARD_EDIT_DELIVERY_2026-12-18.md.
