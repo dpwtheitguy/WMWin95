@@ -1,7 +1,8 @@
 """Measured OSR2.5 desktop menu profiles; no configuration inheritance claims."""
 from dataclasses import dataclass
 from functools import lru_cache
-from win95lx.shell.widgets import FACE,BLACK,LIGHT,SHADOW,NAVY
+from win95lx.shell.widgets import menu_frame
+from win95lx.control_panel.theme_appearance import appearance
 from win95lx.shell.command_button import parse_label
 
 @dataclass(frozen=True)
@@ -25,17 +26,17 @@ def rows(profile='ie4',*,paste=False,paste_shortcut=False,new=(),auto_arrange=Fa
 
 def dimensions(items,width):return width,6+sum(9 if r is None else 17 for r in items)
 def draw(p,x,y,items,width,selected=None):
- _,height=dimensions(items,width);p.window_frame(x,y,width,height);p.fill(x+width-1,y,1,1,BLACK);p.fill(x,y+height-1,1,1,BLACK);top=y+3;hit=[]
+ _,height=dimensions(items,width);menu_frame(p,x,y,width,height);p.fill(x+width-1,y,1,1,'ButtonDkShadow');p.fill(x,y+height-1,1,1,'ButtonDkShadow');top=y+3;hit=[]
  for index,row in enumerate(items):
   if row is None:
-   p.fill(x+3,top+3,width-6,1,SHADOW);p.fill(x+3,top+4,width-6,1,LIGHT);top+=9;continue
+   p.fill(x+3,top+3,width-6,1,'ButtonShadow');p.fill(x+3,top+4,width-6,1,'ButtonHilight');top+=9;continue
   active=index==selected and row.enabled
-  if active:p.fill(x+3,top,width-6,17,NAVY)
-  text,mnemonic=parse_label(row.label);color=LIGHT if active else BLACK if row.enabled else SHADOW
+  if active:p.fill(x+3,top,width-6,17,'Hilight')
+  text,mnemonic=parse_label(row.label);color='HilightText' if active else 'MenuText' if row.enabled else 'GrayText'
   def paint(dx,dy,c):
    p.text(text,x+24+dx,top+1+dy,c)
    if mnemonic is not None:p.fill(x+24+dx+p.font.width(text[:mnemonic]),top+13+dy,p.font.width(text[mnemonic]),1,c)
-  if not row.enabled and not active:paint(1,1,LIGHT)
+  if not row.enabled and not active and appearance.color('Menu')==appearance.color('ButtonFace'):paint(1,1,'ButtonHilight')
   paint(0,0,color)
   if row.children:
    for column,size in enumerate((7,5,3,1)):p.fill(x+width-13+column,top+4+column,1,size,color)
@@ -93,8 +94,8 @@ def gtk_menu(font,items,width,activate,root=None):
   label.connect_after('draw',renderer(index,cumulative,item,row));menu.append(item);cumulative+=height
  def frame(_menu,cr):
   p=Painter(cr,font)
-  for x,y,w,h in ((0,0,width,3),(0,total-3,width,3),(0,3,3,total-6),(width-3,3,3,total-6)):p.fill(x,y,w,h,FACE)
-  p.fill(1,1,width-2,1,LIGHT);p.fill(1,1,1,total-2,LIGHT);p.fill(width-2,1,1,total-2,SHADOW);p.fill(1,total-2,width-2,1,SHADOW);p.fill(width-1,0,1,total,BLACK);p.fill(0,total-1,width,1,BLACK)
+  for x,y,w,h in ((0,0,width,3),(0,total-3,width,3),(0,3,3,total-6),(width-3,3,3,total-6)):p.fill(x,y,w,h,'ButtonFace')
+  p.fill(1,1,width-2,1,'ButtonHilight');p.fill(1,1,1,total-2,'ButtonHilight');p.fill(width-2,1,1,total-2,'ButtonShadow');p.fill(1,total-2,width-2,1,'ButtonShadow');p.fill(width-1,0,1,total,'ButtonDkShadow');p.fill(0,total-1,width,1,'ButtonDkShadow')
   return False
  def contains(current,event):
   if not current.get_visible():return False

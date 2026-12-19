@@ -2,13 +2,14 @@
 
 from dataclasses import dataclass
 from functools import lru_cache
+from win95lx.control_panel.theme_appearance import appearance
 
 @lru_cache(maxsize=1)
-def _track_tile():
+def _track_tile(face,light):
     import cairo
     tile=cairo.ImageSurface(cairo.FORMAT_RGB24,2,2)
-    cr=cairo.Context(tile);cr.set_source_rgb(192/255,192/255,192/255);cr.paint()
-    cr.set_source_rgb(1,1,1);cr.rectangle(0,0,1,1);cr.rectangle(1,1,1,1);cr.fill()
+    cr=cairo.Context(tile);cr.set_source_rgb(*(c/255 for c in face));cr.paint()
+    cr.set_source_rgb(*(c/255 for c in light));cr.rectangle(0,0,1,1);cr.rectangle(1,1,1,1);cr.fill()
     return tile
 
 def draw_track(p,x,y,width,height,style="classic"):
@@ -20,21 +21,21 @@ def draw_track(p,x,y,width,height,style="classic"):
     if style not in ("classic","window"):raise ValueError("Unknown scrollbar track style")
     if width<=0 or height<=0:return
     if style=="window":
-        from win95lx.shell.widgets import LIGHT
-        p.fill(x,y,width,height,LIGHT);return
+        p.fill(x,y,width,height,'Window');return
+    if appearance.color('Scrollbar')!=appearance.color('ButtonFace'):
+        p.fill(x,y,width,height,'Scrollbar');return
     import cairo
-    pattern=cairo.SurfacePattern(_track_tile());pattern.set_extend(cairo.EXTEND_REPEAT);pattern.set_filter(cairo.FILTER_NEAREST)
+    pattern=cairo.SurfacePattern(_track_tile(appearance.color('ButtonFace'),appearance.color('ButtonHilight')));pattern.set_extend(cairo.EXTEND_REPEAT);pattern.set_filter(cairo.FILTER_NEAREST)
     pattern.set_matrix(cairo.Matrix(x0=-x,y0=-y))
     p.cr.save();p.cr.set_source(pattern);p.cr.rectangle(x,y,width,height);p.cr.fill();p.cr.restore()
 
 
 def draw_scrollbar_face(p,x,y,width,height):
     """Native scrollbar bevel has a FACE outer band, unlike a push button."""
-    from win95lx.shell.widgets import FACE,LIGHT,SHADOW,BLACK
-    p.fill(x,y,width,height,FACE)
-    p.fill(x+width-1,y,1,height,BLACK);p.fill(x,y+height-1,width,1,BLACK)
-    p.fill(x+1,y+1,width-3,1,LIGHT);p.fill(x+1,y+1,1,height-3,LIGHT)
-    p.fill(x+width-2,y+1,1,height-2,SHADOW);p.fill(x+1,y+height-2,width-2,1,SHADOW)
+    p.fill(x,y,width,height,'ButtonFace')
+    p.fill(x+width-1,y,1,height,'ButtonDkShadow');p.fill(x,y+height-1,width,1,'ButtonDkShadow')
+    p.fill(x+1,y+1,width-3,1,'ButtonHilight');p.fill(x+1,y+1,1,height-3,'ButtonHilight')
+    p.fill(x+width-2,y+1,1,height-2,'ButtonShadow');p.fill(x+1,y+height-2,width-2,1,'ButtonShadow')
 
 
 @dataclass(frozen=True)
@@ -68,7 +69,6 @@ class VerticalScrollbar:
         return round(max(0, min(1, fraction))*self.maximum)
 
     def draw(self, p, x, y, value, artwork=None, *, track="classic"):
-        from win95lx.shell.widgets import BLACK, LIGHT
 
         draw_track(p,x,y+self.arrow,self.arrow,self.track_height,track)
         bottom = self.height-self.arrow
@@ -82,4 +82,4 @@ class VerticalScrollbar:
                 if part != 'thumb':
                     widths = (1, 3, 5, 7) if part == 'up' else (7, 5, 3, 1)
                     for row, width in enumerate(widths):
-                        p.fill(x+(self.arrow-width)//2, y+offset+6+row, width, 1, BLACK)
+                        p.fill(x+(self.arrow-width)//2, y+offset+6+row, width, 1, 'ButtonText')

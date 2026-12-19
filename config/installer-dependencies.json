@@ -415,6 +415,19 @@
       ],
       "catalog": "private/shell-assets/fonts-add-icons.json",
       "installation": "Use tools/stage_fonts_assets.py with authorized USER.EXE, SHELL32.DLL and sealed paired 96 dpi classic Add Fonts captures. Stage the 112 x 16 icon strip before installation. No runtime downloads."
+    },
+    {
+      "kind": "theme-aware-start-flag-mask",
+      "files": [
+        "start-flag-mask.png",
+        "start-flag-mask-provenance.json"
+      ],
+      "catalog": "private/desktop-theme-colors-20261218/assets-delivery/start-flag-mask-provenance.json",
+      "installation": "Run tools/stage_start_flag_mask.py during prepare_assets from three sealed native archives and upstream original start-flag.png. Cold/warm cache and changed-upstream rejection tested. No runtime downloads.",
+      "sha256": {
+        "start-flag-mask.png": "2ba560f99e14502d80e20196f546ef63a1f8ad8b1e96e20016d4e2d40634688d"
+      },
+      "runtime_packages": []
     }
   ],
   "installer_requirements": [

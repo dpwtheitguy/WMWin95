@@ -1,7 +1,7 @@
 """Shared classic controls drawn on integer pixels with original bitmap glyphs."""
 import cairo
 from functools import lru_cache
-from win95lx.control_panel.theme_appearance import appearance
+from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS
 FACE=(192,192,192);LIGHT=(255,255,255);SHADOW=(128,128,128);BLACK=(0,0,0);NAVY=(0,0,128);TEAL=(0,128,128)
 @lru_cache(maxsize=8)
 def drag_mask(width,height):
@@ -32,13 +32,23 @@ def selected_icon_mask(image,phase=0):
     return cairo.ImageSurface.create_for_data(mask,cairo.FORMAT_A8,width,height,stride)
 
 
+def uses_standard_colors(*roles):
+    return all(appearance.color(role)==tuple(DEFAULT_COLORS[role]) for role in roles)
+
+
+def menu_frame(p,x,y,width,height):
+    """A three-pixel 3D rim encloses the distinct system menu surface."""
+    p.window_frame(x,y,width,height)
+    p.fill(x+3,y+3,width-6,height-6,'Menu')
+
+
 class Painter:
     def __init__(self,cr,font):self.cr=cr;self.font=font;cr.set_antialias(cairo.ANTIALIAS_NONE)
     def fill(self,x,y,w,h,color):
         self.cr.set_source_rgb(*(v/255 for v in (appearance.color(color) if isinstance(color,str) else color)));self.cr.rectangle(int(x),int(y),int(w),int(h));self.cr.fill()
     def selected_image(self,image,x,y,*,phase=0):
         self.image(image,x,y)
-        self.cr.save();self.cr.set_source_rgb(0,0,.5);self.cr.mask_surface(selected_icon_mask(image,phase),x,y);self.cr.restore()
+        self.cr.save();self.cr.set_source_rgb(*(v/255 for v in appearance.color("Hilight")));self.cr.mask_surface(selected_icon_mask(image,phase),x,y);self.cr.restore()
 
     def text(self,text,x,y,color=BLACK,bold=False,role=None):
         font=appearance.font(role,self.font) if role else self.font
@@ -60,43 +70,48 @@ class Painter:
         self.fill(x,y,w,h,'ButtonFace')
         a,b=('ButtonShadow','ButtonHilight') if sunken else ('ButtonHilight','ButtonDkShadow')
         self.fill(x,y,w,1,a);self.fill(x,y,1,h,a);self.fill(x+w-1,y,1,h,b);self.fill(x,y+h-1,w,1,b)
+        if not sunken and w>3 and h>3:
+            self.fill(x+1,y+1,w-3,1,'ButtonLight')
+            self.fill(x+1,y+1,1,h-3,'ButtonLight')
         if not sunken:self.fill(x+w-2,y+1,1,h-2,'ButtonShadow');self.fill(x+1,y+h-2,w-2,1,'ButtonShadow')
     def window_frame(self, x, y, width, height):
-        self.fill(x, y, width, height, FACE)
-        self.fill(x+1, y+1, width-2, 1, LIGHT)
-        self.fill(x+1, y+1, 1, height-2, LIGHT)
-        self.fill(x+width-2, y+1, 1, height-2, SHADOW)
-        self.fill(x+1, y+height-2, width-2, 1, SHADOW)
-        self.fill(x+width-1, y+1, 1, height-1, BLACK)
-        self.fill(x+1, y+height-1, width-1, 1, BLACK)
+        self.fill(x, y, width, height, 'ButtonFace')
+        self.fill(x,y,width,1,'ButtonLight')
+        self.fill(x,y,1,height,'ButtonLight')
+        self.fill(x+1, y+1, width-2, 1, 'ButtonHilight')
+        self.fill(x+1, y+1, 1, height-2, 'ButtonHilight')
+        self.fill(x+width-2, y+1, 1, height-2, 'ButtonShadow')
+        self.fill(x+1, y+height-2, width-2, 1, 'ButtonShadow')
+        self.fill(x+width-1, y+1, 1, height-1, 'ButtonDkShadow')
+        self.fill(x+1, y+height-1, width-1, 1, 'ButtonDkShadow')
 
     def caption_button(self, symbol, x, y):
         self.bevel(x, y, 16, 14)
         if symbol == 'minimize':
-            self.fill(x+4, y+9, 6, 2, BLACK)
+            self.fill(x+4, y+9, 6, 2, 'ButtonText')
         elif symbol == 'maximize':
-            self.fill(x+3, y+2, 9, 9, BLACK)
-            self.fill(x+4, y+4, 7, 6, FACE)
+            self.fill(x+3, y+2, 9, 9, 'ButtonText')
+            self.fill(x+4, y+4, 7, 6, 'ButtonFace')
         elif symbol == 'restore':
-            self.fill(x+5, y+2, 6, 6, BLACK)
-            self.fill(x+6, y+4, 4, 3, FACE)
-            self.fill(x+3, y+5, 6, 6, BLACK)
-            self.fill(x+4, y+7, 4, 3, FACE)
+            self.fill(x+5, y+2, 6, 6, 'ButtonText')
+            self.fill(x+6, y+4, 4, 3, 'ButtonFace')
+            self.fill(x+3, y+5, 6, 6, 'ButtonText')
+            self.fill(x+4, y+7, 4, 3, 'ButtonFace')
         else:
             for row, offset in enumerate((0, 1, 2, 3, 2, 1, 0)):
-                self.fill(x+4+offset, y+3+row, 2, 1, BLACK)
-                self.fill(x+10-offset, y+3+row, 2, 1, BLACK)
+                self.fill(x+4+offset, y+3+row, 2, 1, 'ButtonText')
+                self.fill(x+10-offset, y+3+row, 2, 1, 'ButtonText')
 
     def button(self,label,x,y,w,h,pressed=False,default=False):
-        if default:self.fill(x-1,y-1,w+2,h+2,BLACK)
-        self.bevel(x,y,w,h,pressed);tx=x+(w-self.font.width(label))//2+int(pressed);self.text(label,tx,y+(h-self.font.height)//2+int(pressed))
+        if default:self.fill(x-1,y-1,w+2,h+2,'ButtonDkShadow')
+        self.bevel(x,y,w,h,pressed);tx=x+(w-self.font.width(label))//2+int(pressed);self.text(label,tx,y+(h-self.font.height)//2+int(pressed),'ButtonText')
     def toolbar_band_edges(self,width,height,raised_width,top_extent=None,bottom_extent=None):
         if top_extent is not None and top_extent<width:
-            self.fill(top_extent,0,width-top_extent,1,FACE)
+            self.fill(top_extent,0,width-top_extent,1,'ButtonFace')
         if bottom_extent is not None and bottom_extent<width:
-            self.fill(bottom_extent,height-1,width-bottom_extent,1,FACE)
-        self.fill(raised_width-2,1,1,height-2,SHADOW)
-        self.fill(raised_width-1,1,1,height-2,LIGHT)
+            self.fill(bottom_extent,height-1,width-bottom_extent,1,'ButtonFace')
+        self.fill(raised_width-2,1,1,height-2,'ButtonShadow')
+        self.fill(raised_width-1,1,1,height-2,'ButtonHilight')
 
     def drag_image(self,surface,x,y):
         self.cr.save()

@@ -359,3 +359,10 @@ unintended file moves after held keyboard/navigation/owner closure and stale
 release repaint.12unit tests,72 physical hook cases and actual guest bytes/
 preferences pass within scope. Current165-file guest is86e2ebd6772100fb with
 a verified working checkpoint. No whole-applet/native drag policy acceptance.
+
+## December18 Desktop Themes live Colors increment
+
+See [bounded delivery and evidence](DESKTOP_THEME_COLORS_2026-12-18.md).
+Guest eb43dd94bcc55aa2 and working checkpoint verified; whole Themes applet
+remains incomplete. Colors-only effects, Save/Delete/Cancel and165 installed
+source files checked. No cross-release or complete DPI acceptance.

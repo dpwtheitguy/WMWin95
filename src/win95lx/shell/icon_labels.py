@@ -46,7 +46,7 @@ def focus_color_for(background):
     except (ValueError,TypeError)as error:raise ValueError('Focus inversion requires a standard VGA color or an explicit override.')from error
 
 
-def draw_icon_label(p,text,center_x,top,*,width=70,max_lines='profile',selected=False,focused=False,active=True,desktop=False,focus_color=None,desktop_color=(0,128,128),text_color=None,profile='ie4'):
+def draw_icon_label(p,text,center_x,top,*,width=70,max_lines='profile',selected=False,focused=False,active=True,desktop=False,focus_color=None,desktop_color=None,text_color=None,profile='ie4'):
     """Paint measured classic icon text without altering icon compositing.
 
     Desktop profile: system-color opaque label union; inactive
@@ -56,17 +56,29 @@ def draw_icon_label(p,text,center_x,top,*,width=70,max_lines='profile',selected=
     independently measured. Other text/palette profiles need explicit overrides.
     Explorer's inactive-selection behavior is not certified by this helper.
     """
-    from win95lx.shell.widgets import NAVY,LIGHT,BLACK
+    from win95lx.shell.widgets import LIGHT,BLACK
+    from win95lx.control_panel.theme_appearance import appearance
+    if desktop_color is None:desktop_color=appearance.color('Background')
+    selection=appearance.color('Hilight')
     selected=bool(selected and(active or not desktop));focused=bool(focused and active)
     if max_lines=='profile':
         settings=DESKTOP_LABEL_PROFILES[profile];max_lines=settings['selected_lines'if selected else'normal_lines']if desktop else 2
     result=icon_label_metrics(text,p.font,center_x,top,width=width,max_lines=max_lines)
     x,y,w,h=result['rect']
-    if selected:p.fill(x,y,w,h,NAVY)
+    if selected:p.fill(x,y,w,h,selection)
     elif desktop:p.fill(x,y,w,h,desktop_color)
     if focused:
-        color=focus_color if focus_color is not None else focus_color_for(NAVY if selected else desktop_color)if desktop or selected else BLACK
+        background=selection if selected else desktop_color if desktop else appearance.color('Window')
+        if focus_color is not None:color=focus_color
+        else:
+            try:color=focus_color_for(background)
+            except ValueError:color=tuple(255-c for c in background)
         p.fill(x,y,w,1,color);p.fill(x,y+h-1,w,1,color);p.fill(x,y,1,h,color);p.fill(x+w-1,y,1,h,color)
-    color=LIGHT if selected else text_color if text_color is not None else BLACK if not desktop or tuple(desktop_color)==(192,192,192) else LIGHT
+    if selected:color=appearance.color('HilightText')
+    elif text_color is not None:color=text_color
+    elif not desktop:color=appearance.color('WindowText')
+    else:
+        red,green,blue=desktop_color
+        color=BLACK if 299*red+587*green+114*blue>=128000 else LIGHT
     for line,(left,top)in zip(result['lines'],result['origins']):p.text(line,left,top,color)
     return result

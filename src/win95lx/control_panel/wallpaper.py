@@ -98,14 +98,14 @@ def paint_wallpaper(painter, image, mode, x, y, width, height):
 
 def paint_pattern(painter, rows, x, y, width, height):
     import cairo
-    from win95lx.shell.widgets import BLACK, TEAL
+    from win95lx.shell.widgets import BLACK
 
     if not any(rows):
         return
     tile = cairo.ImageSurface(cairo.FORMAT_RGB24,8,8)
     from win95lx.shell.widgets import Painter
     p = Painter(cairo.Context(tile),painter.font)
-    p.fill(0,0,8,8,TEAL)
+    p.fill(0,0,8,8,'Background')
     for row,bits in enumerate(rows):
         for column in range(8):
             if bits & (128>>column):

@@ -1201,6 +1201,95 @@
       ],
       "next_action": "Preserve in P3 rebase; qualify native drag keyboard policy, independent-surface geometry and nondefault-DPI feedback; not an inode/content lock",
       "variants": {}
+    },
+    {
+      "id": "THEME-LIVE-COLORS",
+      "title": "Desktop Themes live semantic shell colors",
+      "owner": "root",
+      "implementation": "partial: fourteen-path candidate",
+      "validation": "bounded Colors-only workflows and control comparisons; incomplete applet",
+      "delivery": "test VM eb43dd94bcc55aa2; source promotion pending",
+      "next_action": "Consolidate source and asset preparation; bind remaining surfaces and qualify ownership",
+      "evidence": [
+        "reports/DESKTOP_THEME_COLORS_2026-12-18.md"
+      ],
+      "blockers": [
+        "Fixed-color applet bodies and toolbar/address/Web View surfaces remain"
+      ],
+      "variants": {
+        "rtm-classic": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr1-classic": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2-classic": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2_1-classic": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2_5-classic": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2_5-ie4": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Bounded theme Colors controls and workflow only; full applet not accepted.",
+          "evidence": [
+            "reports/DESKTOP_THEME_COLORS_2026-12-18.md"
+          ]
+        },
+        "rtm-classic-plus95": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr1-classic-plus95": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2-classic-plus95": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2_1-classic-plus95": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "osr2_5-classic-plus95": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "retail_sp1-classic": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        },
+        "retail_sp1-classic-plus95": {
+          "status": "not_tested",
+          "scope": "No release-specific workflow acceptance; no inherited evidence.",
+          "evidence": []
+        }
+      }
     }
   ],
   "dimensions": {

@@ -39,7 +39,8 @@ from win95lx.control_panel.display_preferences import DisplayPreferences, FONT_S
 from win95lx.control_panel.wallpaper import BITMAPS, Wallpaper, paint_wallpaper, paint_pattern
 from win95lx.recent_documents import RecentDocuments
 from win95lx.sound import play_startup,play_event
-from win95lx.shell.widgets import Painter,FACE,LIGHT,SHADOW,BLACK,NAVY,TEAL
+from win95lx.control_panel.theme_appearance import appearance
+from win95lx.shell.widgets import Painter, LIGHT, BLACK, menu_frame, uses_standard_colors
 RECYCLE_TARGET = '::recycle-bin::'
 
 
@@ -209,6 +210,9 @@ class Shell(Gtk.Window):
         start_flag = assets/'start-flag.png'
         if start_flag.exists():
             self.images['start'] = cairo.ImageSurface.create_from_png(str(start_flag))
+            coverage = assets/'start-flag-mask.png'
+            if coverage.is_file():
+                self.images['start-mask'] = cairo.ImageSurface.create_from_png(str(coverage))
         display_icon = assets/'display-applet.png'
         if display_icon.exists():
             self.images['display'] = cairo.ImageSurface.create_from_png(str(display_icon))
@@ -293,6 +297,20 @@ class Shell(Gtk.Window):
         self.taskbar_layer=TaskbarLayer(self)
         from win95lx.apps.screensaver_host import host_for
         GLib.idle_add(lambda:(host_for(self),False)[1])
+        self._watch_appearance()
+
+    def _watch_appearance(self):
+        def redraw():
+            self.area.queue_draw()
+            layer=getattr(self,'taskbar_layer',None)
+            if layer is not None:layer.area.queue_draw()
+            surfaces=getattr(self,'namespace_surfaces',None)
+            if surfaces is not None:surfaces.invalidate()
+        def cleanup(*_):
+            if redraw in appearance.listeners:appearance.listeners.remove(redraw)
+        appearance.listeners.append(redraw)
+        self.connect('destroy',cleanup)
+
     def resize_to_display(self, screen):
         from win95lx.shell.window_bounds import fit_bounds
         width, height = screen.get_width(), screen.get_height()
@@ -375,9 +393,10 @@ class Shell(Gtk.Window):
         if shortcut:
             if action[0]=='item' and action[1].kind=='drive':
                 browser=self.browser_for(action[1]);ident=self.shortcut_image(browser.view.resolve(browser.directory/label),ident)
-        image = self.images.get('folder-selected') if ident == 4 and selected else self.images.get(ident)
+        stock_selection = ident == 4 and selected and uses_standard_colors('Hilight')
+        image = self.images.get('folder-selected') if stock_selection else self.images.get(ident)
         if image is not None:
-            if selected and ident!=4:p.selected_image(image,x+16+image_offset,y)
+            if selected and not stock_selection:p.selected_image(image,x+16+image_offset,y,phase=int(ident==4))
             else:p.image(image,x+16+image_offset,y)
         if shortcut and 30 in self.images:p.image(self.images[30],x+16+image_offset,y)
         if image is None and ident in self.small_images:p.image(self.small_images[ident],x+24,y+8)
@@ -387,16 +406,16 @@ class Shell(Gtk.Window):
             lines=wrap_label(display_name(label),self.font)
             for row,line in enumerate(lines):
                 width=self.font.width(line);left=x+(64-width)//2+label_offset;top=y+36+13*row
-                if selected:p.fill(left-1,top+1,width+2,13,NAVY)
-                p.text(line,left,top,LIGHT if selected else BLACK)
+                if selected:p.fill(left-1,top+1,width+2,13,'Hilight')
+                p.text(line,left,top,'HilightText' if selected else 'WindowText')
             self.hit(x,y,70,max(54,36+13*len(lines)),action);return
         label = taskbar.title_that_fits(self.font, display_name(label), ICON_WIDTH-4, False)
         width=self.font.width(label)
         if selected:
             if action[0]=='item' and action[1].kind=='computer' and action[1].focus_item in (None,action[3]):
                 p.fill(x+(64-width)//2-2+label_offset,y+36,width+4,15,(255,255,0))
-            p.fill(x+(64-width)//2-1+label_offset,y+37,width+2,13,NAVY)
-        p.text(label,x+(64-width)//2+label_offset,y+36,LIGHT if selected else BLACK);self.hit(x,y,70,54,action)
+            p.fill(x+(64-width)//2-1+label_offset,y+37,width+2,13,'Hilight')
+        p.text(label,x+(64-width)//2+label_offset,y+36,'HilightText' if selected else 'WindowText');self.hit(x,y,70,54,action)
     @property
     def drive(self):
         win = self.state.active
@@ -641,7 +660,7 @@ class Shell(Gtk.Window):
     def draw_desktop(self, p, width, height):
         self.width, self.height = width, height
         self.hits = []
-        p.fill(0,0,width+1,height+1,TEAL)
+        p.fill(0,0,width+1,height+1,'Background')
         if self.state.dialog == 'shutdown':
             self.shutdown_dialog.draw(self, p)
             return
@@ -730,10 +749,11 @@ class Shell(Gtk.Window):
     def draw_taskbar(self,p,width,height):
         bar=height-28 if self.taskbar_auto.visible or self.state.start_open else height-2
         tray_edge=width+(0 if self.taskbar_preferences.show_clock else 67)
-        p.fill(0,bar,width,28,FACE)
-        p.fill(0,bar+1,width,1,LIGHT)
+        p.fill(0,bar,width,28,'ButtonFace')
+        p.fill(0,bar+1,width,1,'ButtonHilight')
         start_image=self.images.get('start-down' if self.state.start_open else 'start-up')
-        if start_image:
+        if start_image and uses_standard_colors('ButtonFace','ButtonText','ButtonHilight',
+                                                'ButtonShadow','ButtonLight','ButtonDkShadow'):
             p.image(start_image,2,bar+4)
         else:
             self.draw_start_button(p,bar)
@@ -749,7 +769,7 @@ class Shell(Gtk.Window):
                 index=self.keyboard_groups.current();code=self.keyboard_preferences.layouts[min(index,len(self.keyboard_preferences.layouts)-1)]
             except RuntimeError:code=self.keyboard_preferences.layouts[0]
             left=tray_edge-(112 if tray else 88)-(24 if volume else 0)
-            p.fill(left,bar+6,19,17,NAVY);p.text({'us':'En','gb':'En','de':'De','fr':'Fr','es':'Es'}.get(code,code[:2].title()),left+2,bar+8,LIGHT)
+            p.fill(left,bar+6,19,17,'Hilight');p.text({'us':'En','gb':'En','de':'De','fr':'Fr','es':'Es'}.get(code,code[:2].title()),left+2,bar+8,'HilightText')
             self.hit(left,bar+4,22,22,('keyboard-language-menu',))
         if tray:
             p.bevel(tray_edge-88,bar+4,22,22,True)
@@ -767,12 +787,12 @@ class Shell(Gtk.Window):
             if icon:p.image(icon,left+3,bar+7)
             self.hit(left,bar+4,22,22,('volume-tray-open',left))
         if self.taskbar_preferences.show_clock:
-            p.fill(width-69,bar+4,1,22,SHADOW)
-            p.fill(width-68,bar+4,1,22,LIGHT)
+            p.fill(width-69,bar+4,1,22,'ButtonShadow')
+            p.fill(width-68,bar+4,1,22,'ButtonHilight')
             p.bevel(width-65,bar+4,63,22,True)
             from win95lx.control_panel.regional_preferences import current as current_regional
             clock=self.clock or current_regional().short_time(datetime.datetime.now())
-            p.text(clock,width-34-self.font.width(clock)//2,bar+8)
+            p.text(clock,width-34-self.font.width(clock)//2,bar+8,'ButtonText')
             self.hit(width-65,bar+4,63,22,('clock',))
 
     def taskbar_windows(self):
@@ -865,14 +885,39 @@ class Shell(Gtk.Window):
             self.hit(x, bar+4, width, taskbar.BUTTON_HEIGHT, action)
 
     def draw_start_button(self,p,bar):
-        p.bevel(2,bar+4,54,22,self.state.start_open)
-        if 'start' in self.images:
-            p.image(self.images['start'],6,bar+7)
+        down=self.state.start_open
+        delta=int(down)
+        x,y=2,bar+4
+        p.fill(x,y,54,22,'ButtonFace')
+        shades=('ButtonHilight','ButtonLight','ButtonShadow','ButtonDkShadow')
+        top,inner,outer,bottom=shades[::-1] if down else shades
+        for n,left,right in ((0,top,bottom),(1,inner,outer)):
+            w,h=54-2*n,22-2*n
+            p.fill(x+n,y+n,w-1,1,left)
+            p.fill(x+n,y+n,1,h-1,left)
+            p.fill(x+n+w-1,y+n,1,h,right)
+            p.fill(x+n,y+n+h-1,w,1,right)
+        if down:
+            for dx,dy,w,h in ((3,3,48,1),(3,18,48,1),(3,4,1,14),(50,4,1,14)):
+                p.fill(x+dx,y+dy,w,h,BLACK)
+        if 'start-mask' in self.images and 'start' in self.images:
+            p.cr.save()
+            p.cr.set_source_surface(self.images['start'],6+delta,bar+7+delta)
+            p.cr.mask_surface(self.images['start-mask'],6+delta,bar+7+delta)
+            if down:
+                # The pressed focus line crosses the bottom of the flag.
+                p.cr.rectangle(7,y+18,16,1)
+                p.cr.clip()
+                p.cr.set_source_rgb(*(v/255 for v in appearance.color('ButtonFace')))
+                p.cr.mask_surface(self.images['start-mask'],7,bar+8)
+            p.cr.restore()
+        elif 'start' in self.images:
+            p.image(self.images['start'],6+delta,bar+7+delta)
         elif 40 in self.small_images:
-            p.image(self.small_images[40],6,bar+7)
+            p.image(self.small_images[40],6+delta,bar+7+delta)
         elif 40 in self.images:
-            p.cr.save();p.cr.translate(6,bar+7);p.cr.scale(.5,.5);p.image(self.images[40],0,0);p.cr.restore()
-        p.text('Start',25,bar+8,bold=True)
+            p.cr.save();p.cr.translate(6+delta,bar+7+delta);p.cr.scale(.5,.5);p.image(self.images[40],0,0);p.cr.restore()
+        p.text('Start',24+delta,bar+8+delta,'ButtonText',bold=True)
     def window(self,p,win):
         browser = self.browser_for(win) if win.kind == 'drive' else None
         x, y, w, h = computer_view.geometry(win) if win.kind in ('computer','control','printers') else (win.x,win.y,win.width,win.height)
@@ -880,11 +925,18 @@ class Shell(Gtk.Window):
         resizable = explorer or win.kind == 'notepad'
         active = win is self.state.active
         p.window_frame(x,y,w,h)
-        p.fill(x+4,y+4,w-8,18,NAVY if active else SHADOW)
+        border='ActiveBorder' if active else 'InactiveBorder'
+        if resizable:
+            p.fill(x+2,y+2,w-4,1,border)
+            p.fill(x+2,y+3,1,h-6,border)
+            p.fill(x+w-3,y+3,1,h-6,border)
+            p.fill(x+2,y+h-3,w-4,1,border)
+        p.fill(x+4,y+4,w-8,18,'ActiveTitle' if active else 'InactiveTitle')
+        caption_ink='TitleText' if active else 'InactiveTitleText'
         p.cr.save()
         p.cr.rectangle(x+(24 if resizable else 7),y+4,w-(85 if resizable else 32),18)
         p.cr.clip()
-        p.text(win.title,x+(24 if resizable else 7),y+(6 if resizable else 4),LIGHT,bold=True)
+        p.text(win.title,x+(24 if resizable else 7),y+(6 if resizable else 4),caption_ink,bold=True)
         p.cr.restore()
         ident = {'computer':'computer' if 'computer' in self.images else 16,'control':36,
                  'printers':'cpl-printers','drive':9,'notepad':2,'recycle':32,'start-folder':4}.get(win.kind)
@@ -964,7 +1016,7 @@ class Shell(Gtk.Window):
                         self.hit(clip_x,clip_y,clip_right-clip_x,clip_bottom-clip_y,action)
             count = len(browser.entries) if win.kind == 'drive' else len(items or [])
             p.bevel(x+4,y+h-19,w-8,15,True)
-            p.text(str(count)+' object(s)',x+8,y+h-18)
+            p.text(str(count)+' object(s)',x+8,y+h-18,'ButtonText')
         elif win.kind=='display':
             if self.display_tab == 'background':
                 background.draw(p, win, self)
@@ -1168,23 +1220,23 @@ class Shell(Gtk.Window):
 
     def startmenu(self, p):
         x,y=self.menu_origin();layout=self.start_layout()
-        p.window_frame(x,y,layout.width,layout.height)
+        menu_frame(p,x,y,layout.width,layout.height)
         if layout.small:
-            p.fill(x+1,y,layout.width-3,1,LIGHT)
-            p.fill(x+2,y+1,layout.width-4,1,FACE)
-            p.fill(x+layout.width-2,y,1,1,SHADOW)
-        p.fill(x+layout.width-1,y,1,1,BLACK)
-        p.fill(x,y+layout.height-1,1,1,BLACK)
+            p.fill(x+1,y,layout.width-3,1,'ButtonHilight')
+            p.fill(x+2,y+1,layout.width-4,1,'ButtonFace')
+            p.fill(x+layout.width-2,y,1,1,'ButtonShadow')
+        p.fill(x+layout.width-1,y,1,1,'ButtonDkShadow')
+        p.fill(x,y+layout.height-1,1,1,'ButtonDkShadow')
         if not layout.small:
-            p.fill(x+3,y+3,21,layout.height-6,SHADOW)
+            p.fill(x+3,y+3,21,layout.height-6,'ButtonShadow')
             if 'banner' in self.images:p.image(self.images['banner'],x+3,y+layout.height-133)
         separator=y+3+7*layout.row_height+(2 if layout.small else 3)
-        p.fill(x+layout.content_left+2,separator,layout.width-layout.content_left-7,1,SHADOW)
-        p.fill(x+layout.content_left+2,separator+1,layout.width-layout.content_left-7,1,LIGHT)
+        p.fill(x+layout.content_left+2,separator,layout.width-layout.content_left-7,1,'ButtonShadow')
+        p.fill(x+layout.content_left+2,separator+1,layout.width-layout.content_left-7,1,'ButtonHilight')
         for index,(label,icon,mnemonic,action) in enumerate(menu.ROWS):
             row_y=layout.row_top(y,index);selected=index==self.state.menu_index
-            color=LIGHT if selected else BLACK
-            if selected:p.fill(x+layout.content_left,row_y,layout.width-layout.content_left-3,layout.row_height,NAVY)
+            color='HilightText' if selected else 'MenuText'
+            if selected:p.fill(x+layout.content_left,row_y,layout.width-layout.content_left-3,layout.row_height,'Hilight')
             mapping=self.small_images if layout.small else self.images
             image=self.start_small_images[index] if layout.small else mapping.get(icon) or mapping.get(menu.FALLBACK_ICONS.get(icon))
             if image:
@@ -1227,13 +1279,13 @@ class Shell(Gtk.Window):
     def submenu_draw(self, p):
         for depth, ((key, selection), geometry) in enumerate(zip(self.menu_path, self.submenu_geometry())):
             x, y, width, height = geometry
-            p.window_frame(x, y, width, height)
+            menu_frame(p,x, y, width, height)
             for row, (label, icon, action) in enumerate(self.submenu_entries(key)):
                 yy = y + 3 + row * 20
                 selected = selection == row
-                color = LIGHT if selected else BLACK
+                color = 'HilightText' if selected else 'MenuText'
                 if selected:
-                    p.fill(x+3, yy, width-6, 20, NAVY)
+                    p.fill(x+3, yy, width-6, 20, 'Hilight')
                 image = self.small_images.get(icon)
                 if image:
                     p.image(image, x+5, yy+2)
@@ -1333,7 +1385,7 @@ class Shell(Gtk.Window):
         else:options=[('Open',('open',kind)),('Properties',('open','system' if kind=='computer' else 'display'))] if kind else [('Properties',('open','display')), ('Refresh',('desktop-refresh',)), ('New Folder',('desktop-new-folder',))]
         if isinstance(kind, tuple):
             width = popup_width(self.font, [label for label, _ in options])
-            p.window_frame(x, y, width, len(options)*POPUP_ROW_HEIGHT+6)
+            menu_frame(p,x, y, width, len(options)*POPUP_ROW_HEIGHT+6)
             for index, (label, action) in enumerate(options):
                 row = y+3+index*POPUP_ROW_HEIGHT
                 checked=(action[0]=='namespace-view' and action[1].namespace_view==action[2]
@@ -1341,8 +1393,8 @@ class Shell(Gtk.Window):
                          or action[0]=='computer-view-toggle' and getattr(action[1],action[2]))
                 if checked and 'menu-check' in self.images:p.image(self.images['menu-check'],x+5,row+4)
                 selected=self.popup_hover_action==action
-                if selected:p.fill(x+3,row,width-6,POPUP_ROW_HEIGHT,NAVY)
-                p.text(label, x+POPUP_GUTTER, row+1,LIGHT if selected else BLACK)
+                if selected:p.fill(x+3,row,width-6,POPUP_ROW_HEIGHT,'Hilight')
+                p.text(label, x+POPUP_GUTTER, row+1,'HilightText' if selected else 'MenuText')
                 self.hit(x+3, row, width-6, POPUP_ROW_HEIGHT, action)
         else:
             p.bevel(x,y,130,len(options)*22+6)
@@ -1381,14 +1433,14 @@ class Shell(Gtk.Window):
         width = 122 if menu == 'File' else 154 if menu == 'Edit' else 156
         height = (5 if menu=='Edit' else 4)+sum(9 if row is None else 17 for row in rows)
         x, y = max(0,min(x,self.width-width)), max(0,min(y,self.height-height))
-        p.window_frame(x,y,width,height)
+        menu_frame(p,x,y,width,height)
         self.drive_menu_rows = []
         self.hit(x,y,width,height,('dismiss',))
         top = y+2
         for row in rows:
             if row is None:
-                p.fill(x+2,top+(3 if menu=='Edit' else 4),width-4,1,SHADOW)
-                p.fill(x+2,top+(4 if menu=='Edit' else 5),width-4,1,LIGHT)
+                p.fill(x+2,top+(3 if menu=='Edit' else 4),width-4,1,'ButtonShadow')
+                p.fill(x+2,top+(4 if menu=='Edit' else 5),width-4,1,'ButtonHilight')
                 top += 9
                 continue
             label, shortcut, command, enabled = row
@@ -1398,14 +1450,14 @@ class Shell(Gtk.Window):
                 self.hit(x+2,top,width-4,17,action)
             selected = self.drive_menu_highlight == command and enabled
             if selected:
-                p.fill(x+2,top,width-4,17,NAVY)
-            color = LIGHT if selected else BLACK if enabled else SHADOW
+                p.fill(x+2,top,width-4,17,'Hilight')
+            color = 'HilightText' if selected else 'MenuText' if enabled else 'GrayText'
             tx,ty=(-1,1) if menu=='Edit' else (0,0)
             mnemonic={'new-folder':'n','trash':'d','rename':'m','properties':'r','close':'c',
                       'undo':'u','cut':'t','copy':'c','paste':'p','paste-shortcut':6,'select-all':'a','invert':'i'}.get(command)
             if not enabled:
-                p.menu_text(label,x+25+tx,top+1+ty,LIGHT,mnemonic)
-                p.text(shortcut,x+107+tx,top+1+ty,LIGHT)
+                p.menu_text(label,x+25+tx,top+1+ty,'ButtonHilight',mnemonic)
+                p.text(shortcut,x+107+tx,top+1+ty,'ButtonHilight')
             if command=='open':p.text(label,x+24,top,color,bold=True)
             else:p.menu_text(label,x+24+tx,top+ty,color,mnemonic)
             p.text(shortcut,x+106+tx,top+ty,color)
@@ -1427,8 +1479,8 @@ class Shell(Gtk.Window):
         height = 238 if kind=='find' else 166
         x,y = (self.width-width)//2,(self.height-height)//2
         p.window_frame(x,y,width,height)
-        p.fill(x+4,y+4,width-8,18,NAVY)
-        p.text(titles[kind],x+7,y+5,LIGHT,bold=True)
+        p.fill(x+4,y+4,width-8,18,'ActiveTitle')
+        p.text(titles[kind],x+7,y+5,'TitleText',bold=True)
         if kind == 'find':
             p.text('Search for files and folders on C:.',x+16,y+38)
             p.text('Named:',x+16,y+68)

@@ -18,16 +18,15 @@ def title_that_fits(font, title, width, bold):
 
 
 def draw_task_button(p, title, icon, x, y, width, active):
-    from win95lx.shell.widgets import BLACK, FACE, LIGHT, SHADOW
 
     if active:
-        p.fill(x, y, width, BUTTON_HEIGHT, LIGHT)
-        p.fill(x, y, width-1, 1, BLACK)
-        p.fill(x, y, 1, BUTTON_HEIGHT-1, BLACK)
-        p.fill(x+1, y+1, width-3, 1, SHADOW)
-        p.fill(x+1, y+1, 1, BUTTON_HEIGHT-3, SHADOW)
-        p.fill(x+width-2, y+1, 1, BUTTON_HEIGHT-2, FACE)
-        p.fill(x+1, y+BUTTON_HEIGHT-2, width-2, 1, FACE)
+        p.fill(x, y, width, BUTTON_HEIGHT, 'ButtonHilight')
+        p.fill(x, y, width-1, 1, 'ButtonDkShadow')
+        p.fill(x, y, 1, BUTTON_HEIGHT-1, 'ButtonDkShadow')
+        p.fill(x+1, y+1, width-3, 1, 'ButtonShadow')
+        p.fill(x+1, y+1, 1, BUTTON_HEIGHT-3, 'ButtonShadow')
+        p.fill(x+width-2, y+1, 1, BUTTON_HEIGHT-2, 'ButtonFace')
+        p.fill(x+1, y+BUTTON_HEIGHT-2, width-2, 1, 'ButtonFace')
     else:
         p.bevel(x, y, width, BUTTON_HEIGHT)
 
@@ -46,7 +45,7 @@ def draw_task_button(p, title, icon, x, y, width, active):
             p.cr.restore()
         text_x = x+21
     label = title_that_fits(p.font, title, x+width-4-text_x, active)
-    p.text(label, text_x, y+3, bold=active)
+    p.text(label, text_x, y+3, 'ButtonText', bold=active)
     p.cr.restore()
 
 

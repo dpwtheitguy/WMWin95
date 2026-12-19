@@ -525,6 +525,24 @@
       "notes": [
         "Actual originalSystem10pt keypad glyphs, all characters preserved, native semantic/raster proof separate."
       ]
+    },
+    "stage_start_flag_mask": {
+      "private_inputs": [
+        "private/appearance-semantic-color-20261218/mask-provenance.json",
+        "private/appearance-semantic-color-20261218/native/classic-cal1",
+        "private/appearance-semantic-color-20261218/native/ie4-cal1",
+        "private/appearance-semantic-color-20261218/native/plus-cal1"
+      ],
+      "upstream_outputs": [
+        "start-flag.png"
+      ],
+      "conservative_code_closure": [
+        "tools/pixels.py",
+        "tools/stage_start_flag_mask.py"
+      ],
+      "notes": [
+        "Requires upstream start-flag.png from prepare_base_assets. Rebuild coverage from three independently pinned Windows 95 references."
+      ]
     }
   },
   "notes": [

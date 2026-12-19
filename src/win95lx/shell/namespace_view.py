@@ -1,6 +1,5 @@
 """Control Panel namespace item views using shared classic controls."""
 from win95lx.explorer.namespace_layout import arrange,clipped_hit
-from win95lx.shell.widgets import FACE,LIGHT,BLACK,NAVY
 from win95lx.shell.scrollbar import VerticalScrollbar
 
 def bar(shell,p,win,x,y,length,maximum,value,axis,page):
@@ -55,19 +54,19 @@ def draw(shell,p,win,entries,x,y,width,height,*,defaults=None):
             if image:p.image(image,xx,yy)
             elif ident in shell.images:
                 p.cr.save();p.cr.translate(xx,yy);p.cr.scale(.5,.5);p.image(shell.images[ident],0,0);p.cr.restore()
-            if selected:p.fill(xx+17,yy,min(p.font.width(label)+2,layout.cell[0]-18),16,NAVY)
+            if selected:p.fill(xx+17,yy,min(p.font.width(label)+2,layout.cell[0]-18),16,'Hilight')
             p.cr.save();p.cr.rectangle(xx+17,yy,max(0,(190 if win.namespace_view=='details' else layout.cell[0])-18),17);p.cr.clip()
-            p.text(label,xx+18,yy+1,LIGHT if selected else BLACK);p.cr.restore()
+            p.text(label,xx+18,yy+1,'HilightText' if selected else 'WindowText');p.cr.restore()
             if win.namespace_view=='details':
                 if not hasattr(shell,'cpl_descriptions'):
                     import json
                     path=shell.assets/'cpl-descriptions.json';shell.cpl_descriptions=json.loads(path.read_text()) if path.exists() else {}
-                p.text(shell.cpl_descriptions.get(label,''),x+192-sx,yy+1)
+                p.text(shell.cpl_descriptions.get(label,''),x+192-sx,yy+1,'WindowText')
             clipped=clipped_hit((xx,yy,layout.cell[0],17),(x,y+layout.header,vw,max(0,vh-layout.header)))
             if clipped:shell.hit(*clipped,action)
     if layout.header:
-        p.bevel(x-sx,y,190,17);p.text('Name',x+4-sx,y+2);p.bevel(x+190-sx,y,max(vw-190,230),17);p.text('Description',x+194-sx,y+2)
+        p.bevel(x-sx,y,190,17);p.text('Name',x+4-sx,y+2,'ButtonText');p.bevel(x+190-sx,y,max(vw-190,230),17);p.text('Description',x+194-sx,y+2,'ButtonText')
     p.cr.restore()
     if layout.vertical:bar(shell,p,win,x+vw,y,vh,max(0,layout.extent[1]-vh),sy,1,vh)
     if layout.horizontal:bar(shell,p,win,x,y+vh,vw,max(0,layout.extent[0]-vw),sx,0,vw)
-    if layout.horizontal and layout.vertical:p.fill(x+vw,y+vh,16,16,FACE)
+    if layout.horizontal and layout.vertical:p.fill(x+vw,y+vh,16,16,'ButtonFace')

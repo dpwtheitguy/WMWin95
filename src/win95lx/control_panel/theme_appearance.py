@@ -7,6 +7,9 @@ from copy import deepcopy
 from pathlib import Path
 import json
 import struct
+import os
+import stat
+import tempfile
 
 COLOR_NAMES = tuple('ActiveTitle Background Hilight HilightText TitleText Window WindowText Scrollbar InactiveTitle Menu WindowFrame MenuText ActiveBorder InactiveBorder AppWorkspace ButtonFace ButtonShadow GrayText ButtonText InactiveTitleText ButtonHilight ButtonDkShadow ButtonLight InfoText InfoWindow'.split())
 _DEFAULT_VALUES = [(0,0,128),(0,128,128),(0,0,128),(255,255,255),(255,255,255),(255,255,255),(0,0,0),(192,192,192),(128,128,128),(192,192,192),(0,0,0),(0,0,0),(192,192,192),(192,192,192),(128,128,128),(192,192,192),(128,128,128),(128,128,128),(0,0,0),(192,192,192),(255,255,255),(0,0,0),(192,192,192),(0,0,0),(255,255,225)]
@@ -119,6 +122,48 @@ def load_session(config, font_library, runtime=None):
             errors.append((component,str(error)))
     return errors
 
+class AppearanceStagingError(RuntimeError):
+    """An owned temporary could not be removed; do not report full recovery."""
+    recovery_required = True
+    def __init__(self, temporary, cause):
+        self.temporary = Path(temporary)
+        super().__init__('Could not remove temporary appearance data: ' + str(temporary))
+        self.cleanup_cause = cause
+
+
+def _replace_appearance_bytes(path, data):
+    """Unique same-directory staging; never follow an inherited .tmp link.
+
+    Own staging is cleaned on failure. This is an atomic path replacement,
+    not a claim of multi-file atomicity, identity-conditional replace or fsync.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        info = path.lstat()
+        mode = stat.S_IMODE(info.st_mode) if stat.S_ISREG(info.st_mode) else 0o600
+    except FileNotFoundError:
+        mode = 0o600
+    fd, filename = tempfile.mkstemp(prefix='.' + path.name + '.', dir=path.parent)
+    temporary = Path(filename)
+    try:
+        stream = os.fdopen(fd, 'wb')
+        fd = None  # stream owns the descriptor only after fdopen succeeds.
+        with stream:
+            stream.write(data)
+            os.fchmod(stream.fileno(), mode)
+        temporary.replace(path)
+    finally:
+        try:
+            if fd is not None:
+                os.close(fd)
+        finally:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError as error:
+                raise AppearanceStagingError(temporary, error) from error
+
+
 class AppearanceProvider:
     def __init__(self,component,path,runtime=None):
         if component not in VALIDATORS:raise ValueError('Unknown appearance component.')
@@ -130,13 +175,12 @@ class AppearanceProvider:
         candidate=VALIDATORS[self.component](value);old=self.snapshot()
         try:
             self.runtime.update(self.component,candidate)
-            self.path.parent.mkdir(parents=True,exist_ok=True)
-            temporary=self.path.with_name(self.path.name+'.tmp');temporary.write_text(json.dumps(candidate,sort_keys=True)+'\n');temporary.replace(self.path)
+            _replace_appearance_bytes(self.path, (json.dumps(candidate,sort_keys=True)+'\n').encode('utf-8'))
         except Exception:self.restore(old);raise
     def restore(self,snapshot):
         value,stored=snapshot;self.runtime.update(self.component,value)
         if stored is None:self.path.unlink(missing_ok=True)
-        else:self.path.parent.mkdir(parents=True,exist_ok=True);self.path.write_bytes(stored)
+        elif not self.path.exists() or self.path.read_bytes()!=stored:_replace_appearance_bytes(self.path,stored)
     def load(self):
         if self.path.exists():self.runtime.update(self.component,json.loads(self.path.read_text()))
     def matches(self,value):return self.export_current()==VALIDATORS[self.component](value)

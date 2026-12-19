@@ -1,6 +1,7 @@
 """Classic Start button and shortcut context menus."""
 
-from win95lx.shell.widgets import BLACK, LIGHT, NAVY, SHADOW
+from win95lx.shell.widgets import menu_frame
+from win95lx.control_panel.theme_appearance import appearance
 from win95lx.shell.system_menu import MNEMONIC_INDEXES
 
 
@@ -38,19 +39,19 @@ class StartContext:
         return None
 
     def draw(self, painter):
-        painter.window_frame(self.x, self.y, self.width, self.height)
+        menu_frame(painter,self.x, self.y, self.width, self.height)
         for index, (y, row) in enumerate(self.entries()):
             if row is None:
-                painter.fill(self.x+3, y+3, self.width-6, 1, SHADOW)
-                painter.fill(self.x+3, y+4, self.width-6, 1, LIGHT)
+                painter.fill(self.x+3, y+3, self.width-6, 1, 'ButtonShadow')
+                painter.fill(self.x+3, y+4, self.width-6, 1, 'ButtonHilight')
                 continue
             label, action = row
             selected = self.selected == y
             if selected:
-                painter.fill(self.x+3, y, self.width-6, 17, NAVY)
+                painter.fill(self.x+3, y, self.width-6, 17, 'Hilight')
             from win95lx.shell.command_button import parse_label
             text,mnemonic=parse_label(label) if self.mnemonics else (label,None)
-            color=LIGHT if selected else BLACK if action else SHADOW
+            color='HilightText' if selected else 'MenuText' if action else 'GrayText'
             bold=index==self.default_index
             painter.text(text,self.x+self.text_offset,y+1,color,bold=bold)
             if mnemonic is not None:
@@ -69,18 +70,18 @@ class SystemContext(StartContext):
         self.selected = self.y+3 if keyboard else None
 
     def draw(self, painter):
-        painter.window_frame(self.x, self.y, self.width, self.height)
-        painter.fill(self.x+self.width-1,self.y,1,1,BLACK)
-        painter.fill(self.x,self.y+self.height-1,1,1,BLACK)
+        menu_frame(painter,self.x, self.y, self.width, self.height)
+        painter.fill(self.x+self.width-1,self.y,1,1,'ButtonDkShadow')
+        painter.fill(self.x,self.y+self.height-1,1,1,'ButtonDkShadow')
         for y, row in self.entries():
             if row is None:
-                painter.fill(self.x+3, y+3, self.width-6, 1, SHADOW)
-                painter.fill(self.x+3, y+4, self.width-6, 1, LIGHT)
+                painter.fill(self.x+3, y+3, self.width-6, 1, 'ButtonShadow')
+                painter.fill(self.x+3, y+4, self.width-6, 1, 'ButtonHilight')
                 continue
             label, action = row
             selected = self.selected == y
-            if selected:painter.fill(self.x+3, y, self.width-6, 17, NAVY)
-            color = SHADOW if action is None else LIGHT if selected else BLACK
+            if selected:painter.fill(self.x+3, y, self.width-6, 17, 'Hilight')
+            color = 'GrayText' if action is None else 'HilightText' if selected else 'MenuText'
             bold = label == 'Close'
             def text(dx,dy,ink):
                 painter.text(label,self.x+24+dx,y+1+dy,ink,bold=bold)
@@ -88,6 +89,6 @@ class SystemContext(StartContext):
                 if index is not None:
                     prefix=painter.font.width(label[:index])+int(bold)*index
                     painter.fill(self.x+24+dx+prefix,y+13+dy,painter.font.width(label[index])+2*int(bold),1,ink)
-            if action is None and not selected:text(1,1,LIGHT)
+            if action is None and not selected and appearance.color('Menu')==appearance.color('ButtonFace'):text(1,1,'ButtonHilight')
             text(0,0,color)
             if bold:painter.text('Alt+F4',self.x+75,y+1,color,bold=True)
