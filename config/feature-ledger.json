@@ -81,10 +81,10 @@
       "id": "SAVER-RUNTIME",
       "title": "Original95/Plus runtime and idle coordination",
       "owner": "root",
-      "implementation": "Public two-file fullscreen ownership/layer correction; actual Wine verified",
-      "validation": "147 lifecycle regressions;12 focus and10 task scenarios at each of800x600/1280x720. Actual Wine Nature on delivered166-source build passes800x600 fullscreen, Escape, owner focus and Tab; native Plus fullscreen ownership measured separately.",
-      "delivery": "Saverfix retained in visible192-source guestQA2a39249c2268c4be; preceding user8fcheckpoint retained. Real8componentconfiguration/idle routing5cases pass at800; all-saver presentation/Settings stillincomplete.",
-      "next_action": "Complete embedded monitor preview, remaining Settings workflows and all-saver/native visual matrices; no whole-applet acceptance",
+      "implementation": "Public two-file fullscreen ownership/layer correction; actual Wine verified; isolated actual Wine/Gtk.Socket/XComposite monitor bridge prototype, not product registration",
+      "validation": "147 lifecycle regressions;12 focus and10 task scenarios at each of800x600/1280x720. Actual Wine Nature on delivered166-source build passes800x600 fullscreen, Escape, owner focus and Tab; native Plus fullscreen ownership measured separately. Current119 selected screensaver units pass. UID1001 Starfield/Nature /p prototype proves HWND/XID parenting, move/resize, owner focus and both exits0. Live composed Nature152x112 is exact17024/17024 native pixels; Starfield changes57 pixels only inside target. Frame-copy maximum1.49ms in this isolated workload, not whole UI latency.",
+      "delivery": "Visible V27 4f240a1e2b87ff2a retains existing saver runtime;193 source/3004 assets and12 preferences unchanged. New embedded monitor is isolated QA only; product page still illustrative.",
+      "next_action": "Implement atomic owned helper+saver preview session and Cairo composition adapter; test direct destroy/rapid replacement, compositor coexistence and all per-saver settings/visuals. Reuse unchanged prepared prefix only with runtime fingerprints and no live owner.",
       "source_files": [
         "src/win95lx/control_panel/screensaver_runtime.py",
         "src/win95lx/apps/screensaver_ownership.py",
@@ -101,10 +101,12 @@
         "private/saver-user-release-20261219/live-result.json",
         "private/saver-user-release-20261219/checkpoint-verified.json",
         "private/theme-dialog-color-20261219/saver/accepted.json",
-        "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md"
+        "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md",
+        "reports/SCREENSAVER_EMBEDDING_2026-12-19.md"
       ],
       "blockers": [
-        "Embedded monitor preview incomplete",
+        "Embedded monitor prototype not integrated into Display or runtime ownership",
+        "Compositor coexistence, lifecycle failure/teardown and remaining engines/modes not qualified",
         "Not every Settings option or pixel state accepted"
       ],
       "variants": {

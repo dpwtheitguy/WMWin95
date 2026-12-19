@@ -43,7 +43,29 @@
         "wine --version",
         "Wine32 prefix initialization on worker",
         "Native /s, /c, /p probes; initialization alone is insufficient"
-      ]
+      ],
+      "preview_embedding_qa": {
+        "status": "prototype_not_integrated",
+        "existing_dependencies": [
+          "desktop:GTK3/GDK-X11",
+          "screensavers:Wine32",
+          "taskbar-ui:libxcomposite1"
+        ],
+        "tested_versions": {
+          "wine": "9.0~repack-4build3",
+          "wine32:i386": "9.0~repack-4build3",
+          "libgtk-3-0t64:amd64": "3.24.41-4ubuntu1.3",
+          "libxcomposite1:amd64": "1:0.4.5-1build3",
+          "python3-gi:amd64": "3.48.2-1"
+        },
+        "private_asset_inputs": "Existing screensavers/catalog.json original Starfield/Nature packages only; no new licensed inputs.",
+        "checks": [
+          "Owned Win32 HWND is distinct from Gtk.Socket XID; verify actual X11 parent before child exits.",
+          "Actual /p frames, clipping/move/resize, focus and both process exits.",
+          "Nature live composed152x112 region exact after existing measured VGA6 DAC conversion; no all-saver/hardware/profile acceptance.",
+          "Product session ownership, unique IPC, compositor coexistence and all-engine matrix remain pending."
+        ]
+      }
     },
     "screensaver-opengl": {
       "purpose": "32-bit OpenGL and DIB/offscreen rendering used by original 3D savers",
@@ -111,6 +133,17 @@
       "checks": [
         "Owned Xvfb test surfaces",
         "Private asset provenance and package SHA256 validation"
+      ],
+      "build_artifacts": [
+        {
+          "artifact": "preview-host.exe (QA only)",
+          "source": "tools/native/saver_preview_qa_host.c",
+          "builder": "dev/build_saver_preview_qa_host.py",
+          "architecture": "Win32 i386, CRT-free; existing staged MinGW13-posix toolchain",
+          "source_sha256": "d083cc54f9944336da9c8688a7abfd140da73e16086b91c954f098652492e941",
+          "binary_sha256": "9f02c59ece0a76ca448f33c053644528ddbdd77e2de7ff26c38b3d32133afe51",
+          "scope": "Owned isolated152x112 preview bridge fixture;20-second watchdog. Not a product runtime artifact or new package install."
+        }
       ]
     },
     "addremove": {

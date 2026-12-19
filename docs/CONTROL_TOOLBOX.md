@@ -378,3 +378,13 @@ RunSurface uses Shell.hit flat five-field records; property-sheet nested rectang
 For audio previews that own child processes, replay `dev/check_theme_audio.py` in its required service scope. Test completion, pointer/keyboard Stop, row/tab changes, Ctrl+Tab, child Close, owner teardown with held input, disabled/no-file state and actual backend failure/retry. Observe process exit, timer removal, GTK grab release and actual X11 focus independently; a normal-looking button is not teardown evidence. Use the private audio fixture rather than routing validation through host speakers. Recorded audio needs a source-identity oracle; its correctness has dedicated tests. The fixture does not supply native visual acceptance or replace actual device input checks.
 
 Themes preview Close regression: Space must arm on key-down and activate on release, suppress repeated activation, and clear on focus transfer/teardown. Verify actual repeat-event counts and capture after repeat, not only the first down frame. Its measured Plus stock-gray focus perimeter alternates system face/black; a solid rectangle leaves80 excess pixels in75x23. The correction is scoped to this applet until other consumers/profiles receive independent gates. See reports/THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md.
+
+Embedded native previews: an HWND/class/rectangle proves that a child exists,
+not that its content has painted. The legacy Nature monitor capture is black;
+a new settled capture proves its static bitmap. Check two settled frames before
+choosing animation versus static acceptance. Keep the real Win32 HWND distinct
+from its X11 socket/parent IDs, and record live IDs before child removal clears
+the socket. Direct foreign windows bypass our palette renderer; the isolated
+Wine/XComposite/Cairo prototype fixes the named Nature device-color case using
+the existing VGA6 conversion, with independent native evidence. See
+reports/SCREENSAVER_EMBEDDING_2026-12-19.md for its ownership and delivery gates.
