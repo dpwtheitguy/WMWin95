@@ -567,7 +567,7 @@ class ThemePreviews(Gtk.Window):
         return True
 
     def held(self,target):
-        return self.pressed==target and self.inside
+        return (target=='close' and self.close_space_armed) or self.pressed==target and self.inside
 
     def draw_tabs(self,p):
         p.bevel(9,49,326,312)

@@ -483,3 +483,5 @@ On unchanged V26,11 flows pass at each800×600/1280×720 (9 XTest pointer/keyboa
 ### Native Themes keyboard discovery
 
 The Plus95 OSR2.5 preview keeps Close alive while Space is held and closes on release; current Win95LX destroys it on key-down. This defect is not fixed or accepted yet. Two mistaken Play-target traversals were inspected and excluded: they focused Close and the filename edit. Native VM checkpoint restoration is verified0 pixel differences with identical media and original paused state. See THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md for evidence and the concrete next regression/fix gate. No runtime/source change.
+
+Themes Close candidate passes14 actual guest input runs (7 workflows at2 sizes),36 captures,21 selected units. Pressed-state feedback is corrected but80 exact button focus pixels remain wrong, so delivery is held. See THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md. Reference restoration metadata records initially running; earlier paused wording was an intermediate-state interpretation.

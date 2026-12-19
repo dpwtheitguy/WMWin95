@@ -35,3 +35,8 @@ class CloseKeyboard(unittest.TestCase):
    w=subject();w.key(None,event(state=state));self.assertEqual(w.closed,0);self.assertFalse(w.close_space_armed)
  def test_return_keeps_existing_immediate_action(self):
   w=subject();w.key(None,event('Return'));self.assertEqual(w.closed,1)
+
+ def test_armed_close_uses_pressed_painter_state(self):
+  w=subject();w.key(None,event());self.assertTrue(w.held('close'));self.assertFalse(w.held('play'))
+ def test_focus_loss_removes_pressed_painter_state(self):
+  w=subject();w.key(None,event());w.active(None,SimpleNamespace(in_=False));self.assertFalse(w.held('close'))
