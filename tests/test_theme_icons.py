@@ -53,6 +53,12 @@ class IconTests(unittest.TestCase):
         self.provider.apply(self.value);self.provider.apply({})
         self.assertIs(self.shell.images['network-neighborhood'],self.large)
         self.assertIs(self.shell.small_images['network-neighborhood'],self.small)
+    def test_absent_small_stock_art_is_not_synthesized_or_taken_from_cpl(self):
+        self.shell.images[18]=self.large
+        apply_icons(self.shell,{})
+        self.assertIs(self.shell.images['network-neighborhood'],self.large)
+        self.assertNotIn('network-neighborhood',self.shell.small_images)
+        self.assertIs(self.shell.small_images['network'],self.small)
     def test_explicit_namespace_default_takes_precedence_over_numeric_art(self):
         other=cairo.ImageSurface(cairo.FORMAT_ARGB32,32,32)
         self.shell.images[18]=self.large;self.shell.images['network-neighborhood']=other
