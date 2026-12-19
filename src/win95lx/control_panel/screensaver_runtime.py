@@ -346,6 +346,7 @@ class WineScreenSaverRuntime:
         with self._lock:
             process,identity=self._process,self._active
             if process is None and self._companion is None:return
+            owned_child=process is not None or self._companion is not None and self._companion.process is not None
             if process is not None and process.poll()is None:
                 try:
                     process.terminate()
@@ -358,7 +359,7 @@ class WineScreenSaverRuntime:
                 self._companion.stop()
                 child=self._companion.process
                 if child is not None and child.poll()is None:raise RuntimeError('The screen saver preview parent is still running.')
-            self._server_stop(identity)
+            if owned_child:self._server_stop(identity)
             self._process,self._active,self._companion=None,None,None
             if self._lease is not None:self._lease.close();self._lease=None
 

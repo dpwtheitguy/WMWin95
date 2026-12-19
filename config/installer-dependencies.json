@@ -66,6 +66,19 @@
           "Product session ownership, unique IPC, compositor coexistence and all-engine matrix remain pending.",
           "Candidate runtime acquires one group lease before parent.start and retains it through parent/renderer cleanup; actual startup/stop-failure/retry checks pass800/1280; not product GUI registration."
         ]
+      },
+      "preview_parent_candidate": {
+        "controller": "src/win95lx/control_panel/preview_parent.py",
+        "artifact_sha256": "b7ec44e5cf5a31d0181a6e21408cec4d140048ea6b4d573ef5e7cb5d9044034b",
+        "status": "tested_isolated_not_registered",
+        "existing_packages_only": true,
+        "private_inputs": "Existing Starfield/Nature catalog members; no new licensed assets.",
+        "checks": [
+          "Expected immutable helper digest checked before launch; typed/bounded ready record; per-operation IPC permissions0700/0600.",
+          "Ready pid is Win32; Popen.process.pid is Unix. Never use ready pid for Unix signals.",
+          "Observed stable GTK startup focus and0 boundary framebuffer differences at800/1280; not normal compositor/taskbar acceptance.",
+          "Actual cancellation/start/stop failures, timer-allocation fault and heartbeat expiry validated; watchdog observations are not a hardware timing guarantee."
+        ]
       }
     },
     "screensaver-opengl": {
@@ -145,6 +158,15 @@
           "binary_sha256": "cc349882c8f4855cba52afee4a48ecb298f5dd4c245e481cabf23659b2e99bc3",
           "scope": "Owned isolated152x112 preview bridge fixture;20-second watchdog. Not a product runtime artifact or new package install.",
           "publication": "Flush a temporary HWND file then atomic MoveFileA; fixed marker names remain isolated QA-only."
+        },
+        {
+          "artifact": "preview-parent.exe (candidate; setup staging not implemented)",
+          "source": "tools/native/saver_preview_host.c",
+          "builder": "dev/build_saver_preview_host.py",
+          "architecture": "Win32 i386, CRT-free; existing staged MinGW13-posix tools",
+          "source_sha256": "bcbabb576ba09c82b8d930e7130b5a1b8de3260dcca78d36e335104840a4bfae",
+          "binary_sha256": "b7ec44e5cf5a31d0181a6e21408cec4d140048ea6b4d573ef5e7cb5d9044034b",
+          "scope": "Protocol1 unique32-hex session namespace,152x112 off-screen NOACTIVATE/TOOLWINDOW, atomic ready publication,5-second heartbeat watchdog; no applet-click build/install."
         }
       ]
     },

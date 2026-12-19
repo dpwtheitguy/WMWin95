@@ -397,3 +397,10 @@ an owned process before startup can raise. Stop failure is not permission to
 forget the parent or release the lease. Keep direct HWND and XID separate and
 use atomic ready-file publication. See SCREENSAVER_PREVIEW_SESSION_2026-12-19.md;
 the fixed-name QA helper is not the product controller.
+
+`WinePreviewParent` is the candidate worker controller for unique preview IPC.
+Its ready `pid` is Win32, not Unix; use the owned Popen process for Unix lifetime.
+Assign focus before launching when testing NOACTIVATE—restoring it afterward
+can hide a startup defect. Compare before-start and before-embed framebuffers,
+then check the actual taskbar/compositor separately. Heartbeat expiry is not the
+same as a literal process-crash test. See SCREENSAVER_PARENT_CONTROLLER_2026-12-19.md.

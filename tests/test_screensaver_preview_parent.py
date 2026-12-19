@@ -114,3 +114,9 @@ class PreviewParentTests(unittest.TestCase):
   other=WineScreenSaverRuntime(self.f.catalog,self.f.root/'unprepared',run=self.f.run_fake,popen=self.f.spawn_fake);self.addCleanup(other.close)
   with self.assertRaisesRegex(RuntimeError,'Prepare'):other.launch('nature','preview',companion=self.parent)
   self.assertEqual(self.parent.starts,0)
+
+ def test_failure_before_parent_spawn_does_not_kill_server(self):
+  def fail(_env):raise OSError('before spawn')
+  self.parent.start=fail;count=len(self.f.commands)
+  with self.assertRaises(OSError):self.launch()
+  self.assertEqual(len(self.f.commands),count);self.other().launch('nature')
