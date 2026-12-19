@@ -225,7 +225,7 @@
       "title": "Dynamic themed preview",
       "owner": "themes_native_ui",
       "implementation": "candidate implemented",
-      "validation": "Delivered166/held167 both0/13exact; recovered private176 a9dc8cdc passes52/52 stock cold/warm samples at both sizes. Nature Colors-off still fails.",
+      "validation": "Private187 postmerge11-state history at both sizes;22 native specimen regions exact,6 Current fullwindows exact; other fullwindows held for absent fixture saver controls. Full applet and guest delivery incomplete.",
       "delivery": "HELD: recover and verify advanced renderer; no preview acceptance inheritance",
       "next_action": "Fix component-checkbox preview changes; integrate89 asset inputs and R2 focus; qualify30 customization workflows and actual guest Apply/desktop/Explorer",
       "source_files": [
@@ -234,7 +234,8 @@
       ],
       "evidence": [
         "reports/THEME_DYNAMIC_PREVIEW_2026-11-28.md",
-        "reports/THEME_PREVIEW_MATRIX_2026-12-19.md"
+        "reports/THEME_PREVIEW_MATRIX_2026-12-19.md",
+        "reports/THEME_COMBINED_GATES_2026-12-19.md"
       ],
       "blockers": [
         "Recovered stock preview renderer is private; deployed runtime still generic",
@@ -1334,8 +1335,8 @@
       "id": "THEME-LIVE-FONTS",
       "title": "Original GDI live theme font rendering",
       "owner": "root",
-      "implementation": "Common font core in public source; live caption/desktop-label routing remains private v7",
-      "validation": "11 portable core tests and18 appearance tests pass; independent private15focused+49legacy;32 native label areas and6 actual GDK caption slices exact; full applied desktop incomplete",
+      "implementation": "Public shared font core; private combined187 routes captions/folder labels and qualifies49 native font records",
+      "validation": "Postmerge4655 glyphs and588 composed labels exact; four catalog compatibility gates,7 bounded-reader tests and59 existing regressions pass; complete applied desktop still held",
       "delivery": "not deployed",
       "evidence": [
         "reports/THEME_LIVE_FONTS_2026-12-19.md",
@@ -1344,12 +1345,11 @@
         "reports/THEME_LIVE_ROUTING_2026-12-19.md",
         "private/theme-live-routing-v7-20261219/source-manifest.json",
         "private/theme-live-routing-v8-20261219/source-manifest.json",
-        "private/theme-combined-apply-v9-20261219/default-metrics-proof.json"
+        "private/theme-combined-apply-v9-20261219/default-metrics-proof.json",
+        "reports/THEME_COMBINED_GATES_2026-12-19.md"
       ],
       "remaining": [
-        "Independent review",
         "Actual desktop/Explorer applied-font layout and restart",
-        "Lucida bold italic positioning",
         "Non-ASCII parity and actual Apply component ownership"
       ],
       "profiles": {}

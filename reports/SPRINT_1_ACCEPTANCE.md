@@ -396,3 +396,8 @@ Themes font-core follow-up: an additional40,001-byte nested catalog exposed a st
 
 
 Fresh-scroll default correction: independently measured classic/IE4 values16 now initialize new sessions, while saved/preset13 values remain13. Eighteen appearance tests and V10 both-size preview/dialog gates pass. This does not accept other metrics, themed desktop colors/history or user-VM delivery. See [fresh-session evidence](THEME_LIVE_ROUTING_2026-12-19.md).
+
+
+## Themes combined post-merge gates —19 December2026
+
+See [combined gates](THEME_COMBINED_GATES_2026-12-19.md): private187-source candidate passed49-font/588-label proof,59 affected regressions, four catalog compatibility gates and7 reader boundary cases. Both-size13-preset color and11-state history input sequences pass;22 native specimen comparisons and6 Current fullwindows are exact. Remaining fullwindow saver differences, failed obsolete error-fixture assertion, generic wallpaper and actual guest delivery are explicitly held. Themes is not complete; the user VM has not been replaced.
