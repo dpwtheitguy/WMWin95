@@ -28,3 +28,9 @@ Whole themed desktop/Explorer layout, legacy folder labels, other caption/menu h
 A20,000-level JSON array (40,001bytes, below the bounded-read limit) reproduced a RecursionError through the new FontLibrary startup path. The earlier3,000-level test did not cover this depth. Unknown catalog bytes are now rejected by their qualified hash before JSON parsing; a defensive trusted-input parser error is also translated into a contained ValueError. The new portable regression asserts the JSON parser is never called for the unknown nested payload. All11 portable tests pass, and the real load_session probe now returns a font-library error without aborting startup. This updates the malformed-input gate; previous narrow tests were not proof of arbitrary-depth containment.
 
 Private v8 source180 SHA256 `b8773018effccb6f3801806b9036cba4c3d1901eca3317c69df0ab6792dc1c3d` combines this correction with the v7 routing changes. It does not inherit whole-app or user-VM acceptance.
+
+## Fresh-session scrollbar metrics
+
+Independent classic and IE4 NONCLIENTMETRICS exports both report scroll width/height16. Fresh defaults now use16; an existing saved13px preference and the original Windows Default theme's13px payload remain untouched. A startup/save/reload/remove-preference regression proves the distinction. The appearance suite passes18 tests. Its initial parser fixture assertion incorrectly equated a deliberately encoded13px payload with fresh defaults; the expected parsed payload is now explicit, without changing parsing behavior. Native input hashes and decoded fields are in `private/theme-combined-apply-v9-20261219/default-metrics-proof.json`.
+
+Private combined V10 source181 `fa87ff9753d0584fcc2a7f78d18472707582c1c47540a5dd1c1c2149e81b30a0` passes both-size45-state preview matrices and existing #210 modal/input comparisons. Its full live color conversion, transient chooser history and user-VM delivery remain separate pending gates.

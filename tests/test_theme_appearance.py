@@ -29,6 +29,22 @@ class ThemeAppearanceTests(unittest.TestCase):
             self.assertEqual(runtime.values,DEFAULTS)
             self.assertEqual(list(root.iterdir()),[])
 
+    def test_fresh_native_scroll_metrics_do_not_overwrite_saved_theme_sizes(self):
+        # Prepared classic and IE4 GetNonClientMetrics both report16, while
+        # the original Windows Default .THM preset intentionally stores13.
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);runtime=Appearance()
+            load_session(root,root/'missing-font-library',runtime)
+            self.assertEqual((runtime.metric('scroll_width'),runtime.metric('scroll_height')),(16,16))
+            path=root/'theme-metrics.json'
+            saved=(json.dumps(dict(DEFAULT_METRICS,scroll_width=13,scroll_height=13),indent=3)+'\n').encode()
+            path.write_bytes(saved)
+            load_session(root,root/'missing-font-library',runtime)
+            self.assertEqual((runtime.metric('scroll_width'),runtime.metric('scroll_height')),(13,13))
+            self.assertEqual(path.read_bytes(),saved)
+            path.unlink();load_session(root,root/'missing-font-library',runtime)
+            self.assertEqual((runtime.metric('scroll_width'),runtime.metric('scroll_height')),(16,16))
+
     def test_color_exact_roles(self):
         self.assertEqual(validate_colors(DEFAULT_COLORS),DEFAULT_COLORS)
         v=deepcopy(DEFAULT_COLORS);v['extra']=[0,0,0]
@@ -61,7 +77,7 @@ class ThemeAppearanceTests(unittest.TestCase):
         struct.pack_into('<3i',icon,4,75,75,1);font(icon,16)
         return non,icon
     def test_original_structure_tail_ignored(self):
-        fonts,metrics=parse_metrics(*self.records());self.assertEqual(fonts['caption']['family'],'Arial');self.assertEqual(metrics,DEFAULT_METRICS)
+        fonts,metrics=parse_metrics(*self.records());self.assertEqual(fonts['caption']['family'],'Arial');self.assertEqual(metrics,dict(DEFAULT_METRICS,scroll_width=13,scroll_height=13))
     def test_truncated_original_structure_rejected(self):
         n,i=self.records()
         with self.assertRaises(ValueError):parse_metrics(n[:-1],i)

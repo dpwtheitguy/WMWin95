@@ -17,7 +17,7 @@ DEFAULT_COLORS = dict(zip(COLOR_NAMES, map(list,_DEFAULT_VALUES)))
 FONT_ROLES = ('caption','small_caption','menu','status','message','icon')
 FONT_DEFAULT = dict(family='MS Sans Serif',height=-11,width=0,weight=400,italic=False,underline=False,strikeout=False,charset=0,pitch_family=0)
 DEFAULT_FONTS = {role:dict(FONT_DEFAULT,weight=700 if role in ('caption','small_caption') else 400,height=-8 if role=='small_caption' else -11) for role in FONT_ROLES}
-DEFAULT_METRICS = dict(border_width=1,scroll_width=13,scroll_height=13,caption_width=18,caption_height=18,small_caption_width=15,small_caption_height=15,menu_width=18,menu_height=18,icon_spacing_x=75,icon_spacing_y=75,icon_wrap=True)
+DEFAULT_METRICS = dict(border_width=1,scroll_width=16,scroll_height=16,caption_width=18,caption_height=18,small_caption_width=15,small_caption_height=15,menu_width=18,menu_height=18,icon_spacing_x=75,icon_spacing_y=75,icon_wrap=True)
 
 def _keys(value,keys,label):
     if not isinstance(value,dict) or set(value)!=set(keys):raise ValueError('Invalid '+label+' fields.')

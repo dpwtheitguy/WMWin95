@@ -393,3 +393,6 @@ Shared optional native-font core and10 portable regressions are published;17 exi
 
 
 Themes font-core follow-up: an additional40,001-byte nested catalog exposed a startup RecursionError below the size limit. Qualification now runs before parsing. Eleven portable tests and the real startup recovery probe pass; user VM unchanged. See the follow-up in [live-routing evidence](THEME_LIVE_ROUTING_2026-12-19.md).
+
+
+Fresh-scroll default correction: independently measured classic/IE4 values16 now initialize new sessions, while saved/preset13 values remain13. Eighteen appearance tests and V10 both-size preview/dialog gates pass. This does not accept other metrics, themed desktop colors/history or user-VM delivery. See [fresh-session evidence](THEME_LIVE_ROUTING_2026-12-19.md).
