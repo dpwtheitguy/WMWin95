@@ -330,3 +330,22 @@ and isolated personal directories cannot detect that failure. Include failed
 installation, rollback and repeated refresh; do not accept a fix solely because
 the new font appears. Keep fixtures disposable and prove removal preserves the
 source of a linked registration.
+
+## Plain Edit and constrained symbol fields
+
+`SingleLineEdit` in `shell/text_entry.py` is an opt-in plain Edit model. Pass the
+measured consumer limit (Keyboard's test field is30,000). It preserves pasted
+Tab/LF/control characters, stops at CR and clips a replacement to remaining
+capacity. Existing `ClassicEdit` remains strict for constrained Regional symbol
+fields; do not relax its paste validation globally. Both retain the measured
+classic navigation/clipboard aliases, including Ctrl+A no-op. The older
+`TextEntry` has different semantics and must not be substituted silently.
+
+The model does not establish a complete widget. Its consumer still needs native
+padding, caret/selection raster, actual pointer editing, scrolling, independent
+clipboard readback and lifecycle checks. GTK text conversion can normalize CR/LF:
+prefer raw UTF8_STRING/STRING targets where preservation matters, treating a
+negative SelectionData length as unavailable and a valid zero length as empty.
+A reported QMP click or an injected None-only clipboard stub is insufficient
+acceptance. Long-input rendering must measure advances once and draw only the
+visible glyphs; never measure every growing prefix inside the paint loop.

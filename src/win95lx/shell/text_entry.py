@@ -96,3 +96,18 @@ class ClassicEdit(TextEntry):
         if self.read_only and name not in ('Home','End'):
             return name in ('BackSpace','Delete') or bool(text and text.isprintable())
         return super().key(name,text,ctrl,shift)
+
+
+@dataclass
+class SingleLineEdit(ClassicEdit):
+    """Plain classic Edit paste policy; strict symbol fields use ClassicEdit."""
+    def paste(self,value):
+        if self.read_only or not value:return False
+        for separator in ('\0','\r'):
+            value=value.split(separator,1)[0]
+        left,right=self.selection
+        available=max(0,self.limit-(len(self.text)-(right-left)))
+        value=value[:available]
+        if not value and left==right:return False
+        self.replace(value)
+        return True

@@ -49,3 +49,23 @@ Alt+R modal timeout were harness mistakes, excluded from product-defect counts.
 RTM/SP1/OSR1, full pointer editing, broader clipboard formats and whole-app
 capabilities are not accepted by this work. No Keyboard runtime changes have been
 promoted to public Git yet.
+
+## Reusable model increment
+
+The opt-in `SingleLineEdit` backend and eight independent native-vector unit
+methods are now retained publicly. Existing `TextEntry` and strict `ClassicEdit`
+behavior is unchanged. This is a reusable model increment, with no Keyboard UI
+adoption or new guest release. Four additional native paste inputs confirm LF,
+SOH and DEL remain literal while CR terminates; no generic splitlines conversion
+is valid. Existing entry-model regression tests also pass.
+
+Private v6 now matches240/246 actual full-window cases, with all18 partial-glyph
+edge differences corrected. Real one-target X11 Clipboard owners found and
+verified a further negative-length fallback fix that a None-only stub missed.
+Only six max-length selected-state frames remain different; independent native
+API measurements produce negative extents at the observed highlight threshold.
+The implementation remains held pending a justified general rule, rather than
+an arbitrary text-length special case. Actual paint-method timing on the host's
+i9-14900HX/owned24-bit Xvfb, Python3.12.3/GTK3.24.41/Cairo1.18 shows30k medians
+15.49–17.11ms and worst observed17.86ms across start/end/selection states. This
+excludes harness waits and is not a VM/T480 or whole-desktop latency claim.
