@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scope": "Prepared OSR2.5 configurations; actual native Shell32 group18 LoadImage16/DrawIconEx captures, not RTM/OSR1 evidence.",
+  "profiles": {
+    "classic": {
+      "version": "4.0.0.1111",
+      "info": {
+        "path": "private/theme-namespace-small-20261219/native2-classic/NINFO.TXT",
+        "sha256": "56d244b9f8fb597919bebfd8069fb2161b327b7a2c53c06aa9f44b2ac8af2b14"
+      },
+      "restored": {
+        "path": "private/theme-namespace-small-20261219/native2-classic/restored.json",
+        "sha256": "af70c51179b6a43565444d2d00ca6cf256583772f141f5ee07c5c04067439932"
+      },
+      "capture": {
+        "path": "private/theme-namespace-small-20261219/native2-classic/native-icon-grid.png",
+        "sha256": "5ac9b99edc912cc6b0df669dd391a2a265db516cf40dda431b40a54fc2e77bfb"
+      },
+      "group": {
+        "path": "private/theme-namespace-small-20261219/native2-classic/NGROUP.BIN",
+        "sha256": "c685c4f0111d0078beae7b01aeef841a427c711395d6941715425261b8c1b1cf"
+      },
+      "icon": {
+        "path": "private/theme-namespace-small-20261219/native2-classic/NSMALL.BIN",
+        "sha256": "f30bafbf22f493638dcc572b6d5461be9058bccaae0375bec30d3520cedec220"
+      }
+    },
+    "ie4": {
+      "version": "4.72.2106.4",
+      "info": {
+        "path": "private/theme-namespace-small-20261219/native2-ie4/NINFO.TXT",
+        "sha256": "8354e9cc006df65b3cc349fa71380a977a1957c4d8845a9cdd543bc92d6f3d37"
+      },
+      "restored": {
+        "path": "private/theme-namespace-small-20261219/native2-ie4/restored.json",
+        "sha256": "af70c51179b6a43565444d2d00ca6cf256583772f141f5ee07c5c04067439932"
+      },
+      "capture": {
+        "path": "private/theme-namespace-small-20261219/native2-ie4/native-icon-grid.png",
+        "sha256": "aff158472f1f6e22507c3d56ba687ffa031189a33b14dfefedb1e2fb71dfb2fb"
+      },
+      "group": {
+        "path": "private/theme-namespace-small-20261219/native2-ie4/NGROUP.BIN",
+        "sha256": "2acf9b5f2d9068c7a8f9a86de27119030c300a69e041ad52ea6914b8a808fe95"
+      },
+      "icon": {
+        "path": "private/theme-namespace-small-20261219/native2-ie4/NSMALL.BIN",
+        "sha256": "f9efdf1c5e986ac18e80d4eb43eae6958007e1142f0abe3311a9e348dbafdf27"
+      }
+    },
+    "plus": {
+      "version": "4.72.2106.4",
+      "info": {
+        "path": "private/theme-namespace-small-20261219/native2-plus/NINFO.TXT",
+        "sha256": "ab29d0a27c4ff4a9ec09dcd34d982d940cd26eccea8db18caa990e4338b5df71"
+      },
+      "restored": {
+        "path": "private/theme-namespace-small-20261219/native2-plus/restored.json",
+        "sha256": "af70c51179b6a43565444d2d00ca6cf256583772f141f5ee07c5c04067439932"
+      },
+      "capture": {
+        "path": "private/theme-namespace-small-20261219/native2-plus/native-icon-grid.png",
+        "sha256": "f73657d42eb1730a656f19d82fc4924f50e0658d1953c1d433312443af6a378c"
+      },
+      "group": {
+        "path": "private/theme-namespace-small-20261219/native2-plus/NGROUP.BIN",
+        "sha256": "2acf9b5f2d9068c7a8f9a86de27119030c300a69e041ad52ea6914b8a808fe95"
+      },
+      "icon": {
+        "path": "private/theme-namespace-small-20261219/native2-plus/NSMALL.BIN",
+        "sha256": "f9efdf1c5e986ac18e80d4eb43eae6958007e1142f0abe3311a9e348dbafdf27"
+      }
+    }
+  }
+}

@@ -854,6 +854,16 @@
         "ie4": "c6b02d82e5a235eb060f697bbd332a514b42397270692fa91c1e92b1b4a06604",
         "plus": "774dbdd8fa8493d1bbee0446e7f83546bdd90a57af572b8e227d300690c666be"
       }
+    },
+    {
+      "kind": "original-namespace-small-icons",
+      "catalog": "config/namespace-small-reference-profiles.json",
+      "private_inputs": [
+        "private/theme-namespace-small-20261219/native2-classic",
+        "private/theme-namespace-small-20261219/native2-ie4",
+        "private/theme-namespace-small-20261219/native2-plus"
+      ],
+      "installation": "During setup run stage_namespace_small_icons after base assets. Preserve original16px group18 variants; default IE4 artifact, separate classic/Plus profile records. Existing Python PNG decoder only; no new package, architecture, service, host font installation or applet-click extraction."
     }
   ],
   "installer_requirements": [

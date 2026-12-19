@@ -135,7 +135,7 @@ def main():
     cache=None if args.no_cache else StageCache(output,args.cache_dir,force=args.force)
     conditions=environment();conditions['output']=str(output)
     external=[Path(p)for p in conditions['font_environment_paths']]
-    jobs=[('prepare_base_assets','stage'),('stage_start_flag_mask','stage'),('stage_mouse_animation',mouse),('stage_pointer_schemes',pointers)]
+    jobs=[('prepare_base_assets','stage'),('stage_namespace_small_icons','stage'),('stage_start_flag_mask','stage'),('stage_mouse_animation',mouse),('stage_pointer_schemes',pointers)]
     jobs.append(('stage_header_cursor','stage'))
     jobs += [(name,'stage')for name in ('stage_control_panel_assets','stage_multimedia_assets','stage_sound_library','stage_command_button_assets','stage_accessibility_assets','stage_namespace_drop_assets','stage_printers_assets','stage_theme_assets','stage_theme_icons','stage_theme_appearance','stage_theme_customization_assets','stage_screen_saver_ui')]
     jobs.append(('stage_display_roles','stage'))

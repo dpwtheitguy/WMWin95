@@ -508,11 +508,18 @@
         "status": "incomplete",
         "report": "Pointers, Sounds, etc... opens Preview with a Visuals tab that appears unfinished in the user VM.",
         "source": "src/win95lx/apps/theme_previews.py",
-        "required_followup": "Prepare/qualify missing stock16px namespace art; native filename/current-icon provenance,focus raster and other visual elements. No whole-applet or missing-release acceptance.",
+        "required_followup": "Deliver qualified profile-specific16px assets after guest gate; native current filename provenance,focus raster and other visual elements. No whole-applet or missing-release acceptance.",
         "priority": "Themes completion; screen-saver animation preview remains separately deferred.",
         "evidence": "reports/THEME_VISUALS_AUDIT_2026-12-19.md",
         "validation": "36 related units;48 UID1001 isolated row/input cases at800/1280; actual normal Run and USB selection. Stock78x62 network picture exact at native800,zero/4836pixels. Provider custom/reset checked directly, not Apply UI.",
-        "delivery": "V32 0f59829eaaa97e6d live;198 source/3042 unchanged assets,31 settings entries preserved. Whole Themes remains incomplete."
+        "delivery": "V32 0f59829eaaa97e6d live;198 source/3042 unchanged assets,31 settings entries preserved. Whole Themes remains incomplete.",
+        "small_namespace_art_2026_12_19": {
+          "status": "incomplete",
+          "implementation": "Profile-specific original16px setup producer; native classic transparent0,0 vsIE4/Plus opaque teal preserved. Runtime bundle delivery pending.",
+          "validation": "Nine independent native24x24 regions exact,5184pixels,three prepared OSR2.5 profiles; all references restore exactly.84 relevant units pass. Guest new-bundle gate pending.",
+          "evidence": "reports/NAMESPACE_SMALL_ICON_PROFILES_2026-12-19.md",
+          "next_action": "Prepare complete frozen asset inventory; actual guest default/custom/reset and normal-desktop checks. Filename and focus gates remain open."
+        }
       }
     },
     {

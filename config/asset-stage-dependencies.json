@@ -716,6 +716,23 @@
         "tools/candidate_scope.py",
         "tools/pixels.py"
       ]
+    },
+    "stage_namespace_small_icons": {
+      "private_inputs": [
+        "private/theme-namespace-small-20261219/native2-classic",
+        "private/theme-namespace-small-20261219/native2-ie4",
+        "private/theme-namespace-small-20261219/native2-plus"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_namespace_small_icons.py",
+        "tools/pixels.py",
+        "src/win95lx/assets/bitmap.py",
+        "config/namespace-small-reference-profiles.json"
+      ],
+      "notes": [
+        "Separate classic and IE4/Plus original16px resources; all native export/capture/restoration input hashes are pinned. Default artifact selects IE4; explicit classic/plus artifacts do not establish runtime functional-level switching."
+      ]
     }
   },
   "notes": [
