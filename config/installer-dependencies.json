@@ -811,6 +811,15 @@
         "reports/DISPLAY_ROLE_SETUP_2026-12-19.md",
         "private/display-role-setup-20261219/candidate/increment.json"
       ]
+    },
+    {
+      "kind": "explorer-band-coordinate-roles",
+      "catalog": "private/shell-assets/explorer-color-roles.json",
+      "private_inputs": [
+        "private/explorer-role-cal-20261219/planes-v4/explorer-color-roles.json"
+      ],
+      "installation": "Stage twenty source-bound color planes plus their pinned index through tools/stage_explorer_roles.py after the existing toolbar/address PNGs. Existing Python/Cairo/zlib only; no new package, architecture or service. No installation or conversion on an applet click.",
+      "source_index_sha256": "3361f5be3171575dedd29667c792a06158014244431cc6aa73e0faa8aa275f43"
     }
   ],
   "installer_requirements": [

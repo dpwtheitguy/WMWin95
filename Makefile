@@ -304,3 +304,11 @@ check-canvas-activation:
 	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --size 1280x720 --output private/canvas-focus-1280-$$(date +%s%N)
 	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --task-clicks --output private/canvas-task-800-$$(date +%s%N)
 	$(PYTHON) dev/check_canvas_activation.py --assets private/shell-assets --task-clicks --size 1280x720 --output private/canvas-task-1280-$$(date +%s%N)
+
+
+EXPLORER_BAND_ASSETS ?= private/shell-assets
+EXPLORER_BAND_SOURCE ?= src
+.PHONY: check-explorer-band-colors
+check-ui: check-explorer-band-colors
+check-explorer-band-colors:
+	$(PYTHON) dev/check_explorer_band_colors.py --source $(EXPLORER_BAND_SOURCE) --assets $(EXPLORER_BAND_ASSETS) --output private/explorer-band-check-$$(date +%s%N)

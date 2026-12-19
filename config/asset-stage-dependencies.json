@@ -585,6 +585,63 @@
       "notes": [
         "Requires upstream start-flag.png from prepare_base_assets. Rebuild coverage from three independently pinned Windows 95 references."
       ]
+    },
+    "stage_explorer_roles": {
+      "private_inputs": [
+        "private/explorer-role-cal-20261219/planes-v4/explorer-color-roles.json",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-grip-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-end-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-address-left-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-address-middle-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-address-right-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-right-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-top-right-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-bottom-right-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-back-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-forward-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-up-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-cut-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-copy-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-paste-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-undo-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-delete-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-properties-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-toolbar-views-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-control-toolbar-back-roles.zlib",
+        "private/explorer-role-cal-20261219/planes-v4/explorer-control-toolbar-up-roles.zlib"
+      ],
+      "upstream_outputs": [
+        "explorer-toolbar-grip.png",
+        "explorer-toolbar-end.png",
+        "explorer-address-left.png",
+        "explorer-address-middle.png",
+        "explorer-address-right.png",
+        "explorer-toolbar-right.png",
+        "explorer-toolbar-top-right.png",
+        "explorer-toolbar-bottom-right.png",
+        "explorer-toolbar-back.png",
+        "explorer-toolbar-forward.png",
+        "explorer-toolbar-up.png",
+        "explorer-toolbar-cut.png",
+        "explorer-toolbar-copy.png",
+        "explorer-toolbar-paste.png",
+        "explorer-toolbar-undo.png",
+        "explorer-toolbar-delete.png",
+        "explorer-toolbar-properties.png",
+        "explorer-toolbar-views.png",
+        "explorer-control-toolbar-back.png",
+        "explorer-control-toolbar-up.png"
+      ],
+      "conservative_code_closure": [
+        "tools/stage_explorer_roles.py",
+        "src/win95lx/shell/explorer_colors.py",
+        "src/win95lx/control_panel/display_body.py",
+        "src/win95lx/apps/theme_frame.py",
+        "src/win95lx/control_panel/system_colors.py"
+      ],
+      "notes": [
+        "Twenty coordinate planes bound to exact existing IE4 toolbar/address source artwork; independent Plus comparison except the recorded stock address-icon discrepancy. Held-out native theme colors and live GUI checks are separate acceptance gates."
+      ]
     }
   },
   "notes": [

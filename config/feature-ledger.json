@@ -23,7 +23,7 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated.",
       "delivery": "Visible V27 4f240a1e2b87ff2a,193 source/3004 assets exact;12 preferences unchanged, no bytecode. Source-only Close release/pressed/dotted-focus fix. Working checkpoint theme-close-v27-qualified-20261219 verified. Themes remains incomplete.",
-      "next_action": "Bind source-bound Explorer toolbar/address color planes using held-out native theme colors and qualified repeat coverage. Preserve the separate address-icon reference discrepancy; resolve native stock alias/anchor before promotion. Finish applied fonts/metrics and full applet/persistence matrix; saver preview deferred.",
+      "next_action": "Resolve stock icon source/anchor profile discrepancy, qualify the tested band candidate in the visible session and activate a reviewed build. Finish applied font/metric, current/custom wallpaper and full native/profile/persistence matrix; saver preview deferred.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py"
@@ -40,7 +40,8 @@
         "reports/THEME_SOUND_PREVIEW_QA_2026-12-19.md",
         "reports/THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md",
         "reports/THEME_PRESETS_APPLY_2026-12-19.md",
-        "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md"
+        "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md",
+        "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -94,6 +95,20 @@
         "candidate_manifest_sha256": "95ba378067975e020ce2735cf96a7dc624e86883e2e3aef8a8aeca82dd7fb517",
         "delivery": "candidate only; V27 unchanged; screen saver preview deferred",
         "evidence": "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md"
+      },
+      "band_apply_validation": {
+        "presets": 13,
+        "resolutions": [
+          "800x600",
+          "1280x720"
+        ],
+        "scope_runs": 78,
+        "selected_unit_cache_installer_tests": 207,
+        "unselected_components_unchanged": true,
+        "saver_excluded_by_user": true,
+        "input": "real XTest chooser/Apply, title double-click maximize/restore, keyboard Control Panel, pointer Up/Back",
+        "delivery": "not activated",
+        "evidence": "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
       }
     },
     {
@@ -1286,7 +1301,8 @@
         "reports/THEMES_GUEST_QA_2026-12-19.md",
         "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md",
         "reports/DISPLAY_BODY_COLORS_2026-12-19.md",
-        "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md"
+        "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md",
+        "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
       ],
       "blockers": [
         "Fixed-color applet bodies and toolbar/address/Web View surfaces remain"
@@ -1367,17 +1383,18 @@
       },
       "consumer_followup": "Display Background/Settings/Saver semantic body roles integrated. Native calibration:12 full800 windows and8 larger full windows exact;4 larger Settings windows differ only in actual resolution-data region. Existing-window snapshots and pending edits preserved; other applet surfaces remain.",
       "prepared_explorer_roles": {
-        "parts": 18,
-        "native_profiles": [
-          "osr2_5-classic",
-          "osr2_5-ie4",
-          "osr2_5-ie4-plus95"
-        ],
-        "ie4_plus_identical_parts": 17,
-        "exception": "address-left fixed icon;100 pixels/28 role coordinates",
-        "unknown_pixels": 0,
-        "runtime_registered": false,
-        "evidence": "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md"
+        "parts": 20,
+        "runtime_registered": true,
+        "setup_outputs": 21,
+        "native_named_regions_passing": 22,
+        "old_renderer_failing_regions": 16,
+        "actual_guest_nature_toolbar_differences": 0,
+        "original_old_toolbar_differences": 21794,
+        "candidate_source_manifest_sha256": "5e506a6bf468a6634a0b87c39e16d0d2931e0e9d7029a53254656651df64d12a",
+        "candidate_asset_manifest_sha256": "da499ee835a48806b2c8ebefe8237ede92086f13760053468de4976da9e31c1d",
+        "delivery": "candidate only; visible V27 unchanged",
+        "remaining": "Plus stock address icon100 pixels; full profiles/alternate DPI/depth/whole applet not accepted",
+        "evidence": "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
       }
     },
     {

@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "scope": "Exact named stock/VGA calibration and held-out Nature toolbar/address-right regions; not whole profile, applet or physical input acceptance.",
+  "assets": [
+    {
+      "path": "ms-sans-serif-8.fnt",
+      "sha256": "b025245ebc5dca6592eaa09883fc96ad42ea8235221dbc585880f39b2487ef1a"
+    },
+    {
+      "path": "stock-brush-tiles.json",
+      "sha256": "f8e3667e992c78a9974c297a89c6f313a276529b412b7346fd397eed3d349d95"
+    },
+    {
+      "path": "themes-library.json",
+      "sha256": "4e511bc3ffeda5e391cf3aed854447eca896d05fe0dcfdff672cce0e3b2d5338"
+    },
+    {
+      "path": "explorer-color-roles.json",
+      "sha256": "3361f5be3171575dedd29667c792a06158014244431cc6aa73e0faa8aa275f43"
+    }
+  ],
+  "cases": [
+    {
+      "name": "ie4-palette-1",
+      "reference": {
+        "path": "private/explorer-role-cal-20261219/ie4-full1/s01.png",
+        "sha256": "e717e740b6be960c13c4bc9278dd14f492a400cb0dbe85dd616663f0a775a6db"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-20261219/ie4-full1/s01.json",
+        "sha256": "5de47b75b555aa2a652c117c55940a1ba40b87eef448548f23eae9ff72204fd1"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "whole address",
+          "rect": [
+            4,
+            92,
+            792,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ie4-palette-4",
+      "reference": {
+        "path": "private/explorer-role-cal-20261219/ie4-full1/s04.png",
+        "sha256": "65a456e61c1c0718260b069499013b912b126b837f401cc257540e01715a847c"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-20261219/ie4-full1/s04.json",
+        "sha256": "94225c90be95351ad521795a8fa74ccdda9c4499f201e4165a28d31b4a0910cd"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "whole address",
+          "rect": [
+            4,
+            92,
+            792,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ie4-palette-7",
+      "reference": {
+        "path": "private/explorer-role-cal-20261219/ie4-full1/s07.png",
+        "sha256": "e901bcd35d6e7179a18e2218a3f1a5881fbc9946bcd5c9f41252fd3a79cb6a09"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-20261219/ie4-full1/s07.json",
+        "sha256": "94085094c62f8228be2a6619a6c76842f8d229446c35448dd13ad81056bed02b"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "whole address",
+          "rect": [
+            4,
+            92,
+            792,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plus-palette-1",
+      "reference": {
+        "path": "private/explorer-role-cal-20261219/plus-full1/s01.png",
+        "sha256": "fd7f6ab8493645425689d63a5bb7079ed6bc763c802edcae4f0b4b2be9b85700"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-20261219/plus-full1/s01.json",
+        "sha256": "0a613a6b44948dd581535890875515d32f17e7abc2fb90c3c7f89ee3c19626f4"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "address right",
+          "rect": [
+            772,
+            92,
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plus-palette-4",
+      "reference": {
+        "path": "private/explorer-role-cal-20261219/plus-full1/s04.png",
+        "sha256": "5badd623384815c63f3aa6a63232be588309387f0794fbbf4dcfe55bed4110ad"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-20261219/plus-full1/s04.json",
+        "sha256": "4019b484b5ae2d2278541b3374c10b12217d0b534e602950ac907cfdd8fbd3ce"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "address right",
+          "rect": [
+            772,
+            92,
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plus-palette-7",
+      "reference": {
+        "path": "private/explorer-role-cal-20261219/plus-full1/s07.png",
+        "sha256": "29921f05921b7cd5e36d7e113034545469bf2bd5a3e04ca6b2c9e625223213cd"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-20261219/plus-full1/s07.json",
+        "sha256": "c5b92f4978d940c7f77fd855b4e6072948dc47e1c5a1900b7e6861be9337de63"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "address right",
+          "rect": [
+            772,
+            92,
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nature-narrow",
+      "theme": "Nature (high color)",
+      "reference": {
+        "path": "private/theme-colors-native-20261219/plus-nature1/state-after.png",
+        "sha256": "371a0c3973ed3f0e69deb2a89774fea2a9beb839e1bc2d992d30479b12c3b331"
+      },
+      "metadata": {
+        "path": "private/theme-colors-native-20261219/plus-nature1/after.json",
+        "sha256": "51f1713eabc406008b1b213452813c701aff6ac075d01c46de43c5d523485e09"
+      },
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            104,
+            111,
+            504,
+            46
+          ]
+        },
+        {
+          "name": "address right",
+          "rect": [
+            584,
+            157,
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nature-wide",
+      "theme": "Nature (high color)",
+      "reference": {
+        "path": "private/theme-colors-native-20261219/plus-naturefull1/state-after.png",
+        "sha256": "fe1262592b775084caa93c66570181884df3b9f480b2fa18a1d27e1947b4b716"
+      },
+      "metadata": {
+        "path": "private/theme-colors-native-20261219/plus-naturefull1/after.json",
+        "sha256": "c8b9139a3dd228d1267375833d88809752f641cdf8b25d18b8d23fdbc0cd8f3d"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "whole toolbar",
+          "rect": [
+            4,
+            46,
+            792,
+            46
+          ]
+        },
+        {
+          "name": "address right",
+          "rect": [
+            772,
+            92,
+            24,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "enabled-plus-1",
+      "kind": "control",
+      "history": true,
+      "reference": {
+        "path": "private/explorer-role-cal-enabled-20261219/plus-enabled2/s01.png",
+        "sha256": "e039cb827c9fdfd3e84383b2dd7d5d8d79709659233f0f80b3671321883c1065"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-enabled-20261219/plus-enabled2/s01.json",
+        "sha256": "55426a61e5615a21a59440edbe7800e706441868dd64faae32823e22bed0c893"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "Back enabled",
+          "rect": [
+            12,
+            46,
+            67,
+            46
+          ]
+        },
+        {
+          "name": "Up enabled",
+          "rect": [
+            148,
+            46,
+            60,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "name": "enabled-plus-4",
+      "kind": "control",
+      "history": true,
+      "reference": {
+        "path": "private/explorer-role-cal-enabled-20261219/plus-enabled2/s04.png",
+        "sha256": "50608ac37e99076f5aaf340f8dbe649938aadd5d6fa0beb422ee8327251c3f55"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-enabled-20261219/plus-enabled2/s04.json",
+        "sha256": "98c6623c8ce1d530f4032ed8346a813bb3e50f7666e550cc17f3a11d01539512"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "Back enabled",
+          "rect": [
+            12,
+            46,
+            67,
+            46
+          ]
+        },
+        {
+          "name": "Up enabled",
+          "rect": [
+            148,
+            46,
+            60,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "name": "enabled-plus-7",
+      "kind": "control",
+      "history": true,
+      "reference": {
+        "path": "private/explorer-role-cal-enabled-20261219/plus-enabled2/s07.png",
+        "sha256": "858816f5204dec2644889115cc2a34f46cf79558e25069cf41518131663b7c1c"
+      },
+      "metadata": {
+        "path": "private/explorer-role-cal-enabled-20261219/plus-enabled2/s07.json",
+        "sha256": "85e1aeba8d264af0d0a7ca9047821b8d6936774061f7f8899dc3a193c238ef02"
+      },
+      "window": [
+        0,
+        0,
+        800,
+        550
+      ],
+      "regions": [
+        {
+          "name": "Back enabled",
+          "rect": [
+            12,
+            46,
+            67,
+            46
+          ]
+        },
+        {
+          "name": "Up enabled",
+          "rect": [
+            148,
+            46,
+            60,
+            46
+          ]
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "Plus stock address icon100-pixel/one-pixel anchor discrepancy is not hidden by these named control crops.",
+    "Classic has different chrome and is not accepted by this IE4 artwork gate.",
+    "RTM/SP1/OSR1 and alternate DPI/depth/locale remain untested."
+  ]
+}

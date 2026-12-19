@@ -42,6 +42,13 @@ def run(a):
         assert move(display,-1,wx+rect[0]+rect[2]//2,wy+rect[1]+rect[3]//2+w.body_offset,0)
         assert button(display,1,1,0)and button(display,1,0,0);sync(display,0);pump()
     def focus(w):set_focus(display,w.get_window().get_xid(),1,0);sync(display,0);pump()
+    def double_title(win):
+        from win95lx.shell.computer_view import geometry
+        wx,wy,ww,wh=geometry(win)
+        for _ in range(2):
+            assert move(display,-1,max(0,wx)+120,max(0,wy)+10,0)
+            assert button(display,1,1,0)and button(display,1,0,0);sync(display,0);pump(.035)
+        pump(.08)
     def capture(name):
         pump(.10);root=Gdk.get_default_root_window();pb=Gdk.pixbuf_get_from_window(root,0,0,root.get_width(),root.get_height());assert pb
         pb.savev(str(a.output/(name+'.png')),'png',[],[])
@@ -65,6 +72,19 @@ def run(a):
             cr.set_source_rgb((n%256)/255,(n//256)/255,((n*19)%256)/255);cr.rectangle(n,height-2,1,1);cr.fill()
         source=str(a.assets/'explorer-address-left.png')
         original=cairo.ImageSurface.create_from_png(source);p.image(original,px-56,py-1)
+        role_index=a.assets/'explorer-color-roles.json'
+        if role_index.exists():
+            # Independent per-pixel projection of sealed native role data. Do
+            # not call the production artwork/BodyFrame renderer as an oracle.
+            import zlib
+            from win95lx.apps.theme_frame import SYSTEM_COLORS
+            entry=json.loads(role_index.read_text())['parts']['address-left']
+            codes=zlib.decompress((a.assets/entry['cells']).read_bytes())
+            for yy in range(17):
+                for xx in range(20):
+                    role=codes[(yy+1)*76+xx+56]
+                    if role<25:p.fill(px+xx,py+yy,1,1,SYSTEM_COLORS[role])
+
         stock=cairo.ImageSurface.create_from_png(str(a.assets/'my-computer-16.png'))
         cells=[('address',px,py,20,17)]
         p.fill(wx+5,wy+5,15,16,'ActiveTitle')
@@ -127,9 +147,29 @@ def run(a):
             capture('%02d-applied'%index)
             window.hide();shell.open('computer');pump(.10);focus(shell);capture('%02d-desktop-explorer'%index)
             address=address_icon_receipt(name,index)
+            if getattr(a,'band_resize',False):
+                win=next(w for w in reversed(shell.state.windows)if w.kind=='computer')
+                original=(win.x,win.y,win.width,win.height)
+                assert win.restored_bounds is None
+                double_title(win);assert win.restored_bounds is not None,(name,'title double-click did not maximize')
+                capture('%02d-maximized-bands'%index)
+                double_title(win);assert win.restored_bounds is None and original==(win.x,win.y,win.width,win.height),(name,'restore changed bounds')
+                capture('%02d-restored-bands'%index)
+
+            if getattr(a,'band_navigation',False):
+                key('Home');key('Down');key('Return');pump(.10)
+                control=shell.state.active;assert control.kind=='control',(name,'keyboard Control Panel open')
+                capture('%02d-control-bands'%index)
+                def tool(command):
+                    rect=next(r for r in shell.hits if r[-1]==('explorer-tool',control,command))
+                    assert move(display,-1,int(rect[0]+rect[2]//2),int(rect[1]+rect[3]//2),0)
+                    assert button(display,1,1,0)and button(display,1,0,0);sync(display,0);pump(.10)
+                tool('up');assert control.kind=='computer' and control.back_history,(name,'Up')
+                capture('%02d-back-enabled-bands'%index)
+                tool('back');assert control.kind=='control',(name,'Back')
             window.show();focus(window)
             row={'theme':name,'components':list(selected),'effects':receipt,'apply_workflow_seconds':elapsed,'generation':controller.effect_generation,'address_icon':address,'unselected_preserved':unselected}
-            rows.append(row);(a.output/'result.json').write_text(json.dumps({'completed':rows,'total_presets':len(names),'scope':'Real chooser and Apply; seven providers and desktop/Explorer captures. No native whole-window parity, saver or audible playback claim.'},indent=2)+'\n')
+            rows.append(row);(a.output/'result.json').write_text(json.dumps({'completed':rows,'total_presets':len(names),'scope':'Real chooser and Apply; selected real providers and desktop/Explorer captures. No native whole-window parity, saver or audible playback claim.'},indent=2)+'\n')
         assert len(rows)==len(names)
     finally:
         window.destroy();shell.destroy();pump()

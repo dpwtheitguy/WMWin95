@@ -2,6 +2,8 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from asset_cache import StageCache
 spec=importlib.util.spec_from_file_location('asset_prepare_tool',Path(__file__).resolve().parents[1]/'tools/prepare_assets.py');prepare=importlib.util.module_from_spec(spec);spec.loader.exec_module(prepare)
 
 class AssetLocations(unittest.TestCase):
@@ -20,5 +22,21 @@ class AssetLocations(unittest.TestCase):
             with self.assertRaises(ValueError):prepare.validate_locations(prepare.ROOT/'private/qa',Path(directory),[])
     def test_uncached_mode_has_no_cache_path(self):
         prepare.validate_locations(prepare.ROOT/'private/qa',None,[])
+
+    def test_declared_consumer_code_change_invalidates_stage_cache(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);builder=root/'builder.py';consumer=root/'consumer.py'
+            builder.write_text('builder');consumer.write_text('renderer v1');out=root/'output';calls=[]
+            cache=StageCache(out,root/'cache')
+            def build():calls.append(True);(out/'data').write_bytes(b'prepared');return [{'output':'data'}]
+            with patch.object(prepare,'ROOT',root),patch.object(prepare,'code_dependencies',return_value=[builder]):
+                dependencies=prepare.stage_code_dependencies('builder',{'conservative_code_closure':['consumer.py']})
+                cache.run('declared',build,dependencies=dependencies);cache.run('declared',build,dependencies=dependencies)
+                self.assertEqual(len(calls),1)
+                consumer.write_text('renderer v2');cache.run('declared',build,dependencies=dependencies)
+                self.assertEqual(len(calls),2)
+    def test_declared_code_cannot_escape_project(self):
+        for values in (['/outside'],['../outside'],['.'],[''],'not a path list'):
+            with self.assertRaises(ValueError):prepare.stage_code_dependencies('builder',{'conservative_code_closure':values})
 
 if __name__=='__main__':unittest.main()

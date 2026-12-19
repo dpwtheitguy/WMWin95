@@ -9,12 +9,13 @@ BUTTONS=(('back',8,75),('forward',75,144),('up',144,204),
          ('properties',493,553),('views',553,630))
 
 
-def surface(shell,name):
+def surface(shell,name,context=None,width=None):
     key='explorer-'+name
     if key not in shell.images:
         path=shell.assets/(key+'.png')
         if path.is_file():shell.images[key]=cairo.ImageSurface.create_from_png(str(path))
-    return shell.images.get(key)
+    from win95lx.shell.explorer_colors import surface as color_surface
+    return color_surface(shell,name,shell.images.get(key),context=context,width=width)
 
 
 def geometry(win):
@@ -40,33 +41,41 @@ def draw(shell,p,win):
         p.fill(left,top+1,width,1,'ButtonShadow')
         p.fill(left,top+45,width,1,'ButtonDkShadow')
         p.cr.save();p.cr.rectangle(left,top,width,46);p.cr.clip()
-        grip=surface(shell,'toolbar-grip')
+        grip=surface(shell,'toolbar-grip',p.cr)
         if grip:p.image(grip,left,top)
         for command,start,end in BUTTONS:
-            image=surface(shell,('control-toolbar-' if (command=='up' and not computer or command=='back' and win.back_history) else 'toolbar-')+command)
+            image=surface(shell,('control-toolbar-' if (command=='up' and not computer or command=='back' and win.back_history) else 'toolbar-')+command,p.cr)
             if image:p.image(image,left+start,top)
             if start<width:shell.hit(left+start,top+2,min(end,width)-start,42,('explorer-tool',win,command))
-        ending=surface(shell,'toolbar-end')
-        if ending and width>630:
-            p.cr.set_source_surface(ending,left+630,top)
-            p.cr.get_source().set_extend(cairo.EXTEND_REPEAT)
-            p.cr.rectangle(left+630,top,width-630,46);p.cr.fill()
+        if width>630:
+            ending=surface(shell,'toolbar-end',p.cr,width-630)
+            if ending:p.image(ending,left+630,top)
         for name,dx,dy in (('toolbar-right',width-2,0),('toolbar-top-right',width-42,0),('toolbar-bottom-right',width-7,45)):
-            edge=surface(shell,name)
+            edge=surface(shell,name,p.cr)
             if edge:p.image(edge,left+dx,top+dy)
         p.fill(left+width-41,top+1,1,1,'ButtonHilight')
+        # Native toolbar ink paints over the right bevel when a command is
+        # partly visible (for example the P in Properties at512px width).
+        from win95lx.shell.explorer_colors import foreground
+        for command,start,end in BUTTONS:
+            if start<width<end:
+                name=('control-toolbar-'if(command=='up'and not computer or command=='back'and win.back_history)else'toolbar-')+command
+                original=shell.images.get('explorer-'+name)
+                if original is not None:
+                    ink=foreground(shell,name,original,p.cr)
+                    if ink:
+                        p.cr.save();p.cr.rectangle(left+width-2,top+3,2,40);p.cr.clip()
+                        p.image(ink,left+start,top);p.cr.restore()
         p.cr.restore()
         top+=46
     if win.address_bar:
         # Three independently staged control edges; address text remains live.
         for name,dx in (('address-left',0),('address-right',width-24)):
-            image=surface(shell,name)
+            image=surface(shell,name,p.cr)
             if image:p.image(image,left+dx,top)
-        middle=surface(shell,'address-middle')
-        if middle and width>100:
-            p.cr.save();p.cr.set_source_surface(middle,left+76,top)
-            p.cr.get_source().set_extend(cairo.EXTEND_REPEAT)
-            p.cr.rectangle(left+76,top,width-100,26);p.cr.fill();p.cr.restore()
+        if width>100:
+            middle=surface(shell,'address-middle',p.cr,width-100)
+            if middle:p.image(middle,left+76,top)
         # The native My Computer address icon stays stock after Plus theme
         # Icons Apply, including in a new window. Do not bind the desktop icon.
         if not computer:
