@@ -86,4 +86,21 @@ class CaptionTests(unittest.TestCase):
             for _ in range(3):
                 self.assertTrue(draw(p,'Title',CaptionMetrics().layout(100,65,512)))
 
+    def test_resolved_raster_icon_is_painted_and_qualified_in_realized_caption(self):
+        from win95lx.assets.icon_stretch import prepare
+        from win95lx.assets.live_regions import LiveContext
+        source=[(0,0,0,0)]*256;source[2*16+4]=(128,128,128,255)
+        palette=[(0,0,0)]*256;palette[8]=(192,223,192);palette[240]=(11,23,47);palette[248]=(128,128,128)
+        icon=prepare(source).resolve(8,palette)
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,620,120);context=LiveContext(cairo.Context(image),620,120);p=Painter(context,Font())
+        layout=CaptionMetrics(width=23,height=23,icon_width=20,icon_height=20).layout(100,65,512)
+        draw(p,'Title',layout,icon=icon)
+        image.flush();raw=image.get_data();stride=image.get_stride();x,y,w,h=layout.icon
+        context.region.mask.flush();coverage=context.region.mask.get_data();cs=context.region.mask.get_stride()
+        for yy in range(h):
+            for xx in range(w):
+                offset=(y+yy)*stride+(x+xx)*4;rgb=bytes(raw[offset+i]for i in((2,1,0)if sys.byteorder=='little'else(1,2,3)))
+                self.assertEqual(rgb,icon.prepared.rgb[(yy*w+xx)*3:(yy*w+xx)*3+3])
+                self.assertEqual(bytes(coverage[(y+yy)*cs+x+xx:(y+yy)*cs+x+xx+1]),b'\xff')
+
 if __name__=='__main__':unittest.main()

@@ -516,3 +516,7 @@ Corrected a reproduced font/metric rollback defect under failed redraw callbacks
 ## Themes caption geometry — 19 December 2026
 
 Corrected the normal-window caption commands’ one-pixel offset using shared paint/input rectangles.10 new and260 existing Themes unit tests pass;24 native primitive regions and12 actual guest command regions are exact. Six real command-edge workflows pass at each800×600/1280×720. The larger Golden Era caption is measured/qualified as a primitive; full client sizing and icon realization remain incomplete. See [caption geometry evidence](THEME_CAPTION_GEOMETRY_2026-12-19.md), including the rejected stale-binary probe attempt. V27 remains active; no full-app parity or new release is claimed.
+
+## 19 December: Themes caption icon planes
+
+Shared native AND/XOR sprite and pinned regression gate saved. 158/158 native regions and six complete GTK caption bands exact; visible VM unchanged. Themes incomplete; saver preview deferred. Remaining live layout/profile binding and evidence limits: [report](THEME_ICON_PLANES_2026-12-19.md).

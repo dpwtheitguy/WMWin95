@@ -320,3 +320,11 @@ WINDOW_CAPTION_REFERENCE_ROOT ?= .
 check-ui: check-window-caption
 check-window-caption:
 	$(PYTHON) dev/check_window_caption.py --source $(WINDOW_CAPTION_SOURCE) --assets $(WINDOW_CAPTION_ASSETS) --reference-root $(WINDOW_CAPTION_REFERENCE_ROOT) --output private/window-caption-check-$$(date +%s%N)
+
+.PHONY: check-icon-stretch
+ICON_STRETCH_SOURCE ?= src
+ICON_STRETCH_ASSETS ?= private/shell-assets
+ICON_STRETCH_REFERENCE_ROOT ?= .
+check-ui: check-icon-stretch
+check-icon-stretch:
+	$(PYTHON) dev/check_icon_stretch.py --source $(ICON_STRETCH_SOURCE) --assets $(ICON_STRETCH_ASSETS) --reference-root $(ICON_STRETCH_REFERENCE_ROOT) --output private/icon-stretch-check-$$(date +%s%N)

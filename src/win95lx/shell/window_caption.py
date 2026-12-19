@@ -6,6 +6,7 @@ layout remains a separate consumer; do not replace a whole window with this band
 """
 from dataclasses import dataclass
 from win95lx.control_panel.theme_appearance import appearance
+from win95lx.assets.icon_stretch import ResolvedIcon
 
 
 @dataclass(frozen=True)
@@ -77,7 +78,8 @@ def draw(p,title,layout,*,active=True,icon=None,glyphs=None,hit=None,owner=None)
         p.text(title,tx,ty+max(0,(th-font.height)//2),
                'TitleText'if active else'InactiveTitleText',bold=font is p.font,role='caption')
         p.cr.restore()
-        if icon is not None:p.image(icon,*layout.icon[:2])
+        if type(icon)is ResolvedIcon:icon.paint(p,*layout.icon[:2])
+        elif icon is not None:p.image(icon,*layout.icon[:2])
         qualified=True
         for symbol,(bx,by,bw,bh),action in layout.buttons:
             glyph=(glyphs or {}).get((symbol,bw,bh))
