@@ -1,4 +1,8 @@
 """Icon-cell word wrapping that preserves native glyph sizes."""
+# Native 75px desktop cells retain a 4px label margin: 71px text advance.
+# This is desktop-only; folder view widths retain their separate measured API.
+DESKTOP_LABEL_TEXT_WIDTH = 71
+
 def wrap_label(text,font,width=70,max_lines=2):
     lines=[];remaining=text.strip()
     while remaining and len(lines)<max_lines:

@@ -712,13 +712,13 @@ class Shell(Gtk.Window):
                 else:p.image(self.images[ident], x+21, y-1 if ident==4 else y)
             if shortcut and 30 in self.images:p.image(self.images[30],x+21,y)
             from win95lx.explorer.namespace import display_name
-            from win95lx.shell.icon_labels import draw_icon_label
+            from win95lx.shell.icon_labels import draw_icon_label, DESKTOP_LABEL_TEXT_WIDTH
             selected=self.state.selection==kind
             if kind.startswith('file:'):
                 selected = selected or self.file_hover == (None,self.desktop_folder.relative_to(self._drive.view.root)/kind[5:])
             elif kind == 'recycle':
                 selected = selected or self.file_hover == (None,RECYCLE_TARGET)
-            label_metrics=draw_icon_label(p,display_name(label),x+37,y+36,width=70,desktop=True,
+            label_metrics=draw_icon_label(p,display_name(label),x+37,y+36,width=DESKTOP_LABEL_TEXT_WIDTH,desktop=True,
                             selected=selected,focused=self.state.selection==kind,
                             active=desktop_active)
             hit_width=max(0,min(DesktopIcons.CELL_SIZE[0],width-x))

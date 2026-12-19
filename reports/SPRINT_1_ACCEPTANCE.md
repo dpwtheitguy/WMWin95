@@ -428,3 +428,8 @@ The private189-source/2993-asset candidate matches57 List/Details/filename state
 ## Real eight-component Themes matrix —19 December2026
 
 [Guest milestone](THEMES_EIGHT_COMPONENT_QA_2026-12-19.md): visible candidate `2a39249c2268c4be` has192 source/2993 assets. Actual UID1001 guest passes30 distinct customization workflows at800×600 with all eight providers, including real Wine prefix/configuration and natural idle routing; saver presentation rendering is a separate gate. Seven-provider host runs pass30 at each size with selected-effect/no-op guards. Actual QMP Save As survives a session restart and Other reopen; Delete No/Yes work. Larger guest resolution, final cleanup/readback and source-promotion audit remain in progress. Themes/full Control Panel parity is not accepted.
+
+
+### 19 December — durable Themes QA and measured desktop label width
+
+The separate1280×720 eight-provider rerun finishes30 distinct scenarios/30 unique payloads with durable child exit0 and independent systemd success; all12 user preference files unchanged. The earlier143 run remains a preserved held attempt, not retroactively accepted. Desktop-only label capacity71 corrects a native-measured shortcut wrapping defect; eight fresh plus32 retained native label regions are exact. Source regression checks pass11/11. Prepared V21 integration passes144 units with one licensed-font skip; guest/activation acceptance remains pending. Details and evidence are in `THEMES_EIGHT_COMPONENT_QA_2026-12-19.md` and `DESKTOP_LABELS_2026-12-19.md`. These scoped results do not establish whole Themes, desktop or Control Panel parity.

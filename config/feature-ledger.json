@@ -21,9 +21,9 @@
       "title": "Theme presets, Save/Delete and native import",
       "owner": "root",
       "implementation": "implemented",
-      "validation": "ActualUID1001 guest800:30/30 distinct8provider workflows,30 actualpayloads,5 realWineconfig/idle cases pass. LiveQMPsave/relogin/reopen/DeleteNoYes +12prefs unchanged. Guest1280assertions30complete butouterexec143; whole1280execution gateheld forinstrumentedrerun.",
+      "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger child exit0 +systemd success. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved.",
       "delivery": "Visible guest QA release2a39249c2268c4be (192source/2993assets); fresh before-themes-v20-20261219 checkpoint verified; incompleteThemes.",
-      "next_action": "Finish larger guest matrix and readback, preserve newerHEADfile-operation receipt API before source promotion, qualify remaining body/currentpalette/nativecursor/genericwallpaper states.",
+      "next_action": "Qualify integrated V21 guest/source delivery, remaining Display body/currentpalette/native cursor and generic wallpaper states; retain per-program saver presentation gates.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py"
