@@ -166,7 +166,7 @@ class FontWindow(Gtk.Window):
 
 class FontsWindow(FontWindow):
     def __init__(self,shell,catalog=None):
-        super().__init__(shell,'Fonts',(600,411),'fonts-folder-frame.png');self.catalog=catalog or FontCatalog();self.faces=[];self.selection=set();self.cursor=0;self.anchor=0;self.scroll=0;self.status=True;self.view='large';self.hide_variations=False;self.search='';self.search_time=0;self.previews=[];self.scroll_drag=None
+        super().__init__(shell,'Fonts',(600,411),'fonts-folder-frame.png');self.catalog=catalog or FontCatalog();self.faces=[];self.selection=set();self.cursor=0;self.anchor=0;self.scroll=0;self.status=True;self.view='large';self.hide_variations=False;self.search='';self.search_time=0;self.previews=[];self.scroll_drag=None;self.add_fonts=None
         self.images={name:cairo.ImageSurface.create_from_png(str(self.assets/f'fonts-{name}-32.png')) for name in ('truetype','bitmap','opentype')};self.refresh()
         self.connect('destroy',lambda *_:[preview.destroy() for preview in tuple(self.previews)])
         self.drag_dest_set(Gtk.DestDefaults.ALL,[Gtk.TargetEntry.new('text/uri-list',0,0)],Gdk.DragAction.COPY);self.connect('drag-data-received',self.drop_received)
@@ -244,9 +244,13 @@ class FontsWindow(FontWindow):
                 try:preview=FontPreview(self,self.selected()[0]);self.previews.append(preview);preview.show_all();preview.present()
                 except (OSError,ValueError,RuntimeError) as error:self.error(error)
         elif command=='install':
-            from win95lx.apps.dialogs import choose_file
-            path=choose_file(self,None,(('Fonts',tuple('*'+value for ext in sorted(EXTENSIONS) for value in (ext,ext.upper()))),('All Files (*.*)',('*',))))
-            if path:self.install_files((path,))
+            from win95lx.apps.add_fonts import AddFonts
+            if self.add_fonts is None:
+                if not (self.assets/'fonts-add-icons.png').is_file():
+                    self.error(RuntimeError('The Add Fonts icons are missing. Restore the original Fonts artwork before opening this dialog.'))
+                    return False
+                self.add_fonts=AddFonts(self);self.add_fonts.show_all()
+            self.add_fonts.present()
         elif command=='delete':self.delete_selected()
         elif command=='refresh':self.refresh()
         elif command=='all':self.selection=set(range(len(self.faces)));self.area.queue_draw()
@@ -259,7 +263,7 @@ class FontsWindow(FontWindow):
         elif command in ('help','about'):
             from win95lx.apps.dialogs import message_box
             reasons=list(dict.fromkeys(row[3] for name in ('File','Edit','View') for row in self.menu_rows(name) if row and not row[2] and row[3]))
-            message_box(self,'Fonts','Open a font to view its sample. Install New Font copies it into your personal Fonts folder. System fonts remain read-only.\n\n'+'\n\n'.join(reasons),Gtk.MessageType.INFO)
+            message_box(self,'Fonts','Open a font to view its sample. Install New Font copies or links selected fonts into your personal Fonts folder. System fonts remain read-only.\n\n'+'\n\n'.join(reasons),Gtk.MessageType.INFO)
         else:return super().command(command)
         return False
     def install_files(self,paths):
@@ -283,7 +287,10 @@ class FontsWindow(FontWindow):
         if not paths:return
         reason=next((self.catalog.removal_reason(path) for path in paths if self.catalog.removal_reason(path)),None)
         if reason:self.error(PermissionError(reason));return
-        if message_box(self,'Delete Font',f'Are you sure you want to delete {len(paths)} font file(s)? All faces in a font collection will be removed.',Gtk.MessageType.QUESTION,YES_NO,Gtk.ResponseType.NO)!=Gtk.ResponseType.YES:return
+        prompt=f'Are you sure you want to delete {len(paths)} font file(s)? All faces in a font collection will be removed.'
+        if any(path.is_symlink() for path in paths):
+            prompt=f'Remove {len(paths)} font registration(s)? Copied fonts will be deleted. Linked originals will be kept.'
+        if message_box(self,'Delete Font',prompt,Gtk.MessageType.QUESTION,YES_NO,Gtk.ResponseType.NO)!=Gtk.ResponseType.YES:return
         for path in paths:
             try:self.catalog.remove(path)
             except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:self.error(error)

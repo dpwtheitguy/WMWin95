@@ -59,8 +59,20 @@ def main():
                 assert next(row for row in window.menu_rows('File') if row and row[1]=='delete')[2]
                 with patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.NO):window.command('delete')
                 assert (root/source.name).exists()
-                dialog=FileDialog(window,bold.parent,(('Fonts',('*.ttf','*.TTF')),));dialog.show_all();flush_draws(Gtk);assert dialog.folder==bold.parent;dialog.destroy()
-                with patch('win95lx.apps.dialogs.choose_file',return_value=bold):window.command('install')
+                dialog=FileDialog(window,bold.parent,(('Fonts',('*.ttf','*.TTF')),));dialog.show_all();flush_draws(Gtk);assert dialog.folder==bold.parent.resolve();dialog.destroy()
+                from win95lx.apps.add_fonts import AddFonts
+                from win95lx.control_panel.font_sources import Drive
+                folder=home/'font-sources';folder.mkdir()
+                import shutil
+                shutil.copyfile(bold,folder/bold.name)
+                with patch('win95lx.apps.add_fonts.AddFonts',side_effect=lambda owner:AddFonts(owner,drives=(Drive('c',folder),))):
+                    window.command('install')
+                    browser=window.add_fonts;deadline=time.monotonic()+5
+                    while browser.pending and time.monotonic()<deadline:flush_draws(Gtk)
+                    assert len(browser.rows('fonts'))==1
+                    browser.invoke('all');browser.invoke('ok')
+                    while not browser.dead and time.monotonic()<deadline:flush_draws(Gtk)
+                    assert browser.dead and window.add_fonts is None
                 assert (root/bold.name).exists();window.refresh();index=next(i for i,f in enumerate(window.faces) if f.path==root/source.name);window.select(index)
                 with patch('win95lx.apps.dialogs.message_box',return_value=Gtk.ResponseType.YES):window.command('delete')
                 assert not (root/source.name).exists();seen=subprocess.check_output(['fc-list','--format','%{file}\n'],text=True);assert str(root/source.name) not in seen
@@ -71,7 +83,7 @@ def main():
                 capture(window,'fonts-resized',(700,500));assert window.area.get_allocated_width()==700
                 window.command('maximize');flush_draws(Gtk);assert window.restored;window.command('maximize');flush_draws(Gtk);assert window.restored is None
                 with patch.object(window,'error') as error:window.install_uris('https://example.com/font.ttf');error.assert_called_once()
-                checks.append('Real per-user font copy, native cache refresh and independent fc-list discovery/removal; deletion No/Yes, native file-chooser install route, selection endpoints, scrolling, Select All/Invert, Details, status toggle, resize/maximize/restore, nonlocal clipboard URL rejection')
+                checks.append('Real per-user font copy, native cache refresh and independent fc-list discovery/removal; deletion No/Yes, Add Fonts scan, Select All and OK install route, selection endpoints, scrolling, Select All/Invert, Details, status toggle, resize/maximize/restore, nonlocal clipboard URL rejection')
                 # Catalog operations are immediate; no Apply/reset of existing
                 # system fonts or non-managed user font files is performed.
                 for path in list(root.glob('*')):

@@ -313,3 +313,13 @@ preserves Regional preferences and a working checkpoint is verified. The native
 CPL taskbar audit found remaining membership/selection differences; no whole-
 applet or release parity is claimed. See
 reports/RUN_REGIONAL_FOCUS_DELIVERY_2026-12-18.md for exact counts and limits.
+
+
+## 18 December: Add Fonts and session preservation
+
+Release96d4b156f53ff1a0 delivers bounded native-style Add Fonts workflows,
+correcting a discovered733→552 face-loss defect before acceptance. Actual
+copy/link/removal retain the Windows collections (733→734→733), decline is
+non-destructive, all163 installed source hashes/modes match and the working
+checkpoint is verified. Fonts remains incomplete. Full evidence and capability
+limits: reports/ADD_FONTS_DELIVERY_2026-12-18.md.

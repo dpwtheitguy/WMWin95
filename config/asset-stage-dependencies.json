@@ -337,7 +337,23 @@
     "stage_fonts_assets": {
       "private_inputs": [
         "private/cabsets/windows95",
-        "private/screenshots/fonts-20261126"
+        "private/screenshots/fonts-20261126",
+        "private/fonts-add-20261218/native/classic-a1/s00.json",
+        "private/fonts-add-20261218/native/classic-a1/s00.png",
+        "private/fonts-add-20261218/native/classic-a1/s09.json",
+        "private/fonts-add-20261218/native/classic-a1/s09.png",
+        "private/fonts-add-20261218/native/classic-a1/s10.json",
+        "private/fonts-add-20261218/native/classic-a1/s10.png",
+        "private/fonts-add-20261218/native/classic-a1/s12.json",
+        "private/fonts-add-20261218/native/classic-a1/s12.png",
+        "private/fonts-add-20261218/native/hover/classic-a1/s01.json",
+        "private/fonts-add-20261218/native/hover/classic-a1/s01.png",
+        "private/fonts-add-20261218/native/hover/classic-a1/s03.json",
+        "private/fonts-add-20261218/native/hover/classic-a1/s03.png",
+        "private/fonts-add-20261218/native/selected/classic-a1/s04.json",
+        "private/fonts-add-20261218/native/selected/classic-a1/s04.png",
+        "private/fonts-add-20261218/native/selected/classic-a1/s05.json",
+        "private/fonts-add-20261218/native/selected/classic-a1/s05.png"
       ],
       "notes": [
         "Input path absence is significant, including optional evidence/media roots; hash complete recursive directory path inventory and bytes."

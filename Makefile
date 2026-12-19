@@ -272,3 +272,11 @@ check-gtk-geometry:
 	$(PYTHON) dev/check_gtk_geometry.py
 
 check-cpl-parity: check-gtk-geometry
+
+.PHONY: check-add-fonts check-font-session
+check-add-fonts:
+	$(PYTHON) dev/check_add_fonts.py --size 800x600 --output private/screenshots/add-fonts-$$(date +%s%N)-800
+	$(PYTHON) dev/check_add_fonts.py --size 1280x720 --output private/screenshots/add-fonts-$$(date +%s%N)-1280
+check-font-session:
+	$(PYTHON) dev/check_font_session.py --output private/screenshots/font-session-$$(date +%s%N).json
+check-fonts: check-add-fonts check-font-session

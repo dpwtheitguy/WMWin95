@@ -213,3 +213,14 @@ focus. The December18 USB input stall was recovered by selecting the existing
 VMware absolute adapter; its cause is not accepted as fixed. A USB autosuspend
 experiment had no effect and was reverted. Never compensate by adding fake
 application hover or click events. See reports/EXPLORER_SYSTEM_MENU_2026-12-18.md.
+
+## Verify the guest pointer before interpreting click results
+
+A successful QMP `input-send-event` response and current absolute-device flag do
+not prove guest delivery. After a session restart or unexpected click, send a
+motion-only sample and read actual X11 pointer coordinates. Record the selected
+QEMU device and GDK source classification. Do not count stale coordinates as an
+application input defect or accept an unobserved click. Re-select an existing
+working device only after a measured motion test; do not globally disable touch
+or guess driver requirements. Keep failed transport attempts separate from the
+accepted physical workflow and verify the resulting setting/file effect.

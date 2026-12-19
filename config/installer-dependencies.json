@@ -28,7 +28,8 @@
         "GTK 3 namespace available",
         "X11 and XScreenSaver idle APIs available",
         "X11 root SubstructureNotify watch and shaped dock stacking on/off; libX11 via ctypes, no redirect or polling",
-        "X11 desktop menu replay: libXi.so.6 with XInput2 synchronous grabs and replay; GTK3/GDK3 runtime behavior requires guest pointer validation"
+        "X11 desktop menu replay: libXi.so.6 with XInput2 synchronous grabs and replay; GTK3/GDK3 runtime behavior requires guest pointer validation",
+        "Fontconfig >=2.12 reference-safe current configuration APIs; Add Fonts refresh preserves session application faces; validated target 2.15.0-1.1ubuntu2 amd64 (existing package)."
       ]
     },
     "screensavers": {
@@ -405,6 +406,15 @@
         "private/cabsets/windows95/vgasys.fon"
       ],
       "installation": "Prepare FONT31 System10 during setup via tools/stage_calculator_assets.py; existing Python/Cairo runtime, no new packages/services/architectures."
+    },
+    {
+      "kind": "fonts-add-dialog-original-icons",
+      "files": [
+        "fonts-add-icons.png",
+        "fonts-add-icons.json"
+      ],
+      "catalog": "private/shell-assets/fonts-add-icons.json",
+      "installation": "Use tools/stage_fonts_assets.py with authorized USER.EXE, SHELL32.DLL and sealed paired 96 dpi classic Add Fonts captures. Stage the 112 x 16 icon strip before installation. No runtime downloads."
     }
   ],
   "installer_requirements": [
