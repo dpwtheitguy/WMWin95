@@ -46,3 +46,7 @@ Candidate packet: `private/theme-explorer-layout-delivery-20261219/`. Runtime so
 Prepare the live header/menu/icon font metrics and toolbar wrapping from the applied appearance. Two observed regular header faces currently lack qualified native records: MS Sans Serif−16 and Century Gothic−11; current fallbacks disagree with native cell heights (19vs20 and13vs16). Qualify those faces rather than hiding their error in padding.
 
 Bind this producer and the full physical icon palette/profile source to the live Shell together with caption metrics. Migrate address header/entry drawing, toolbar text/wrapping and widths, menu hitboxes/popups, status content and namespace/wheel/drop geometry together. Current static artwork and default Shell caption sizing do not establish those behaviors. Then perform full native pixel comparisons, physical pointer/keyboard input, actual Apply/Cancel, failed Apply recovery, reopen and persistence at both guest sizes. The user test VM was not upgraded by this work.
+
+## Font follow-up
+
+The observed header records and ten additional candidate/customization requests are now qualified in the65-record atlas, with native whole-string/framebuffer and actual guest offscreen proofs. Live control ownership and layout binding remain open. See [font extension](THEME_EXPLORER_FONTS_2026-12-19.md).

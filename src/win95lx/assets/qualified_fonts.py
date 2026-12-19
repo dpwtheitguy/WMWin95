@@ -9,11 +9,13 @@ from pathlib import Path
 from win95lx.assets.gdi_font import GDIAtlasFont
 
 
-# Exact measured catalogs: original46, expanded49 and proven53 records.
+# Exact measured catalogs: legacy46/49/53 and Explorer65 records.
+# Explorer65 retains four stock entries and61 identified font requests.
 # New identities require a regenerated, independently qualified catalog pin.
 ADVANCE_CATALOG='50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b'
 QUALIFIED_CATALOGS=frozenset((
     ADVANCE_CATALOG,
+    'a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad',
     '92f486d0f8998da20c6670daa3a9aeeaa5e74649dfbd487677be1b79d5fc3d87',
     'bab1c1537f5ec02c03169401081af0f1b8579aecf9a7c6bf8fc04bc75c657b88',
     '241856df0845ab95374b0e08f9c9c155c9b44deae49f41e62cd93fb5db597f1f',

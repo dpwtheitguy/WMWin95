@@ -428,3 +428,8 @@ The caller supplies a verified full physical palette, including hardware DAC rea
 ## IE4 Explorer band allocation
 
 Use `shell/explorer_layout.py` with explicitly realized caption, header/menu/status font cells and toolbar button height. `computer_view.draw(...,metrics=...)` consumes the candidate layout; defaults preserve stock behavior. The live Themes producer is still pending. Do not connect only the caption or assume toolbar labels retain a stock font: Nature wraps its label and changes native button height40→55. Header, entry, toolbar, menu and status have separate font owners. A matching namespace clip does not accept their raster or input. The native consumer passes6cases; ordinary live allocation remains held. See reports/THEME_EXPLORER_LAYOUT_2026-12-19.md.
+
+
+## Explorer control font records
+
+The65-record qualified font catalog preserves all53 previous records and adds12 measured logical requests. Use actual FontLibrary/Painter glyphs; do not scale the old MS Sans Serif bitmap to approximate the observed20px cell or let FreeType's13px Century Gothic cell replace the native16px cell. Placement needs independent whole-string and framebuffer proof: GetCharWidth/single-character extents disagreed for normal Lucida Sans; measured GCP advances agree across95characters,32strings and1/32-bit DIBs. The42 actual guest offscreen font regions match, with no Python file reads during warm painting. Preserve per-control styles: Golden Era menu italics and regular header are different. Font availability does not establish role ownership. See reports/THEME_EXPLORER_FONTS_2026-12-19.md.

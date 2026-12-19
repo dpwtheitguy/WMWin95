@@ -529,3 +529,8 @@ Added executed-renderer vs original HWND geometry regression. Stock/Fonts-only p
 ## 19 December: Themes Explorer band consumer
 
 Shared IE4 layout and renderer consumption saved: six explicit-native viewport cases match independent HWND bounds, including Nature toolbar wrapping; fixed-height mutation fails the hold-out.349 selected unit tests and22 existing named raster regions pass. Seven new original-VM runs restore0pixels/equal media/running; two diagnostic mistakes are rejected and preserved. The live/default geometry gate still fails2of4, so no applet completion or VM promotion is claimed. [Detailed acceptance and remaining work](THEME_EXPLORER_LAYOUT_2026-12-19.md).
+
+
+## 19 December: Explorer/control font extension
+
+Twelve measured requests added without changing the53base records.448 whole strings and42native framebuffer regions match. Actual FontLibrary/Painter passes42/42 on host and UID1001 guest; old catalog4/42 with5,891differing pixels.420 selected unit tests pass.19current preference files/modes and visible V27 release remain unchanged; no full Themes/UI/input or new VM deployment acceptance. [Evidence, setup and next binding work](THEME_EXPLORER_FONTS_2026-12-19.md).

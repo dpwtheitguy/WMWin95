@@ -362,3 +362,8 @@ The saver monitor prototype demonstrates that a correctly clipped foreign X11 wi
 ## Themes integration lesson — 19 December
 
 IE4 band allocation must consume separately realized control fonts and toolbar wrapping, not one global font or a caption-height delta. Original Golden Era and Nature show different address-header and entry/toolbar font ownership; Nature's toolbar wraps to55px. The shared candidate `shell/explorer_layout.py` matches six native viewport allocations with explicit measured metrics. Its live appearance producer, address/toolbar glyph reflow, menu/popups and wheel/drop targets still need migration before release. Classic lacks the IE4 rebar and has a different status height; preserve that profile. Detailed scope, native captures, negative tests and remaining font records are in reports/THEME_EXPLORER_LAYOUT_2026-12-19.md.
+
+
+### Measured font records ready — 19 December
+
+The extended catalog now supplies the observed MS Sans Serif−16 and Century Gothic−11 header cells, plus ten candidate/customization variants. Actual runtime font specimens pass42native regions on host and normal guest account; old fallbacks pass4. Preserve Golden Era menu italics; do not infer regular menu/header ownership from a regular-font inventory. Verify all13preset control records before deriving the live font/wrapping producer. See reports/THEME_EXPLORER_FONTS_2026-12-19.md for source/asset, setup and remaining-window gates.

@@ -336,3 +336,11 @@ EXPLORER_LAYOUT_REFERENCE_ROOT ?= .
 check-ui: check-explorer-layout-consumer
 check-explorer-layout-consumer:
 	$(PYTHON) dev/check_explorer_client_allocations.py --source "$(EXPLORER_LAYOUT_SOURCE)" --assets "$(EXPLORER_LAYOUT_ASSETS)" --reference-root "$(EXPLORER_LAYOUT_REFERENCE_ROOT)" --realized-native --output "$(EXPLORER_LAYOUT_REFERENCE_ROOT)/private/explorer-layout-consumer-$$(date +%s%N)"
+
+.PHONY: check-explorer-control-fonts
+EXPLORER_FONT_SOURCE ?= src
+EXPLORER_FONT_ASSETS ?= private/shell-assets
+EXPLORER_FONT_REFERENCE_ROOT ?= .
+check-ui: check-explorer-control-fonts
+check-explorer-control-fonts:
+	$(PYTHON) dev/check_explorer_font_runtime.py --source "$(EXPLORER_FONT_SOURCE)" --assets "$(EXPLORER_FONT_ASSETS)" --reference-root "$(EXPLORER_FONT_REFERENCE_ROOT)" --output "$(EXPLORER_FONT_REFERENCE_ROOT)/private/explorer-control-fonts-$$(date +%s%N)"

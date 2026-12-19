@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "scope": "12 candidate Explorer control faces, ASCII/96dpi/en-US/8-bit OSR2.5. Font raster qualification does not establish control ownership or whole Themes Apply.",
+  "fonts": [
+    {
+      "font": {
+        "family": "Book Antiqua",
+        "height": -13,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Leonardo da Vinci (256 color)",
+          "header-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Century Gothic",
+        "height": -11,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "The Golden Era (high color)",
+          "header-fonts-only-stock-height"
+        ],
+        [
+          "The Golden Era (high color)",
+          "menubar-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Calisto MT",
+        "height": -11,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Mystery (high color)",
+          "header-fonts-only-stock-height"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Copperplate Gothic Bold",
+        "height": -15,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Nature (high color)",
+          "header-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Copperplate Gothic Bold",
+        "height": -11,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Nature (high color)",
+          "header-fonts-only-stock-height"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Abadi MT Condensed Light",
+        "height": -16,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Inside your Computer (high color)",
+          "header-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Abadi MT Condensed Light",
+        "height": -11,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Inside your Computer (high color)",
+          "header-fonts-only-stock-height"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Lucida Handwriting",
+        "height": -13,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "The 60's USA (256 color)",
+          "header-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Lucida Sans",
+        "height": -12,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "The 60's USA (256 color)",
+          "menubar-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "Comic Sans MS",
+        "height": -11,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Travel (high color)",
+          "header-fonts-only-stock-height"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "News Gothic MT",
+        "height": -16,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Windows 95 (256 color)",
+          "header-regular"
+        ],
+        [
+          "More Windows (high color)",
+          "header-regular"
+        ]
+      ]
+    },
+    {
+      "font": {
+        "family": "MS Sans Serif",
+        "height": -16,
+        "width": 0,
+        "weight": 400,
+        "italic": false,
+        "underline": false,
+        "strikeout": false,
+        "charset": 0,
+        "pitch_family": 0
+      },
+      "uses": [
+        [
+          "Golden Era metrics only",
+          "header"
+        ]
+      ]
+    }
+  ],
+  "labels": [
+    "Inactive Window",
+    "Active Window",
+    "Message Box",
+    "Normal",
+    "Disabled",
+    "Selected",
+    "Window Text",
+    "Message Text",
+    "OK",
+    "My Computer",
+    "Network Neighborhood",
+    "Recycle Bin",
+    "Address",
+    "File",
+    "Edit",
+    "View",
+    "Go",
+    "Favorites",
+    "Help",
+    "Back",
+    "Forward",
+    "Up",
+    "Properties",
+    "Select All",
+    "0123456789",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+    " !\"#$%&'()*+,-./",
+    ":;<=>?@[\\]^_`",
+    "{|}~",
+    "Narrow W i l",
+    "Current Windows settings"
+  ],
+  "base_catalog_sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b",
+  "profiles": [
+    {
+      "name": "classic",
+      "folder": "private/theme-explorer-font-extension-20261219/classic-fonts4",
+      "accepted": [
+        11
+      ],
+      "files": {
+        "before.json": "ceb2f68c70080902a61fc4948ec4921b1bb3252860d1dff10580ed6797528254",
+        "screen.json": "6330dd63ebe0e8fcacbb6e13295fe703466ce264077c397f119a29aaf69d66a4",
+        "state-screen.png": "a749d56f0f7498d905d255e44c55025f245ffd7d4979e902150faa46931ca419",
+        "receipt.json": "23c3f29bcd95e8b16457d6cb7656bd150f241259bf5497c8995ae1ff792da415",
+        "restore-diff.json": "907cf8ae0efe41e0319e548fc47766c66205f9c578c15920517d958628f1acbc",
+        "final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+        "exports.json": "0f0fefe668eabcd22de6b2601862506a90f9352d15ac024bf7e70bc2345e1357",
+        "FONT.JSN": "9e13ff531e1467060092a3130c499a43ed9cea15ee2e0d476cecb71b7f6c8b77",
+        "FONT.BIN": "2a0708f49373b0a3842989c6949f2cd0bd57358dab8c66274c81f5ac3eb13704",
+        "POSITION.JSN": "00000bdc76ebc597e779dea597eb9e7a97c63d1260301caddbf7161ea1dd20ab",
+        "ADVANCES.BIN": "8600bcfd0735ed7110040c38ad7b768a68a95d6e53c85e4cae78217d49a950ae",
+        "probe.c": "3a12a1031f6d097a7a91f73997e1c34d9a3771f5e7f9211250309b5f8ce8877f",
+        "APPR.EXE": "6ad8957c14f1d332f913cb4578b065dba7287b0b9a6fd4d24d86273ea114c7b6",
+        "build-receipt.json": "54d843970ee460fb22d85d105445cff4774b6d331a0c995902948ab9babe8cfd",
+        "build.py": "b7f74a7ba86e6c9f900e1e52a26413fd9867cbdd641933cef95713ad7bb86e74",
+        "capture.py": "e54fc547833c184597697013cd907f178e4c6fc3be19c564cf7f25a542f2c784",
+        "F000.BIN": "a4efb514453b37fcb8eaf0ddd3ecd1152f7b9604a66b6ed130b957a88792863d",
+        "F001.BIN": "a7e33befb84df86c237c9dfd83133055c65dfe509344162f8d4040eb48e2d6de",
+        "F002.BIN": "088072665e72ec983c141d9228baceb1714bbe29c7279834127db81a32656a1b",
+        "F003.BIN": "f8f2deb9f55ad7fd05681bbd42417b8de97a80b447c1d5d1ca9fdf002c9c2c9b",
+        "F004.BIN": "1bd96395fbf41e28940b910657671d06c9ded722ac2eff4048ce5a804f29f02c",
+        "F005.BIN": "e5083839f9e0b310798c824dab1ef779f0fd1001208e32e18cc395af26236bcd",
+        "F006.BIN": "1b65c46f31bd7ecc5a041895d1fa614be6252540905ee444187f9c713b947b49",
+        "F007.BIN": "6f3d60bd10bca44e67ab9fceb9cad9a6984e5f505c5f55c6f742bd0fbb600e28",
+        "F008.BIN": "d180e4cabc9661ad8f93d66c1bf0fb3276ff07084f6ef8fb984089b96e2a4b0d",
+        "F009.BIN": "425e06d0036bc0c59df3679f6d65f793b23102e740756ffd6b2a453607a5a87f",
+        "F010.BIN": "4659844d59bbe19cc9aa227d0f76b31a9a5119468d4a530213bd3b01ed42d200",
+        "F011.BIN": "0d30e76d170a27c59c464f76a5f85ab39db55c09305c2a8a0e2914fb5b9c6177"
+      }
+    },
+    {
+      "name": "ie4",
+      "folder": "private/theme-explorer-font-extension-20261219/ie4-fonts4",
+      "accepted": [
+        11
+      ],
+      "files": {
+        "before.json": "cc02630b66998bcd80391f45085697b62f521afe98c814125fc9fd5b645b693a",
+        "screen.json": "6330dd63ebe0e8fcacbb6e13295fe703466ce264077c397f119a29aaf69d66a4",
+        "state-screen.png": "5dfbc17699dc6f9d333dd7c9045c43a81843cfce7f0eb47f2b7d18ba3e1e9690",
+        "receipt.json": "9b7e4783e323df497cc482ada7df5e4e063f1c4c4c8de94f1ccb09edd3c992f6",
+        "restore-diff.json": "22d1ae6e5605d1b9dd988319e657434b1b635d66a2fcf98b3630e7be2ba2525f",
+        "final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+        "exports.json": "39a97fd70ade96130041d667f2307cd800ab1592261864b149bc2fb0d89de199",
+        "FONT.JSN": "e027d5195d27e649f51249da39a44948b2c9fdd51f5a2b9c6d6e25a5ea670c54",
+        "FONT.BIN": "bfceaf3cd9b58e79264cb25af496563dd37e740c190a4cb99d3eca9455397318",
+        "POSITION.JSN": "2ab53ee56914a00b601b61a88b5991657d03380aeaa85c4adc101a4f5c7c5059",
+        "ADVANCES.BIN": "ca4b0d8d634bbac71a99938ec5fdf91de376fe352531390fb660433c6f1b361d",
+        "probe.c": "3a12a1031f6d097a7a91f73997e1c34d9a3771f5e7f9211250309b5f8ce8877f",
+        "APPR.EXE": "6ad8957c14f1d332f913cb4578b065dba7287b0b9a6fd4d24d86273ea114c7b6",
+        "build-receipt.json": "54d843970ee460fb22d85d105445cff4774b6d331a0c995902948ab9babe8cfd",
+        "build.py": "b7f74a7ba86e6c9f900e1e52a26413fd9867cbdd641933cef95713ad7bb86e74",
+        "capture.py": "e54fc547833c184597697013cd907f178e4c6fc3be19c564cf7f25a542f2c784",
+        "F000.BIN": "6bdcfda62ce86337ff1626c8d38119806fb34fe5c1b6a1047691ed61ed5f3cca",
+        "F001.BIN": "dfd9c44b9a382022194febc3a2f587a1875b836ba1462f4259abdd89aacfeb0c",
+        "F002.BIN": "ea2f86aca514a1bfc4027fc33a973a364333ab344764377b2f6cd4b8cc42e369",
+        "F003.BIN": "a4f0a8b7bdb88f8b24c902d910beb27ff7b19e1c6477f1832e1ebe48c9f16b12",
+        "F004.BIN": "b54498c759774d243e081b86e92add77a49bd524935c3db9be5ef339a76fc09e",
+        "F005.BIN": "c01761969e67a2a5bf0e0695570366959c8822c3fb063493a9e3868151baf3c6",
+        "F006.BIN": "7f33f0be3ee49064a0cb2238545faf64991427b909983793b8f3b1f053453bc3",
+        "F007.BIN": "7f824e03d9ec1cbfff67fa231a1ec099d92ca715196ea7e2a1385d3416deaf3e",
+        "F008.BIN": "a4c4bf6662f99611a4a616c7ad5ef24592dd0bcf9b6ad82b1fbb040b050ff951",
+        "F009.BIN": "fb89e56c64e4f04128146c70d5d3fa712bbfc47032d1ccaa3d8dafb3ab4826f4",
+        "F010.BIN": "56a841f6aa08c3569c4e270434fdb716498b0a38c456028d6864de42d33871e0",
+        "F011.BIN": "9cda133ae1cff2a26abd230b15cc7702c0f2363fa646b39bc1c7d351ae4bdf2d"
+      }
+    },
+    {
+      "name": "plus",
+      "folder": "private/theme-explorer-font-extension-20261219/plus-fonts4",
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "files": {
+        "before.json": "cc02630b66998bcd80391f45085697b62f521afe98c814125fc9fd5b645b693a",
+        "screen.json": "6330dd63ebe0e8fcacbb6e13295fe703466ce264077c397f119a29aaf69d66a4",
+        "state-screen.png": "3a7f4a18c63c75cd29363c0469074f7536ca7e184cffbe61008243596e54086b",
+        "receipt.json": "598471a993e7be6f3878612dc815a7e38212d66272d353ae801cf33416375668",
+        "restore-diff.json": "7908fd7a0ad92b57fa030a64308b7d9827120ddcef6027fef67c61e1f27c3dd7",
+        "final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+        "exports.json": "88a7300ff4a4f77cb9dd57fdb39ee50fc7c52f136fa9812d9cc2ff92d8ecd22f",
+        "FONT.JSN": "7102a16291c8ed5d3b943b9a028a12305be9ef3d9ccbd8df80ac481de36bb686",
+        "FONT.BIN": "21af21676c5cc0596a4ba7a8cd1a0a2f2fd47b0fc1a42ecc59180f2ef8449e82",
+        "POSITION.JSN": "bc02544848b2613a1223f028775e1df961fac7f5b3fa23253fdbd28a276f0e8c",
+        "ADVANCES.BIN": "5e37ff0f42e8bac619dc33ab49a6a90e139dfe043d0469e3cffc211c9d6037b2",
+        "probe.c": "3a12a1031f6d097a7a91f73997e1c34d9a3771f5e7f9211250309b5f8ce8877f",
+        "APPR.EXE": "6ad8957c14f1d332f913cb4578b065dba7287b0b9a6fd4d24d86273ea114c7b6",
+        "build-receipt.json": "54d843970ee460fb22d85d105445cff4774b6d331a0c995902948ab9babe8cfd",
+        "build.py": "b7f74a7ba86e6c9f900e1e52a26413fd9867cbdd641933cef95713ad7bb86e74",
+        "capture.py": "e54fc547833c184597697013cd907f178e4c6fc3be19c564cf7f25a542f2c784",
+        "F000.BIN": "bc558942a4b67e1e4140b8ef91c747e14b4b78644ad2e4017153b1f090630388",
+        "F001.BIN": "5ee0f680156c0e40a9c3dfcaf8ecdb6c1b257edb4494c8c14657222ad1eaa2f6",
+        "F002.BIN": "e1017e6f48432a8f1f55ff5763eeb2edffbcd05cceddbce83411ab9056ea8c29",
+        "F003.BIN": "c5f817016073e107e9c024b33f62b649ba1e49e3781c01f065738ce2e4c2361b",
+        "F004.BIN": "dec70b5895fa0b1ec1c5b6037f57e909877a2b8e9996faa44b39b6b1e112c172",
+        "F005.BIN": "92f2b18a8409d001a2195997414c86efcf44f38d4c97907d52138392a174d200",
+        "F006.BIN": "6a71394fcbe0163d81e6ce0d7cbb05ab3dd7af842fd618edc4629dd61897eca8",
+        "F007.BIN": "6b415287bfe775285df64f738c2ebfb7162114dbe4ebbc8fd872b1d033d4835b",
+        "F008.BIN": "fc0d19b426ab3758e235736f3af7541d67fa204585248971e6b5a0ef27e1e1a9",
+        "F009.BIN": "0defa2d74a12b9c9bb3f6d0ee2bacb8ae5a09f6b8fedff10a88f73a158d8dcba",
+        "F010.BIN": "4ea0326236d4f3c4c961cc9c4d867a7d3c639b633e335c261b42dc706c81f491",
+        "F011.BIN": "c843c74361196adda40c91fa4deb41bea529799bbec3e0ca0eb5db8cd07af407"
+      }
+    }
+  ],
+  "base_tree_sha256": "71cc84b418667781aa27b9046fdcc52c2dc9e9171235a5f3df0b875ddd1bd5f7"
+}

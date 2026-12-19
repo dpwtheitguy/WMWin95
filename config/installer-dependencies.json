@@ -615,10 +615,22 @@
         "theme-font-atlas/F050.BIN",
         "theme-font-atlas/catalog.json",
         "theme-font-atlas/labels.bin",
-        "theme-font-atlas/labels.json"
+        "theme-font-atlas/labels.json",
+        "theme-font-atlas/E000.BIN",
+        "theme-font-atlas/E001.BIN",
+        "theme-font-atlas/E002.BIN",
+        "theme-font-atlas/E003.BIN",
+        "theme-font-atlas/E004.BIN",
+        "theme-font-atlas/E005.BIN",
+        "theme-font-atlas/E006.BIN",
+        "theme-font-atlas/E007.BIN",
+        "theme-font-atlas/E008.BIN",
+        "theme-font-atlas/E009.BIN",
+        "theme-font-atlas/E010.BIN",
+        "theme-font-atlas/E011.BIN"
       ],
-      "catalog": "private/theme-factory-provenance-20261219/assets/theme-font-atlas/catalog.json",
-      "catalog_sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b",
+      "catalog": "private/theme-explorer-font-extension-20261219/staged-final/theme-font-atlas/catalog.json",
+      "catalog_sha256": "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad",
       "private_inputs": [
         "private/theme-factory-provenance-20261219/kit/config/factory-v12.json",
         "private/theme-font-atlas-20261128",
@@ -626,16 +638,24 @@
         "private/theme-live-font-native-20261219/native/classic-strikes1",
         "private/theme-live-font-native-20261219/native/ie4-strikes1",
         "private/theme-lucida-spacing-20261219/native/classic-placement2/PLACE.JSN",
-        "private/desktop-theme-colors-20261218/assets-delivery/font-library/plus95/LSANSI.TTF"
+        "private/desktop-theme-colors-20261218/assets-delivery/font-library/plus95/LSANSI.TTF",
+        "config/explorer-control-fonts-reference.json",
+        "private/theme-explorer-font-extension-20261219/classic-fonts4",
+        "private/theme-explorer-font-extension-20261219/ie4-fonts4",
+        "private/theme-explorer-font-extension-20261219/plus-fonts4"
       ],
-      "installation": "Setup stages the 46-record source atlas, three additional measured records, four measured strike requests and the verified F028 advance vector under one owner. Only the final 53-record catalog and its files are published.",
+      "installation": "One owner stages the existing53-record atlas and the12 measured Explorer/control variants using tools/stage_explorer_control_fonts.py, producing65 records (61 identified font requests and four preserved stock entries). Setup publishes the complete catalog and its files together; applet clicks never prepare/install fonts.",
       "runtime_packages": [],
-      "status": "Verified in the isolated private factory. Public setup integration and guest delivery are separate gates.",
+      "status": "Public standalone stager and original-VM/runtime raster qualification delivered. Automatic factory wiring, full live control ownership and user-VM delivery remain open.",
       "evidence": [
         "private/theme-factory-provenance-20261219/run/cold.json",
         "private/theme-factory-provenance-20261219/run/delete-all.json",
-        "private/theme-lucida-qualification-20261219/accepted-v3.json"
-      ]
+        "private/theme-lucida-qualification-20261219/accepted-v3.json",
+        "reports/THEME_EXPLORER_FONTS_2026-12-19.md",
+        "private/theme-explorer-font-extension-20261219/staged-final/report.json",
+        "private/theme-explorer-font-extension-20261219/runtime-proof/report.json"
+      ],
+      "base_catalog_sha256": "50944f12a060d9cc52e736632228020c69589b6caf7b20d8e97ccecb9eee836b"
     },
     {
       "kind": "desktop-themes-verified-setup-bundle",

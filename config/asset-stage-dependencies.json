@@ -642,6 +642,28 @@
       "notes": [
         "Twenty coordinate planes bound to exact existing IE4 toolbar/address source artwork; independent Plus comparison except the recorded stock address-icon discrepancy. Held-out native theme colors and live GUI checks are separate acceptance gates."
       ]
+    },
+    "stage_explorer_control_fonts": {
+      "private_inputs": [
+        "private/explorer-band-delivery-20261219/assets/theme-font-atlas",
+        "private/theme-explorer-font-extension-20261219/classic-fonts4",
+        "private/theme-explorer-font-extension-20261219/ie4-fonts4",
+        "private/theme-explorer-font-extension-20261219/plus-fonts4"
+      ],
+      "notes": [
+        "Standalone developer/setup stager; not yet registered in prepare_assets jobs. No applet-time work.",
+        "Base catalog and complete base-atlas path/mode/content inventory are pinned. Rebuild when any source, advance vector, device condition, glyph, label mask or palette/profile input changes.",
+        "Only the final65-record catalog and all referenced glyphs may be published; preserve legacy records and labels."
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_explorer_control_fonts.py",
+        "config/explorer-control-fonts-reference.json",
+        "src/win95lx/assets/gdi_font.py",
+        "src/win95lx/control_panel/theme_appearance.py",
+        "tools/candidate_scope.py",
+        "tools/pixels.py"
+      ]
     }
   },
   "notes": [

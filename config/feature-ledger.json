@@ -23,7 +23,7 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated.",
       "delivery": "Visible V27 4f240a1e2b87ff2a,193 source/3004 assets exact;12 preferences unchanged, no bytecode. Source-only Close release/pressed/dotted-focus fix. Working checkpoint theme-close-v27-qualified-20261219 verified. Themes remains incomplete.",
-      "next_action": "Themes first; saver preview deferred. Qualify missing header font records and connect live control-specific font/wrapping producer, caption/client allocations and profile icon palette. Default geometry still held; full native pixels/input/Apply/Cancel/persistence required before VM promotion.",
+      "next_action": "Themes first; saver preview deferred. Control-font extension qualified in source/assets and normal guest offscreen replay. Measure all13preset control font ownership (including italic captions), then connect live font/wrapping producer, caption/client allocations and profile icon palette; full pixels/input/Apply/Cancel/persistence still gate VM promotion.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py",
@@ -47,7 +47,8 @@
         "reports/THEME_WINDOW_ICON_SOURCE_2026-12-19.md",
         "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md",
         "reports/THEME_CAPTION_GEOMETRY_2026-12-19.md",
-        "reports/THEME_EXPLORER_LAYOUT_2026-12-19.md"
+        "reports/THEME_EXPLORER_LAYOUT_2026-12-19.md",
+        "reports/THEME_EXPLORER_FONTS_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -167,9 +168,31 @@
           "private/theme-explorer-layout-delivery-20261219/default-held/report.json",
           "private/theme-explorer-band-detail-20261219/public-reproduction-guarded.json"
         ],
-        "next_action": "Qualify regular header font records; prepare live control-specific fonts/wrapping and bind caption/client/icon palette together; migrate address/menu/status/wheel/drop and full-window pixel/input/Apply/Cancel/persistence gates.",
+        "next_action": "Missing observed header font records now qualified in extended atlas. Measure all13preset ownership before binding live fonts/wrapping and address/menu/status/wheel/drop geometry with the caption and icon palette.",
         "delivery": "source only; no user VM activation",
         "source_inventory_sha256": "78d4eba2db9fb55463b264f87d9905e204caa18fa0317088cd0a092d8e6cdcd7"
+      },
+      "explorer_control_fonts": {
+        "status": "source/asset glyph extension qualified; live applet/producer incomplete",
+        "catalog_sha256": "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad",
+        "records": 65,
+        "identified_font_requests": 61,
+        "new_requests": 12,
+        "validation": "448 whole-string masks and42 original8-bit framebuffer regions exact. Actual FontLibrary/Painter host+UID1001 guest42/42; old atlas4/42,5891different pixels.420 selected unit tests pass.",
+        "profiles": {
+          "osr2_5-classic": "MS Sans Serif\u221216 only:32strings,3screen regions; independent capture",
+          "osr2_5-ie4": "MS Sans Serif\u221216 only:32strings,3screen regions; independent capture",
+          "osr2_5-ie4-plus95": "Twelve faces:384strings,36screen regions; candidate font variants do not accept control ownership",
+          "rtm": "not_tested",
+          "retail_sp1": "not_tested",
+          "osr1": "not_tested"
+        },
+        "delivery": "Private staged artifact and source pin saved; visible V27 unchanged;19current preferences bytes/modes unchanged. Guest offscreen replay is not GTK/input/whole-applet acceptance.",
+        "evidence": [
+          "reports/THEME_EXPLORER_FONTS_2026-12-19.md",
+          "private/theme-explorer-font-extension-20261219/staged-final/report.json",
+          "private/theme-explorer-font-extension-20261219/guest-evidence/result/report.json"
+        ]
       }
     },
     {
@@ -1546,13 +1569,36 @@
         "private/theme-live-routing-v8-20261219/source-manifest.json",
         "private/theme-combined-apply-v9-20261219/default-metrics-proof.json",
         "reports/THEME_COMBINED_GATES_2026-12-19.md",
-        "reports/THEMES_GUEST_QA_2026-12-19.md"
+        "reports/THEMES_GUEST_QA_2026-12-19.md",
+        "reports/THEME_EXPLORER_FONTS_2026-12-19.md"
       ],
       "remaining": [
         "Actual desktop/Explorer applied-font layout and restart",
         "Non-ASCII parity and actual Apply component ownership"
       ],
-      "profiles": {}
+      "profiles": {},
+      "explorer_control_extension": {
+        "status": "source/asset glyph extension qualified; live applet/producer incomplete",
+        "catalog_sha256": "a183b36b6cb3c92b34178ff172471c4e43c55e948f2866318c6b0144def224ad",
+        "records": 65,
+        "identified_font_requests": 61,
+        "new_requests": 12,
+        "validation": "448 whole-string masks and42 original8-bit framebuffer regions exact. Actual FontLibrary/Painter host+UID1001 guest42/42; old atlas4/42,5891different pixels.420 selected unit tests pass.",
+        "profiles": {
+          "osr2_5-classic": "MS Sans Serif\u221216 only:32strings,3screen regions; independent capture",
+          "osr2_5-ie4": "MS Sans Serif\u221216 only:32strings,3screen regions; independent capture",
+          "osr2_5-ie4-plus95": "Twelve faces:384strings,36screen regions; candidate font variants do not accept control ownership",
+          "rtm": "not_tested",
+          "retail_sp1": "not_tested",
+          "osr1": "not_tested"
+        },
+        "delivery": "Private staged artifact and source pin saved; visible V27 unchanged;19current preferences bytes/modes unchanged. Guest offscreen replay is not GTK/input/whole-applet acceptance.",
+        "evidence": [
+          "reports/THEME_EXPLORER_FONTS_2026-12-19.md",
+          "private/theme-explorer-font-extension-20261219/staged-final/report.json",
+          "private/theme-explorer-font-extension-20261219/guest-evidence/result/report.json"
+        ]
+      }
     },
     {
       "id": "DISPLAY-ROLE-SETUP",
