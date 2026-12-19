@@ -1334,13 +1334,15 @@
       "id": "THEME-LIVE-FONTS",
       "title": "Original GDI live theme font rendering",
       "owner": "root",
-      "implementation": "private prototype; shared runtime not promoted",
-      "validation": "48 measured ASCII records; 4560 glyph tests; 576 original whole-string masks exact; preview90 states and #210 both viewports pass",
+      "implementation": "Common font core in public source; live caption/desktop-label routing remains private v7",
+      "validation": "10 portable core tests and17 appearance tests pass; independent private15focused+49legacy;32 native label areas and6 actual GDK caption slices exact; full applied desktop incomplete",
       "delivery": "not deployed",
       "evidence": [
         "reports/THEME_LIVE_FONTS_2026-12-19.md",
         "private/theme-live-font-prototype-v2-20261219/source-manifest.json",
-        "private/theme-live-font-native-20261219/adapter-proof.json"
+        "private/theme-live-font-native-20261219/adapter-proof.json",
+        "reports/THEME_LIVE_ROUTING_2026-12-19.md",
+        "private/theme-live-routing-v7-20261219/source-manifest.json"
       ],
       "remaining": [
         "Independent review",

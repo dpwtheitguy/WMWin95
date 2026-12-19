@@ -234,7 +234,15 @@ class FontLibrary:
             if path.suffix.casefold() not in ('.ttf','.otf'):continue
             if library.FcConfigAppFontAddFile(library.FcConfigGetCurrent(),str(path).encode()):
                 self.families.update(face['family'].casefold() for face in row.get('faces',[]))
+        self.native_fonts=None
+        native_catalog=self.root.parent/'theme-font-atlas'
+        if (native_catalog/'catalog.json').is_file():
+            from win95lx.assets.qualified_fonts import QualifiedFonts
+            self.native_fonts=QualifiedFonts(native_catalog,self._fallback_font)
     def __call__(self,record,fallback):
+        if self.native_fonts is not None:return self.native_fonts(record,fallback)
+        return self._fallback_font(record,fallback)
+    def _fallback_font(self,record,fallback):
         if record==FONT_DEFAULT and fallback is not None:return fallback
         if record['family'].casefold() not in self.families:
             if record['family'].casefold()=='ms sans serif':

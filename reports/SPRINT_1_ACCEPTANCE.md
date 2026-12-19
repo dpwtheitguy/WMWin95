@@ -385,3 +385,8 @@ Three previously dropped Plus! sound aliases now survive staging and backend loa
 ## Live theme font prototype — 19 December 2026
 
 Original GDI record lookup corrects the measured bitmap-strike and FreeType differences in a private candidate. Six focused tests,576 exact whole-text samples and the existing both-viewport Themes preview/dialog gates pass. Independent review and actual desktop Apply/layout/restart gates remain; no user-VM deployment or complete applet acceptance. See [live-font evidence](THEME_LIVE_FONTS_2026-12-19.md).
+
+
+## Themes live routing and font-core review — 19 December 2026
+
+Shared optional native-font core and10 portable regressions are published;17 existing appearance tests pass. A separately held v7 fixes caption/icon font routing,32 native label areas and6 actual GDK caption slices. Independent discovery caught and corrected startup, catalog qualification, cache and long-label regressions. Full applet/desktop Apply and user-VM delivery remain incomplete. See [scoped acceptance](THEME_LIVE_ROUTING_2026-12-19.md).
