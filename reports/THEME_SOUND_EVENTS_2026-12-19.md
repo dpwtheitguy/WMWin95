@@ -15,3 +15,8 @@ No packages, services, architecture requirements or new audio files were introdu
 ## Limits
 
 This accepts event preservation, migration and dispatch routing only. Playback was mocked; it does not establish actual guest audio or whole-app parity. This change is not yet installed in the user VM. Release/profile and visual acceptance must not be inherited from this backend test.
+
+
+## V26 actual transport follow-up
+
+The earlier preservation-only checkpoint is now integrated in the visible V26 source/art. Actual desktop UID1001 primary pw-play transport has been qualified for PCM16, original PCM8 and Plus Microsoft ADPCM, plus controlled Stop, with captured/source sample comparisons and unmodified runtime/user preferences. See SOUND_TRANSPORT_2026-12-19.md. This does not establish actual dispatch for every event, Play/Stop GUI behavior, native visuals or physical speakers.

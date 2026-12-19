@@ -469,3 +469,8 @@ V26 visible gate correction: final screenshot inspection found desktop/taskbar p
 ### V26 gate reclassification and verified input
 
 The preceding redraw-failure interpretation is falsified by raw PNG comparisons: the allegedly missing icon/Start regions are0 pixels different from pre-change, and isolated before/after captures have identical complete hashes. No rendering fix is delivered. A real QMP vmmouse routing problem is verified; explicit USB tablet selection and actual X11 coordinate readback now qualify visible pointer Run OK and Display Cancel. V26 is active again with193/3004 inventories intact and12 original preferences unchanged. New pointer-selection tooling has5 passing units; the225 theme units and12 isolated guest partial-theme scenarios remain passing. See QMP_INPUT_VALIDATION_2026-12-19.md. Earlier checkpoints/incorrect interpretations remain preserved; Themes still incomplete.
+
+
+### V26 sound transport and installer dependency gap
+
+ActualUID1001 unmodified SoundPlayer/pw-play passes4 private-graph transport cases: PCM16, originalPCM8, PlusMSADPCM natural completion and controlledStop. Captured/source correlations are0.990876/0.897287/0.999771/0.999983; Stop3.32ms is a backend measurement. No physical speakers or host volume involved. All owned processes ended,193/3004 inventories and12 original preference files remain unchanged. Three new audio-manifest tests plus five installer guard regressions pass. The new audio group captures the previously undeclared existing runtime dependencies; APT simulation needs0 installations/removals. GUI Play/Stop/error/retry and default session routing remain unaccepted. Details and limitations: SOUND_TRANSPORT_2026-12-19.md.

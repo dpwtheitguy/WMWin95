@@ -62,3 +62,10 @@ The adoption receipt survives package removal and prevents fallback to core code
 Core event collection, rotation, broker policy and stored logs are not owned by
 this optional package. See reports/WINDOWS_SETUP_INTEGRATION_2026-12-17.md for
 actual guest versions, resolver evidence and the still-incomplete applet scope.
+
+
+## Audio runtime and isolated transport checks
+
+The audio group is included in base/windows95/development and is independently auditable with `--profile audio`. It provides native PipeWire playback, its user session manager, the Pulse-compatible API used by applets, CLI controls and WAV decoding. Existing ALSA-only fallback is not the default dependency contract and remains separately unqualified for original ADPCM. Setup must provision the user services; an applet must never install/start a system audio stack on a Play click. Package presence is insufficient to accept normal session routing.
+
+An isolated QA PipeWire instance may omit hardware modules/session managers and explicitly link an owned null sink/recording stream. Nonzero captured samples and player exit status establish transport/decoding for the tested files; they do not establish physical loudspeakers, native UI pixel parity or desktop auto-routing. Preserve recorder interruption status separately from natural player completion. Never adjust host volume for these checks.

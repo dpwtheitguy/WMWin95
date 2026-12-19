@@ -329,23 +329,52 @@
         "Cancel/failure/stale-plan/lost-reply/reopen contracts and native UI input at both sizes; currently pending"
       ],
       "setup_evidence": "reports/WINDOWS_SETUP_INTEGRATION_2026-12-17.md"
+    },
+    "audio": {
+      "purpose": "Sound events, Sounds/Multimedia and Themes Play/Stop through the native PipeWire desktop session; setup dependency, never installed by a click",
+      "packages": [
+        "pipewire",
+        "pipewire-bin",
+        "pipewire-pulse",
+        "wireplumber",
+        "pulseaudio-utils",
+        "libsndfile1"
+      ],
+      "services": [
+        "pipewire.socket (user)",
+        "pipewire.service (user)",
+        "pipewire-pulse.socket (user)",
+        "pipewire-pulse.service (user)",
+        "wireplumber.service (user)"
+      ],
+      "architecture": "Native amd64 on current Ubuntu24.04 target; no new foreign architecture. libsndfile and PipeWire runtime libraries are resolved transitively.",
+      "checks": [
+        "Record target dpkg versions and no-removal resolver simulation",
+        "Verify active nonadmin user session and stream routing; executable presence alone is insufficient",
+        "Real original PCM8 and Plus Microsoft ADPCM playback, nonzero captured samples, natural completion and controlled Stop",
+        "Read-only preview, selection/change/close teardown and native failure UI require separate actual GUI evidence; private null-sink transport does not prove physical speakers or whole applet parity"
+      ],
+      "qa_isolation": "Private PipeWire socket/configuration with only dummy driver/null sink and explicit links; no ALSA/hardware modules, no session manager, no host mixer/default-route changes. This is a development fixture, not a replacement desktop audio policy."
     }
   },
   "profiles": {
     "base": [
       "desktop",
-      "taskbar-ui"
+      "taskbar-ui",
+      "audio"
     ],
     "windows95": [
       "desktop",
       "screensavers",
-      "screensaver-opengl"
+      "screensaver-opengl",
+      "audio"
     ],
     "development": [
       "desktop",
       "screensavers",
       "screensaver-opengl",
-      "development"
+      "development",
+      "audio"
     ],
     "printers": [
       "desktop",
@@ -369,6 +398,10 @@
       "addremove",
       "event-logging",
       "optional-diagnostics"
+    ],
+    "audio": [
+      "desktop",
+      "audio"
     ]
   },
   "private_assets": [
