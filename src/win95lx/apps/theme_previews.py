@@ -243,6 +243,7 @@ class ThemePreviews(Gtk.Window):
         self.selection=[0]*3
         self.scroll=[0]*3
         self.pressed=self.drag=None
+        self.close_space_armed=False
         self.live=True
         self.caret=True
         self.preview_timer=self.play_timer=self.caret_timer=0
@@ -259,6 +260,7 @@ class ThemePreviews(Gtk.Window):
         self.connect('focus-in-event',self.active)
         self.connect('focus-out-event',self.active)
         bind(self,self.key)
+        self.connect('key-release-event',self.key_release)
         self.move_to_owner()
         self.refresh()
 
@@ -274,11 +276,13 @@ class ThemePreviews(Gtk.Window):
         self.get_window().focus(Gdk.CURRENT_TIME)
         return False
 
-    def active(self,*_):
+    def active(self,_widget,event):
+        if not event.in_:self.close_space_armed=False
         self.area.queue_draw()
         return False
 
     def dispose(self,*_):
+        self.close_space_armed=False
         self.live=False
         self.stop()
         if self.caret_timer:GLib.source_remove(self.caret_timer)
@@ -393,6 +397,7 @@ class ThemePreviews(Gtk.Window):
         message_box(self,self.get_title(),str(error),Gtk.MessageType.ERROR)
 
     def set_focus_item(self,name):
+        if name!='close':self.close_space_armed=False
         self.focus=name
         self.caret=True
         if self.caret_timer:
@@ -431,9 +436,15 @@ class ThemePreviews(Gtk.Window):
             else:
                 order=self.order()
                 self.set_focus_item(order[(order.index(self.focus)+step)%len(order)])
-        elif name=='Escape':return True
+        elif name=='Escape':
+            self.close_space_armed=False
+            return True
         elif alt and name.lower()==('m','s','v')[self.tab]:self.set_focus_item('list')
-        elif name in ('Return','KP_Enter') or name=='space' and self.focus in ('close','play'):
+        elif name=='space' and self.focus=='close':
+            # Native command buttons activate Space on release, not key-down.
+            if not ctrl and not alt:self.close_space_armed=True
+            self.area.queue_draw()
+        elif name in ('Return','KP_Enter') or name=='space' and self.focus=='play':
             if self.focus=='play':self.play()
             else:self.destroy()
         elif self.focus=='tabs' and name in ('Left','Right','Home','End'):
@@ -455,6 +466,14 @@ class ThemePreviews(Gtk.Window):
                         self.choose(select)
                         break
         return True
+
+    def key_release(self,widget,event):
+        if Gdk.keyval_name(event.keyval)!='space':return False
+        armed=self.close_space_armed
+        self.close_space_armed=False
+        self.area.queue_draw()
+        if armed and self.live and self.focus=='close':self.destroy()
+        return armed
 
     def bar(self):
         return VerticalScrollbar.for_page(126,len(self.pages[self.tab])-7,7)
@@ -493,6 +512,7 @@ class ThemePreviews(Gtk.Window):
 
     def press(self,area,event):
         if event.button!=1:return False
+        self.close_space_armed=False
         target=self.point(event.x,event.y)
         if isinstance(target,int):self.page(target,True)
         elif target=='caption':self.begin_move_drag(1,int(event.x_root),int(event.y_root),event.time)

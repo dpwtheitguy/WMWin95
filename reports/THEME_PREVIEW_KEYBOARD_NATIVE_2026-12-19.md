@@ -21,3 +21,13 @@ Each sequence saves a new checkpoint, restores it in `finally`, compares the raw
 5. Complete the other applicable reference gates before propagating a shared control change. These captures alone do not accept a new release or the whole Themes applet.
 
 No runtime patch or user VM reset is delivered in this discovery pass. The tested V26 release remains active. No dependency was added. A host measurement attempt lacked Pillow; the existing project's raw PNG reader supplied the actual capture inventory instead.
+
+## Candidate correction and regression
+
+A scoped candidate in branch `codex/theme-audio-gui` now arms Close on unmodified Space-down and activates once on Space-release. It clears the arm on focus loss, local focus transfer, Escape, pointer press and destruction. Return and Play retain their previous action paths. The candidate does not add a speculative keyboard pressed raster.
+
+Seven handler contract tests pass, alongside twelve audio fixture/dependency tests (19 selected tests total). The initial test helper needed AST source locations corrected before useful baseline results; that helper error is not counted as a product defect. After correction, the old handler fails key-down/repeat and modified-space expectations and lacks the new release handler. Only Close's ordinary Space timing is established by native evidence; modified-key cancellation is defensive and requires native follow-up.
+
+`private/theme-close-key-20261219/check.py` exercises actual GTK/XTest key delivery with the real class's handlers and reserved shortcut binder in a minimal window on an owned Xvfb. Baseline closes on Space-down and fails; candidate stays alive on down/hold, closes on release, and survives release after local focus moves to the list. These are actual input results, not full Themes launches. A complete-tree scope receipt proves only `win95lx/apps/theme_previews.py` changed from the pinned baseline. No source assets or dependencies change.
+
+**Delivery remains held.** Full non-admin guest Themes launches at both viewport sizes, real window focus transfer, auto-repeat (including X11 synthesized release/press), owner teardown while held, pointer/key overlap, native pressed pixels and applicable reference-profile gates remain to be completed. User VM remains V26. Evidence files preserve the baseline failure and candidate success; this does not close the applet acceptance requirement.
