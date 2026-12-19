@@ -20,3 +20,8 @@ The first private pilot lacked configured stream ports because it intentionally 
 Evidence: private/theme-audio-transport-20261219/{summary.json,export-receipt.json,runtime-package-record.json,nonadmin-r3/job,nonadmin-r3/results}. Source manifest/current-release identity is pinned by the guest receipt. Original and captured media stay private. The property and port configuration follows the installed1.0.5 minimal.conf and [PipeWire property documentation](https://docs.pipewire.org/page_man_pipewire-props_7.html); no newer documentation claim substitutes for actual target behavior.
 
 Remaining: physical Play/Stop buttons, completion/selection/close/tab teardown, failed service/native error and retry at both GUI sizes; default-session routing; paplay/ALSA fallback behavior; every event-to-control mapping and physical speaker/hardware acceptance. No new native pixel or release-profile acceptance is implied by audio transport tests.
+
+
+## Sound preview GUI follow-up
+
+Eleven real preview flows now pass at each800/1280 on unchanged V26, with56 screenshots, real source-correlated audio, keyboard/pointer Stop, teardown, native error/retry and actual focus proof. Nine flows perviewport use XTest input; two are direct owner-destroy tests. A separate live USB smoke covers navigation/unassigned/close only. Nine QA-oracle/primary-player tests detect alignment, port-plan and missing/shadowed-primary errors. See THEME_SOUND_PREVIEW_QA_2026-12-19.md for exact scope and remaining native-pixel/held-key/default-routing/fallback/speaker gates; this does not complete Themes.

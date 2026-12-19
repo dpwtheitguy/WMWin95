@@ -374,3 +374,5 @@ not fall through to a tab change. After original-VM Apply, close nested applets
 and inspect a fresh instance: existing Sounds property windows can be stale.
 
 RunSurface uses Shell.hit flat five-field records; property-sheet nested rectangle/action records are a different contract. Exercise actual pointer OK/Cancel, not only keyboard submit. A reused hidden Run window needs measured server input ownership and timestamp-safe handoff, with external-client race tests.
+
+For audio previews that own child processes, replay `dev/check_theme_audio.py` in its required service scope. Test completion, pointer/keyboard Stop, row/tab changes, Ctrl+Tab, child Close, owner teardown with held input, disabled/no-file state and actual backend failure/retry. Observe process exit, timer removal, GTK grab release and actual X11 focus independently; a normal-looking button is not teardown evidence. Use the private audio fixture rather than routing validation through host speakers. Recorded audio needs a source-identity oracle; its correctness has dedicated tests. The fixture does not supply native visual acceptance or replace actual device input checks.

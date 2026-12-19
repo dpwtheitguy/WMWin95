@@ -355,6 +355,32 @@
         "Read-only preview, selection/change/close teardown and native failure UI require separate actual GUI evidence; private null-sink transport does not prove physical speakers or whole applet parity"
       ],
       "qa_isolation": "Private PipeWire socket/configuration with only dummy driver/null sink and explicit links; no ALSA/hardware modules, no session manager, no host mixer/default-route changes. This is a development fixture, not a replacement desktop audio policy."
+    },
+    "audio-qa": {
+      "purpose": "Optional reusable Themes audio GUI acceptance fixture; not an applet runtime requirement",
+      "packages": [
+        "systemd"
+      ],
+      "services": [
+        "Owned transient win95lx-audio-* service, system or user, KillMode=control-group and RemainAfterExit=no"
+      ],
+      "checks": [
+        "Verify actual service invocation/MainPID before launching a fatal-callback GUI fixture",
+        "Owned Xvfb, private PipeWire graph, kernel peer PID/UID verification and recorder-ready-before-playback links",
+        "GUI input, sample identity, teardown and retry; no host volume/default route changes"
+      ],
+      "installation": "Development setup only. Reuse desktop/audio/focus-qa requirements and frozen private asset/source manifests. The current guest uses the previously pinned private Xvfb2:21.1.12-1ubuntu1.9 binary; that is provided-tool evidence, not a claim that the xvfb DEB is installed.",
+      "target_versions": {
+        "systemd": "255.4-1ubuntu8.19"
+      },
+      "current_guest_provided_tool": {
+        "name": "Xvfb",
+        "version": "2:21.1.12-1ubuntu1.9",
+        "architecture": "amd64",
+        "sha256": "0081b27338b510ec5e2068a93c6db31480872de9bb082f347f3747ef1648e794",
+        "scope": "Existing pinned private QA binary, not installed xvfb DEB acceptance"
+      },
+      "setup_followup": "Current guest APT lists do not locate xvfb (resolver exit100); refresh/qualify package sources during setup. Actual GUI checks use the declared hash-pinned provided binary. No installation performed."
     }
   },
   "profiles": {
@@ -402,6 +428,12 @@
     "audio": [
       "desktop",
       "audio"
+    ],
+    "audio-qa": [
+      "desktop",
+      "audio",
+      "focus-qa",
+      "audio-qa"
     ]
   },
   "private_assets": [

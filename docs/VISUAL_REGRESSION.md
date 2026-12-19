@@ -317,3 +317,19 @@ Partial theme tests need a contrasting applied baseline. Verify omitted fields r
 Before declaring missing/clipped pixels from an image preview, decode the preserved PNG and compare the exact region against the baseline. Identical file hashes or zero region differences falsify that visual interpretation; do not patch a renderer on preview appearance alone. Preserve the rejected interpretation and correction.
 
 Before accepting QMP mouse input, record query-mice, button mapping and actual guest XQueryPointer coordinates. A device can report absolute/current while the guest pointer never moves; the first event after selection can also be missed. Use explicit `tools/qmp.py click --mouse-index INDEX` when appropriate, then independently observe delivery and its UI effect. Never infer target activation from a QMP acknowledgement or screenshot filename.
+
+## Themes audio UI replay
+
+Use `dev/check_theme_audio.py` with a frozen source/art pair and their parent manifests. The original assets and generated screenshots/recordings stay private. Invoke from an owned service so fatal GTK callback failures cannot leave test audio processes running:
+
+```sh
+systemd-run --user --wait --pipe --unit=win95lx-audio-qa-800 \
+  --property=KillMode=control-group --property=RuntimeMaxSec=120 \
+  python3 -B /absolute/repo/dev/check_theme_audio.py \
+  --source /opt/win95lx/current/src --assets /opt/win95lx/current/assets \
+  --size 800x600 --output /absolute/private/new-audio-800
+```
+
+Use a fresh unit/output for1280x720. The optional audio-qa installer profile lists requirements; current provided-tool use and incomplete package-source qualification are separate evidence. The checker validates actual service invocation, non-root identity, whole source/art inventories, private Xvfb/PipeWire endpoints and no bytecode writes. It exercises real players and native error dialogs, never mocked playback. Two owner-destroy cases are direct lifecycle tests and must not be counted as physical pointer flows. QMP/live USB input is a separate device gate.
+
+For audio identity, preserve raw recordings and compare decoded source samples. Do not accept merely nonzero output. Include silence padding and wrong/silent recordings in oracle tests; periodic coarse-alignment peaks can produce false failures. Reanalyse unchanged captures when only the analysis helper changes. Connect/verify both recording channels before playback and record kernel peer PID/UID. Preserve controlled recorder/Stop exits separately from natural player completion. A private sink test does not establish speakers, normal session routing or native pixel parity.

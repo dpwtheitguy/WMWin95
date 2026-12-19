@@ -21,9 +21,9 @@
       "title": "Theme presets, Save/Delete and native import",
       "owner": "root",
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
-      "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending.",
+      "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input.",
       "delivery": "Visible V26 b8177f4e7f76d100 source193/assets3004; final inventory/12 prefs unchanged. Actual coordinate-verified pointer Run/Cancel and unchanged desktop icon/Start regions pass. Initial redraw interpretation was falsified by raw pixels. Themes incomplete.",
-      "next_action": "Test actual audio preview button lifecycle/error/retry and remaining per-saver/applied desktop/profile gates. Thirty distinct customization combinations are evidenced on prior pinned matrix; rerun final current-source matrix when remaining gates close.",
+      "next_action": "Finish per-saver presentation and native preview/held-key/default audio routing gates, then final current-source customization matrix and remaining applied desktop/profile evidence.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py"
@@ -36,7 +36,8 @@
         "reports/DISPLAY_BODY_COLORS_2026-12-19.md",
         "reports/RUN_FOCUS_2026-12-19.md",
         "reports/QMP_INPUT_VALIDATION_2026-12-19.md",
-        "reports/SOUND_TRANSPORT_2026-12-19.md"
+        "reports/SOUND_TRANSPORT_2026-12-19.md",
+        "reports/THEME_SOUND_PREVIEW_QA_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -1374,21 +1375,22 @@
       "title": "Preserve twenty original Plus theme sound event aliases",
       "owner": "root",
       "implementation": "implemented",
-      "validation": "Existing10 event-preservation units/141 regressions and12 schemes retain20 slots. V26 actualUID1001 primary pw-play transport passes PCM16, originalPCM8, PlusMSADPCM natural completion and controlledStop; independent decoded/captured sample correlations recorded. No GUI/all-event/physical speaker acceptance.",
-      "delivery": "Visible V26 b8177f4e7f76d100 unchanged. Installer audio dependency group now declared; existing guest packages require no install. UI audio acceptance incomplete.",
+      "validation": "Existing10 event-preservation units/141 regressions and12 schemes retain20 slots. V26 actualUID1001 primary pw-play transport passes PCM16, originalPCM8, PlusMSADPCM natural completion and controlledStop; independent decoded/captured sample correlations recorded. No GUI/all-event/physical speaker acceptance. V26 preview:11 flows at each800/1280 pass (9XTest,2direct owner teardown),56 screenshots, real process/sample identity, native error/retry and actual focus return. Nine QA tests pass (seven analysis/port plus two primary-player guards); target primary preflight also passes. Live USB smoke separately verifies unassigned/close only.",
+      "delivery": "Visible V26 b8177f4e7f76d100 unchanged. Eleven preview GUI flows per800/1280 pass with captured source-correlated audio; live USB smoke is navigation/unassigned/close only. Native held-key/pixel and normal route/fallback/speaker gates remain.",
       "evidence": [
         "reports/THEME_SOUND_EVENTS_2026-12-19.md",
         "private/theme-sound-events-20261219/stage-proof.json",
         "private/theme-sound-events-20261219/loaded-source.json",
         "reports/THEMES_GUEST_QA_2026-12-19.md",
-        "reports/SOUND_TRANSPORT_2026-12-19.md"
+        "reports/SOUND_TRANSPORT_2026-12-19.md",
+        "reports/THEME_SOUND_PREVIEW_QA_2026-12-19.md"
       ],
       "remaining": [
         "Actual guest playback and applied theme workflow validation",
         "Native Sounds tree visual inventory"
       ],
       "profiles": {},
-      "next_action": "Test real preview Play/Stop, completion, row/tab/owner-close teardown, unavailable service/error/retry and normal session routing; keep fallback and profile gates explicit."
+      "next_action": "Qualify native Play/Stop visual/held-key states and default-session routing; retain physical speaker, fallback player and all-event/profile gates."
     },
     {
       "id": "THEME-LIVE-FONTS",
