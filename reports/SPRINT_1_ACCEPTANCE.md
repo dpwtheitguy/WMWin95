@@ -524,3 +524,8 @@ Shared native AND/XOR sprite and pinned regression gate saved. 158/158 native re
 ### Themes client allocation gate
 
 Added executed-renderer vs original HWND geometry regression. Stock/Fonts-only pass; Metrics-only and combined Fonts+Metrics fail. Two new native isolated Apply/reopen runs restore0pixel differences and equal media. Evidence and exact remaining offsets: [Themes report](THEME_ICON_PLANES_2026-12-19.md). This is a held migration gate, not a new accepted applet or VM release.
+
+
+## 19 December: Themes Explorer band consumer
+
+Shared IE4 layout and renderer consumption saved: six explicit-native viewport cases match independent HWND bounds, including Nature toolbar wrapping; fixed-height mutation fails the hold-out.349 selected unit tests and22 existing named raster regions pass. Seven new original-VM runs restore0pixels/equal media/running; two diagnostic mistakes are rejected and preserved. The live/default geometry gate still fails2of4, so no applet completion or VM promotion is claimed. [Detailed acceptance and remaining work](THEME_EXPLORER_LAYOUT_2026-12-19.md).

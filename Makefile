@@ -328,3 +328,11 @@ ICON_STRETCH_REFERENCE_ROOT ?= .
 check-ui: check-icon-stretch
 check-icon-stretch:
 	$(PYTHON) dev/check_icon_stretch.py --source $(ICON_STRETCH_SOURCE) --assets $(ICON_STRETCH_ASSETS) --reference-root $(ICON_STRETCH_REFERENCE_ROOT) --output private/icon-stretch-check-$$(date +%s%N)
+
+.PHONY: check-explorer-layout-consumer
+EXPLORER_LAYOUT_SOURCE ?= src
+EXPLORER_LAYOUT_ASSETS ?= private/shell-assets
+EXPLORER_LAYOUT_REFERENCE_ROOT ?= .
+check-ui: check-explorer-layout-consumer
+check-explorer-layout-consumer:
+	$(PYTHON) dev/check_explorer_client_allocations.py --source "$(EXPLORER_LAYOUT_SOURCE)" --assets "$(EXPLORER_LAYOUT_ASSETS)" --reference-root "$(EXPLORER_LAYOUT_REFERENCE_ROOT)" --realized-native --output "$(EXPLORER_LAYOUT_REFERENCE_ROOT)/private/explorer-layout-consumer-$$(date +%s%N)"

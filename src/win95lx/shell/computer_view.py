@@ -2,6 +2,7 @@
 import cairo
 from win95lx.control_panel.theme_icons import window_icon
 from win95lx.control_panel.catalog import entries as control_entries
+from win95lx.shell.explorer_layout import IE4Metrics
 
 BUTTONS=(('back',8,75),('forward',75,144),('up',144,204),
          ('cut',204,262),('copy',262,316),('paste',316,374),
@@ -24,9 +25,12 @@ def geometry(win):
     return win.x,win.y,win.width,win.height
 
 
-def draw(shell,p,win):
+def draw(shell,p,win,*,metrics=None):
     x,y,w,h=geometry(win)
-    left=x+4; width=w-8
+    if metrics is None:metrics=IE4Metrics()
+    if type(metrics)is not IE4Metrics:raise TypeError('Realized IE4 band metrics are required.')
+    bands=metrics.layout(x,y,w,h,toolbar=win.toolbar,address_bar=win.address_bar)
+    left,width=bands.view[0],bands.view[2]
     if 'mouse' not in shell.images and (shell.assets/'mouse-icon.png').exists():shell.images['mouse']=cairo.ImageSurface.create_from_png(str(shell.assets/'mouse-icon.png'))
     computer=win.kind=='computer'
     printers=win.kind=='printers'
@@ -35,22 +39,22 @@ def draw(shell,p,win):
     if shell.popup and isinstance(shell.popup[2],tuple) and shell.popup[2]==(win,'File'):
         p.bevel(left+11,y+26,32,19,True)
         p.menu_text('File',left+20,y+30,'MenuText','f')
-    top=y+46
+    top=bands.menu[1]+bands.menu[3]
     if win.toolbar:
-        p.fill(left,top,width,46,'ButtonFace')
+        p.fill(left,top,width,bands.toolbar[3],'ButtonFace')
         p.fill(left,top+1,width,1,'ButtonShadow')
-        p.fill(left,top+45,width,1,'ButtonDkShadow')
-        p.cr.save();p.cr.rectangle(left,top,width,46);p.cr.clip()
+        p.fill(left,top+bands.toolbar[3]-1,width,1,'ButtonDkShadow')
+        p.cr.save();p.cr.rectangle(left,top,width,bands.toolbar[3]);p.cr.clip()
         grip=surface(shell,'toolbar-grip',p.cr)
         if grip:p.image(grip,left,top)
         for command,start,end in BUTTONS:
             image=surface(shell,('control-toolbar-' if (command=='up' and not computer or command=='back' and win.back_history) else 'toolbar-')+command,p.cr)
             if image:p.image(image,left+start,top)
-            if start<width:shell.hit(left+start,top+2,min(end,width)-start,42,('explorer-tool',win,command))
+            if start<width:shell.hit(left+start,top+2,min(end,width)-start,bands.toolbar[3]-4,('explorer-tool',win,command))
         if width>630:
             ending=surface(shell,'toolbar-end',p.cr,width-630)
             if ending:p.image(ending,left+630,top)
-        for name,dx,dy in (('toolbar-right',width-2,0),('toolbar-top-right',width-42,0),('toolbar-bottom-right',width-7,45)):
+        for name,dx,dy in (('toolbar-right',width-2,0),('toolbar-top-right',width-42,0),('toolbar-bottom-right',width-7,bands.toolbar[3]-1)):
             edge=surface(shell,name,p.cr)
             if edge:p.image(edge,left+dx,top+dy)
         p.fill(left+width-41,top+1,1,1,'ButtonHilight')
@@ -67,7 +71,7 @@ def draw(shell,p,win):
                         p.cr.save();p.cr.rectangle(left+width-2,top+3,2,40);p.cr.clip()
                         p.image(ink,left+start,top);p.cr.restore()
         p.cr.restore()
-        top+=46
+        top+=bands.toolbar[3]
     if win.address_bar:
         # Three independently staged control edges; address text remains live.
         for name,dx in (('address-left',0),('address-right',width-24)):
@@ -95,8 +99,8 @@ def draw(shell,p,win):
         p.cr.restore()
         shell.hit(left+55,top+1,width-76,18,('explorer-address',win))
         shell.hit(left+width-22,top+1,18,18,('explorer-locations',win))
-        top+=26
-    bottom=y+h-24
+        top+=bands.address[3]
+    bottom=bands.status[1]
     p.bevel(left,top,width,bottom-top,True)
     p.fill(left+1,top+1,width-3,1,'ButtonDkShadow')
     p.fill(left+1,top+1,1,bottom-top-2,'ButtonDkShadow')
@@ -138,20 +142,20 @@ def draw(shell,p,win):
     if printers and shell.printer_namespace().error:
         p.text('The printing service is unavailable. Choose Refresh to try again.',origin[0]+8,max(origin[1]+4,bottom-18))
     p.cr.restore()
-    sy=y+h-23
+    sy=bands.status[1]+1
     if shell.popup and isinstance(shell.popup[2],tuple) and shell.popup[2]==(win,'File'):
         hints={'shortcut':'Creates shortcuts to the selected items.',
                'close':'Closes this window.', 'computer':'Opens My Computer.',
                'offline':'Works offline without connecting to the Internet.',
                'properties':'Displays the properties of the selected item.'}
         hint=hints.get(shell.drive_menu_highlight,'Contains commands for working with the selected items.')
-        p.fill(left,sy-2,width,23,'ButtonFace')
+        p.fill(left,sy-2,width,bands.status[3]+3,'ButtonFace')
         p.fill(left,sy-2,width,1,'ButtonHilight')
         p.text(hint,left+3,sy+3,'ButtonText')
         return
     first=max(120,round(width*.30));last=max(first+60,width-215)
     for a,b in ((0,first),(first+2,last),(last+2,width)):
-        p.bevel(left+a,sy,b-a,18,True)
+        p.bevel(left+a,sy,b-a,bands.status[3]-2,True)
     count=len(entries) if shell.item_selection==(win,None) else 1 if shell.item_selection and shell.item_selection[0] is win else 0
     p.text(f'{count} object(s) selected' if count else f'{len(entries)} object(s)',left+3,sy+2,'ButtonText')
     icon=window_icon(shell,small_icon)

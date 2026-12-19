@@ -357,3 +357,8 @@ This supersedes the prior model-minimize/surface-mapped failure for the tested p
 ### Embedded foreign-renderer lesson — 19 December 2026
 
 The saver monitor prototype demonstrates that a correctly clipped foreign X11 window can still bypass our Win95 palette renderer. Preserve Win32 HWND versus XID ownership and use an owned live composition path when classic device-color conversion is required. Raw Wine Nature differs at every monitor pixel; the existing independently specified VGA6 conversion makes the displayed152x112 target exact. This is a named profile/engine proof, not permission to transform all foreign app output. Keep original animation versus static-preview behavior, actual parent identity, clipping, owner focus and teardown as separate gates. See SCREENSAVER_EMBEDDING_2026-12-19.md before reusing this bridge for Explorer content.
+
+
+## Themes integration lesson — 19 December
+
+IE4 band allocation must consume separately realized control fonts and toolbar wrapping, not one global font or a caption-height delta. Original Golden Era and Nature show different address-header and entry/toolbar font ownership; Nature's toolbar wraps to55px. The shared candidate `shell/explorer_layout.py` matches six native viewport allocations with explicit measured metrics. Its live appearance producer, address/toolbar glyph reflow, menu/popups and wheel/drop targets still need migration before release. Classic lacks the IE4 rebar and has a different status height; preserve that profile. Detailed scope, native captures, negative tests and remaining font records are in reports/THEME_EXPLORER_LAYOUT_2026-12-19.md.

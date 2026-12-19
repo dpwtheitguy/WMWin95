@@ -23,10 +23,12 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated.",
       "delivery": "Visible V27 4f240a1e2b87ff2a,193 source/3004 assets exact;12 preferences unchanged, no bytecode. Source-only Close release/pressed/dotted-focus fix. Working checkpoint theme-close-v27-qualified-20261219 verified. Themes remains incomplete.",
-      "next_action": "Themes first; saver preview deferred. Bind profile-specific stock icon sources/full realized palette and migrate live Explorer client/menu/address/status allocations with caption metrics; then validate whole-window Apply/Cancel/persistence across applicable references.",
+      "next_action": "Themes first; saver preview deferred. Qualify missing header font records and connect live control-specific font/wrapping producer, caption/client allocations and profile icon palette. Default geometry still held; full native pixels/input/Apply/Cancel/persistence required before VM promotion.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
-        "src/win95lx/control_panel/theme_import.py"
+        "src/win95lx/control_panel/theme_import.py",
+        "src/win95lx/shell/explorer_layout.py",
+        "src/win95lx/shell/computer_view.py"
       ],
       "evidence": [
         "reports/THEME_LEGACY_IMPORT_2026-11-27.md",
@@ -44,7 +46,8 @@
         "reports/THEME_EXPLORER_BANDS_2026-12-19.md",
         "reports/THEME_WINDOW_ICON_SOURCE_2026-12-19.md",
         "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md",
-        "reports/THEME_CAPTION_GEOMETRY_2026-12-19.md"
+        "reports/THEME_CAPTION_GEOMETRY_2026-12-19.md",
+        "reports/THEME_EXPLORER_LAYOUT_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -154,11 +157,19 @@
         "profiles": "Independent Classic/IE4/Plus OSR2.5 inputs; no RTM/SP1/OSR1 inheritance"
       },
       "explorer_client_allocations": {
-        "status": "known_failure",
-        "validation": "Native stock and Fonts-only viewport bounds match executed renderer. Metrics-only fails y\u22127/height+11; Fonts+Metrics fails y\u22128/height+12. Four-case held geometry gate verifies pinned font tree, original capture completion and restored snapshots.",
-        "evidence": "private/theme-explorer-client-allocation-20261219-v4/report.json",
-        "next_action": "Measure address/rebar realized fonts and band allocations, then connect live Explorer layout/hitmaps without theme-name offsets.",
-        "native_isolation": "Plus Fonts-only and Metrics-only original GUI Apply/reopen each complete4states; restored0pixels/media equal/running. Independent RTM/OSR1 evidence still unavailable."
+        "status": "consumer implemented; live producer incomplete",
+        "implementation": "IE4Metrics/IE4Layout shared by client drawing, toolbar hit heights and status allocation; explicit prepared metrics API, stock defaults preserved.",
+        "validation": "6/6 native-input clipping cases including IE4/Plus stock, three Golden combinations and held-out Nature; fixed-toolbar mutation5/6; live/default gate2/4 held.349 selected unit tests;22 old named raster regions exact.",
+        "native_isolation": "Seven accepted native runs restore0pixels/media equal/running; two rejected diagnostic attempts also restored. Classic absence of IE4 rebar separately captured; no RTM/SP1/OSR1 inheritance.",
+        "evidence": [
+          "reports/THEME_EXPLORER_LAYOUT_2026-12-19.md",
+          "private/theme-explorer-layout-delivery-20261219/make-consumer-final.log",
+          "private/theme-explorer-layout-delivery-20261219/default-held/report.json",
+          "private/theme-explorer-band-detail-20261219/public-reproduction-guarded.json"
+        ],
+        "next_action": "Qualify regular header font records; prepare live control-specific fonts/wrapping and bind caption/client/icon palette together; migrate address/menu/status/wheel/drop and full-window pixel/input/Apply/Cancel/persistence gates.",
+        "delivery": "source only; no user VM activation",
+        "source_inventory_sha256": "78d4eba2db9fb55463b264f87d9905e204caa18fa0317088cd0a092d8e6cdcd7"
       }
     },
     {

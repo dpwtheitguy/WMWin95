@@ -22,6 +22,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--references', type=Path,
                         default=ROOT/'config/explorer-client-allocations.json')
+    parser.add_argument('--realized-native', action='store_true',
+                        help='Exercise candidate consumer with measured native metrics; does not accept the live producer.')
     args = parser.parse_args()
     source, assets, references = (p.resolve() for p in
                                  (args.source, args.assets, args.reference_root))
@@ -36,6 +38,8 @@ def main():
     from unittest.mock import patch
     from candidate_scope import inventory
     from win95lx.shell import computer_view
+    from win95lx.shell.explorer_layout import IE4Metrics
+    from win95lx.shell.window_caption import CaptionMetrics
     from win95lx.shell.model import Window
     from win95lx.shell.widgets import Painter
     from win95lx.assets.bitmap import BitmapFont
@@ -43,8 +47,13 @@ def main():
         appearance, DEFAULTS, FONT_ROLES, FontLibrary, _logfont, validate_metrics)
     assert Path(computer_view.__file__).resolve().is_relative_to(source)
     config = json.loads(args.references.read_text())
-    if config.get('schema') != 1 or not config.get('cases'):
-        raise ValueError('A nonempty allocation manifest is required.')
+    selected = config.get('realized_cases') if args.realized_native else config.get('cases')
+    expected = config.get('expected_realized_cases') if args.realized_native else config.get('expected_cases')
+    if (config.get('schema') != 1 or not isinstance(selected, list) or not selected
+            or type(expected) is not int or len(selected) != expected
+            or len({case['name'] for case in selected}) != len(selected)):
+        raise ValueError('A complete nonempty allocation manifest is required.')
+    assert Path(sys.modules[IE4Metrics.__module__].__file__).resolve().is_relative_to(source)
     initial = inventory(source)
     inputs = {}
 
@@ -82,13 +91,26 @@ def main():
         tree_hashes[entry['path']] = digest
     for entry in config['assets']:
         verify(assets, entry)
+    not_applicable=[]
+    for case in config['not_applicable']:
+        meta=json.loads(verify(references,case['metadata']))
+        verify(references,case['framebuffer'])
+        receipt=json.loads(verify(references,case['receipt']))
+        restored=json.loads(verify(references,case['restore']))
+        status=json.loads(verify(references,case['final_status']))
+        if (not receipt['done']['complete'] or not restored['loaded'] or restored['different_pixels']
+                or not restored['dimensions_match'] or not restored['media_equal'] or not status['running']
+                or any(c['class']=='ReBarWindow32' for c in meta['controls'])
+                or meta['os'] != [4,0,1111]):
+            raise ValueError('Classic IE4 rebar absence is not established.')
+        not_applicable.append({'case':case['name'],'reason':'This prepared classic shell has no IE4 ReBarWindow32.'})
     font = BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())
     results = []
     saved = appearance.values
     resolver = appearance.font_resolver
     appearance.font_resolver = FontLibrary(assets/'font-library')
     try:
-        for case in config['cases']:
+        for case in selected:
             meta = json.loads(verify(references, case['metadata']))
             receipt = json.loads(verify(references, case['receipt']))
             restore = json.loads(verify(references, case['restore']))
@@ -129,13 +151,27 @@ def main():
                        hit=lambda *a: None)
             win = Window('computer', 'My Computer', *bounds, web_view=False)
             clips = []
+            metrics = None
+            if args.realized_native:
+                def control(kind, ident=None):
+                    matches=[c for c in meta['controls'] if c['visible'] and c['class']==kind
+                             and (ident is None or c['id']==ident)]
+                    if len(matches)!=1:
+                        raise ValueError('Ambiguous native control metrics.')
+                    return matches[0]
+                sm=meta['system_metrics']
+                metrics=IE4Metrics(CaptionMetrics(sm[0],sm[1],sm[4],sm[5],sm[11],sm[12]),
+                                   control('ReBarWindow32')['font_metrics'][0],
+                                   control('ToolbarWindow32',0)['font_metrics'][0],
+                                   control('msctls_statusbar32')['font_metrics'][0],
+                                   control('ToolbarWindow32',40960)['button_size'][1])
 
             def observe(_shell, painter, *_args, **_kwargs):
                 l, t, r, b = painter.cr.clip_extents()
                 clips.append([int(l), int(t), int(r-l), int(b-t)])
 
             with patch('win95lx.shell.namespace_view.draw', side_effect=observe):
-                computer_view.draw(shell, Painter(cairo.Context(image), font), win)
+                computer_view.draw(shell, Painter(cairo.Context(image), font), win, metrics=metrics)
             if len(clips) != 1:
                 raise ValueError('The runtime did not draw exactly one namespace viewport.')
             actual = clips[0]
@@ -154,6 +190,8 @@ def main():
         raise ValueError('Asset tree changed during allocation check.')
     output.mkdir(parents=True)
     report = dict(passed=all(row['passed'] for row in results), cases=results,
+                  mode='realized-native consumer only' if args.realized_native else 'live default consumer',
+                  not_applicable=not_applicable,
                   inputs=inputs, asset_trees=tree_hashes, scope=config['scope'],
                   source_inventory_sha256=hashlib.sha256(
                       json.dumps(initial, sort_keys=True).encode()).hexdigest())

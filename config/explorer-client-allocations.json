@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Executed IE4 Explorer namespace clipping vs native DefView interior in stock/Golden Era Plus OSR2.5; geometry only, no screenshot, input or other release acceptance. Known-failing migration gate, not a passing release check.",
+  "scope": "Namespace clipping against independent original HWND bounds. Realized-native mode accepts only the IE4 layout consumer with explicit measured control metrics; it does not accept the live Themes producer, field/toolbar pixels, Apply, input or other releases. Default mode remains a held live migration gate.",
   "assets": [
     {
       "path": "ms-sans-serif-8.fnt",
@@ -131,5 +131,214 @@
       "files": 340,
       "sha256": "53116b78cd0ac3a771580a6e772a16e51d7046e80068bece9e882962b3265dc9"
     }
-  ]
+  ],
+  "realized_cases": [
+    {
+      "name": "plus-stock-readonly",
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/plus-baseline1/before.json",
+        "sha256": "2de3894c3efac56cc7fceac3f59f41795c645751268cf5983581f0f4db242e11"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/plus-baseline1/state-before.png",
+        "sha256": "f537f52265c970c1de0840ad98d3c8cfb586e2e7b297dde026cf1340333c7e80"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/plus-baseline1/receipt.json",
+        "sha256": "9f0b67e30967614795bbc5b76a92948de3fc9795a5229752cab90ca12ea665ed"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/plus-baseline1/restore-diff.json",
+        "sha256": "ba127a1736217475e361a86da1f33536456d7457a76bc1667f8108455ad2a737"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/plus-baseline1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "plus-detailed-fonts-after",
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/fonts/plus-detail1/after.json",
+        "sha256": "f21051ed3e37a62cb275e9e2782a7037608f78bba58ff677ddfd4243ceac2fe8"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/fonts/plus-detail1/state-after.png",
+        "sha256": "8f1e07dbda03d49d585c55e3cbb5d69fe2934d0bd579387766aaacf084f6a547"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/fonts/plus-detail1/receipt.json",
+        "sha256": "06089345ed38ac98c5ba99900fb8f48e0fca2354ade1e1b924cafcf3f804376b"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/fonts/plus-detail1/restore-diff.json",
+        "sha256": "92509c7e0200341375f171f86e9d886e78b9eb7ceeaff47974e159dd82df3400"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/fonts/plus-detail1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "plus-detailed-metrics-after",
+      "window": [
+        100,
+        65,
+        512,
+        466
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/metrics/plus-detail3/after.json",
+        "sha256": "9cf65e5ae5964c09b9697d039e1f679eb59d9051294681f297dcea7440d29bb7"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/metrics/plus-detail3/state-after.png",
+        "sha256": "7df706fcddc060ad7576039129d82e2890dc5267c841c6167e782ae0a6d6c980"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/metrics/plus-detail3/receipt.json",
+        "sha256": "c4daccd66d384a609c28ffd00cbea7845d3b045dc53a93657921f8ed17201dd4"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/metrics/plus-detail3/restore-diff.json",
+        "sha256": "725c557229a3a2c1ae4ffdf89a3df8e4a977e45f4c43bf3aa7b0614f9807b325"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/metrics/plus-detail3/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "plus-detailed-both-after",
+      "window": [
+        100,
+        65,
+        512,
+        466
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/both/plus-detail1/after.json",
+        "sha256": "463c3d319ec962634b6ee4980a91fbc0725192bc4485d5341d2d69a92cbcc5cb"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/both/plus-detail1/state-after.png",
+        "sha256": "90441aec65277e47ceb4d30eb6a0092fc33d1243ed7b4378270ddbee8f624f74"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/both/plus-detail1/receipt.json",
+        "sha256": "3f5ca7ff4d0470b6cd41d2b5be941db28030dde10c706403a8656463b0b92a7f"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/both/plus-detail1/restore-diff.json",
+        "sha256": "77fa4a82af60617cfdea682c88d3162a6238d75a8b2feefc663ce185481884b8"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/both/plus-detail1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "plus-nature-fonts-metrics-holdout",
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/nature/plus-detail1/after.json",
+        "sha256": "006e07f3f6a3d70e341c0846eb8daf18c84d53002586c2c8fcaade35626ca7b2"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/nature/plus-detail1/state-after.png",
+        "sha256": "acc107631d0391019301303bce7b18ece9b040b2d6ea843405bc9b3825496f0d"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/nature/plus-detail1/receipt.json",
+        "sha256": "9cea47bd21064f14aed73d3c6159f297c44bc60da531e319db98536de3301484"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/nature/plus-detail1/restore-diff.json",
+        "sha256": "464e091adb2f533c6621eba7ab6b556653a1dd4423468b77dfaebccec9407b2c"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/nature/plus-detail1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    },
+    {
+      "name": "ie4-stock-readonly",
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/ie4-baseline1/before.json",
+        "sha256": "ae07f8f304898d74ce4340be4178dcc2f84eba2accc0b599fea45ccd01266df9"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/ie4-baseline1/state-before.png",
+        "sha256": "18e42f17c957cb23eb09b21dd0a587d02d71c6562e265e7bd48646fa42da22dd"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/ie4-baseline1/receipt.json",
+        "sha256": "c1b0d5c16b11f467e216dba353ec78ae4b903be0248f298e9d9f747cecfc5f3a"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/ie4-baseline1/restore-diff.json",
+        "sha256": "7aab7a8517dd4eeed2c5722e89a6f79891adc2616fe81ac821a2546f78425759"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/ie4-baseline1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    }
+  ],
+  "not_applicable": [
+    {
+      "name": "classic-no-ie4-rebar",
+      "window": [
+        100,
+        65,
+        512,
+        461
+      ],
+      "metadata": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/classic-baseline1/before.json",
+        "sha256": "1d0bf5f3cd6b27ec094420227bca2a829a0e502a4a382805cc970d9371e0232e"
+      },
+      "framebuffer": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/classic-baseline1/state-before.png",
+        "sha256": "b515f19914ca813fd362dbf0e1af13e70800d7003b500623a586d2589a1c9a2d"
+      },
+      "receipt": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/classic-baseline1/receipt.json",
+        "sha256": "0f417525624a6fdc29b407a2c51835ecb365e0391f9536faa976b58acdc08d70"
+      },
+      "restore": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/classic-baseline1/restore-diff.json",
+        "sha256": "a62078acc0269a9658061a61f6da57433a869410977a2e097c10c5e0b6d263e2"
+      },
+      "final_status": {
+        "path": "private/theme-explorer-band-detail-20261219/readonly/classic-baseline1/final-status.json",
+        "sha256": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5"
+      }
+    }
+  ],
+  "expected_cases": 4,
+  "expected_realized_cases": 6
 }

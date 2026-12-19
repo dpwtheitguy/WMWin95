@@ -423,3 +423,8 @@ The shell currently binds the measured stock18px command rectangles; normal and 
 Prepare outside painting: `prepare(decoded_icon_dib_pixels, size=20).resolve(actual_background_index, actual_physical_palette256)`. Pass the returned `ResolvedIcon` to `window_caption.draw`, or call its `paint(p,x,y)` method. This registers opaque indexed coverage with LiveContext so the already realized RGB survives the legacy >256-color filter. Passing its underlying Cairo surface directly drops that provenance. Re-resolve when any destination palette entry or background index changes; source RGB values under transparent AND bits must be preserved.
 
 The caller supplies a verified full physical palette, including hardware DAC realization and current palette ownership. A20-entry logical/preview palette is not sufficient: SRCINVERT can reach otherwise unused entries. Existing live Explorer client layout and runtime palette ownership are not completed by this primitive. Scope/proofs and limitations are in reports/THEME_ICON_PLANES_2026-12-19.md.
+
+
+## IE4 Explorer band allocation
+
+Use `shell/explorer_layout.py` with explicitly realized caption, header/menu/status font cells and toolbar button height. `computer_view.draw(...,metrics=...)` consumes the candidate layout; defaults preserve stock behavior. The live Themes producer is still pending. Do not connect only the caption or assume toolbar labels retain a stock font: Nature wraps its label and changes native button height40→55. Header, entry, toolbar, menu and status have separate font owners. A matching namespace clip does not accept their raster or input. The native consumer passes6cases; ordinary live allocation remains held. See reports/THEME_EXPLORER_LAYOUT_2026-12-19.md.
