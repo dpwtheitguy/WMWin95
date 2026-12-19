@@ -41,7 +41,9 @@
         "reports/THEME_PREVIEW_KEYBOARD_NATIVE_2026-12-19.md",
         "reports/THEME_PRESETS_APPLY_2026-12-19.md",
         "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md",
-        "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
+        "reports/THEME_EXPLORER_BANDS_2026-12-19.md",
+        "reports/THEME_WINDOW_ICON_SOURCE_2026-12-19.md",
+        "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -109,6 +111,23 @@
         "input": "real XTest chooser/Apply, title double-click maximize/restore, keyboard Control Panel, pointer Up/Back",
         "delivery": "not activated",
         "evidence": "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
+      },
+      "appearance_recovery": {
+        "implementation": "authoritative font/metric rollback before persistence and all-consumer notification; error and retry retained",
+        "new_unit_tests": 7,
+        "themes_unit_tests_passing": 260,
+        "actual_guest_scenarios": 4,
+        "resolution_runs": 8,
+        "captures": 24,
+        "native_band_regions_passing": 22,
+        "visible_delivery": "not activated; V27 unchanged,12 user preference files unchanged",
+        "evidence": "reports/THEME_APPEARANCE_RECOVERY_2026-12-19.md"
+      },
+      "window_icon_source_probe": {
+        "placement": "both actual native HICON captions exact at106,70 for window100,65",
+        "artwork": "different prepared IE4 and Plus HICON bitmaps; no universal offset correction",
+        "default_icon": "IE4 Explorer.exe,0; Plus cool.dll,16; cause of HICON choice not isolated",
+        "evidence": "reports/THEME_WINDOW_ICON_SOURCE_2026-12-19.md"
       }
     },
     {

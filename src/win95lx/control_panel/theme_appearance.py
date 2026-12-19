@@ -120,6 +120,10 @@ class Appearance:
         return self.notify_restored_colors() if notify else True
 
     def notify_restored_colors(self):
+        return self.notify_restored()
+
+    def notify_restored(self):
+        """Notify every consumer without letting failed redraws undo recovery."""
         refreshed=True
         for listener in tuple(self.listeners):
             try:listener()
@@ -257,15 +261,20 @@ class AppearanceProvider:
                 self.runtime._install_colors(deepcopy(value),state,notify=False)
         else:
             value,stored=snapshot
-            self.runtime.update(self.component,value)
+            # Restore authoritative state before persistence and notification.
+            # update() deliberately rejects a failed new value; using it here
+            # could reinstall the failed candidate when a redraw callback raises.
+            restored=VALIDATORS[self.component](value)
+            changed=self.runtime.values[self.component]!=restored
+            if changed:self.runtime.values[self.component]=restored
         try:
             if stored is None:self.path.unlink(missing_ok=True)
             elif not self.path.exists() or self.path.read_bytes()!=stored:_replace_appearance_bytes(self.path,stored)
         finally:
             if changed:
-                refreshed=self.runtime.notify_restored_colors()
+                refreshed=self.runtime.notify_restored()
         if changed and not refreshed:
-            raise RuntimeError('Previous colors restored. Display refresh failed.')
+            raise RuntimeError('Previous '+self.component+' restored. Display refresh failed.')
     def load(self):
         if self.path.exists():self.runtime.update(self.component,json.loads(self.path.read_text()))
     def matches(self,value):
