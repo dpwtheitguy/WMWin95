@@ -79,3 +79,11 @@ top rows. The previous source capture also contained focus/cursor differences;
 a retained independent clean591x451 capture matches the new native idle state
 on every pixel. A corrected frame, control offsets and state/color validation
 are being prepared privately; that correction is not yet deployed or accepted.
+
+The public color gate now also uses a fresh empty Python bytecode-cache prefix,
+prevents bytecode writes and verifies the complete source content inventory
+before/after rendering. `-B` alone does not prevent stale adjacent cache reads.
+A disposable-clone negative test deliberately supplied mismatched code in a valid
+same-size/same-mtime cache: ordinary import executed it, while the isolated color
+gate used the restored source and passed27/27. Original frozen sources were not
+modified. Proof: `private/desktop-theme-colors-20261218/cache-isolation-proof.json`.

@@ -264,3 +264,11 @@ Changed inputs fail before rendering; preserve and requalify evidence explicitly
 This offline gate does not accept physical menu input, Theme Apply, fonts, DPI,
 other releases or whole windows. Exact RGB regions use native PNG decoding and
 no rescaling, masking, tolerance or replacement of expected files.
+
+For candidate imports, use a fresh absent `PYTHONPYCACHEPREFIX` together with
+`-B`/`PYTHONDONTWRITEBYTECODE`, propagated and asserted in child processes.
+`-B` stops writes but can still read old adjacent `__pycache__` files. Preserve
+old artifacts, isolate them from the new run and record full source hashes/modes
+before and after. A `.py` module filename alone does not prove that its current
+source supplied the executed code. The public theme-color gate enforces an
+empty read prefix and source-content stability itself.

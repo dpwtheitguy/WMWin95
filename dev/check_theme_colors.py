@@ -45,6 +45,14 @@ def main():
     if output.exists():
         parser.error('Output already exists; preserve evidence with a new name.')
     output.mkdir(parents=True)
+    # -B alone still permits reading adjacent, potentially stale bytecode.
+    cache_prefix = output / 'empty-import-cache'
+    cache_prefix.mkdir(mode=0o700)
+    sys.pycache_prefix = str(cache_prefix)
+    sys.dont_write_bytecode = True
+    source_before = {str(p.relative_to(source)): digest(p) for p in source.rglob('*')
+                     if p.is_file() and '__pycache__' not in p.parts
+                     and p.suffix not in ('.pyc', '.pyo')}
     sys.path[:0] = [str(source), str(ROOT / 'tools')]
     import gi
     gi.require_version('Gtk', '3.0')
@@ -110,7 +118,14 @@ def main():
             if not path.is_relative_to(source):
                 raise RuntimeError('Imported the wrong candidate: ' + name)
             loaded[path.relative_to(source).as_posix()] = digest(path)
-    report = dict(scope='Offline Start up/down and disabled-Undo Edit colors only',
+    source_after = {str(p.relative_to(source)): digest(p) for p in source.rglob('*')
+                    if p.is_file() and '__pycache__' not in p.parts
+                    and p.suffix not in ('.pyc', '.pyo')}
+    if source_before != source_after or any(cache_prefix.rglob('*')):
+        raise RuntimeError('Source changed or isolated bytecode cache was written.')
+    report = dict(source_sha256=source_before, source_unchanged=True,
+                  bytecode_reads='fresh empty prefix', bytecode_writes=False,
+                  scope='Offline Start up/down and disabled-Undo Edit colors only',
                   references_sha256=digest(args.references), source=str(source),
                   imported_source_sha256=loaded, cases=results,
                   passed=all(row['different_pixels'] == 0 for row in results))
