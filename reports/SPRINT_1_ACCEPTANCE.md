@@ -620,3 +620,6 @@ Imported cursor defect documented:override ANI takes static GdkPixbuf/CUR-header
 
 
 User AddRemove theme report:fixed captured body and explicit live list/text colors found. Candidate semantic list/text correction passes4regressions(prior V38fails3),all31AddRemove and6audit units. Native OSR2.5three-profile color captures completed;manual review rejects stale earlyframes and role analysis holds ambiguousActiveTitle/ButtonLight pairs. No recolored artwork staged or release activated. Native normalization/source identity,checkbox/focus/all-theme/live guest/performance gates remain. See ADDREMOVE_THEME_INHERITANCE_2026-12-19.md.
+
+
+Shared theming priority broadened per user:AddRemove,DateTime,allCPL bodies and WordPad. V38source inventory16direct PropertySheet consumers is review scope,not proof all fail. Fresh actual nonadmin V38WordPad4-state capture matches native configuredcolors/fonts/metrics but whole600x411image fails213186pixels,no masks;paired image preserved. No applet or all-profile acceptance. See CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md and WORDPAD_THEME_V38_2026-12-19.md.

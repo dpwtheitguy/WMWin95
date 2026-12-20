@@ -1,0 +1,11 @@
+# Shared theme inheritance priority
+
+User reports Add/Remove,Date/Time and broadly Control Panel failing theme inheritance;WordPad is also reported and freshly reproduced. These requests are cumulative. Do not build more applets while treating a themed caption as complete theme support.
+
+V38source AST inventory finds16direct PropertySheet consumers. This identifies review scope,not16proved failures:DesktopThemes has its own prepared semantic drawing path. Shared PropertySheet.draw paints captured body frames,while _appearance_draw separately repaints the caption. Many consumer draw methods also use fixed FACE/LIGHT/BLACK/NAVY colors. DateTimeWindow specifically hardcodes month/year/calendar/time fields,selection,clock face,time-zone description/choice and unchecked daylight background. Native clock/checkbox roles and actual effects must be measured before changing them blindly. Evidence inventory:private/control-panel-theme-audit-20261219/v38-property-sheet-inventory.json.
+
+Implement one shared prepared-frame/role-rendering path for property sheets,with source-bound native coordinate roles and coherent palette refresh. Then migrate each consumer's dynamic controls to shared semantic controls. A separate GTK scoped-CSS/native-art path is needed for WordPad;it consumes the same appearance contract. All caches must be keyed by source,roles,palette/fonts/metrics and relevant state,prepared outside paint,and preserve pending edits/focus. No blanket fixed-RGB substitution or implicit acceptance of unconverted consumers.
+
+First regression consumers are Add/Remove and Date/Time. Full inventory includes each tab,lists/fields,selection,buttons,checkboxes,scrollbars,disabled/default/pressed/focus and child dialogs. Check stock,all13presets and a contrasting custom role combination at800/1280;already-open,fresh,reopened;real keyboard/pointer,Apply/Cancel/persistence,error recovery and teardown;warm no-file-read/no-decode and timing/idle CPU. Record missing original configurations as not_tested. A working partial migration remains incomplete.
+
+AddRemove candidate and native calibration status:ADDREMOVE_THEME_INHERITANCE_2026-12-19.md. WordPad current full-window failure:WORDPAD_THEME_V38_2026-12-19.md. No new full-applet acceptance or VM release is claimed here. User-visible V38and browser remain unchanged by these isolated checks.

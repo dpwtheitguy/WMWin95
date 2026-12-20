@@ -143,9 +143,9 @@
       "windows": [
         "DateTimeWindow"
       ],
-      "explicitly_requested": false,
+      "explicitly_requested": true,
       "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
-      "status": "not_tested",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -157,7 +157,9 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md"
+      ]
     },
     {
       "id": "desktop_themes",
@@ -635,7 +637,8 @@
         "reports/THEME_WORDPAD_AUDIT_2026-12-19.md",
         "config/wordpad-themed-reference.json",
         "private/theme-wordpad-audit-20261219/comparison.json",
-        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
+        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
+        "reports/WORDPAD_THEME_V38_2026-12-19.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
