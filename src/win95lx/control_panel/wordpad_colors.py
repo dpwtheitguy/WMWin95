@@ -35,3 +35,11 @@ def css(runtime):
 .win95-wordpad scrolledwindow.wordpad-editor {{border-color:{WindowFrame} {ButtonFace} {ButtonFace} {WindowFrame};}}
 .win95-wordpad .wordpad-editor-frame {{border-color:{ButtonShadow} {ButtonHilight} {ButtonFace} {ButtonShadow};}}
 '''.format(**c)).encode('ascii')
+
+
+def draw_editor_bottom(p,width,y):
+ if type(width)is not int or width<2 or type(y)is not int or y<0:
+  raise ValueError('Invalid WordPad editor bottom bounds.')
+ p.fill(0,y,width,1,'ButtonLight')
+ p.fill(0,y,1,1,'ButtonShadow')
+ p.fill(width-1,y,1,1,'ButtonHilight')

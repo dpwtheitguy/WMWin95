@@ -660,18 +660,21 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Shared application; no speculative per-release UI fork",
-      "validation": "72 native chrome primitive comparisons/717192pixels exact;candidate10 actual UID1001 input at800/1280 passes. Whole settled Dangerous50/default35 pixels different;larger caption metrics and other presets unaccepted.",
+      "validation": "Candidate13 actual UID1001 window: settled Dangerous600x411 exact at800/1280,no masks;stock800 exact.963 art and90 chrome region comparisons pass;525 native API answers. Fresh combo-arrow metrics and all-preset/functional gates remain incomplete.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Icon palette,editor marker/corners,caret phase;fresh matched global font metrics;all13 presets and larger caption/menu/icon metrics,full popup/input/persistence/scaling.",
+      "next_action": "Bind native birth-scroll13 combo variant;match fresh global settings/phase;larger caption/icon/menu metrics,all13 presets,popup/input,persistence and scaling. Typed document glyph pixels remain unaccepted.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "9f567c379e4c5eb4a8e996082c2477ef6c9b2d87aa118736e9c3fb3e6dab0686",
+      "source_sha256": "bcdfe847806910c4ca35dcbeae0556dad0203769522c25dafcd26ff0a7d3a1ca",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
         "reports/WORDPAD_CHROME_2026-12-20.md",
-        "config/wordpad-typography-reference.json"
+        "config/wordpad-typography-reference.json",
+        "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
+        "private/wordpad-theme-colors-20261219/official13-800/result.json",
+        "private/wordpad-theme-colors-20261219/official13-1280/result.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -693,7 +696,8 @@
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
-            "reports/WORDPAD_CHROME_2026-12-20.md"
+            "reports/WORDPAD_CHROME_2026-12-20.md",
+            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
@@ -702,16 +706,18 @@
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
-            "reports/WORDPAD_CHROME_2026-12-20.md"
+            "reports/WORDPAD_CHROME_2026-12-20.md",
+            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity.",
+          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Candidate13 settled existing empty Dangerous window matches246600 pixels at800/1280;stock800 same window exact. No fresh/all-preset/full-app inheritance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
-            "reports/WORDPAD_CHROME_2026-12-20.md"
+            "reports/WORDPAD_CHROME_2026-12-20.md",
+            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
           ]
         }
       }

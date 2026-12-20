@@ -56,7 +56,13 @@
         411
       ],
       "ring": 4
-    }
+    },
+    "editor_bottom": [
+      84,
+      453,
+      592,
+      1
+    ]
   },
   "status_control_font": "Actual HWND59393 remains MS Sans Serif,-11,400 in both existing and freshly launched themed windows; not the requested NCM status font.",
   "cases": [

@@ -9,11 +9,20 @@ import json
 from pathlib import Path
 import zlib
 from win95lx.apps.theme_frame import RoleFrame
+from win95lx.assets.live_regions import LiveContext
+
+@dataclass(frozen=True)
+class RenderedSprite:
+    surface: object
+    coverage: object
+    x: int
+    y: int
 
 @dataclass(frozen=True)
 class RenderedFrame:
     surface: object
     coverage: object
+    extras: tuple=()
 
 class PreparedFrames:
     def __init__(self, renderers):
@@ -27,7 +36,7 @@ class PreparedFrames:
         prepared=[]
         for renderer in self.renderers:
             surface=renderer.surface(palette,True,state=state)
-            prepared.append(RenderedFrame(surface,renderer.coverage))
+            prepared.append(RenderedFrame(surface,renderer.coverage,tuple(getattr(renderer,'extras',()))))
         return tuple(prepared)
 
     def prepare(self, palette, state=None):
@@ -39,11 +48,15 @@ class PreparedFrames:
     def draw(self, painter, index, x=0, y=0):
         if self.closed:return
         frame=self.current[index]
-        if frame.coverage is not None:
-            from win95lx.assets.live_regions import LiveContext
-            if isinstance(painter.cr,LiveContext):
-                painter.cr.register(frame.surface,frame.coverage)
-        painter.image(frame.surface,x,y)
+        for sprite in (RenderedSprite(frame.surface,frame.coverage,0,0),*frame.extras):
+            if sprite.coverage is not None and isinstance(painter.cr,LiveContext):
+                painter.cr.register(sprite.surface,sprite.coverage)
+            painter.cr.save()
+            try:
+                painter.cr.rectangle(x+sprite.x,y+sprite.y,sprite.surface.get_width(),sprite.surface.get_height())
+                painter.cr.clip()
+                painter.image(sprite.surface,x+sprite.x,y+sprite.y)
+            finally:painter.cr.restore()
 
 
 def load(assets, names, originals, *, catalogue='property-sheet-roles.json'):

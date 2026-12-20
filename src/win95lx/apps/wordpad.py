@@ -267,6 +267,8 @@ def build_window(assets=None):
             self._art_images={};self._theme_art=None;self._theme_art_index={}
             self._control_font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())if assets else None
             self.load_theme_art()
+            from win95lx.control_panel.palette_icon import load_caption_icon
+            self._caption_icon=load_caption_icon(assets)
             self.external_rtf = None
             self.style_tags = {}
             self.tag_styles = {}
@@ -407,16 +409,16 @@ def build_window(assets=None):
             editor_frame.get_style_context().add_class('wordpad-editor-frame')
             editor_frame.add(viewport)
             edge_path=assets/'wordpad-native-editor-top.png' if assets else None
-            if edge_path and edge_path.is_file():
-                edge=self.art_image(edge_path.name)
-                def editor_edge(widget,context):
-                    context.save()
-                    context.rectangle(0,0,min(widget.get_allocated_width(),edge.get_width()),2)
-                    context.clip();self.paint_art(Painter(context,self._control_font),edge_path.name,edge);context.restore()
-                    return False
-                editor_frame.connect_after('draw',editor_edge)
+            edge=self.art_image(edge_path.name)if edge_path and edge_path.is_file()else None
+            def editor_edge(widget,context):
+                from win95lx.control_panel.wordpad_colors import draw_editor_bottom
+                p=Painter(context,self._control_font)
+                if edge is not None:self.paint_art(p,edge_path.name,edge)
+                draw_editor_bottom(p,widget.get_allocated_width(),widget.get_allocated_height()-1)
+                return False
+            editor_frame.connect_after('draw',editor_edge)
             box.pack_start(editor_frame,True,True,0)
-            self.view.set_left_margin(7)
+            self.view.set_left_margin(9)
             self.status=Gtk.Box()
             self.status_label=Gtk.Label(label='For Help, press F1',xalign=0)
             self.status_label.set_opacity(0)
@@ -453,10 +455,8 @@ def build_window(assets=None):
             mode=None;previous=None
             def changed():
                 nonlocal mode,previous
-                if self._theme_art is not None:
-                    self._theme_art.prepare(appearance.values['colors'],appearance.color_state)
-                    name='wordpad-native-ruler.png'
-                    if name in self._theme_art_index:self.ruler_image=self._theme_art.current[self._theme_art_index[name]].surface
+                frames=self._theme_art.build(appearance.values['colors'],appearance.color_state)if self._theme_art is not None else None
+                caption=self._caption_icon.prepare(appearance.color_state)if self._caption_icon is not None else None
                 data=css(appearance)
                 if data!=previous:provider.load_from_data(data);previous=data
                 indexed=appearance.color_state is not None
@@ -464,12 +464,18 @@ def build_window(assets=None):
                     options=cairo.FontOptions();options.set_antialias(cairo.ANTIALIAS_NONE)
                     PangoCairo.context_set_font_options(context,options if indexed else original)
                     mode=indexed
+                if frames is not None:
+                    self._theme_art.current=frames
+                    name='wordpad-native-ruler.png'
+                    if name in self._theme_art_index:self.ruler_image=frames[self._theme_art_index[name]].surface
+                self.win95_caption_art=caption
                 self.queue_draw()
             def closed(*_):
                 if changed in appearance.listeners:appearance.listeners.remove(changed)
                 Gtk.StyleContext.remove_provider_for_screen(screen,provider)
                 if self._theme_art is not None:self._theme_art.close()
                 self._art_images.clear();self.ruler_image=None
+                self._caption_icon=None;self.win95_caption_art=None
             appearance.listeners.append(changed);self.connect('destroy',closed);changed()
 
         def art_image(self,name):

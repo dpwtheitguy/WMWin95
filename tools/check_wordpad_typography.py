@@ -20,6 +20,7 @@ from win95lx.apps.theme_frame import SYSTEM_COLORS
 from win95lx.control_panel.theme_appearance import appearance, FontLibrary, parse_metrics
 from win95lx.control_panel.menu_typography import draw_heading, heading_geometry, draw_band_edge
 from win95lx.control_panel.status_bar import draw_wordpad_status
+from win95lx.control_panel.wordpad_colors import draw_editor_bottom
 from win95lx.shell.widgets import Painter
 from win95lx.shell.window_caption import draw_frame_edges, draw_text
 
@@ -85,6 +86,8 @@ def run(project_root, assets, asset_manifest, reference, output):
                 draw_band_edge(painter,w,h)
             elif kind == 'status_band':
                 draw_wordpad_status(painter, 'For Help, press F1', w, h)
+            elif kind == 'editor_bottom':
+                draw_editor_bottom(painter,w,0)
             elif kind == 'restored_frame':
                 draw_frame_edges(painter, w, h)
             else:
@@ -108,7 +111,7 @@ def run(project_root, assets, asset_manifest, reference, output):
                              region=kind, pixels=count, different_pixels=different))
     source_names = ('src/win95lx/shell/window_caption.py', 'src/win95lx/shell/widgets.py',
                     'src/win95lx/control_panel/menu_typography.py', 'src/win95lx/control_panel/status_bar.py',
-                    'src/win95lx/assets/live_regions.py')
+                    'src/win95lx/assets/live_regions.py','src/win95lx/control_panel/wordpad_colors.py')
     result = dict(passed=not any(row['different_pixels'] for row in rows), comparisons=len(rows),
                   pixels=sum(row['pixels'] for row in rows),
                   different_pixels=sum(row['different_pixels'] for row in rows), rows=rows,

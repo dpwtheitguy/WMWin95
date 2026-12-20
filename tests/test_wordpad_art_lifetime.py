@@ -80,6 +80,23 @@ class WordPadLifetime(unittest.TestCase):
         frame.surface(DEFAULT_COLORS, True, state=SystemColors.prepare(DEFAULT_COLORS, {}))
         self.assertTrue(frame.unqualified_lifetime)
 
+    def test_fringe_preserves_birth_ink_and_reuses_prepared_sprite(self):
+        colors=deepcopy(DEFAULT_COLORS);colors['ButtonText']=(0,128,0)
+        born=SystemColors.prepare(colors,{})
+        base=self.frame().base
+        frame=LifetimeFrame(base,bytes((254,254,18)),bytes((254,5,254)),[dict(rect=[0,1,3,1],birth_role=18)])
+        frame.surface(colors,True,state=born);sprite=frame.extras[0]
+        self.assertEqual((sprite.x,sprite.y),(0,1));self.assertEqual(pixel(sprite.surface,1),(0,128,0))
+        colors['ButtonText']=(255,0,0);current=SystemColors.prepare(colors,{},born)
+        frame.surface(colors,True,state=current);self.assertEqual(pixel(frame.extras[0].surface,1),(0,128,0))
+        cached=frame.extras
+        with patch.object(Path,'read_bytes',side_effect=AssertionError('warm I/O')):
+            frame.surface(colors,True,state=current)
+        self.assertIs(frame.extras,cached)
+    def test_unbounded_or_invalid_fringe_cannot_load(self):
+        for extra in (dict(rect=[0,1,4,1],birth_role=18),dict(rect=[0,1,3,1],birth_role=True),dict(rect=[0,100,3,1],birth_role=18)):
+            with self.assertRaises(ValueError):
+                LifetimeFrame(self.frame().base,bytes((254,254,18)),bytes((254,5,254)),[extra])
     def test_rejects_overlapping_or_wrong_size_operations(self):
         base = self.frame().base
         with self.assertRaisesRegex(ValueError, 'Overlapping'):

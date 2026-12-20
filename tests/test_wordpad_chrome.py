@@ -11,6 +11,7 @@ import cairo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from win95lx.control_panel.menu_typography import heading_geometry, draw_heading, draw_band_edge
 from win95lx.control_panel.status_bar import draw_wordpad_status
+from win95lx.control_panel.wordpad_colors import draw_editor_bottom
 from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS
 from win95lx.shell.widgets import Painter
 from win95lx.shell.window_caption import draw_frame_edges
@@ -96,6 +97,11 @@ class WordPadChrome(unittest.TestCase):
             self.assertEqual(text.call_args.kwargs, {})  # No system-status font override.
             self.assertEqual([call.args for call in bevel.call_args_list],
                              [(521, 3, 25, 15), (548, 3, 29, 15)])
+    def test_editor_bottom_replaces_gtk_corner_blends_with_native_roles(self):
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,100,5);p=Painter(cairo.Context(image),Font())
+        appearance.values['colors'].update(ButtonFace=[10,11,12],ButtonLight=[1,2,3],ButtonShadow=[4,5,6],ButtonHilight=[7,8,9])
+        draw_editor_bottom(p,100,4)
+        self.assertEqual(pixel(image,0,4),(4,5,6));self.assertEqual(pixel(image,50,4),(1,2,3));self.assertEqual(pixel(image,99,4),(7,8,9))
     def test_warm_chrome_does_not_read_assets(self):
         image = cairo.ImageSurface(cairo.FORMAT_RGB24, 100, 60)
         painter = Painter(cairo.Context(image), Font())

@@ -1,11 +1,11 @@
 """Source binding, palette refresh and no-I/O warm rendering contracts."""
-import hashlib,json,sys,tempfile,unittest,zlib
+import hashlib,json,sys,tempfile,unittest,zlib,struct
 from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import cairo
-from win95lx.control_panel.property_frames import load,PreparedFrames,prepare_all
+from win95lx.control_panel.property_frames import load,PreparedFrames,prepare_all,RenderedSprite
 from win95lx.apps.theme_frame import SYSTEM_COLORS
 
 class PropertyFrames(unittest.TestCase):
@@ -21,7 +21,7 @@ class PropertyFrames(unittest.TestCase):
   (self.root/'property-sheet-roles.json').write_text(json.dumps(self.document))
  def loaded(self):return load(self.root,['frame.png'],[self.surface])
  def test_warm_draw_does_not_load_or_prepare(self):
-  value=self.loaded();value.prepare(self.palette);calls=[];p=NS(cr=None,image=lambda *a:calls.append(a))
+  value=self.loaded();value.prepare(self.palette);calls=[];p=NS(cr=cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24,20,20)),image=lambda *a:calls.append(a))
   with patch.object(Path,'read_bytes',side_effect=AssertionError('paint file read')),patch.object(value.renderers[0],'surface',side_effect=AssertionError('paint preparation')):
    for unused in range(20):value.draw(p,0)
   self.assertEqual(len(calls),20);self.assertIs(calls[0][0],calls[-1][0])
@@ -35,6 +35,31 @@ class PropertyFrames(unittest.TestCase):
   value.renderers=(*value.renderers,NS(surface=lambda *a,**k:(_ for _ in()).throw(ValueError('failed'))))
   with self.assertRaises(ValueError):value.prepare(dict(self.palette,ButtonFace=(1,2,3)))
   self.assertIs(value.current,old)
+ def test_extras_are_published_and_drawn_from_immutable_prepared_frame(self):
+  value=self.loaded();renderer=value.renderers[0]
+  sprite=RenderedSprite(self.surface,None,1,2);renderer.extras=[sprite]
+  value.prepare(self.palette);renderer.extras.append(RenderedSprite(self.surface,None,3,4))
+  calls=[];p=NS(cr=cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24,20,20)),image=lambda *a:calls.append(a))
+  with patch.object(Path,'read_bytes',side_effect=AssertionError('paint I/O')),patch.object(renderer,'surface',side_effect=AssertionError('paint preparation')):
+   value.draw(p,0,5,6)
+  self.assertEqual(len(value.current[0].extras),1)
+  self.assertEqual(calls,[(value.current[0].surface,5,6),(self.surface,6,8)])
+ def test_group_failure_does_not_publish_new_fringe(self):
+  value=self.loaded();renderer=value.renderers[0];old=RenderedSprite(self.surface,None,0,2);renderer.extras=(old,)
+  value.prepare(self.palette);published=value.current
+  renderer.extras=(RenderedSprite(self.surface,None,0,3),)
+  value.renderers=(*value.renderers,NS(surface=lambda *a,**k:(_ for _ in()).throw(ValueError('failed'))))
+  with self.assertRaises(ValueError):value.prepare(dict(self.palette,ButtonFace=(1,2,3)))
+  self.assertIs(value.current,published);self.assertEqual(value.current[0].extras,(old,))
+ def test_source_operator_sprite_blits_cannot_clear_neighboring_client(self):
+  from win95lx.shell.widgets import Painter
+  value=self.loaded();value.renderers[0].extras=(RenderedSprite(self.surface,None,1,2),)
+  value.prepare(self.palette)
+  canvas=cairo.ImageSurface(cairo.FORMAT_RGB24,10,10);cr=cairo.Context(canvas)
+  cr.set_source_rgb(1,0,0);cr.paint();cr.set_operator(cairo.OPERATOR_SOURCE)
+  value.draw(Painter(cr,None),0)
+  canvas.flush();offset=8*canvas.get_stride()+8*4
+  self.assertEqual(struct.unpack_from('=I',canvas.get_data(),offset)[0]&0xffffff,0xff0000)
  def test_source_or_roles_replacement_is_rejected(self):
   (self.root/'frame.png').write_bytes(b'wrong')
   with self.assertRaisesRegex(ValueError,'source identity'):self.loaded()

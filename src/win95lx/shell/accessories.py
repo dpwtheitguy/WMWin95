@@ -414,7 +414,13 @@ def build(kind, shell):
         painter = Painter(context, shell.font)
         painter.fill(0, 0, width, 18, 'ActiveTitle' if window.is_active() else 'InactiveTitle')
         icon = shell.small_images.get(kind)
-        if icon:
+        prepared_icon=getattr(window,'win95_caption_art',None)
+        if prepared_icon is not None:
+            from win95lx.assets.live_regions import LiveContext
+            if prepared_icon.coverage is not None and isinstance(painter.cr,LiveContext):
+                painter.cr.register(prepared_icon.surface,prepared_icon.coverage)
+            painter.image(prepared_icon.surface,2,1)
+        elif icon:
             painter.image(icon, 2, 1)
         context.save()
         title_x = getattr(window, 'win95_caption_text_x', 18 if kind == 'winmine' else 20)

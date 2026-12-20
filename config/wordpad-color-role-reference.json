@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "WordPad4.00.950.0; three prepared OSR2.5 configurations independently; exact-source two-vector control role planes. No RTM/OSR1 or whole-app acceptance. Ruler/editor-top cached birth device indices and XOR birth ButtonText are separately qualified by fresh-vector and causal ink/palette sequences.",
+  "scope": "WordPad4.00.950.0; three prepared OSR2.5 configurations independently; exact-source two-vector control role planes. No RTM/OSR1 or whole-app acceptance. Ruler/editor-top cached birth device indices and XOR birth ButtonText are separately qualified by fresh-vector and causal ink/palette sequences. The editor marker fringe is a separately measured9-pixel birth-ButtonText sprite; validated in existing/fresh/ink/palette sequences. Source-bound16px caption icon birth-nearest-default-device-palette conversion is qualified by175 API cases and vector/font/palette/near/cache captures per profile.",
   "references": {
     "classic:empty": {
       "stock": {
@@ -270,7 +270,157 @@
     "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/build-receipt.json": "e417db974a1d7edd6c4c1e4a780fb42b1375657c4031371b3d65e8de23d7bf63",
     "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/restore-diff.json": "fc61df73294cf25e6ec0c8b8a41fd790b12d4c77d98b17a7f1fa2e3bd7a05324",
     "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/receipt.json": "c13651b23c780009c13fb048ba6d1778e5ec055142046e94860d8c251c64cd34",
-    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/done.json": "005b03c382e96de399263d63ee2d3128e9d17a7e921717b15085f60f0a73bb75"
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/done.json": "005b03c382e96de399263d63ee2d3128e9d17a7e921717b15085f60f0a73bb75",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-stock.png": "93289f80f764cb74268bba32d2756b057814ea579481a7d98be55983acd7c255",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/stock.json": "bc2b2b039aebef06ce381331582e26c2c4504f7b263fb6c82be0fe585f8f7ded",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal1.png": "4dc0589e4f74a56dcd341bf2d10e7e5b5703ac766ddfd3daaa2a595cba263b53",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal1.json": "1230b0de922e9e9d336fd2a5b96d12866f0e544d3fce7b9c39b4fc37e2dcd24f",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal2.png": "32e73b45e38544cddf8354e813a88e74394e160cda67c3c11dae562f2eed0918",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal2.json": "c206a6eb7d3be1a7742c3a45d0eb1d12b3fb39963799dcd4c5e7c566385da0d0",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/probe.c": "b185017e6273d4b9c2586ebe8f3c8f0034bdc54312ec2b0e288f2f0dd486efd1",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/capture.py": "cd3c5f5972739af4790ca47bc85961bb1cf8bec0a56064e858155a0fc18a0e22",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/build-receipt.json": "95846167ff81a935e72248ab25e5b2af543548bce0d42ec591c07cda8f3b5e96",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/restore-diff.json": "9b7cdc429d218607d02b58d3acec20a0e86ba2a7e6b00cebd59a56f588129890",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/receipt.json": "07add60ab4887c2500a3dfcb876646593bd955ab1d3c0cc87ecf3b873810d6e5",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/state-stock.png": "c750ab016c1d68a4302369200d3b0dcb3ee4c25bfe68b7946addacca0bd91119",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/stock.json": "b1cc53b4f7ed338ea7fae47d3686bace865c86df7e42c448dea72c47096d6e1c",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/state-cal1.png": "75d0f2349371dc660bb135e363c10ffdc0845b51ecefa7ca4f78444527124227",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/cal1.json": "0dbd7cbccbb3ddbe627cea9de6b343a5184c295722fa346f06db5a6e06de627f",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/state-cal2.png": "4c1c4bb88b320d821b1a2cd29e8cf1664c511421655d7da7b27b9103e61c7458",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/cal2.json": "b609fe645246becdac5bc13f49461bb5ca25d6eb50283aff464d0d4017d86966",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/probe.c": "19179647d2856445c02e00c9b34e846009895a7576841d587497455369841dde",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/capture.py": "affdd95c74d1bb859f2f6ff4f8c46c8ff1cb5c8fd068a2f8ee0182e65754d2ff",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/build-receipt.json": "dd4e7943de5a2e78b564b87e2cb3cb78d39158c62009ba98a837b31eb517ec0e",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/restore-diff.json": "98252227285b9768d1f14e9e1d6ab003a1715d3ab98473579a6ce483f24afba1",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/receipt.json": "ac3196990961a78356971aaa98aa732e5b07795b35f3b5af8dbc5aa9618414e2",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/state-stock.png": "daa2ba21a04a0972d117c1471786a75dae104d859a7c88b92f951243b5ad6e28",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/stock.json": "f8467f3ad1408f12059cec7cca64d95ca45317e79963c27945db2edbb59a469d",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/state-cal1.png": "c2f7ffafed481bfc090f868611e68ec951bff4a90b8fdf647c7a1f119f593c29",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/cal1.json": "6afb67fe6c43e1c223b9fa0fffba140231b0d3bbca2af69a2b38038c7ece1a1e",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/state-cal2.png": "b8f71122d6471c8a285fbcb0c2ef6e3fb60bb4386934d97d7f50c2a134f4eea0",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/cal2.json": "92c571e40c75ea714c40bc72682c5cbcf8aac33cfb86aed87fb90c12ea46ed60",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/probe.c": "fdb6f0b69956ea2e0a26721f33af9be35d4557794ea8aca93a4239c1f9eef3ca",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/capture.py": "73c4ab228cfe58ca2e74232f33aa0f1cb15cf1dc87a8c8796a04e8623c4441a0",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/build-receipt.json": "0bcda4a5b56cf8f243267a3a49cbb88926c091e9b2bbbe1f31d9c1b719f79cfa",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/restore-diff.json": "9c647ee46004567e2127c3a6875f85bb5a5fb75c90e9fdde8ebeacc6182cffe4",
+    "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/receipt.json": "44503f65311d66d9d037a1c85dbc137db7a45bd4914a68072c4b6b70cfe09ad0",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/state-stock.png": "26e3d5477364e2c56a8bcdb0840f2609c5a58d803df69ccd8f8471f62e8e8e12",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/stock.json": "df97ccfc9cddb55b8cd2e7276c6c591b5c2e4d97b9752ab398bf6033a0a9ee0b",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/state-cal1.png": "a84320aa6401c2ad336055597c11bc16c63d66b23d526d03c586542d997fa368",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/cal1.json": "63226b6b8c01dad49bd116692147dbf923785fe16dbe79ff313e33f41f5b08ef",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/state-cal2.png": "85d21379d1680f7c5c5a9f8f6a3a7c204048785efc099c1adac908f81e61fa2f",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/cal2.json": "b583965f807d31bd13973061a29160283620fa60728aa22de4acd051c1eee880",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/probe.c": "9342a868a0c5347d5d8a633cb6de9ada9a72ee02908c0bf482f4b62ae93af01d",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/capture.py": "ad0bcb2893ec8eac67e946f176612c1ab58c00675f998569255c8cf58d320dba",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/build-receipt.json": "4913b5f2ee25b3a009ab127072cdc33c262019349436d909f205140b9faf52d5",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/restore-diff.json": "e698daa3498125648ed8f84905011ab9e4556810b368caf6102ab4e3c217d0b3",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/receipt.json": "5039ab9816702fd1129696f50b7ad1677999aca27688df8ddfcc12f4a53804d7",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/palette-api.json": "83589b3f7172f97cf481e3e39376cb577614298d5ac831fd45b3cd0a889f3207",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/probe.c": "8fe66b42a5a1392fdb96b62eb7fd3230d2833c3c557070a39700ef681e8f98bd",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/capture.py": "982d3ca42730209cb063f7b1db71807a35068f78842e67625d2e9e2e086bf4ca",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/build-receipt.json": "9190afed2012cefcb0225d247d0d7c86ffb8329dce5b8732b2ddaabb8924e30b",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/restore-diff.json": "d28374287e6c157e1100962b21bcf03844652c47514e408f09201885c1adca85",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/receipt.json": "312cda8d86fbf0f722dc7766866e7fb6562cdd8a925f0eb590c30ba53bfc8465",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-stock.png": "96bc651c110c4acf1627e2924bb34ed483520bd870ac39bc9ed88172623d3b14",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/stock.json": "af31129ecc526de9984f2627b65c15dc95b0699913f64e6b35a4b032481add12",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal1.png": "b244c961a580fb76ee08837e0d55b141ac64290d4764eae85febc49e38154c97",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal1.json": "6b3ea99d3af53f598c768dfaa5d30fedb222804aec5583d8ec70b6b6ab602fad",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal2.png": "e5a9b5c11cf880882717cdd70017bb3dbf3f8bd0aef39b3364290e87be0ba1c9",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal2.json": "8349280e95245f40181379fbf32457bd86754903bb6a02dcbf99d99755eee58a",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/probe.c": "b185017e6273d4b9c2586ebe8f3c8f0034bdc54312ec2b0e288f2f0dd486efd1",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/capture.py": "cd3c5f5972739af4790ca47bc85961bb1cf8bec0a56064e858155a0fc18a0e22",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/build-receipt.json": "95846167ff81a935e72248ab25e5b2af543548bce0d42ec591c07cda8f3b5e96",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/restore-diff.json": "a2039959c5026e21b3fb3459fe19357980e4e3fb17794735c6dbcaf178fe4ce5",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/receipt.json": "3862fdede5c3398028f6610524beb661132881440b54493f843d0bebd8c3bbac",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/state-stock.png": "d9f41180dc3126e143cb0d92a9b31619d0820e98b516570404b94fa81299382d",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/stock.json": "c85704ed412b5ca27c3c9a5aa176d0642f419e591309644d9fa6198d003ea0bb",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/state-cal1.png": "0c67c68e9b10b36cdfd63887f0410f100aea0d850f35e8b5977d9c20741df465",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/cal1.json": "b4eb61a392cea877fcb7728f4554dcf89ef311f2eaa31e33201f5f17c21c3503",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/state-cal2.png": "21dc9a32a834eb35664dec49409ffc9c85b7d11628a94e0abcf5048b3f0563a0",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/cal2.json": "169c92035b3e8829609af73c15ca03fd2e7a996b63073542a5349978da9fe065",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/probe.c": "19179647d2856445c02e00c9b34e846009895a7576841d587497455369841dde",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/capture.py": "affdd95c74d1bb859f2f6ff4f8c46c8ff1cb5c8fd068a2f8ee0182e65754d2ff",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/build-receipt.json": "dd4e7943de5a2e78b564b87e2cb3cb78d39158c62009ba98a837b31eb517ec0e",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/restore-diff.json": "f61fb26d9376911841ca52c5f51d1bde093348b15277edc9cf37826a674d1f5b",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/receipt.json": "e54e5db44c9c50e91089e643a2b82f19ff0ee6e6e19d1ab7575bf211de8774ca",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/state-stock.png": "f4791f12eea254405482c3e6d57c1ebdf5f1e061a27822977e1bb5d7be32fc8c",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/stock.json": "0e9d6df7ca050ef78ed8aecdbac4f076e5ba2167dae6157f602f25fc8da487ef",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/state-cal1.png": "48893b5f36e316397bf574a9078e88f334b25aa81d35c158e68dd4b2bff09e34",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/cal1.json": "3e72423a7f0a63efb9e29aca518fda6db98e778e15be8b37d6215e1f8c369d99",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/state-cal2.png": "0d0050c9f2663e85017ee4446af0c6b0114e5d78d18f7141455f5cb128ba1a6b",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/cal2.json": "90fbf63b0ebeca24f4cdccefc491d06447c5c7505c39ca001e649b09eeac67b6",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/probe.c": "fdb6f0b69956ea2e0a26721f33af9be35d4557794ea8aca93a4239c1f9eef3ca",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/capture.py": "73c4ab228cfe58ca2e74232f33aa0f1cb15cf1dc87a8c8796a04e8623c4441a0",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/build-receipt.json": "0bcda4a5b56cf8f243267a3a49cbb88926c091e9b2bbbe1f31d9c1b719f79cfa",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/restore-diff.json": "091922b26183f6f36d7900e751380656f70294e8db6c458334db6123c50f702c",
+    "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/receipt.json": "2e347920172284ab57d27bdde6d77165d2a5d4ae8c7e6c4027c16e2e114ca54f",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/state-stock.png": "64259cb800f1333ee52ce5d26ea8eedc3afce229b09bbab868e06a0df2e2ec8d",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/stock.json": "200c0201bc8fd885805342fd636665bfdad3c5a0df1f416e874aae46ba511157",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/state-cal1.png": "c902530ef649913f3220bbbad1a86a84b85f7f31e4b9839526114030093c5cc8",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/cal1.json": "7e82082feb13564637315a988f7546d51a54ef66154e467e169d9d0d4aa42d2c",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/state-cal2.png": "7628ad2b9d491e3b0a9c67d4fda389a7945432f587e1a325e256cd74837cc770",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/cal2.json": "bc90ecdb03a5d87c761c52ad58d42517aa5f9e2d4d5cea8e7cbc2a64f73b6b31",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/probe.c": "9342a868a0c5347d5d8a633cb6de9ada9a72ee02908c0bf482f4b62ae93af01d",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/capture.py": "ad0bcb2893ec8eac67e946f176612c1ab58c00675f998569255c8cf58d320dba",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/build-receipt.json": "4913b5f2ee25b3a009ab127072cdc33c262019349436d909f205140b9faf52d5",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/restore-diff.json": "e6090fd23af68774f6bab5e57ad1f174da582098ff0982a6965cbed699fe9da4",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/receipt.json": "7377646f0f0a6e76c2cace9fdc808262e4a104548fd24d61d0bde9f21d759ea5",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/palette-api.json": "83589b3f7172f97cf481e3e39376cb577614298d5ac831fd45b3cd0a889f3207",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/probe.c": "8fe66b42a5a1392fdb96b62eb7fd3230d2833c3c557070a39700ef681e8f98bd",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/capture.py": "982d3ca42730209cb063f7b1db71807a35068f78842e67625d2e9e2e086bf4ca",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/build-receipt.json": "9190afed2012cefcb0225d247d0d7c86ffb8329dce5b8732b2ddaabb8924e30b",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/restore-diff.json": "57195d40cf9af024780aed31398bd5ce7a9312e53d30b1096d60aeb7effe0c18",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/receipt.json": "fe6769b4b6cf566ddea72ed348de05c529f21ffa252b2041722521c9c7b9dd0c",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-stock.png": "ca21d053a18999a5c7c880d489f760f6249bee3db186a3160dfa0e1a9d4d8d7f",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/stock.json": "5a2f38fbd4e38c3e81f605509f93e0083583e5dba608935267e74cbc1e001222",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal1.png": "33656b6f786bb901f6f06e804af00983066e3f272c1e6de35892277d90c613f2",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal1.json": "ce19d5b1b0372b9a89fbd81728cc8470539b9e3fe9e9b0152d37522bbbf378b4",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal2.png": "7a0160acfcb68df9557fc67a990c4567584d7064f23e68e995df2bfc7859c347",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal2.json": "076670ec765562faa108e4288417a3f45d5041d1eb2cffa9bc4cacd5cbcb38d9",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/probe.c": "b185017e6273d4b9c2586ebe8f3c8f0034bdc54312ec2b0e288f2f0dd486efd1",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/capture.py": "cd3c5f5972739af4790ca47bc85961bb1cf8bec0a56064e858155a0fc18a0e22",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/build-receipt.json": "95846167ff81a935e72248ab25e5b2af543548bce0d42ec591c07cda8f3b5e96",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/restore-diff.json": "dfbd72c402f7a63fb72f59b10c660ddf8659332a060ac775270fb28582d22105",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/receipt.json": "384e8cb1aa29ac0bb460752346eb2313c69b89496379b10c72f079e8fb02f125",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/state-stock.png": "a1f224fca381caf0880a15a8f1bb181b003b6548a88b400e4223a9c3bb7d264c",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/stock.json": "a5b6a5af7e63f99fd08d16dc687d8a0280aac85ba6f0ecdeb3a743e9ffcca540",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/state-cal1.png": "0f179d0fcf1a17cf7e71d7d9546e270a61ae7710bc9956dcc1624c9a1d33c037",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/cal1.json": "136bf8bca5ddc8e38896b2fe3160a418882ee5908f23b1155f7c1261bf6d76a9",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/state-cal2.png": "56b587248080298ff0dfe9280b0562957e9a0c304d7cae59f005372bddb0eb7e",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/cal2.json": "58db91475950349abdf773265adb9bf1e3d3ee9a272c71721180f873f246d57d",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/probe.c": "19179647d2856445c02e00c9b34e846009895a7576841d587497455369841dde",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/capture.py": "affdd95c74d1bb859f2f6ff4f8c46c8ff1cb5c8fd068a2f8ee0182e65754d2ff",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/build-receipt.json": "dd4e7943de5a2e78b564b87e2cb3cb78d39158c62009ba98a837b31eb517ec0e",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/restore-diff.json": "1e37ecd070dc9384834567b0dcc29364778a3f2950136271164fa2f81ab7a934",
+    "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/receipt.json": "14f1a2fbf1adf7e5ae9a2367cc807dda4f7e36e91cf1e8ad6a5affc41be0b632",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/state-stock.png": "5a41908f6e9965d24ef5665ca810f166fb862fd7a36920695dfa7dbf33f3c470",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/stock.json": "45a7fc02902d1bf98e4f4806936b8cbbfd698aba13d58b784b7432e74d1f592d",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/state-cal1.png": "bc944ff3c65a2d75dec0466020a7dbb89770fed4e7034e7f0b90a6d6e87bbe44",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/cal1.json": "d6a4d13a49836dc49fb226fe43c73188b3c6e321447db6b620e181b41dd24576",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/state-cal2.png": "892840507f903c3b36d74cefb954e18da856f4ec795d5469176cf72f28ebbca8",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/cal2.json": "0b61a1ee91e2c9cd78d7a7b9a72848d7b3ddcbc5a729d4bef083ac002f930c49",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/probe.c": "fdb6f0b69956ea2e0a26721f33af9be35d4557794ea8aca93a4239c1f9eef3ca",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/capture.py": "73c4ab228cfe58ca2e74232f33aa0f1cb15cf1dc87a8c8796a04e8623c4441a0",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/build-receipt.json": "0bcda4a5b56cf8f243267a3a49cbb88926c091e9b2bbbe1f31d9c1b719f79cfa",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/restore-diff.json": "9a888640a50dc7cf1f5dc4eeeb10b3459930e0c94f7aaff1527fa082c8a53787",
+    "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/receipt.json": "4c52c0e3c20a2fded63c66a4ff4c5a809d3744f61d26760ad71f678922a9b903",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/state-stock.png": "83590d7a609279f47ceb86d7e89b1963f4bdc3fa44f896280a18385d549c20b1",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/stock.json": "76738bada8354f00b12f1ad78b6c73c9427bf43cb6a698ed611ffc3fcacb7fd1",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/state-cal1.png": "8632c11ee052608aa8d7e8ade5232ba9e6966c274bef5c14322ec0aa585b2adc",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/cal1.json": "9a094620bef21e81b3fb0f9d6b0f0bb1c04c5c520876aec4e9857e820beb67b7",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/state-cal2.png": "872a65db6cb3f60a1ab5bf644622dcc823dd3867a46cfb8e47e12243ffbd186c",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/cal2.json": "6d2176349a55d9a7f0c6a2282b62415f7ad061c15130d4f106d42efc3bed1a10",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/probe.c": "9342a868a0c5347d5d8a633cb6de9ada9a72ee02908c0bf482f4b62ae93af01d",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/capture.py": "ad0bcb2893ec8eac67e946f176612c1ab58c00675f998569255c8cf58d320dba",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/build-receipt.json": "4913b5f2ee25b3a009ab127072cdc33c262019349436d909f205140b9faf52d5",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/restore-diff.json": "31d3be5953965ea416ce222d6ce151ea7c74a6e9c7b11b2ecf1a6c91fa203bbc",
+    "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/receipt.json": "c8c44b053c952c4c3add7019c76188679672593629ee98db194ead819ee81255",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/palette-api.json": "83589b3f7172f97cf481e3e39376cb577614298d5ac831fd45b3cd0a889f3207",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/probe.c": "8fe66b42a5a1392fdb96b62eb7fd3230d2833c3c557070a39700ef681e8f98bd",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/capture.py": "982d3ca42730209cb063f7b1db71807a35068f78842e67625d2e9e2e086bf4ca",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/build-receipt.json": "9190afed2012cefcb0225d247d0d7c86ffb8329dce5b8732b2ddaabb8924e30b",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/restore-diff.json": "9b28f0cc02dddb8f6ad8bab37376003d2b5ac728090a0f411a9bd472dded6b00",
+    "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/receipt.json": "653dce890153f987f2ba385d5314e6f5f1ed366a69c531e16e2692dd4ce52ed0"
   },
   "items": {
     "wordpad-native-disabled-copy.png": {
@@ -1294,6 +1444,26 @@
               "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal2.json",
               "metadata_sha256": "fbe75817a665b035140c80e7d3763b93aa27b60799d57a7498ac23e4334e864d"
             }
+          ],
+          "existing": [
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-stock.png",
+              "image_sha256": "02c66316628d7ca7afd6ab0e2efccfa265888eb6215e3d896b634184f553ef23",
+              "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/stock.json",
+              "metadata_sha256": "ff424aa4bf0089509d1e5856c687127012f258f2c40a4113e1f9e1c3bfe8465e"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal1.png",
+              "image_sha256": "2837f6e00dae7a8968f57f1bacb5ec2bea283cd2005b81afb60a984a27a839bc",
+              "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal1.json",
+              "metadata_sha256": "2495cf7506781cf6f26c8233c1bcee6bff4acc2170383bb85e39ccd6a6614efd"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal2.png",
+              "image_sha256": "2a9b1911c6d49bcd1a143e9ca7043d2f35cf406cf645e4d9ec07d987a52b14da",
+              "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal2.json",
+              "metadata_sha256": "1e6c7524b6484a39a832b3da183315f00c42dd520a2c0f9c94ed30e6534ce362"
+            }
           ]
         },
         "ie4": {
@@ -1356,6 +1526,26 @@
               "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal2.json",
               "metadata_sha256": "a61b8a558d40e2b8f911f93fe11d73479b2e1d430a89fbfda87cdb88f4c797cf"
             }
+          ],
+          "existing": [
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-stock.png",
+              "image_sha256": "5456fb0d5fef23399e7acb3526849aafd8cc2cde3972b303e70d52eea62fa02e",
+              "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/stock.json",
+              "metadata_sha256": "fa1890c9717a2547dd0d504444ca236bd714302ab234694155cb6e1fb14a3e30"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal1.png",
+              "image_sha256": "d4bb997c787116f8a61f9460a8a444056cc9f0b1e9265b11f504c4cd66bf22d2",
+              "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal1.json",
+              "metadata_sha256": "8759e04350f736e1234d8aaf230abaef57a1bf596f981fd46f3cb95f7c2cdb4c"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal2.png",
+              "image_sha256": "b12a51529d66c0f03681c9ebaec1a8a879b2fe51738c416ee808c691029c688f",
+              "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal2.json",
+              "metadata_sha256": "be92b8260fc37769e88c111741201576366c560ddd97749d1cd8c39996348afe"
+            }
           ]
         },
         "plus": {
@@ -1417,6 +1607,26 @@
               "image_sha256": "2f0315b21d6aa568e826698eac4bd31e21d74e11b0edfc04ac11db35068ef565",
               "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal2.json",
               "metadata_sha256": "0b11cec9e8de7a3e18fb68e51cddc4dabe50fb7c12a3f44ba56eddd8efc1a6f3"
+            }
+          ],
+          "existing": [
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-stock.png",
+              "image_sha256": "cdec6ff151e5af2c97e90afb91a8f1818004b9225279c8b78ffde970fe9282d7",
+              "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/stock.json",
+              "metadata_sha256": "6794051f4567b141412f6785b0c8db35b83a0205ffe0b2b6e4ddd9f38a91c940"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal1.png",
+              "image_sha256": "46396db8429f9ff84f64a44e3a39dfa477907e3cf73b93210922fb0a52dbdb86",
+              "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal1.json",
+              "metadata_sha256": "6b505371a6bd08a32ca8e8173f8652a25cf5ff472e483eb2aa786f26c5b73038"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal2.png",
+              "image_sha256": "a724e6796725973c9dab5d53c81a966f13e31492aa7e8a1986e3c55f96ba1d0d",
+              "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal2.json",
+              "metadata_sha256": "5e65bb511d07b94d0424815fe855a5f0df7fa4c0c68ab37df4221e7bb35e6c68"
             }
           ]
         }
@@ -1484,6 +1694,26 @@
               "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal2.json",
               "metadata_sha256": "fbe75817a665b035140c80e7d3763b93aa27b60799d57a7498ac23e4334e864d"
             }
+          ],
+          "existing": [
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-stock.png",
+              "image_sha256": "02c66316628d7ca7afd6ab0e2efccfa265888eb6215e3d896b634184f553ef23",
+              "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/stock.json",
+              "metadata_sha256": "ff424aa4bf0089509d1e5856c687127012f258f2c40a4113e1f9e1c3bfe8465e"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal1.png",
+              "image_sha256": "2837f6e00dae7a8968f57f1bacb5ec2bea283cd2005b81afb60a984a27a839bc",
+              "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal1.json",
+              "metadata_sha256": "2495cf7506781cf6f26c8233c1bcee6bff4acc2170383bb85e39ccd6a6614efd"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal2.png",
+              "image_sha256": "2a9b1911c6d49bcd1a143e9ca7043d2f35cf406cf645e4d9ec07d987a52b14da",
+              "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal2.json",
+              "metadata_sha256": "1e6c7524b6484a39a832b3da183315f00c42dd520a2c0f9c94ed30e6534ce362"
+            }
           ]
         },
         "ie4": {
@@ -1545,6 +1775,26 @@
               "image_sha256": "e0965058fdeea32c5232405ec24be58f2778de6b2266741ccbbe3a38124e9a18",
               "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal2.json",
               "metadata_sha256": "a61b8a558d40e2b8f911f93fe11d73479b2e1d430a89fbfda87cdb88f4c797cf"
+            }
+          ],
+          "existing": [
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-stock.png",
+              "image_sha256": "5456fb0d5fef23399e7acb3526849aafd8cc2cde3972b303e70d52eea62fa02e",
+              "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/stock.json",
+              "metadata_sha256": "fa1890c9717a2547dd0d504444ca236bd714302ab234694155cb6e1fb14a3e30"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal1.png",
+              "image_sha256": "d4bb997c787116f8a61f9460a8a444056cc9f0b1e9265b11f504c4cd66bf22d2",
+              "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal1.json",
+              "metadata_sha256": "8759e04350f736e1234d8aaf230abaef57a1bf596f981fd46f3cb95f7c2cdb4c"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal2.png",
+              "image_sha256": "b12a51529d66c0f03681c9ebaec1a8a879b2fe51738c416ee808c691029c688f",
+              "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal2.json",
+              "metadata_sha256": "be92b8260fc37769e88c111741201576366c560ddd97749d1cd8c39996348afe"
             }
           ]
         },
@@ -1608,8 +1858,418 @@
               "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal2.json",
               "metadata_sha256": "0b11cec9e8de7a3e18fb68e51cddc4dabe50fb7c12a3f44ba56eddd8efc1a6f3"
             }
+          ],
+          "existing": [
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-stock.png",
+              "image_sha256": "cdec6ff151e5af2c97e90afb91a8f1818004b9225279c8b78ffde970fe9282d7",
+              "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/stock.json",
+              "metadata_sha256": "6794051f4567b141412f6785b0c8db35b83a0205ffe0b2b6e4ddd9f38a91c940"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal1.png",
+              "image_sha256": "46396db8429f9ff84f64a44e3a39dfa477907e3cf73b93210922fb0a52dbdb86",
+              "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal1.json",
+              "metadata_sha256": "6b505371a6bd08a32ca8e8173f8652a25cf5ff472e483eb2aa786f26c5b73038"
+            },
+            {
+              "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal2.png",
+              "image_sha256": "a724e6796725973c9dab5d53c81a966f13e31492aa7e8a1986e3c55f96ba1d0d",
+              "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal2.json",
+              "metadata_sha256": "5e65bb511d07b94d0424815fe855a5f0df7fa4c0c68ab37df4221e7bb35e6c68"
+            }
           ]
         }
+      },
+      "extras": [
+        {
+          "rect": [
+            6,
+            2,
+            9,
+            1
+          ],
+          "birth_role": 18
+        }
+      ]
+    }
+  },
+  "caption_icon": {
+    "source": "accessory-wordpad.png",
+    "source_sha256": "598d938152c9d06949a8c55e10afde6fce51916fe6127354647c240caaeb8623",
+    "size": [
+      16,
+      16
+    ],
+    "origin": [
+      86,
+      70
+    ],
+    "profiles": {
+      "classic": {
+        "vectors": [
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-stock.png",
+            "image_sha256": "02c66316628d7ca7afd6ab0e2efccfa265888eb6215e3d896b634184f553ef23",
+            "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/stock.json",
+            "metadata_sha256": "ff424aa4bf0089509d1e5856c687127012f258f2c40a4113e1f9e1c3bfe8465e",
+            "new_window": true
+          },
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal1.png",
+            "image_sha256": "2837f6e00dae7a8968f57f1bacb5ec2bea283cd2005b81afb60a984a27a839bc",
+            "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal1.json",
+            "metadata_sha256": "2495cf7506781cf6f26c8233c1bcee6bff4acc2170383bb85e39ccd6a6614efd",
+            "new_window": false
+          },
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal2.png",
+            "image_sha256": "2a9b1911c6d49bcd1a143e9ca7043d2f35cf406cf645e4d9ec07d987a52b14da",
+            "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal2.json",
+            "metadata_sha256": "1e6c7524b6484a39a832b3da183315f00c42dd520a2c0f9c94ed30e6534ce362",
+            "new_window": false
+          }
+        ],
+        "fonts": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-stock.png",
+            "image_sha256": "93289f80f764cb74268bba32d2756b057814ea579481a7d98be55983acd7c255",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/stock.json",
+            "metadata_sha256": "bc2b2b039aebef06ce381331582e26c2c4504f7b263fb6c82be0fe585f8f7ded",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal1.png",
+            "image_sha256": "4dc0589e4f74a56dcd341bf2d10e7e5b5703ac766ddfd3daaa2a595cba263b53",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal1.json",
+            "metadata_sha256": "1230b0de922e9e9d336fd2a5b96d12866f0e544d3fce7b9c39b4fc37e2dcd24f",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal2.png",
+            "image_sha256": "32e73b45e38544cddf8354e813a88e74394e160cda67c3c11dae562f2eed0918",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal2.json",
+            "metadata_sha256": "c206a6eb7d3be1a7742c3a45d0eb1d12b3fb39963799dcd4c5e7c566385da0d0",
+            "new_window": true
+          }
+        ],
+        "palette": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/state-stock.png",
+            "image_sha256": "c750ab016c1d68a4302369200d3b0dcb3ee4c25bfe68b7946addacca0bd91119",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/stock.json",
+            "metadata_sha256": "b1cc53b4f7ed338ea7fae47d3686bace865c86df7e42c448dea72c47096d6e1c",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/state-cal1.png",
+            "image_sha256": "75d0f2349371dc660bb135e363c10ffdc0845b51ecefa7ca4f78444527124227",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/cal1.json",
+            "metadata_sha256": "0dbd7cbccbb3ddbe627cea9de6b343a5184c295722fa346f06db5a6e06de627f",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/state-cal2.png",
+            "image_sha256": "4c1c4bb88b320d821b1a2cd29e8cf1664c511421655d7da7b27b9103e61c7458",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/classic-icon1/cal2.json",
+            "metadata_sha256": "b609fe645246becdac5bc13f49461bb5ca25d6eb50283aff464d0d4017d86966",
+            "new_window": true
+          }
+        ],
+        "near": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/state-stock.png",
+            "image_sha256": "daa2ba21a04a0972d117c1471786a75dae104d859a7c88b92f951243b5ad6e28",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/stock.json",
+            "metadata_sha256": "f8467f3ad1408f12059cec7cca64d95ca45317e79963c27945db2edbb59a469d",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/state-cal1.png",
+            "image_sha256": "c2f7ffafed481bfc090f868611e68ec951bff4a90b8fdf647c7a1f119f593c29",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/cal1.json",
+            "metadata_sha256": "6afb67fe6c43e1c223b9fa0fffba140231b0d3bbca2af69a2b38038c7ece1a1e",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/state-cal2.png",
+            "image_sha256": "b8f71122d6471c8a285fbcb0c2ef6e3fb60bb4386934d97d7f50c2a134f4eea0",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/classic-near1/cal2.json",
+            "metadata_sha256": "92c571e40c75ea714c40bc72682c5cbcf8aac33cfb86aed87fb90c12ea46ed60",
+            "new_window": true
+          }
+        ],
+        "cache": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/state-stock.png",
+            "image_sha256": "26e3d5477364e2c56a8bcdb0840f2609c5a58d803df69ccd8f8471f62e8e8e12",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/stock.json",
+            "metadata_sha256": "df97ccfc9cddb55b8cd2e7276c6c591b5c2e4d97b9752ab398bf6033a0a9ee0b",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/state-cal1.png",
+            "image_sha256": "a84320aa6401c2ad336055597c11bc16c63d66b23d526d03c586542d997fa368",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/cal1.json",
+            "metadata_sha256": "63226b6b8c01dad49bd116692147dbf923785fe16dbe79ff313e33f41f5b08ef",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/state-cal2.png",
+            "image_sha256": "85d21379d1680f7c5c5a9f8f6a3a7c204048785efc099c1adac908f81e61fa2f",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/classic-cache1/cal2.json",
+            "metadata_sha256": "b583965f807d31bd13973061a29160283620fa60728aa22de4acd051c1eee880",
+            "new_window": true
+          }
+        ]
+      },
+      "ie4": {
+        "vectors": [
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-stock.png",
+            "image_sha256": "5456fb0d5fef23399e7acb3526849aafd8cc2cde3972b303e70d52eea62fa02e",
+            "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/stock.json",
+            "metadata_sha256": "fa1890c9717a2547dd0d504444ca236bd714302ab234694155cb6e1fb14a3e30",
+            "new_window": true
+          },
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal1.png",
+            "image_sha256": "d4bb997c787116f8a61f9460a8a444056cc9f0b1e9265b11f504c4cd66bf22d2",
+            "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal1.json",
+            "metadata_sha256": "8759e04350f736e1234d8aaf230abaef57a1bf596f981fd46f3cb95f7c2cdb4c",
+            "new_window": false
+          },
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal2.png",
+            "image_sha256": "b12a51529d66c0f03681c9ebaec1a8a879b2fe51738c416ee808c691029c688f",
+            "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal2.json",
+            "metadata_sha256": "be92b8260fc37769e88c111741201576366c560ddd97749d1cd8c39996348afe",
+            "new_window": false
+          }
+        ],
+        "fonts": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-stock.png",
+            "image_sha256": "96bc651c110c4acf1627e2924bb34ed483520bd870ac39bc9ed88172623d3b14",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/stock.json",
+            "metadata_sha256": "af31129ecc526de9984f2627b65c15dc95b0699913f64e6b35a4b032481add12",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal1.png",
+            "image_sha256": "b244c961a580fb76ee08837e0d55b141ac64290d4764eae85febc49e38154c97",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal1.json",
+            "metadata_sha256": "6b3ea99d3af53f598c768dfaa5d30fedb222804aec5583d8ec70b6b6ab602fad",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal2.png",
+            "image_sha256": "e5a9b5c11cf880882717cdd70017bb3dbf3f8bd0aef39b3364290e87be0ba1c9",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal2.json",
+            "metadata_sha256": "8349280e95245f40181379fbf32457bd86754903bb6a02dcbf99d99755eee58a",
+            "new_window": true
+          }
+        ],
+        "palette": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/state-stock.png",
+            "image_sha256": "d9f41180dc3126e143cb0d92a9b31619d0820e98b516570404b94fa81299382d",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/stock.json",
+            "metadata_sha256": "c85704ed412b5ca27c3c9a5aa176d0642f419e591309644d9fa6198d003ea0bb",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/state-cal1.png",
+            "image_sha256": "0c67c68e9b10b36cdfd63887f0410f100aea0d850f35e8b5977d9c20741df465",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/cal1.json",
+            "metadata_sha256": "b4eb61a392cea877fcb7728f4554dcf89ef311f2eaa31e33201f5f17c21c3503",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/state-cal2.png",
+            "image_sha256": "21dc9a32a834eb35664dec49409ffc9c85b7d11628a94e0abcf5048b3f0563a0",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/ie4-icon1/cal2.json",
+            "metadata_sha256": "169c92035b3e8829609af73c15ca03fd2e7a996b63073542a5349978da9fe065",
+            "new_window": true
+          }
+        ],
+        "near": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/state-stock.png",
+            "image_sha256": "f4791f12eea254405482c3e6d57c1ebdf5f1e061a27822977e1bb5d7be32fc8c",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/stock.json",
+            "metadata_sha256": "0e9d6df7ca050ef78ed8aecdbac4f076e5ba2167dae6157f602f25fc8da487ef",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/state-cal1.png",
+            "image_sha256": "48893b5f36e316397bf574a9078e88f334b25aa81d35c158e68dd4b2bff09e34",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/cal1.json",
+            "metadata_sha256": "3e72423a7f0a63efb9e29aca518fda6db98e778e15be8b37d6215e1f8c369d99",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/state-cal2.png",
+            "image_sha256": "0d0050c9f2663e85017ee4446af0c6b0114e5d78d18f7141455f5cb128ba1a6b",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/ie4-near1/cal2.json",
+            "metadata_sha256": "90fbf63b0ebeca24f4cdccefc491d06447c5c7505c39ca001e649b09eeac67b6",
+            "new_window": true
+          }
+        ],
+        "cache": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/state-stock.png",
+            "image_sha256": "64259cb800f1333ee52ce5d26ea8eedc3afce229b09bbab868e06a0df2e2ec8d",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/stock.json",
+            "metadata_sha256": "200c0201bc8fd885805342fd636665bfdad3c5a0df1f416e874aae46ba511157",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/state-cal1.png",
+            "image_sha256": "c902530ef649913f3220bbbad1a86a84b85f7f31e4b9839526114030093c5cc8",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/cal1.json",
+            "metadata_sha256": "7e82082feb13564637315a988f7546d51a54ef66154e467e169d9d0d4aa42d2c",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/state-cal2.png",
+            "image_sha256": "7628ad2b9d491e3b0a9c67d4fda389a7945432f587e1a325e256cd74837cc770",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/ie4-cache1/cal2.json",
+            "metadata_sha256": "bc90ecdb03a5d87c761c52ad58d42517aa5f9e2d4d5cea8e7cbc2a64f73b6b31",
+            "new_window": true
+          }
+        ]
+      },
+      "plus": {
+        "vectors": [
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-stock.png",
+            "image_sha256": "cdec6ff151e5af2c97e90afb91a8f1818004b9225279c8b78ffde970fe9282d7",
+            "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/stock.json",
+            "metadata_sha256": "6794051f4567b141412f6785b0c8db35b83a0205ffe0b2b6e4ddd9f38a91c940",
+            "new_window": true
+          },
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal1.png",
+            "image_sha256": "46396db8429f9ff84f64a44e3a39dfa477907e3cf73b93210922fb0a52dbdb86",
+            "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal1.json",
+            "metadata_sha256": "6b505371a6bd08a32ca8e8173f8652a25cf5ff472e483eb2aa786f26c5b73038",
+            "new_window": false
+          },
+          {
+            "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal2.png",
+            "image_sha256": "a724e6796725973c9dab5d53c81a966f13e31492aa7e8a1986e3c55f96ba1d0d",
+            "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal2.json",
+            "metadata_sha256": "5e65bb511d07b94d0424815fe855a5f0df7fa4c0c68ab37df4221e7bb35e6c68",
+            "new_window": false
+          }
+        ],
+        "fonts": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-stock.png",
+            "image_sha256": "ca21d053a18999a5c7c880d489f760f6249bee3db186a3160dfa0e1a9d4d8d7f",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/stock.json",
+            "metadata_sha256": "5a2f38fbd4e38c3e81f605509f93e0083583e5dba608935267e74cbc1e001222",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal1.png",
+            "image_sha256": "33656b6f786bb901f6f06e804af00983066e3f272c1e6de35892277d90c613f2",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal1.json",
+            "metadata_sha256": "ce19d5b1b0372b9a89fbd81728cc8470539b9e3fe9e9b0152d37522bbbf378b4",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal2.png",
+            "image_sha256": "7a0160acfcb68df9557fc67a990c4567584d7064f23e68e995df2bfc7859c347",
+            "metadata": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal2.json",
+            "metadata_sha256": "076670ec765562faa108e4288417a3f45d5041d1eb2cffa9bc4cacd5cbcb38d9",
+            "new_window": true
+          }
+        ],
+        "palette": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/state-stock.png",
+            "image_sha256": "a1f224fca381caf0880a15a8f1bb181b003b6548a88b400e4223a9c3bb7d264c",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/stock.json",
+            "metadata_sha256": "a5b6a5af7e63f99fd08d16dc687d8a0280aac85ba6f0ecdeb3a743e9ffcca540",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/state-cal1.png",
+            "image_sha256": "0f179d0fcf1a17cf7e71d7d9546e270a61ae7710bc9956dcc1624c9a1d33c037",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/cal1.json",
+            "metadata_sha256": "136bf8bca5ddc8e38896b2fe3160a418882ee5908f23b1155f7c1261bf6d76a9",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/state-cal2.png",
+            "image_sha256": "56b587248080298ff0dfe9280b0562957e9a0c304d7cae59f005372bddb0eb7e",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-palette/plus-icon1/cal2.json",
+            "metadata_sha256": "58db91475950349abdf773265adb9bf1e3d3ee9a272c71721180f873f246d57d",
+            "new_window": true
+          }
+        ],
+        "near": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/state-stock.png",
+            "image_sha256": "5a41908f6e9965d24ef5665ca810f166fb862fd7a36920695dfa7dbf33f3c470",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/stock.json",
+            "metadata_sha256": "45a7fc02902d1bf98e4f4806936b8cbbfd698aba13d58b784b7432e74d1f592d",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/state-cal1.png",
+            "image_sha256": "bc944ff3c65a2d75dec0466020a7dbb89770fed4e7034e7f0b90a6d6e87bbe44",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/cal1.json",
+            "metadata_sha256": "d6a4d13a49836dc49fb226fe43c73188b3c6e321447db6b620e181b41dd24576",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/state-cal2.png",
+            "image_sha256": "892840507f903c3b36d74cefb954e18da856f4ec795d5469176cf72f28ebbca8",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-near/plus-near1/cal2.json",
+            "metadata_sha256": "0b61a1ee91e2c9cd78d7a7b9a72848d7b3ddcbc5a729d4bef083ac002f930c49",
+            "new_window": true
+          }
+        ],
+        "cache": [
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/state-stock.png",
+            "image_sha256": "83590d7a609279f47ceb86d7e89b1963f4bdc3fa44f896280a18385d549c20b1",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/stock.json",
+            "metadata_sha256": "76738bada8354f00b12f1ad78b6c73c9427bf43cb6a698ed611ffc3fcacb7fd1",
+            "new_window": true
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/state-cal1.png",
+            "image_sha256": "8632c11ee052608aa8d7e8ade5232ba9e6966c274bef5c14322ec0aa585b2adc",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/cal1.json",
+            "metadata_sha256": "9a094620bef21e81b3fb0f9d6b0f0bb1c04c5c520876aec4e9857e820beb67b7",
+            "new_window": false
+          },
+          {
+            "image": "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/state-cal2.png",
+            "image_sha256": "872a65db6cb3f60a1ab5bf644622dcc823dd3867a46cfb8e47e12243ffbd186c",
+            "metadata": "private/wordpad-theme-colors-20261219/native-icon-cache/plus-cache1/cal2.json",
+            "metadata_sha256": "6d2176349a55d9a7f0c6a2282b62415f7ad061c15130d4f106d42efc3bed1a10",
+            "new_window": true
+          }
+        ]
+      }
+    },
+    "api": {
+      "classic": {
+        "path": "private/wordpad-theme-colors-20261219/native-icon-nearest-api/classic-api1/palette-api.json",
+        "sha256": "83589b3f7172f97cf481e3e39376cb577614298d5ac831fd45b3cd0a889f3207"
+      },
+      "ie4": {
+        "path": "private/wordpad-theme-colors-20261219/native-icon-nearest-api/ie4-api1/palette-api.json",
+        "sha256": "83589b3f7172f97cf481e3e39376cb577614298d5ac831fd45b3cd0a889f3207"
+      },
+      "plus": {
+        "path": "private/wordpad-theme-colors-20261219/native-icon-nearest-api/plus-api1/palette-api.json",
+        "sha256": "83589b3f7172f97cf481e3e39376cb577614298d5ac831fd45b3cd0a889f3207"
       }
     }
   }

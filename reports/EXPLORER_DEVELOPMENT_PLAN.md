@@ -372,3 +372,10 @@ The extended catalog now supplies the observed MS Sans Serif−16 and Century Go
 ### 19December: fonts, user test release and remaining consumers
 
 All13 Plus preset font owners and English toolbar button plans are measured for existing/reopened windows;66-record atlas includes the missing italic header. The broader provisional viewport gate still matches8/26: retain separate lifetime/history behavior before live binding. User-authorized V28 delivers validated colors/caption fixes while those experimental rules stay disconnected. New user defects: Web View artwork white rectangles and applet bodies remain stock gray. Audit WordPad, Notepad, Calculator, Event Viewer and all other reproduced windows via config/theme-consumer-audit.json, with distinct native reference scopes. Detailed source/native/delivery evidence: THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md and THEME_TEST_BUILD_V28_2026-12-19.md.
+
+
+### Native lifetime and coordinate lessons — 20December
+
+WordPad now proves that cached marker/icon DDBs retain birth device indices,which recolor when system slots change; a fresh window can differ from an existing one. Do not cache RGB alone or recolor source assets globally. Actual control fonts may remain fixed even when NCM changes. Combo arrow geometry also depends on birth scrollbar metrics; the13px reference is prepared but its consumer remains unfinished. Carry these distinctions into Explorer combo/address/toolbar controls rather than assuming every system request updates every child live.
+
+Publish prepared frame/fringe groups atomically and bound sprite blits. Mirror Cairo fill rules into qualification masks; even-odd holes must exclude client artwork. Verify actual GDK root caret/input coordinates,not just logical focus: the discovered WordPad caret was2px left of native. Exact full-window states now exist at800/1280 for the settled Dangerous window,not all themes or product levels. Evidence and reusable gates: WORDPAD_DDB_LIFETIME_2026-12-20.md,check_wordpad_art.py and check_wordpad_typography.py. No unsupported release evidence inheritance.

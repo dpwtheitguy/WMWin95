@@ -642,10 +642,11 @@
         "reports/WORDPAD_THEME_V38_2026-12-19.md",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
         "reports/WORDPAD_CHROME_2026-12-20.md",
-        "config/wordpad-typography-reference.json"
+        "config/wordpad-typography-reference.json",
+        "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "Whole-window50-pixel failure remains;larger caption/icon metrics,all presets,popups,persistence,scaling and functional workflows remain incomplete. Native status control font intentionally stays MS Sans Serif. Isolated guest only;visibleV38 unchanged."
+      "remaining": "Recorded empty settled Dangerous window exact at800/1280 andstock800 exact;fresh combo metrics,all presets,larger captions/icons,truecolor/lifecycle,typed text,popups,persistence and scaling remain unaccepted. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",

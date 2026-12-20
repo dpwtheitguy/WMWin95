@@ -643,3 +643,6 @@ WordPad lifetime follow-up: native birth-device-index/XOR marker defect correcte
 
 
 Final WordPad chrome candidate10 independently repeats normal nonadmin menu/editor input at800/1280,204 source/3099 assets verified,whole Dangerous50/default35 pixels different. No visibleVM promotion. The contrast-seam primitive gate remains72/72 exact. See WORDPAD_CHROME_2026-12-20.md for frozen archives and residual work.
+
+
+WordPad candidate13: first exact full empty settled Dangerous window at800/1280,246600 pixels per state,no masks;stock800 also exact. Fixed birth-palette icon conversion,9px marker fringe,ButtonLight editor edge and2px caret offset.963 art-region and90 chrome comparisons pass;525 native API answers separate. Fresh combo arrows still134 pixels different plus phase/global-setting qualifications;all themes/metrics/app behavior unaccepted. See WORDPAD_DDB_LIFETIME_2026-12-20.md.

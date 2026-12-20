@@ -472,3 +472,6 @@ WordPad bitmap lifetime: `control_panel/wordpad_art.py` wraps the source-bound s
 
 
 WordPad chrome typography: reuse `window_caption.draw_text` and opt-in restored `draw_frame_edges`; `control_panel/menu_typography` preserves original GtkAccelLabel ownership and measures per-font heading widths. `status_bar.draw_wordpad_status` uses the independently measured control font, not the NCM status request. `LiveContext.set_fill_rule` mirrors Cairo clip holes into coverage. Native validator: `tools/check_wordpad_typography.py`, pinned `config/wordpad-typography-reference.json`, complete asset inventory required. See WORDPAD_CHROME_2026-12-20.md for72 primitive passes,50 remaining whole-window differences and unfinished larger metrics/workflows.
+
+
+Prepared fringes use immutable `RenderedSprite` extras published with `RenderedFrame`; never read mutable renderer extras during paint. Bound each blit even for Cairo SOURCE contexts. `palette_icon.PaletteIcon` is source/size/profile-qualified for the measured16px WordPad icon; retain birth device indices,not cached RGB. Native art gate `tools/check_wordpad_art.py` checks source/catalogue identity and original pixel/API evidence. Actual caret buffer/root coordinates and natural blink phase are separate input/visual requirements. See WORDPAD_DDB_LIFETIME_2026-12-20.md;whole app/all-theme acceptance remains incomplete.

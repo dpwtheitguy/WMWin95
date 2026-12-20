@@ -11,7 +11,7 @@ import struct
 import zlib
 import cairo
 from win95lx.apps.theme_frame import FIXED, SYSTEM_COLORS
-from win95lx.control_panel.property_frames import load as load_roles
+from win95lx.control_panel.property_frames import load as load_roles, RenderedSprite
 from win95lx.control_panel.theme_preferences import native_256_component
 
 
@@ -37,7 +37,7 @@ def read_plane(assets, entry, size):
 
 
 class LifetimeFrame:
-    def __init__(self, base, birth, xor):
+    def __init__(self, base, birth, xor, extras=()):
         self.base = base
         self.size = base.size
         if len(birth) != self.size[0] * self.size[1] or len(xor) != len(birth):
@@ -46,6 +46,22 @@ class LifetimeFrame:
             raise ValueError('Overlapping WordPad lifetime operations.')
         self.operations = tuple((i, a, b) for i, (a, b) in enumerate(zip(birth, xor))
                                 if a != FIXED or b != FIXED)
+        if not isinstance(extras,(list,tuple))or len(extras)>8:
+            raise ValueError('Invalid WordPad fringe set.')
+        self.extra_spec=[]
+        for extra in extras:
+            if not isinstance(extra,dict)or set(extra)!={'rect','birth_role'}:
+                raise ValueError('Invalid WordPad fringe operation.')
+            rect=extra['rect'];role=extra['birth_role']
+            if (not isinstance(rect,(list,tuple))or len(rect)!=4
+                    or any(type(v)is not int for v in rect)or type(role)is not int or not 0<=role<25):
+                raise ValueError('Invalid WordPad fringe geometry.')
+            x,y,w,h=rect
+            if min(x,y)<0 or min(w,h)<1 or x+w>self.size[0]or y+h>self.size[1]+16 or w*h>4096:
+                raise ValueError('WordPad fringe escaped its control.')
+            self.extra_spec.append((tuple(rect),role))
+        self.extra_spec=tuple(self.extra_spec)
+        self.extras=()
         self.birth = None
         self.coverage = None
         self._key = self._surface = self._coverage = None
@@ -63,9 +79,10 @@ class LifetimeFrame:
                 # Do not invent truecolor or cross-mode DDB realization.
                 self.birth = False
             else:
-                roles = {a for _, a, _ in self.operations if a != FIXED} | {18}
+                roles = {a for _, a, _ in self.operations if a != FIXED} | {18} | {role for _,role in self.extra_spec}
                 self.birth = {role: state.indices.get(SYSTEM_COLORS[role]) for role in roles}
         if state is None or self.birth is False:
+            self.extras=()
             self.unqualified_lifetime = True
             self._key, self._surface, self._coverage = key, base, self.coverage
             return base
@@ -86,10 +103,25 @@ class LifetimeFrame:
                         raise ValueError('Unqualified XOR brush.')
                     code = tile[cell] ^ ink[cell]
                 resolved.append((index, device_rgb(state, code)))
+            extras=[]
+            for (x,y,w,h),role in self.extra_spec:
+                tile=self.birth[role]
+                if tile is None or len(tile)!=64 or len(set(tile))!=1:
+                    raise ValueError('Unqualified fringe birth brush.')
+                rgb=device_rgb(state,tile[0])
+                surface=cairo.ImageSurface(cairo.FORMAT_RGB24,w,h);cr=cairo.Context(surface)
+                cr.set_source_rgb(*(v/255 for v in rgb));cr.paint()
+                coverage=None
+                if state.dynamic:
+                    coverage=cairo.ImageSurface(cairo.FORMAT_A8,w,h);cr=cairo.Context(coverage)
+                    cr.set_source_rgb(1,1,1);cr.paint()
+                extras.append(RenderedSprite(surface,coverage,x,y))
         except ValueError:
+            self.extras=()
             self.unqualified_lifetime = True
             self._key, self._surface, self._coverage = key, base, self.coverage
             return base
+        self.extras=tuple(extras)
         self.unqualified_lifetime = False
         result = cairo.ImageSurface(cairo.FORMAT_RGB24, *self.size)
         ctx = cairo.Context(result)
@@ -133,7 +165,7 @@ def load(assets, names, originals):
                 raise ValueError('Unknown WordPad lifetime operation.')
             birth = read_plane(assets, lifetime['birth'], base.size)
             xor = read_plane(assets, lifetime['xor'], base.size)
-            base = LifetimeFrame(base, birth, xor)
+            base = LifetimeFrame(base, birth, xor,lifetime.get('extras',()))
         renderers.append(base)
     model.renderers = tuple(renderers)
     return model
