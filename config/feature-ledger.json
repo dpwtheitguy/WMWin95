@@ -508,7 +508,7 @@
         "status": "incomplete",
         "report": "Pointers, Sounds, etc... opens Preview with a Visuals tab that appears unfinished in the user VM.",
         "source": "src/win95lx/apps/theme_previews.py",
-        "required_followup": "Complete original Windows Default icon/filename preparation and actual Apply/reset validation; stale tooltip and remaining app/theme parity. Suspected main clipping disproved by full decoded equality.",
+        "required_followup": "Current resource-origin labels/provenance,other native theme/page/profile coverage and broader app theme inheritance;whole Themes incomplete.",
         "priority": "Themes completion; screen-saver animation preview remains separately deferred.",
         "evidence": "reports/THEME_VISUALS_AUDIT_2026-12-19.md",
         "validation": "36 related units;48 UID1001 isolated row/input cases at800/1280; actual normal Run and USB selection. Stock78x62 network picture exact at native800,zero/4836pixels. Provider custom/reset checked directly, not Apply UI.",
@@ -540,10 +540,10 @@
         "default_icon_preparation_2026_12_19": {
           "status": "incomplete",
           "implementation": "Candidate producer retains DEFAULT.THM COOL.DLL indices16/17/20/21 and prepares eight32/16px4bpp outputs;no runtime delivery.",
-          "validation": "58 targeted units including six default-asset tests;previous producer fails integration regression. Four native32px regions/4096pixels exact.16px and actual Apply/Cancel/reset,persistence,filename and complete bundle gates pending.",
-          "evidence": "reports/THEME_DEFAULT_ICONS_2026-12-19.md",
-          "delivery": "Not promoted;V35 remains live. Rejected generic fallback failed empty-bin picture by258pixels and was removed.",
-          "next_action": "Qualify16px source/filename bindings,complete bundle and guest effects;correct native probe stale theme diagnostic. No missing-release inheritance."
+          "validation": "70 targeted units;216 guest row/input cases,108 label-page checks.24 full named-default Visuals windows exact,3,302,400pixels;24 native16/32 icon-grid regions exact. Actual XTest Apply/Cancel/custom reset,reopen/new Shell persistence at800/1280. Larger viewport fixed-raster compatibility only.",
+          "evidence": "reports/THEME_TEST_BUILD_V36_2026-12-19.md",
+          "delivery": "V36 7b88576395846815 active:198 source unchanged,3055 assets,31 preferences unchanged;normal USB/Run route,both snapshots verified. Complete seed-based bundle reproduced;standalone setup promotion pending.",
+          "next_action": "Current resource provenance/aliases,other full native themes/pages,tooltip fidelity and full setup/functional levels. No missing-release inheritance."
         }
       }
     },

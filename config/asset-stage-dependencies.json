@@ -737,6 +737,38 @@
       "notes": [
         "Separate classic and IE4/Plus original16px resources; all native export/capture/restoration input hashes are pinned. Default artifact selects IE4; explicit classic/plus artifacts do not establish runtime functional-level switching."
       ]
+    },
+    "stage_theme_default_names": {
+      "private_inputs": [
+        "private/theme-default-small-20261219/native-preview",
+        "private/theme-default-small-20261219/native2-plus/NINFO.TXT",
+        "private/theme-default-small-20261219/native2-plus/COOL.DLL",
+        "private/theme-default-small-20261219/native2-plus/restored.json",
+        "private/cabsets/plus95/DEFAULT.THM"
+      ],
+      "notes": [
+        "Setup-only extension;requires pinned original native row/selection,source DLL and restoration evidence. Never infer labels from Linux output filenames. Full public setup recipe promotion remains pending."
+      ],
+      "upstream_outputs": [
+        "theme-previews.json from existing qualified resource metadata preparation"
+      ],
+      "conservative_code_closure": [
+        "src/win95lx/assets/bitmap.py",
+        "src/win95lx/assets/cursors.py",
+        "src/win95lx/control_panel/mouse_preferences.py",
+        "src/win95lx/control_panel/screensaver_preferences.py",
+        "src/win95lx/control_panel/sound_preferences.py",
+        "src/win95lx/control_panel/theme_appearance.py",
+        "src/win95lx/control_panel/theme_import.py",
+        "src/win95lx/control_panel/theme_preferences.py",
+        "src/win95lx/control_panel/theme_store.py",
+        "src/win95lx/control_panel/wallpaper.py",
+        "src/win95lx/shell/widgets.py",
+        "tools/resources.py",
+        "tools/stage_theme_appearance.py",
+        "tools/stage_theme_default_names.py",
+        "tools/stage_theme_icons.py"
+      ]
     }
   },
   "notes": [

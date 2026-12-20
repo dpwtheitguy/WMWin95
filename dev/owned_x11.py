@@ -24,6 +24,28 @@ def owns_display(display, server_pid):
         return False
 
 
+
+def stop_fixture_wine(fixture_home):
+    """Stop only Wine prefixes created inside this owned temporary fixture."""
+    root=Path(fixture_home)
+    if root.is_symlink()or not root.name.startswith('win95lx-owned-x11-')or root.stat().st_uid!=os.geteuid():
+        raise ValueError('An owned temporary X11 fixture is required.')
+    prefixes=[]
+    for path in root.rglob('prefix'):
+        if path.is_symlink():raise ValueError('A fixture Wine prefix cannot be redirected.')
+        if path.is_dir():
+            if not path.resolve().is_relative_to(root.resolve()):raise ValueError('Wine prefix escaped the fixture.')
+            prefixes.append(path)
+    if not prefixes:return
+    server=shutil.which('wineserver')
+    if server is None:raise RuntimeError('Cannot finish the fixture Wine sessions.')
+    for prefix in prefixes:
+        env={**os.environ,'WINEPREFIX':str(prefix),'WINEARCH':'win32','WINEDEBUG':'-all'}
+        for flag in ('-k','-w'):
+            subprocess.run([server,flag],env=env,check=True,timeout=8,
+                           stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+
+
 def run(script, arguments, size='800x600', timeout=55):
     executable = shutil.which('Xvfb')
     if executable is None:
@@ -50,5 +72,8 @@ def run(script, arguments, size='800x600', timeout=55):
                            env=env, check=True, timeout=timeout)
         finally:
             os.close(read)
-            server.terminate()
-            server.wait(timeout=5)
+            try:
+                stop_fixture_wine(fixture_home)
+            finally:
+                server.terminate()
+                server.wait(timeout=5)

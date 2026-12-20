@@ -25,3 +25,6 @@ A full-screen image preview appeared to show clipped right-hand controls. Reopen
 ## Remaining acceptance
 
 Qualify original16px variants,correct the probe's selected-theme diagnostic,bind native-visible filename casing/provenance,stage the complete candidate asset manifest and verify inherited records,rerun preview matrices and real Apply/Cancel/reset/persistence/custom-icon workflows. Compare native pictures and filenames/full windows at matching conditions before release. RTM/OSR1 remain not_tested; classic/IE4 without Plus lack this sheet. Broader Themes/body/app parity,functional-level switching and tooltip fidelity remain open; saver animation remains separately deferred.
+
+
+V36 follow-up:both sizes/native names and full named-default Visuals windows are now qualified and delivered,with actual Apply/Cancel/reset/persistence at800/1280. See THEME_TEST_BUILD_V36_2026-12-19.md. Whole Themes and Current resource provenance remain incomplete.

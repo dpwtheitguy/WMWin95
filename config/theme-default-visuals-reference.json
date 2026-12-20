@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "Whole Windows Default Visuals preview only,stock prepared Plus95/OSR2.5 IE4,800x600x8,96dpi. Larger guest is fixed-raster compatibility,not native1280 acceptance.",
+  "native_origin": [
+    120,
+    76
+  ],
+  "native_size": [
+    344,
+    400
+  ],
+  "viewports": [
+    "800x600",
+    "1280x720"
+  ],
+  "states": [
+    "pending-default",
+    "reopened-default"
+  ],
+  "icon_profile_sha256": "f31514648c587ee5dedacdec434eb9a29c6daca2dc3934164a835f2ff6a563f5",
+  "native_captures": [
+    {
+      "row": 0,
+      "path": "private/theme-default-small-20261219/native-preview/visuals-0.png",
+      "sha256": "3c81c8f998c84026195edf8833344222f5c43034736793e3e4a6a73e4a8b5c34"
+    },
+    {
+      "row": 1,
+      "path": "private/theme-default-small-20261219/native-preview/visuals-1.png",
+      "sha256": "793a9110acca0070fd9bd3738222cf61c3194b13d5bf424829e9a42e86048dd2"
+    },
+    {
+      "row": 2,
+      "path": "private/theme-default-small-20261219/native-preview/visuals-2.png",
+      "sha256": "999a1a4a0a03b226d00a69e4d3c9bf18e7b48f890dd0cb02e12428027592867a"
+    },
+    {
+      "row": 3,
+      "path": "private/theme-default-small-20261219/native-preview/visuals-3.png",
+      "sha256": "09f8b97403784acc83cb1a2e8ecf6aea2482cd428bc102ada61c46b8c05a26e5"
+    },
+    {
+      "row": 4,
+      "path": "private/theme-default-small-20261219/native-preview/visuals-4.png",
+      "sha256": "684664314ee92ece2df425171ce7bca96cc2a7187802844a6bee20059b5aa58f"
+    },
+    {
+      "row": 5,
+      "path": "private/theme-default-small-20261219/native-preview/visuals-5.png",
+      "sha256": "eda3e66356f751eeb8870e920537700eafa21eb8af779e34740459ec60ad2373"
+    }
+  ]
+}

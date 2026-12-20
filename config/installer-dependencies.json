@@ -867,7 +867,7 @@
     },
     {
       "kind": "desktop-themes-default-icon-setup-extension",
-      "status": "candidate_prepared_not_delivered",
+      "status": "delivered_scoped_v36",
       "private_inputs": [
         "private/cabsets/plus95/COOL.DLL",
         "private/cabsets/plus95/DEFAULT.THM"
@@ -882,8 +882,35 @@
       "installation": "Setup only: stage_theme_appearance retains DEFAULT.THM associations and prepares original32/16px4bpp COOL.DLL variants through stage_theme_icons.stage_default. Do not extract/install from an applet handler. Full bundle and native16px/guest effects gates remain.",
       "evidence": [
         "reports/THEME_DEFAULT_ICONS_2026-12-19.md",
-        "private/theme-default-visuals-20261219/prepared/provenance.json"
-      ]
+        "private/theme-default-visuals-20261219/prepared/provenance.json",
+        "reports/THEME_TEST_BUILD_V36_2026-12-19.md",
+        "private/theme-default-small-20261219/bundle-reproduction.json"
+      ],
+      "delivery": "V36 7b88576395846815:198 source unchanged,3055 assets. Seed-based complete bundle reproduction passes;standalone factory/public recipe promotion remains pending."
+    },
+    {
+      "kind": "desktop-themes-default-resource-name-setup-extension",
+      "status": "delivered_scoped_v36",
+      "private_inputs": [
+        "config/theme-default-icon-reference.json",
+        "private/theme-default-small-20261219/native-preview",
+        "private/theme-default-small-20261219/native2-plus/NINFO.TXT",
+        "private/theme-default-small-20261219/native2-plus/COOL.DLL",
+        "private/theme-default-small-20261219/native2-plus/restored.json",
+        "private/cabsets/plus95/DEFAULT.THM"
+      ],
+      "runtime_packages": [],
+      "services": [],
+      "architectures": [],
+      "installation": "Run stage_theme_default_names after qualified theme-previews metadata during setup. Native observed Windows Default names are separately pinned;only four validated labels change. No resource extraction or package installation on click. Full public setup promotion remains pending.",
+      "evidence": [
+        "reports/THEME_DEFAULT_ICONS_2026-12-19.md",
+        "private/theme-default-small-20261219/native-grid-report.json",
+        "private/theme-default-small-20261219/candidate/receipt.json",
+        "reports/THEME_TEST_BUILD_V36_2026-12-19.md",
+        "private/theme-default-small-20261219/bundle-reproduction.json"
+      ],
+      "delivery": "V36 7b88576395846815:198 source unchanged,3055 assets. Seed-based complete bundle reproduction passes;standalone factory/public recipe promotion remains pending."
     }
   ],
   "installer_requirements": [

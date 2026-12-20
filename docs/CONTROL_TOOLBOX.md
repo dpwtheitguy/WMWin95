@@ -443,3 +443,6 @@ The33-module `config/theme-consumer-audit.json` is a work index, not acceptance 
 
 
 Theme-preview label regression: `dev/check_theme_preview_labels.py` uses `config/theme-preview-label-reference.json` to bind original metadata/captures and exact frozen guest source/assets. It compares labels plus adjacent padding/bevel pixels without masks, including fresh and already-open color/rollback states. See reports/THEME_PREVIEW_LABELS_2026-12-19.md for90 exact scoped regions and limits; this is not whole-applet acceptance. Keep pointer conditions matched and investigate unstable original paint independently before accepting an edge.
+
+
+Default Visuals full-window gate: `dev/check_theme_default_visuals.py` validates frozen guest source/assets and native metadata,then compares all six rows at both test sizes and initial/reopened states without masks. `tools/stage_theme_default_names.py` prepares display labels only from pinned selected-row readback;DLL extraction indices,PE group IDs and image IDs remain distinct. Use `dev/owned_x11.py` for owned GUI fixtures;its teardown stops only Wine prefixes within that temporary root before deleting it. See reports/THEME_TEST_BUILD_V36_2026-12-19.md for24 exact windows,actual effects and profile limitations.

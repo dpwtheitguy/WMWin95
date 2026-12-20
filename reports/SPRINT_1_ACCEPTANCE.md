@@ -585,3 +585,6 @@ V35 delivered nine Themes preview WindowText label roles and teardown-safe live 
 
 
 Default-theme asset cause identified: preparation erased DEFAULT.THM's four COOL.DLL associations. Candidate now retains original32/16px pairs;58 targeted units pass and four32px native regions match exactly.16px/full bundle/Apply/filename gates pending,V35 remains live. A rejected model fallback passed24 guest row cases but failed empty-bin pixels and was removed. Suspected main clipping was disproved by full-frame decoded equality; no workaround. See THEME_DEFAULT_ICONS_2026-12-19.md.
+
+
+V36 delivered original Windows Default16/32px icon bindings and native filename spelling.70 targeted units;216 guest row/input cases,108 label-page checks;actual Apply/Cancel/custom reset,reopen/new Shell persistence at800/1280.24 whole344x400 Visuals windows/3,302,400pixels exact,plus24 native two-size/icon-background regions/15,360pixels. Complete3055-file seed-based bundle reproduced exactly;full inherited provenance passes.31 settings unchanged,normal USB/Run route and both snapshots verified. Corrected two fixture assumptions/lifetime issues without changing product chooser semantics. Whole Themes and Current provenance remain incomplete. See THEME_TEST_BUILD_V36_2026-12-19.md.

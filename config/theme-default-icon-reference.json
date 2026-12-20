@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "profile": "Prepared Plus95 4.40.310 on OSR2.5 IE4,800x600x8,96dpi,English;no release inheritance",
+  "inputs": {
+    "native-preview/VINFO.TXT": {
+      "path": "private/theme-default-small-20261219/native-preview/VINFO.TXT",
+      "sha256": "5fe18ab6e30caf1b966ce288e47ee9d6604754befe8ddac7d70aab3b63b3fa86"
+    },
+    "native-preview/restored.json": {
+      "path": "private/theme-default-small-20261219/native-preview/restored.json",
+      "sha256": "af70c51179b6a43565444d2d00ca6cf256583772f141f5ee07c5c04067439932"
+    },
+    "native-preview/checkpoint.json": {
+      "path": "private/theme-default-small-20261219/native-preview/checkpoint.json",
+      "sha256": "8e790c3d3d3a3df5810a4a2aae7953a572fde606766dacab4ad7d7f4bfd38d24"
+    },
+    "native-preview/FS1.TXT": {
+      "path": "private/theme-default-small-20261219/native-preview/FS1.TXT",
+      "sha256": "3c5bac56342241eaab556b05dd45624ae5d2e98b4400f55cc6573c46c65730c2"
+    },
+    "native-preview/FS2.TXT": {
+      "path": "private/theme-default-small-20261219/native-preview/FS2.TXT",
+      "sha256": "5c943c821445d3f7eb86c2cbd73cb554df38bc3059cd04e11e632577182c090d"
+    },
+    "native-preview/FS3.TXT": {
+      "path": "private/theme-default-small-20261219/native-preview/FS3.TXT",
+      "sha256": "3ff4cc6286bc9fec08632a51b9fe7447af98987e00a96e912bea93e455ba6760"
+    },
+    "native-preview/FS4.TXT": {
+      "path": "private/theme-default-small-20261219/native-preview/FS4.TXT",
+      "sha256": "8f2fd84e3ba7a8d64d66c739db3edf81067fe56d8ecde5e187865012ce675ceb"
+    },
+    "native2-plus/NINFO.TXT": {
+      "path": "private/theme-default-small-20261219/native2-plus/NINFO.TXT",
+      "sha256": "7c95645a3ce504a7a2e94e3110b010316256c21a1e7d735dc3f48442905071d3"
+    },
+    "native2-plus/COOL.DLL": {
+      "path": "private/theme-default-small-20261219/native2-plus/COOL.DLL",
+      "sha256": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a"
+    },
+    "native2-plus/restored.json": {
+      "path": "private/theme-default-small-20261219/native2-plus/restored.json",
+      "sha256": "af70c51179b6a43565444d2d00ca6cf256583772f141f5ee07c5c04067439932"
+    },
+    "native2-plus/checkpoint.json": {
+      "path": "private/theme-default-small-20261219/native2-plus/checkpoint.json",
+      "sha256": "4240349a12dc50d7e2caa081ebccc8624996c85b293b561391379d553b2a4b65"
+    },
+    "build-receipt2.json": {
+      "path": "private/theme-default-small-20261219/build-receipt2.json",
+      "sha256": "0b33fe475dd04cd40aef924b071b8846c7ca332b188140ad42679935ad573a23"
+    },
+    "preview-build-receipt.json": {
+      "path": "private/theme-default-small-20261219/preview-build-receipt.json",
+      "sha256": "6b55e882f7e66bb387dbf4b5555f118e4a15c8b35611292a40b1a7d6aed076a2"
+    },
+    "definition": {
+      "path": "private/cabsets/plus95/DEFAULT.THM",
+      "sha256": "50cf592d2faa818c2a6f93f2ea21b8bf1a62d9674bbd79bee3785a0e79695205"
+    }
+  },
+  "roles": {
+    "computer": 1,
+    "network": 2,
+    "recycle-full": 3,
+    "recycle-empty": 4
+  },
+  "source_dll_sha256": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a"
+}
