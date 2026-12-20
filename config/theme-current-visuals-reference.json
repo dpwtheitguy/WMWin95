@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "scope": "Whole Current Visuals windows after13factory Icons-only Apply/reopen;prepared original Plus95OSR2.5IE4 800x600x8,96dpi,English.1280 fixed-raster compatibility only;other releases not_tested.",
+  "names_profile_sha256": "f7bddf118ff3bc7635e011518bc63fe7e55f1c9e1d995bc6b925ec8b8f614526",
+  "native_origin": [
+    120,
+    76
+  ],
+  "native_size": [
+    344,
+    400
+  ],
+  "native_captures": [
+    {
+      "scene": 0,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-00-row-0.png",
+      "sha256": "34375f3bd23fd873a096acef6e8ebda6bb7b786a12d08c234db0dbe0779aa241"
+    },
+    {
+      "scene": 0,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-00-row-1.png",
+      "sha256": "fe9cf8ed22f94f563cd0bbd9c0d25444ae97279a48ef880d6410ace5a5152a5c"
+    },
+    {
+      "scene": 0,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-00-row-2.png",
+      "sha256": "3bf09bdf9782f8e9c04d552128a5346fb6e74ab1704e165477df031db4f8df84"
+    },
+    {
+      "scene": 0,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-00-row-3.png",
+      "sha256": "d24323c7dda7dfaef534f107c2b8aef91f2a6d70b7c73735024f9b182f2a0549"
+    },
+    {
+      "scene": 0,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-00-row-4.png",
+      "sha256": "c92c1d0c48ca48a72da3c29372e1667bb3c4eb2cd9a282c99c8c3132a9830887"
+    },
+    {
+      "scene": 0,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-00-row-5.png",
+      "sha256": "eb1c39f0cfff3fa874c165212fcc7642ca7fad9d00d3baad73a3512a23d4a2ec"
+    },
+    {
+      "scene": 1,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-01-row-0.png",
+      "sha256": "10c0ce03186df6ab6b1cbe5464c4ab5491693a8db1f26b368488684cf7fbe5ab"
+    },
+    {
+      "scene": 1,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-01-row-1.png",
+      "sha256": "63c03ca1fde98e3678eee2f097f6646f1b34ac5cad3c86a16fe8d0a084c60721"
+    },
+    {
+      "scene": 1,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-01-row-2.png",
+      "sha256": "f80f39b0185f3c841be9d6987615fec56a9c7ec62455d50e5b589bf2d541fcaa"
+    },
+    {
+      "scene": 1,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-01-row-3.png",
+      "sha256": "cfd3efd2a51ba9c3385794be71dff81353cddd4ebc8788e26c37de6693e31fa0"
+    },
+    {
+      "scene": 1,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-01-row-4.png",
+      "sha256": "77defb7c80e6a1cd969004b499fc28a2f86efb246d9ac287ed91d8ed627ec08c"
+    },
+    {
+      "scene": 1,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-01-row-5.png",
+      "sha256": "a5c774bffe2c92fd0811dec32a0816cbb8b02b8121936a1007c81d0c61079a5e"
+    },
+    {
+      "scene": 2,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-02-row-0.png",
+      "sha256": "10c0ce03186df6ab6b1cbe5464c4ab5491693a8db1f26b368488684cf7fbe5ab"
+    },
+    {
+      "scene": 2,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-02-row-1.png",
+      "sha256": "b93f133966ee563d35c6cf7e03d1eb335d0dc535102df36bc2ccd506d82af4f3"
+    },
+    {
+      "scene": 2,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-02-row-2.png",
+      "sha256": "2d8200cf0e34664dee15270e6687a2dbc4f87fefb3f05d7811f94786297e4074"
+    },
+    {
+      "scene": 2,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-02-row-3.png",
+      "sha256": "1eefbf008320fbc7fe65d9733fefd68c75c952b44bf6bf7ed6807c1871cc72f4"
+    },
+    {
+      "scene": 2,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-02-row-4.png",
+      "sha256": "b7f06231a5c0c71c14373e90baab5101ad72918c61b7a040aac9ce499079bb02"
+    },
+    {
+      "scene": 2,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-02-row-5.png",
+      "sha256": "a5c774bffe2c92fd0811dec32a0816cbb8b02b8121936a1007c81d0c61079a5e"
+    },
+    {
+      "scene": 3,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-03-row-0.png",
+      "sha256": "10c0ce03186df6ab6b1cbe5464c4ab5491693a8db1f26b368488684cf7fbe5ab"
+    },
+    {
+      "scene": 3,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-03-row-1.png",
+      "sha256": "40f7457b4ad0e072d01c95fa15b1f661e13cbc0cdb09c4d26c8303420f3e0e26"
+    },
+    {
+      "scene": 3,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-03-row-2.png",
+      "sha256": "3b19154398ed0c14342350c2cc45b21c6138e1b0f1c75d40135ac2bbffde0557"
+    },
+    {
+      "scene": 3,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-03-row-3.png",
+      "sha256": "e996ebcd24483ef03e70e93b1a8b1891b6f55f221a12f51a006cc8cfdf45ae36"
+    },
+    {
+      "scene": 3,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-03-row-4.png",
+      "sha256": "f91972be3633dd0d8568fcbda5dfe192be7fd45e31557fad34e3637087ab98da"
+    },
+    {
+      "scene": 3,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-03-row-5.png",
+      "sha256": "a5c774bffe2c92fd0811dec32a0816cbb8b02b8121936a1007c81d0c61079a5e"
+    },
+    {
+      "scene": 4,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-04-row-0.png",
+      "sha256": "10c0ce03186df6ab6b1cbe5464c4ab5491693a8db1f26b368488684cf7fbe5ab"
+    },
+    {
+      "scene": 4,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-04-row-1.png",
+      "sha256": "8ec5381aad8e72d3d7dfe06de9581832038a6d4e6235b99309b19c67b3d4e70c"
+    },
+    {
+      "scene": 4,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-04-row-2.png",
+      "sha256": "f98d37c8240ffde33ecae592952f4fcec81b19f013a209cb1911bb366a5497b8"
+    },
+    {
+      "scene": 4,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-04-row-3.png",
+      "sha256": "4a30d2040dd5cca5813c344994eb65b65d7718185c9df0cda7743a3fdec847d5"
+    },
+    {
+      "scene": 4,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-04-row-4.png",
+      "sha256": "9cfba1972313a8d963e7c86c7786a95dc3c826a7f616c5f4ce9f72968c06464b"
+    },
+    {
+      "scene": 4,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-04-row-5.png",
+      "sha256": "a5c774bffe2c92fd0811dec32a0816cbb8b02b8121936a1007c81d0c61079a5e"
+    },
+    {
+      "scene": 5,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-05-row-0.png",
+      "sha256": "10c0ce03186df6ab6b1cbe5464c4ab5491693a8db1f26b368488684cf7fbe5ab"
+    },
+    {
+      "scene": 5,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-05-row-1.png",
+      "sha256": "abc7980ef3d04b1d95e82f3821b097d4d98a4d5c7c808c74c5fad255d6870a50"
+    },
+    {
+      "scene": 5,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-05-row-2.png",
+      "sha256": "02a4800907563bf347b7df23f637e3979a429648444a6dd154dae230a18cfc2d"
+    },
+    {
+      "scene": 5,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-05-row-3.png",
+      "sha256": "8a9aa14a21340905538f53be63ef1cb9a1b25a03d7c252ba7c2cb565b3133864"
+    },
+    {
+      "scene": 5,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-05-row-4.png",
+      "sha256": "d63436faa8470c41cb03d92f1d846a27ef9d58abe0e4c1938aed91b4790c2097"
+    },
+    {
+      "scene": 5,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-05-row-5.png",
+      "sha256": "a5c774bffe2c92fd0811dec32a0816cbb8b02b8121936a1007c81d0c61079a5e"
+    },
+    {
+      "scene": 6,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-06-row-0.png",
+      "sha256": "10c0ce03186df6ab6b1cbe5464c4ab5491693a8db1f26b368488684cf7fbe5ab"
+    },
+    {
+      "scene": 6,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-06-row-1.png",
+      "sha256": "bef06d106e65ce2e55f65e972994fa85794202f48eec4f1394507cd1f16fca69"
+    },
+    {
+      "scene": 6,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-06-row-2.png",
+      "sha256": "5e14b866f8be057309b11bf402d30683f736788ab9577f7f03457af3962f8fda"
+    },
+    {
+      "scene": 6,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-06-row-3.png",
+      "sha256": "1db5cda57d067eeb113b5ba5446ff58f735c494b0d06a1ff9741ab268f1f7211"
+    },
+    {
+      "scene": 6,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-06-row-4.png",
+      "sha256": "2fd01f2a783090f795591bdb6fa6df627a7c98335451635652a01f29b305bfe0"
+    },
+    {
+      "scene": 6,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-06-row-5.png",
+      "sha256": "a5c774bffe2c92fd0811dec32a0816cbb8b02b8121936a1007c81d0c61079a5e"
+    },
+    {
+      "scene": 7,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-07-row-0.png",
+      "sha256": "e0b26080fd1186462db754a40268f613ed2448b003c43a5340a4654646cbe835"
+    },
+    {
+      "scene": 7,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-07-row-1.png",
+      "sha256": "4e278055903084df86a61ab29ce4437d826855e5f920fa23c752979bcef19ced"
+    },
+    {
+      "scene": 7,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-07-row-2.png",
+      "sha256": "d5931573fc3b37b75f0b0e66b3e0c852422b03df38a19779ab35c644d803256c"
+    },
+    {
+      "scene": 7,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-07-row-3.png",
+      "sha256": "eb1c09ac4db97d650f6725c71173bd6f995f58131e4819579200af414a4e63fc"
+    },
+    {
+      "scene": 7,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-07-row-4.png",
+      "sha256": "176a82ea2bdd77dc2609a4f2333964576316e395742c34deb316148edd038405"
+    },
+    {
+      "scene": 7,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-07-row-5.png",
+      "sha256": "78d10ac67c3e26a2ae779d864f254cb01c7b1865036f93cf2217c992cd5ed4c2"
+    },
+    {
+      "scene": 8,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-08-row-0.png",
+      "sha256": "e0b26080fd1186462db754a40268f613ed2448b003c43a5340a4654646cbe835"
+    },
+    {
+      "scene": 8,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-08-row-1.png",
+      "sha256": "172b2f7dedda912998252f63d372d6cfad932f84396c3f321901f44f905ba28f"
+    },
+    {
+      "scene": 8,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-08-row-2.png",
+      "sha256": "be81e8c24a7a91935090463ad0b1aa7c3254160d3725bd9be118ae8c10d0efd3"
+    },
+    {
+      "scene": 8,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-08-row-3.png",
+      "sha256": "f44801d782a419ff5a71946f81d134f158a73c4543a893b34303fda26c1eef40"
+    },
+    {
+      "scene": 8,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-08-row-4.png",
+      "sha256": "143739e34cf61ab5edada3b941e0b4170d1e70ee15b4251fbff4b06aa590de12"
+    },
+    {
+      "scene": 8,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-08-row-5.png",
+      "sha256": "78d10ac67c3e26a2ae779d864f254cb01c7b1865036f93cf2217c992cd5ed4c2"
+    },
+    {
+      "scene": 9,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-09-row-0.png",
+      "sha256": "e0b26080fd1186462db754a40268f613ed2448b003c43a5340a4654646cbe835"
+    },
+    {
+      "scene": 9,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-09-row-1.png",
+      "sha256": "96443b997edbe9e145f2f7d4e6eb88fe86c449fd7b76569082059724b0fa6be1"
+    },
+    {
+      "scene": 9,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-09-row-2.png",
+      "sha256": "52821e980a35dc697503cf9f89bcffaf60a55aa1bfed145a23e2b4bb37a6368f"
+    },
+    {
+      "scene": 9,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-09-row-3.png",
+      "sha256": "5c00cb910cce937d6f3420a748b48c0e1ebe2c868d2f0a1e9226ff170e660b82"
+    },
+    {
+      "scene": 9,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-09-row-4.png",
+      "sha256": "6a4ee48ff61477cd33f4514d4a651ef607d8ba2839c78e3b46778e4826ec9fbd"
+    },
+    {
+      "scene": 9,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-09-row-5.png",
+      "sha256": "78d10ac67c3e26a2ae779d864f254cb01c7b1865036f93cf2217c992cd5ed4c2"
+    },
+    {
+      "scene": 10,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-10-row-0.png",
+      "sha256": "e0b26080fd1186462db754a40268f613ed2448b003c43a5340a4654646cbe835"
+    },
+    {
+      "scene": 10,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-10-row-1.png",
+      "sha256": "ff88adf8637f089d85ed77c2a0b599252868ee44f22cb1c315f69dcaa86b5759"
+    },
+    {
+      "scene": 10,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-10-row-2.png",
+      "sha256": "7f5084bb0262120df7b1df4c9838bcb10d6a8c9b9de62e677683553b3fd8a3d4"
+    },
+    {
+      "scene": 10,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-10-row-3.png",
+      "sha256": "fc07110dc6f172eafda8ed8b5a9e17d519d71e874ff0dedc9c6bf09e9338ba7f"
+    },
+    {
+      "scene": 10,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-10-row-4.png",
+      "sha256": "6c4ca5b4a02ef94a9862a70209bba9d8f1d181b4a939acb993149d1983c344a7"
+    },
+    {
+      "scene": 10,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-10-row-5.png",
+      "sha256": "78d10ac67c3e26a2ae779d864f254cb01c7b1865036f93cf2217c992cd5ed4c2"
+    },
+    {
+      "scene": 11,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-11-row-0.png",
+      "sha256": "e0b26080fd1186462db754a40268f613ed2448b003c43a5340a4654646cbe835"
+    },
+    {
+      "scene": 11,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-11-row-1.png",
+      "sha256": "d81eda20da0bb184c39425b11f217ad25bb6c14b68b1d625bb052a859ad81de4"
+    },
+    {
+      "scene": 11,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-11-row-2.png",
+      "sha256": "a4cb208a8f9f9e55a714ae68aff6b43ac6c1d52750068cab7ee1fc1062909b25"
+    },
+    {
+      "scene": 11,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-11-row-3.png",
+      "sha256": "95cfee401bb63ccbce69e8c60a0a6091b6ba7abc0bfc549de9c2747922e064b5"
+    },
+    {
+      "scene": 11,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-11-row-4.png",
+      "sha256": "e557fdff07d945b6e2ecbd11e684c8b6ac329820df95673fbccaac392fb327a3"
+    },
+    {
+      "scene": 11,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-11-row-5.png",
+      "sha256": "78d10ac67c3e26a2ae779d864f254cb01c7b1865036f93cf2217c992cd5ed4c2"
+    },
+    {
+      "scene": 12,
+      "row": 0,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-12-row-0.png",
+      "sha256": "e0b26080fd1186462db754a40268f613ed2448b003c43a5340a4654646cbe835"
+    },
+    {
+      "scene": 12,
+      "row": 1,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-12-row-1.png",
+      "sha256": "ff4c3b1b91301dfbec08981fb197d0dc075296290e1a5637724610a4fed6565c"
+    },
+    {
+      "scene": 12,
+      "row": 2,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-12-row-2.png",
+      "sha256": "a7c4599236e458e854bfe81e5e07e1f299f93a0ad8b55969957d8981a925779c"
+    },
+    {
+      "scene": 12,
+      "row": 3,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-12-row-3.png",
+      "sha256": "56b7ca22514685837237ecec8100204c5909b779e8faa4c04c1e0d0d29e0986d"
+    },
+    {
+      "scene": 12,
+      "row": 4,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-12-row-4.png",
+      "sha256": "b474f668975d44aa0e049f59c7ef7a644795f69274f31d3eb00cc0494adc4929"
+    },
+    {
+      "scene": 12,
+      "row": 5,
+      "path": "private/theme-current-resources-20261219/native-batch2/scene-12-row-5.png",
+      "sha256": "78d10ac67c3e26a2ae779d864f254cb01c7b1865036f93cf2217c992cd5ed4c2"
+    }
+  ]
+}

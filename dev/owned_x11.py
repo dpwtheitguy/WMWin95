@@ -42,8 +42,15 @@ def stop_fixture_wine(fixture_home):
     for prefix in prefixes:
         env={**os.environ,'WINEPREFIX':str(prefix),'WINEARCH':'win32','WINEDEBUG':'-all'}
         for flag in ('-k','-w'):
-            subprocess.run([server,flag],env=env,check=True,timeout=8,
-                           stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            try:
+                subprocess.run([server,flag],env=env,check=True,timeout=8,
+                               stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            except subprocess.CalledProcessError as error:
+                # wineserver -k reports1 without output when no server exists.
+                # The mandatory -w below must still confirm shutdown succeeds.
+                if flag=='-k'and error.returncode==1 and not error.stdout and not error.stderr:continue
+                error.add_note('Owned Wine prefix '+str(prefix)+': '+(error.stderr or 'No stderr was captured.').strip())
+                raise
 
 
 def run(script, arguments, size='800x600', timeout=55):

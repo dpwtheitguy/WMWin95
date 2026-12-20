@@ -146,7 +146,8 @@
       ],
       "checks": [
         "Owned Xvfb test surfaces",
-        "Private asset provenance and package SHA256 validation"
+        "Private asset provenance and package SHA256 validation",
+        "Modern resolution QA uses existing Python3 GI/GdkPixbuf2 namespace for exact PNG-region decoding,xrandr/cvt and QMP absolute pointer.20MODERN_MODES+800reference exercised onV37;Theme/DPI/physical acceptance separate. Root QA Python imports must use-B/PYTHONDONTWRITEBYTECODE to preserve frozen releases."
       ],
       "build_artifacts": [
         {
@@ -920,6 +921,15 @@
       ],
       "source_sha256": "6bc99973f92db1a2e495cc03b4296ed699938e80d0e930fa86b2f0e96f2798e7",
       "installation": "QA-only original resource input for dev/check_theme_preview_inventory.py. Existing Python3 standard library and PE reader;no runtime package,architecture,service or applet-click preparation. Original payload remains private. Does not establish other-profile or behavior acceptance."
+    },
+    {
+      "kind": "themes-current-native-resource-and-visual-gates",
+      "catalog": "config/theme-current-resource-reference.json;config/theme-current-visuals-reference.json",
+      "private_inputs": [
+        "private/theme-current-resources-20261219/native-batch2/",
+        "Original Plus95 THM/ICO/COOL.DLL sources pinned individually by the resource profile"
+      ],
+      "installation": "Setup-only stage_theme_current_names.py binds Current logical labels to original source/readback. Pixel references are QA-only78frames. Incremental V37bundle qualifies;standalone recipe promotion remains pending. No runtime extraction,package,architecture or service added."
     }
   ],
   "installer_requirements": [

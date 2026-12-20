@@ -391,3 +391,29 @@ does not qualify a4GiB RAM checkpoint. Do not put this gate in read-only status,
 evidence export or recovery commands that may be needed when space is low.
 Preserve partial evidence and inspect the original process handle before retrying.
 Do not delete VM snapshots or reference assets as an automatic response.
+
+### Current Themes resource windows
+
+Use dev/check_theme_current_visuals.py with the frozen source/assets directory,
+actual v7guest evidence,reference root and a new private output. Its two profiles
+bind original resource readbacks/source files and78original whole-window image
+hashes separately. It checks156Current windows after13Icons-only Apply/reopen
+flows at800×600 and1280×720;the larger viewport is compatibility with the native
+800reference. The separate dev/check_theme_default_visuals.py gate protects the
+named default's24states. A changed/stale source or art inventory must fail before
+comparison output. See reports/THEME_TEST_BUILD_V37_2026-12-19.md.
+
+For the first20modern-target driver/input pass,use:
+
+```sh
+/usr/bin/python3 -B dev/check_guest_resolutions.py --suite modern --decoder pixbuf --output private/new-resolution-run
+```
+
+This controls the visible development VM and restores its original mode. It
+requires the development GTK/GdkPixbuf namespace and2GiB host capacity;the driver
+checks capacity before VM input. It verifies framebuffer sizes and an absolute
+pointer opening Start,then compares fixed menu pixels to the implementation's
+800reference. It does not accept original Windows pixels at modern sizes,other
+applet windows,DPI/fractional zoom or physical monitors. Worktree runs can pass
+--project-root pointing at the actual private VM workspace. All guest-side
+maintenance Python imports must disable bytecode to preserve frozen releases.

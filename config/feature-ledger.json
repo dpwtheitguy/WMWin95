@@ -22,8 +22,8 @@
       "owner": "root",
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated.",
-      "delivery": "Visible V27 4f240a1e2b87ff2a,193 source/3004 assets exact;12 preferences unchanged, no bytecode. Source-only Close release/pressed/dotted-focus fix. Working checkpoint theme-close-v27-qualified-20261219 verified. Themes remains incomplete.",
-      "next_action": "User V34 active:Visuals focused-list region exact. Next confirmed static-label color-role discrepancy,then current preview filename/assignment semantics and WordPad/applet body theme roles. Full Themes/functional levels and missing release evidence remain incomplete.",
+      "delivery": "Visible V37 f0b8b042f95314a9:198source/3055assets exact,31preferences unchanged. Current original resource labels/290pxviewport delivered;135targeted units,180exact whole-window comparisons. Before/visible checkpoints verified. Whole Themes remains incomplete.",
+      "next_action": "Reconcile existing30customization/provider evidence with current build and close uncovered UI/effect cases. Finish Pointer/Sound preview behavior/native gates,alltheme app propagation,20target Theme-dialog/DPI/fractional/hardware coverage and actual optional Plus lifecycle. V37is live;no unavailable-release inheritance.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py",
@@ -52,7 +52,8 @@
         "reports/THEME_EXPLORER_FONT_OWNERSHIP_2026-12-19.md",
         "reports/THEME_TEST_BUILD_V28_2026-12-19.md",
         "config/theme-consumer-audit.json",
-        "reports/THEME_WORDPAD_AUDIT_2026-12-19.md"
+        "reports/THEME_WORDPAD_AUDIT_2026-12-19.md",
+        "reports/THEME_TEST_BUILD_V37_2026-12-19.md"
       ],
       "blockers": [],
       "variants": {
@@ -548,11 +549,11 @@
       },
       "current_resource_provenance_2026_12_19": {
         "status": "incomplete",
-        "implementation": "Candidate resource origins/display labels separated;filename scroll corrected to native290px viewport. Read-only preview retained. Manual Sounds/Mouse/Display/custom-icon/SaveAs routes need independent end-to-end acceptance.",
-        "validation": "109 focused tests pass,including7 storage checks. Interrupted72guest frames:59 exact,13 filename-scroll failures. Corrected actual host painter composites72wholewindows exact/9907200pixels;not guest acceptance. Original Visuals ES_READONLY verified78states. Native312icon regions exact. Full rebuilt guest workflow/larger gate held for storage.",
-        "delivery": "Undelivered candidate frozen198source/3055assets with full inherited provenance validated. V36 remains live;guest test interrupted by host disk exhaustion/QMP nospace;user preferences verified unchanged after restart. No completed guest acceptance.",
-        "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
-        "next_action": "Resolve storage with user before allocating tests,rebuild corrected source candidate and complete guest800/1280 Apply/Cancel/reopen/pixel gates. Validate manual customization routes;no full Themes or missing-release acceptance."
+        "implementation": "Current original resource provenance/display names and290pxEdit viewport delivered. Unknown/mixed/external origins retain actual paths. Whole Themes incomplete.",
+        "validation": "135targeted units;156Current and24named-default wholewindows exact/24768000pixels. Actual26Icons-only Apply/reopen flows plus named-default cancellation/custom reset/new-Shell persistence. Normal USB/Run proof exact after pointer-away settle. Guest/source/asset/config readback passes.",
+        "delivery": "V37 f0b8b042f95314a9 active,198source/3055assets,31preferences unchanged;before/visible checkpoints verified.12approved older snapshots deleted;all100unapproved preserved before newV37checkpoints.",
+        "evidence": "reports/THEME_TEST_BUILD_V37_2026-12-19.md",
+        "next_action": "Pointer/Sound full workflows/native pixels,manual customization evidence reconciliation,broader app appearance,standalone setup and Plus lifecycle remain incomplete."
       },
       "preview_resource_inventory_2026_12_19": {
         "status": "incomplete",
@@ -569,6 +570,22 @@
         "delivery": "No new VM release. V36 unchanged;disk-capacity hold and snapshot approval pending.",
         "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
         "next_action": "Actual guest sound selection,Play/Stop,natural completion,tab/close cancellation,error recovery and native picture comparisons after storage is available."
+      },
+      "themes_plus_and_modern_display_requirements_2026_12_19": {
+        "status": "incomplete",
+        "implementation": "Required:Desktop Themes and bundled Plus95 components gated by actual optional-component state,independent of release/IE4. Runtime integration remains false/planned in functional-profiles;live Themes catalog entry is unconditional. Base Display/Mouse/Sounds remain available.",
+        "validation": "Current800/1280captures do not accept requested20modernresolution/DPI/input targets. No actual Plus uninstall/reinstall gating acceptance yet.",
+        "delivery": "Requirements recorded;no gating or modern-display completion claimed.",
+        "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
+        "next_action": "Complete20target layout/input/DPI matrix and implement/test actual AddRemove Plus component lifecycle,alllaunch routes,persistence/rollback and applied-asset cleanup."
+      },
+      "themes_modern_resolution_first_pass_2026_12_19": {
+        "status": "incomplete",
+        "implementation": "Actual guest mode switching and absolute-pointer Start checks cover20MODERN_MODES plus800reference;original mode restored. Development PNG region decoding avoids expanding entire modern frames to Python tuples.",
+        "validation": "21framebuffer sizes confirmed,21pointer-opened menus,zero fixed-menu pixel differences from implementation800baseline. Two decoder/bounds regressions plusmode/ownership tests pass16checks. Not historical Windows pixel parity,Theme-sheet/DPI/fractional or hardware acceptance.",
+        "delivery": "Executed on visibleV37;frozen source restored exact after catching legacy-driver-generated.pyc extras. Driver now disables bytecode;repeat actual import/mode command passes exact-source guard.",
+        "evidence": "reports/THEME_TEST_BUILD_V37_2026-12-19.md",
+        "next_action": "Expand to Themes/child-dialog placement and input at20targets,96/120DPI,fractional viewer/physical target checks;do not call resolution support complete from Start alone."
       }
     },
     {

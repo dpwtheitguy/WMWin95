@@ -23,7 +23,20 @@ class FixtureWineOwnership(unittest.TestCase):
             with self.assertRaises(ValueError):owned.stop_fixture_wine(td)
             run.assert_not_called()
     def test_failed_server_shutdown_is_not_hidden(self):
-        with tempfile.TemporaryDirectory(prefix='win95lx-owned-x11-')as td,patch.object(owned.shutil,'which',return_value='/usr/bin/wineserver'),patch.object(owned.subprocess,'run',side_effect=subprocess.CalledProcessError(1,'wineserver')):
+        with tempfile.TemporaryDirectory(prefix='win95lx-owned-x11-')as td,patch.object(owned.shutil,'which',return_value='/usr/bin/wineserver'),patch.object(owned.subprocess,'run',side_effect=subprocess.CalledProcessError(1,'wineserver',stderr='shutdown failed')):
+            (Path(td)/'prefix').mkdir()
+            with self.assertRaises(subprocess.CalledProcessError):owned.stop_fixture_wine(td)
+
+    def test_already_stopped_server_still_requires_successful_wait(self):
+        with tempfile.TemporaryDirectory(prefix='win95lx-owned-x11-')as td,patch.object(owned.shutil,'which',return_value='/usr/bin/wineserver'),patch.object(owned.subprocess,'run',side_effect=[subprocess.CalledProcessError(1,'wineserver',output='',stderr=''),None])as run:
+            (Path(td)/'prefix').mkdir();owned.stop_fixture_wine(td)
+            self.assertEqual([call.args[0][-1]for call in run.call_args_list],['-k','-w'])
+    def test_failed_wait_after_no_server_is_not_accepted(self):
+        with tempfile.TemporaryDirectory(prefix='win95lx-owned-x11-')as td,patch.object(owned.shutil,'which',return_value='/usr/bin/wineserver'),patch.object(owned.subprocess,'run',side_effect=[subprocess.CalledProcessError(1,'wineserver',output='',stderr=''),subprocess.CalledProcessError(1,'wineserver',output='',stderr='')]):
+            (Path(td)/'prefix').mkdir()
+            with self.assertRaises(subprocess.CalledProcessError):owned.stop_fixture_wine(td)
+    def test_other_silent_shutdown_status_is_not_accepted(self):
+        with tempfile.TemporaryDirectory(prefix='win95lx-owned-x11-')as td,patch.object(owned.shutil,'which',return_value='/usr/bin/wineserver'),patch.object(owned.subprocess,'run',side_effect=subprocess.CalledProcessError(2,'wineserver',output='',stderr='')):
             (Path(td)/'prefix').mkdir()
             with self.assertRaises(subprocess.CalledProcessError):owned.stop_fixture_wine(td)
 
