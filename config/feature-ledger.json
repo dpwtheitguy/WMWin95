@@ -660,14 +660,14 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Source33 numeric ComboLBox/caret honors owned versus menu grabs, frozen menu phases and native first-click menubar dismissal. Theme damage/performance changes retained; family control remains limited.",
-      "validation": "66 affected units pass;84 full-window caret/custom-key comparisons exact:42 matched-native800 and42 fixed-region Linux1280. In addition18 menu-field comparisons and3 matched800 first-dismissal full windows pass with zero masks/differences. Actual non-admin pointer/keys,three inherited cursor schemes including all4 tested animated frames pass. Whole menu/app/all-theme parity remains incomplete. Current binary-qualified source revalidation:one Dangerous applied full window exact;13 preset controller-driven text/selection retention flows pass at each of800/1280,52captures. Full native all-preset acceptance remains missing. Independent Plus13preset existing/fresh sequence now exposes44/52 failing fullwindow checks;8 exact,all requested colors/fonts/metrics agree. No full-preset visual acceptance.",
+      "implementation": "Source33 numeric ComboLBox/caret honors owned versus menu grabs, frozen menu phases and native first-click menubar dismissal. Theme damage/performance changes retained; family control remains limited. WordPad now opts into shared variable CaptionMetrics for GTK caption/button geometry and pointer targets;source-sized icon and one missing glyph remain unqualified.",
+      "validation": "66 affected units pass;84 full-window caret/custom-key comparisons exact:42 matched-native800 and42 fixed-region Linux1280. In addition18 menu-field comparisons and3 matched800 first-dismissal full windows pass with zero masks/differences. Actual non-admin pointer/keys,three inherited cursor schemes including all4 tested animated frames pass. Whole menu/app/all-theme parity remains incomplete. Current binary-qualified source revalidation:one Dangerous applied full window exact;13 preset controller-driven text/selection retention flows pass at each of800/1280,52captures. Full native all-preset acceptance remains missing. Independent Plus13preset existing/fresh sequence now exposes44/52 failing fullwindow checks;8 exact,all requested colors/fonts/metrics agree. No full-preset visual acceptance. Caption candidate:55 units,24 existing native primitive regions and2 actual Close-edge input runs pass;old source fails same pointer test. Full52-window mismatch total drops1233180\u2192714296;44 gates still fail and Sports existing worsens.",
       "delivery": "Source33 Git checkpoint;visible V38 and user work preserved,no promotion or functional-level switch.",
-      "next_action": "Capture representative variable-caption/menu state in classic and IE4 before shared GTK CaptionMetrics adoption;fix caption/icon/button/client hit geometry,menu realization and existing/fresh artwork lifetime;retain exact stock/Dangerous/popup gates. Other WordPad functionality remains incomplete.",
+      "next_action": "Qualify alphabet-cell menu padding against complete bands and profile fonts;measure icon18/20 stretch and Travel16x15 glyph;isolate Sports/existing brush lifetime. Keep promotion held and continue remaining applets/functional levels.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "84709122d303cc25fd9235ef5f0f05c3fe2aa5da80cb1ddfe27ad720b0d8c449",
+      "source_sha256": "0782f2d036abedcaf73ddd336801b4bebb6986d3f6569ff8b41f8c111dbc3491",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -710,7 +710,8 @@
         "private/wordpad-theme-colors-20261219/menu-field-gate2/result.json",
         "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json",
         "reports/WORDPAD_PRESET_REVALIDATION_2026-12-20.md",
-        "reports/WORDPAD_NATIVE_PRESET_GAPS_2026-12-20.md"
+        "reports/WORDPAD_NATIVE_PRESET_GAPS_2026-12-20.md",
+        "reports/WORDPAD_CAPTION_METRICS_2026-12-20.md"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",

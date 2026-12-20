@@ -307,7 +307,18 @@ def build(kind, shell):
 
 
     caption = Gtk.DrawingArea()
-    caption.set_size_request(-1, 18)
+    variable_caption=getattr(window,'win95_caption_metrics_role',False)
+    if variable_caption:
+        from win95lx.shell.caption_glyphs import load_caption_glyphs
+        caption_glyphs=load_caption_glyphs(shell.assets)
+    def caption_layout():
+        from win95lx.shell.window_caption import CaptionMetrics
+        # The prepared WordPad source icon is16px. Variable-size icon raster
+        # qualification remains independent from caption/button/client geometry.
+        return CaptionMetrics(width=appearance.metric('caption_width'),
+            height=appearance.metric('caption_height')).layout(0,0,
+                window.get_allocated_width(),restored=restored_bounds is not None)
+    caption.set_size_request(-1,appearance.metric('caption_height')if variable_caption else 18)
     caption.add_events(Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.BUTTON_RELEASE_MASK |
                        Gdk.EventMask.BUTTON_MOTION_MASK)
     frame.pack_start(caption, False, False, 0)
@@ -399,7 +410,7 @@ def build(kind, shell):
             item.set_sensitive(enabled)
         system_menu.show_all()
         anchor = Gdk.Rectangle()
-        anchor.x, anchor.y, anchor.width, anchor.height = 4, 22, 1, 1
+        anchor.x, anchor.y, anchor.width, anchor.height = 4, 4+appearance.metric('caption_height')if variable_caption else 22, 1, 1
         system_menu.popup_at_rect(window.get_window(), anchor, Gdk.Gravity.NORTH_WEST,
                                   Gdk.Gravity.NORTH_WEST, event)
         system_menu.select_first(False)
@@ -414,6 +425,23 @@ def build(kind, shell):
             context=LiveContext(context,window.get_allocated_width(),window.get_allocated_height())
             qualified_caption_regions.append(context.region)
         painter = Painter(context, shell.font)
+        if variable_caption:
+            from win95lx.shell.window_caption import draw as draw_caption
+            layout=caption_layout()
+            window.win95_caption_layout=layout
+            prepared_icon=getattr(window,'win95_caption_art',None)
+            if prepared_icon is not None:
+                from win95lx.assets.live_regions import LiveContext
+                if prepared_icon.coverage is not None and isinstance(context,LiveContext):
+                    context.register(prepared_icon.surface,prepared_icon.coverage)
+            context.save();context.translate(-4,-4)
+            try:
+                window.win95_caption_commands_qualified=draw_caption(painter,
+                    window.get_title()or'',layout,active=visual_active(window),
+                    icon=prepared_icon.surface if prepared_icon is not None else None,
+                    glyphs=caption_glyphs)
+            finally:context.restore()
+            return False
         painter.fill(0, 0, width, 18, 'ActiveTitle' if visual_active(window) else 'InactiveTitle')
         icon = shell.small_images.get(kind)
         prepared_icon=getattr(window,'win95_caption_art',None)
@@ -456,13 +484,21 @@ def build(kind, shell):
         if event.button != 1:
             return False
         width = area.get_allocated_width()
-        if event.x >= width - 18:
+        if variable_caption:
+            action=caption_layout().action_at(event.x+4,event.y+4)
+            if action is None:return False
+        elif event.x >= width-18:action='close'
+        elif event.x >= width-36:action='maximize'
+        elif event.x >= width-52:action='minimize'
+        elif event.x < 19:action='system-menu'
+        else:action='drag'
+        if action=='close':
             window.close()
-        elif event.x >= width - 36:
+        elif action=='maximize':
             toggle_maximize()
-        elif event.x >= width - 52:
+        elif action=='minimize':
             minimize()
-        elif event.x < 19:
+        elif action=='system-menu':
             if event.type == Gdk.EventType._2BUTTON_PRESS:
                 window.close()
             else:
@@ -536,6 +572,7 @@ def build(kind, shell):
     window.connect('notify::title', lambda *_: caption.queue_draw())
     window.connect('notify::is-active', lambda *_: caption.queue_draw())
     def appearance_changed():
+        if variable_caption:caption.set_size_request(-1,appearance.metric('caption_height'))
         caption.queue_draw()
     def appearance_destroyed(*_):
         if appearance_changed in appearance.listeners:

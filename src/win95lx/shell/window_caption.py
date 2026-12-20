@@ -56,6 +56,17 @@ class CaptionLayout:
     drag:tuple
     system_menu:tuple
 
+    def action_at(self,x,y):
+        """Resolve a point against the same rectangles supplied to painting."""
+        def inside(rect):
+            rx,ry,rw,rh=rect
+            return rx<=x<rx+rw and ry<=y<ry+rh
+        for _,rect,action in self.buttons:
+            if inside(rect):return action
+        if inside(self.system_menu):return 'system-menu'
+        if inside(self.drag):return 'drag'
+        return None
+
 
 def frame_damage_visible(cr,width,height):
     """Whether GTK's damage clip can touch the measured four-pixel frame.

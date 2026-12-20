@@ -8,7 +8,10 @@ import argparse
 parser=argparse.ArgumentParser(description=__doc__)
 for name in ('native','evidence','input-pins','output'):parser.add_argument('--'+name,type=Path,required=True)
 parser.add_argument('--profile',choices=('classic','ie4','plus'),required=True)
+parser.add_argument('--case-prefix',default='win95lx-audio-wordpad-empty')
 args=parser.parse_args()
+if Path(args.case_prefix).name!=args.case_prefix or args.case_prefix in ('','.','..'):
+ parser.error('Case prefix must be a directory-name prefix.')
 W=Path(__file__).resolve().parents[1];sys.path[:0]=[str(W/'src'),str(W/'tools')]
 from pixels import read,write
 from compare import crop,compare_images
@@ -25,7 +28,7 @@ for field,digest in [('compiled_source_path','source_sha256'),('compiled_binary_
  compiled=(native.parent/build[field]).resolve();assert compiled.is_relative_to(native.parent.resolve())and hashlib.sha256(compiled.read_bytes()).hexdigest()==build[digest]
 names=[s['name']for s in json.loads((W/'config/theme-current-resource-reference.json').read_text())['scenes']];assert len(names)==13
 for size in(800,1280):
- root=args.evidence/('win95lx-audio-wordpad-empty'+str(size));assert json.loads((root/'terminal.json').read_text())['returncode']==0
+ root=args.evidence/(args.case_prefix+str(size));assert json.loads((root/'terminal.json').read_text())['returncode']==0
  assert json.loads((root/'capture/inputs.json').read_text())==expected_inputs
  result=json.loads((root/'capture/result.json').read_text());assert result['passed']and result['themes']==13 and not result['errors']
 out=args.output.resolve();private_root=next(parent for parent in native.parents if parent.name=='private')
@@ -38,7 +41,7 @@ for i in range(13):
   n=json.loads(meta.read_text());assert n['screen']==[800,600]and n['window']==[80,65,600,411]and n['bpp']==8 and n['dpi']==96 and n['lcid']==1033 and n['os']==[4,0,1111];assert n['requested']==n['before_apply_selected']==names[i]
   fonts,metrics=parse_metrics(bytes.fromhex(n['ncm_hex']),bytes.fromhex(n['icon_metrics_hex']));colors={role:[(v>>shift)&255 for shift in(0,8,16)]for role,v in zip(SYSTEM_COLORS,n['colors'])};expected=crop(read(image),(80,65,600,411))
   for size in(800,1280):
-   c=args.evidence/('win95lx-audio-wordpad-empty'+str(size))/'capture';actual=c/('%02d-%s.png'%(i,kind));a=json.loads(actual.with_suffix('.json').read_text());assert a['theme']==n['requested']and a['window']==[80,65,600,411]
+   c=args.evidence/(args.case_prefix+str(size))/'capture';actual=c/('%02d-%s.png'%(i,kind));a=json.loads(actual.with_suffix('.json').read_text());assert a['theme']==n['requested']and a['window']==[80,65,600,411]
    observed=crop(read(actual),(80,65,600,411));result,diff=compare_images(expected,observed,[]);result.update(theme=a['theme'],kind=kind,size=size,native_menu_rectangles=n['menu_rectangles'],native_system_metrics=n['system_metrics'],reference_sha256=pin['png_sha256'],actual_sha256=hashlib.sha256(actual.read_bytes()).hexdigest(),fonts_match=normalize(fonts)==a['fonts'],metrics_match=normalize(metrics)==a['metrics'],colors_match=colors==a['colors'])
    folder=out/('%02d-%s-%d'%(i,kind,size));folder.mkdir();(folder/'report.json').write_text(json.dumps(result,indent=2)+'\n')
    side=[]

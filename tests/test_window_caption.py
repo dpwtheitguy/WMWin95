@@ -13,6 +13,36 @@ class Font:
     def glyph(self,char):return 4,((0,0),(1,1))
 
 class CaptionTests(unittest.TestCase):
+    def test_variable_caption_hit_edges_share_painted_command_rectangles(self):
+        for width,height in ((18,18),(20,20),(23,23),(18,19)):
+            layout=CaptionMetrics(width=width,height=height).layout(0,0,600)
+            for _,(x,y,w,h),action in layout.buttons:
+                for point in ((x,y),(x+w-1,y),(x,y+h-1),(x+w-1,y+h-1)):
+                    self.assertEqual(layout.action_at(*point),action)
+                self.assertNotEqual(layout.action_at(x+w,y+h-1),action)
+                self.assertNotEqual(layout.action_at(x+w-1,y+h),action)
+            self.assertEqual(layout.action_at(*layout.system_menu[:2]),'system-menu')
+            self.assertIsNone(layout.action_at(600,10))
+
+    def test_actual_gtk_adapter_accepts_new_close_edge_instead_of_maximize(self):
+        # Native caption20 grows the close command leftward and downward.
+        # The former fixed18px handler misroutes this point to maximize.
+        root=Path(__file__).resolve().parents[1]
+        tree=ast.parse((root/'src/win95lx/shell/accessories.py').read_text())
+        press=next(n for n in ast.walk(tree)if isinstance(n,ast.FunctionDef)and n.name=='press')
+        press.body=[n for n in press.body if not isinstance(n,ast.Nonlocal)]
+        calls=[]
+        scope=dict(variable_caption=True,
+            caption_layout=lambda:CaptionMetrics(width=20,height=20).layout(0,0,600),
+            window=NS(close=lambda:calls.append('close')),
+            toggle_maximize=lambda:calls.append('maximize'),
+            minimize=lambda:calls.append('minimize'))
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[press],type_ignores=[])),
+                     'actual-accessory-caption-input','exec'),scope)
+        event=NS(button=1,x=573,y=17)
+        self.assertTrue(scope['press'](NS(get_allocated_width=lambda:592),event))
+        self.assertEqual(calls,['close'])
+
     def test_default_geometry_matches_native_normal_window(self):
         v=CaptionMetrics().layout(100,65,512)
         self.assertEqual(v.band,(104,69,504,18))

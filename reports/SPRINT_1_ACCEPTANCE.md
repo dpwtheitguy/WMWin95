@@ -824,3 +824,11 @@ across13presets and existing/fresh states at two Linux sizes. Requests match;
 rendered caption/menu/lifetime gaps remain. The native VM is restored exactly.
 Three negative packet/source/profile guards pass;no deployment or full parity.
 See [report](WORDPAD_NATIVE_PRESET_GAPS_2026-12-20.md).
+
+## WordPad variable captions — 20 December 2026
+
+Shared CaptionMetrics now drives WordPad caption/button drawing and targets.
+55 units,24 prior native primitive regions and2 actual Close-edge tests pass;
+old source fails the same input. Whole-window differences decrease1233180 to
+714296 but44/52 checks still fail and Sports existing worsens;promotion held.
+See [report](WORDPAD_CAPTION_METRICS_2026-12-20.md).

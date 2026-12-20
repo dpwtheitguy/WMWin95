@@ -584,3 +584,12 @@ A ComboPopup selection callback can close its list or destroy its owner to show
 an error. Check finished after the callback before touching combo/entry objects.
 Dismiss the owned list before presenting the error. Exercise both the failing
 callback path and a live editable WordPad list with actual X11 focus.
+
+## GTK accessory caption metrics
+
+WordPad opts into shared CaptionMetrics via win95_caption_metrics_role. The
+GTK caption height,paint and command targets share CaptionLayout;action_at uses
+its command/system/drag rectangles. Other accessories retain their existing
+geometry. Native scaled icon planes and Travel16x15 command glyph remain open;
+do not treat the variable layout as complete caption acceptance. See
+reports/WORDPAD_CAPTION_METRICS_2026-12-20.md for current input/pixel failures.

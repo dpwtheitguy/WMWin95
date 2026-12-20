@@ -254,6 +254,7 @@ def build_window(assets=None):
             self.set_default_size(610, 420)
             self.get_style_context().add_class('win95-wordpad')
             self.win95_caption_font_role=True
+            self.win95_caption_metrics_role=True
             self.win95_role_frame=True
             self.win95_frame_spacing=1
             provider = Gtk.CssProvider()
