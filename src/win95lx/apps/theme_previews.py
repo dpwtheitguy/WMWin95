@@ -56,9 +56,11 @@ class Row:
     role: str = ''
     icon: object = None
     reason: str = ''
+    field_override: str | None = None
 
     @property
     def field(self):
+        if self.field_override is not None:return self.field_override
         value=self.filename
         # Only hide a real extension. Icon-library indices are part of the name.
         if value.lower().endswith(('.ani','.cur','.bmp','.jpg','.jpeg','.png','.wav','.scr','.ico')):
@@ -73,6 +75,28 @@ def playback_available():
 def load_json(file):
     with file.open(encoding='utf-8') as stream:
         return json.load(stream)
+
+
+def current_icon_resource_name(pair,assets,factories,current_names):
+    """An original label needs a complete, unambiguous installed asset pair.
+
+    The destination desktop role and pending theme are not the resource origin.
+    External files, mixed-size pairs and unknown/ambiguous provenance retain
+    their actual filename. This runs at model preparation, never during paint.
+    """
+    if not isinstance(pair,dict)or not isinstance(current_names,dict):return None
+    paths={size:Path(pair[size])for size in ('large','small')if isinstance(pair.get(size),str)}
+    if len(paths)!=2 or any(path.parent!=assets for path in paths.values()):return None
+    labels=set()
+    for theme,definition in factories.items():
+        names=current_names.get(theme,{})
+        if not isinstance(names,dict):continue
+        for origin,original in definition.get('icons',{}).items():
+            if all(original.get(size)==path.name for size,path in paths.items()):
+                label=names.get(origin)
+                if isinstance(label,dict)and all(isinstance(label.get(key),str)and label[key]for key in ('filename','field')):
+                    labels.add((label['filename'],label['field']))
+    return dict(zip(('filename','field'),next(iter(labels))))if len(labels)==1 else None
 
 
 def build_previews(parent):
@@ -90,7 +114,8 @@ def build_previews(parent):
         data={k:p.export_current() for k,p in controller.providers.items()
               if k in ('pointers','sounds','icons','wallpaper','screensaver')}
     metadata=load_json(assets/'theme-previews.json')
-    factory=load_json(assets/'themes-library.json')['themes'].get(title,{})
+    factories=load_json(assets/'themes-library.json')['themes']
+    factory=factories.get(title,{})
     names=metadata['names'].get(title,{}) if pending else {}
     def resource(label,filename,path=None,**extra):
         if path is not None:
@@ -151,7 +176,11 @@ def build_previews(parent):
             if file:
                 path=Path(file)
                 alias=names.get(key) if path.parent==assets and path.name==factory.get('icons',{}).get(key,{}).get('large') else None
-                item=resource(label,alias or file,path,role=key)
+                current=None
+                if not pending:
+                    current=current_icon_resource_name(data['icons'][key],assets,factories,metadata.get('current_names',{}))
+                    if current:alias=current['filename']
+                item=resource(label,alias or file,path,role=key,field_override=current['field']if current else None)
             elif not pending and shell.images.get(ROLES[key]) is not None:
                 item=Row(label,'',icon=shell.images[ROLES[key]],role=key)
             else:item=Row(label)

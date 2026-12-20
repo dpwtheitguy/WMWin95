@@ -1,0 +1,954 @@
+{
+  "schema": 1,
+  "profile": "Prepared Plus95 4.40.310 on OSR2.5 IE4;Current after Icons-only Apply/close/reopen,800x600x8,96dpi,English;other releases not inherited",
+  "capture_root": "private/theme-current-resources-20261219/native-batch2",
+  "conditions": {
+    "width": "800",
+    "height": "600",
+    "bpp": "8",
+    "dpi": "96",
+    "locale": "1033"
+  },
+  "colors": {
+    "color.0": "12632256",
+    "color.1": "8421376",
+    "color.2": "8388608",
+    "color.3": "8421504",
+    "color.4": "12632256",
+    "color.5": "16777215",
+    "color.6": "0",
+    "color.7": "0",
+    "color.8": "0",
+    "color.9": "16777215",
+    "color.10": "12632256",
+    "color.11": "12632256",
+    "color.12": "8421504",
+    "color.13": "8388608",
+    "color.14": "16777215",
+    "color.15": "12632256",
+    "color.16": "8421504",
+    "color.17": "8421504",
+    "color.18": "0",
+    "color.19": "12632256",
+    "color.20": "16777215",
+    "color.21": "0",
+    "color.22": "12632256",
+    "color.23": "0",
+    "color.24": "14811135"
+  },
+  "inputs": {
+    "private/theme-current-resources-20261219/native-batch2/I10R2.ICO": "c30f80a0c33acbadc77530b392805f9ba0c72e717092c7caccfebaca7cbfd5d2",
+    "private/theme-current-resources-20261219/native-batch2/I02R2.ICO": "e143c794463c822eea7b08c77c1fadcd25fc7800148b87d73a7b71b7143641f0",
+    "private/theme-current-resources-20261219/native-batch2/FS50.TXT": "267d6625ff1174460be578dc005db9af28768ee3397ad109850e8de4279b4d08",
+    "private/theme-current-resources-20261219/native-batch2/SCN2.TXT": "74b2f25deb16b2e3b7bd0aa697e55a455975aef950e0478d32b93428271fb158",
+    "private/theme-current-resources-20261219/native-batch2/CDEF.DLL": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+    "private/theme-current-resources-20261219/native-batch2/I07R3.ICO": "024ec68e911f06efb6f9af61259009d09f2989cbb402e3a05ba1f65e9e3b4ef2",
+    "private/theme-current-resources-20261219/native-batch2/SCN0.TXT": "45fc793c9e4e858ec6e6f3ac6ad5f6159fcf3e2f8eec877b315f38ccfbccbc4c",
+    "private/theme-current-resources-20261219/native-batch2/FS63.TXT": "52dd276f30d14e6dad9056ca29531565fff4559bdb2adcc5869ef3e62ee4ba56",
+    "private/theme-current-resources-20261219/native-batch2/I01R1.ICO": "68f5dbb06473311d10c3fac52d5b3e9c78f3513cf5df006d83881956d8bbda2d",
+    "private/theme-current-resources-20261219/native-batch2/I11R1.ICO": "865c19d376a9336cecd9cb303aec83ccd1f7719beef8046df16fcba3e63713f1",
+    "private/theme-current-resources-20261219/native-batch2/FS64.TXT": "494fc4fd14aabcf4e79ffe1429e2407575371ce218c88895cc141252d61fd9f0",
+    "private/theme-current-resources-20261219/native-batch2/FS34.TXT": "9cf5cee191eb2c0f86800bb5e7b89703665b5b4735d6f9254dd9e2b29d3e63d3",
+    "private/theme-current-resources-20261219/native-batch2/I04R2.ICO": "1e58aeb39e65eaae8ef621ceb50558572656c626ca72ed60f09effaa9b11287e",
+    "private/theme-current-resources-20261219/native-batch2/SCN8.TXT": "d3a876e5338f19a072042140ee4bee3b708d263dffed1bd504a5978dc14ed738",
+    "private/theme-current-resources-20261219/native-batch2/I10R3.ICO": "503ba92a86f2a80e49d764e858544ea865cae847be6dc69489cf783d43a55d9d",
+    "private/theme-current-resources-20261219/native-batch2/I03R3.ICO": "2a4df149a4b1880e161e7eb1ca8f3c44ce881c8de14d774f4e1fadcdaac548c0",
+    "private/theme-current-resources-20261219/native-batch2/I07R4.ICO": "f9773142ff6888317b2f28b68080d2565b6d22017f92eef0240a5b9f64120d36",
+    "private/theme-current-resources-20261219/native-batch2/FS77.TXT": "f9011b7a6d51a3e82609041a1b58471b4a3e01572f9dcf18e69de00c7a966c93",
+    "private/theme-current-resources-20261219/native-batch2/FS48.TXT": "276fab300faedf6bb4a049a896ef33a507116c483126da8fa014bdaf03dc844e",
+    "private/theme-current-resources-20261219/native-batch2/FS18.TXT": "978bff9fb0bd835f6807878d82253eef92502e8def85addeb017a78b8a655e31",
+    "private/theme-current-resources-20261219/native-batch2/FS59.TXT": "df33b3b99db3c28a917d87c140191aa95b8f4b80e571d11c95ffaf04db62747e",
+    "private/theme-current-resources-20261219/native-batch2/FS12.TXT": "81d8e6e90c35fd145aa004ae10a72e6f6fe6a2a8a2319b1a88fef1816dbb93f9",
+    "private/theme-current-resources-20261219/native-batch2/I09R1.ICO": "63a6dddab18a8d2ec3ecf14b5a102d9cc518ca78709456a03503084a8110b290",
+    "private/theme-current-resources-20261219/native-batch2/I05R4.ICO": "e0b176dfaa1cf3243b1aa2bd3c64ff3540cf7cce2d7facfcc395cd288f3f2726",
+    "private/theme-current-resources-20261219/native-batch2/FS43.TXT": "b84ba345a1e8321a023353a80ac5c67ca61b3fb81d1f1d1bce52fbaf40797957",
+    "private/theme-current-resources-20261219/native-batch2/FS11.TXT": "e38031f2e3b2d9b681ab2e5e510234f71fe031c066a8a2df4775aa7383382f0e",
+    "private/theme-current-resources-20261219/native-batch2/SCN9.TXT": "4b8823f536d1f7e9a2f3dc69b7320f9a59387f08aa6cd953bdd3a1d615c38bde",
+    "private/theme-current-resources-20261219/native-batch2/I10R1.ICO": "c6143014f926eecf373cab4364f01b35c674e94dd7ea3417fcdec63ef18a1baf",
+    "private/theme-current-resources-20261219/native-batch2/I03R2.ICO": "ddb97acdb8ca81624a6b6cffa492c9cbc36ed7405f31529e761c47c08f97e067",
+    "private/theme-current-resources-20261219/native-batch2/I03R4.ICO": "1e4ec5683cb443c2c3587ec349993d04048dab618f887a7c98e9110fe266bca6",
+    "private/theme-current-resources-20261219/native-batch2/I09R3.ICO": "360e2a630aa1733a3cfe19aa69917f8d98801bfe2d1ad9d8cf9de013975dcf7c",
+    "private/theme-current-resources-20261219/native-batch2/I02R4.ICO": "e2052c6228faf12823df97f2e88ffc99e018004dcbba1667c59ccdb539eb0f61",
+    "private/theme-current-resources-20261219/native-batch2/FS49.TXT": "080ca7175214ce341c3c31beed45208aeeb9fbc7645cad21d48ef8079b80d69d",
+    "private/theme-current-resources-20261219/native-batch2/FS8.TXT": "8b8041b5c9f959c7fb0090d79244b480da09464f62494062c1519e7bc4d78fed",
+    "private/theme-current-resources-20261219/native-batch2/FS47.TXT": "ce2ea2025c58bdb99adb1c105dc3c04e13837a71bbb3fbbed8e6ed3ac6994c7b",
+    "private/theme-current-resources-20261219/native-batch2/FS56.TXT": "d867fef73d6430214e5392fffca157c7ca679f2e9f2d19a26c679618a2f980b4",
+    "private/theme-current-resources-20261219/native-batch2/FS22.TXT": "354b5408862ae54fbd11fd4dad9829adc0a01ff65da5fa0a289c0a4af25cfb96",
+    "private/theme-current-resources-20261219/native-batch2/FS3.TXT": "4adba228f81b2084124f970a52810eae19fedac355097d6dfbf0e7fe945386ab",
+    "private/theme-current-resources-20261219/native-batch2/FS35.TXT": "3fee2e47b0ad8369354b98c837d8ca683120da0d61687815f3d75fe2ed8a8775",
+    "private/theme-current-resources-20261219/native-batch2/FS17.TXT": "05bcd0dcf63e48347f65c223fb74021c4469115c4b94cf1c97dba27298eb3ce1",
+    "private/theme-current-resources-20261219/native-batch2/FS42.TXT": "92c33b23ed9bdab666ade094e8e7ddbefb865f66b74f47d58c964926f7d372fa",
+    "private/theme-current-resources-20261219/native-batch2/I03R1.ICO": "80cbb54df068352147e982a9cfe9590b1cde81d580dcf485d2fc28c59ee2d366",
+    "private/theme-current-resources-20261219/native-batch2/FS24.TXT": "97359a44456e3a35617e5ef5c512399947591733b647694451475e9a8af91d03",
+    "private/theme-current-resources-20261219/native-batch2/I06R1.ICO": "897068b157d834f69af34f03c2c65a03900d8f6c45e93bab5125fa95af20ad6c",
+    "private/theme-current-resources-20261219/native-batch2/SCN10.TXT": "82bb53823f21da6a9106135b694f9b9f0341b69d6595f49f8f529e286e908db0",
+    "private/theme-current-resources-20261219/native-batch2/FS66.TXT": "28962a6b306cd3601fee425a535a4d5bd703e06a8b7f78a34d9bf96d797b4466",
+    "private/theme-current-resources-20261219/native-batch2/I07R1.ICO": "f2dd91e24d4fc910c38742d5d8bbe414c362d015d98d49c647566f9b03ea3c62",
+    "private/theme-current-resources-20261219/native-batch2/FS33.TXT": "8c9e5aeba018e4e5be4f74db482f82fb84b5a565f4b4a30de12f063ad4ceab2e",
+    "private/theme-current-resources-20261219/native-batch2/I05R2.ICO": "7956d7b70013b3639611874b8749a0cb8356cff2fc68ffbc3df360ac9809f852",
+    "private/theme-current-resources-20261219/native-batch2/FS1.TXT": "709026d7ca62e2d363d1b42dac9fb1ace702642b3e7f0735cecfb4dba83d5146",
+    "private/theme-current-resources-20261219/native-batch2/I10R4.ICO": "9fd8cf86371cc556dce47494e29ceb78bd86448287689c2310e085e6dda743f9",
+    "private/theme-current-resources-20261219/native-batch2/FS31.TXT": "a19c7a4e2f6e2501b4e31dff872857b6b2e005cef49adb452c025376aa19937b",
+    "private/theme-current-resources-20261219/native-batch2/SCN3.TXT": "befb4bc198676d74a9b0a68f4d2f866988f8f7ea732ea2d897846dc9cc95c70f",
+    "private/theme-current-resources-20261219/native-batch2/FS53.TXT": "eea8841c2c800b1c8c0f2196a79ed029332b827f77de519c2b475707bbd99cf6",
+    "private/theme-current-resources-20261219/native-batch2/FS68.TXT": "bb6932973bc03a1bdd0d0ca10254bbd832130533c8b2946ead3cd41d495fc133",
+    "private/theme-current-resources-20261219/native-batch2/I01R3.ICO": "e8f49788d4afb2eedcfee5dd34442466e400c319ef9f0f27f659650b809331c8",
+    "private/theme-current-resources-20261219/native-batch2/SCN1.TXT": "ef4ce030a655327b9f4863fbbe5969d057f7c3bf09eb7bffdc69f69cdd05c9dc",
+    "private/theme-current-resources-20261219/native-batch2/SCN11.TXT": "9b9e989d360fa17984a617c08a7f422b842b106fe5d72fae2633bcb37ec4c9e9",
+    "private/theme-current-resources-20261219/native-batch2/FS2.TXT": "ef258f5b933cd434033ced3929e9a1a5d37bd874c5231135fef6fe561f89510e",
+    "private/theme-current-resources-20261219/native-batch2/FS71.TXT": "369ac028175d6ed0483e5a6a5cfa8a488951b22bb0ba25531940359367588d84",
+    "private/theme-current-resources-20261219/native-batch2/FS20.TXT": "3cbe3555acf35dab52a324fc9af8123f8cd23cfa95403ea3003f984eefef1131",
+    "private/theme-current-resources-20261219/native-batch2/FS13.TXT": "c8f62a1fa55bdd51d83b8c03324bb511b5a4019a844fb71ba4d4b79eec0d9c12",
+    "private/theme-current-resources-20261219/native-batch2/FS14.TXT": "cd24fdf8a49caec4a7c053c34693aaee94b489423ee09a0ddae61053934d3e40",
+    "private/theme-current-resources-20261219/native-batch2/FS72.TXT": "ffda329afc50a32787b46e9f2bfbb3086907c464ba12fe91625d01770218dbd1",
+    "private/theme-current-resources-20261219/native-batch2/FS40.TXT": "0c494dc5c9d9e3fdd704a07f044f9f443b0813071710260db8c44b6223cf193d",
+    "private/theme-current-resources-20261219/native-batch2/I02R1.ICO": "9239bc2f7de6eeff56f7f02f3b66d61bba58ea8965e5fde968652aef399c4aa9",
+    "private/theme-current-resources-20261219/native-batch2/I09R4.ICO": "1ee71381589167e5ee3ba1f4035e4f6ca20d53791902c9a11616119b5869c2b8",
+    "private/theme-current-resources-20261219/native-batch2/FS74.TXT": "e99978da9ace768b2a7e940596e7adb4dab793b8469b1e6856d9e65e42d34306",
+    "private/theme-current-resources-20261219/native-batch2/FS29.TXT": "e006a97ad97a55c7560849afeb47401e9a4679917da8dc66106af4c9e5a9d9c1",
+    "private/theme-current-resources-20261219/native-batch2/FS73.TXT": "492a76de7bab9a130d5e2d829ea57f43bb1c1ae6f84accc5be96fde6ead879c6",
+    "private/theme-current-resources-20261219/native-batch2/FS27.TXT": "7662d3efeb0d15a0b96664739fa9f1e135e54e8f534678812b11a742816ce710",
+    "private/theme-current-resources-20261219/native-batch2/FS21.TXT": "f43a11574fdbe933c858205921c9f4c147dfa470add453141919c6cf91564b27",
+    "private/theme-current-resources-20261219/native-batch2/FS57.TXT": "3279dd5ea8c8fd06c2303781e08f7fc61820211d28328ce0d94bb687307b00a5",
+    "private/theme-current-resources-20261219/native-batch2/FS25.TXT": "dac2a78c7490c5a9e37f8c3bd2c8f0293c5c80429c4c0efc0fc582258124fd4b",
+    "private/theme-current-resources-20261219/native-batch2/I05R3.ICO": "66b4069b89218e23461a31bf6df4c2a52286ff7fc3c9ddf60f8168419de30ec5",
+    "private/theme-current-resources-20261219/native-batch2/I02R3.ICO": "5d53c3a5fc04b132f077029eb2dbd43bd787d9c7db2f8a5a326c05fb07eda2cd",
+    "private/theme-current-resources-20261219/native-batch2/I01R2.ICO": "20f3995610790f4095501f2e73ecb5c91b5af09e1d6005a131ee896fe7168dbf",
+    "private/theme-current-resources-20261219/native-batch2/I08R4.ICO": "63d1c01461e368e7336808cc248c0059b2aacc164a3831c698bad4d8b3b22b4a",
+    "private/theme-current-resources-20261219/native-batch2/FS46.TXT": "9d9b5faace9b18b79d87e176c9741da75d5591767a0b06a7bb3b57db5d4a2485",
+    "private/theme-current-resources-20261219/native-batch2/I09R2.ICO": "427c708a0d222193fe72be0d0f83dae43d3ad18a36e557fd5ab3bf7fa2ad7d45",
+    "private/theme-current-resources-20261219/native-batch2/FS55.TXT": "f911ec91c5c1708772f22c29b491a61a39fc2150ffed1bf338a13b81a9203f7b",
+    "private/theme-current-resources-20261219/native-batch2/FS30.TXT": "c21de1bfa06ddc17b62529114fd47f092fb34115045c6079a1ddf973e63f8ce5",
+    "private/theme-current-resources-20261219/native-batch2/FS4.TXT": "3ea479dd8dd4c5d2dec261257e1e5d37dbedef63e6abe50c3358c0918c1ac4fa",
+    "private/theme-current-resources-20261219/native-batch2/I04R3.ICO": "715cf69caa54f61a50cc108695c3dfb92218512de36694eece57e507d157161e",
+    "private/theme-current-resources-20261219/native-batch2/FS65.TXT": "7306dda26c8d6e9999ce36e120e7953223ec7af2c49817a705e90129d0442134",
+    "private/theme-current-resources-20261219/native-batch2/FS44.TXT": "32bba83e43cd3249548514d39d2106319f52dbee00060b10622bdcd512e47116",
+    "private/theme-current-resources-20261219/native-batch2/I11R4.ICO": "d7220347af40850445a1354a0fd7c1f139687f3da452b6952d1e30371ed24f2f",
+    "private/theme-current-resources-20261219/native-batch2/FS52.TXT": "71273c026f82482453dda6ad139cea9d9e42b33aa0fb76384e4dc6772ee55503",
+    "private/theme-current-resources-20261219/native-batch2/SCN5.TXT": "f9dbcc72ac4da5e4f146264b29a05a85e70223296f2b734a878c8628e75a443e",
+    "private/theme-current-resources-20261219/native-batch2/FS37.TXT": "b9a8e02cffa2d02bf85ef2eebb01df491f4cf3211f0a7d8863563a75651e4622",
+    "private/theme-current-resources-20261219/native-batch2/FS54.TXT": "1514e2d20f8be0fcf97658c888259918ba396fd8353762b1ad8549fc2afdb8fb",
+    "private/theme-current-resources-20261219/native-batch2/FS45.TXT": "752a2ff1ecea3a455c230b24c9f705ae93ff483cda03518644b6ac57ad4a5af0",
+    "private/theme-current-resources-20261219/native-batch2/I01R4.ICO": "ab98b08d53376fb1e2efce1c31811dae881c379e2c09a5fcd671760b73c6e808",
+    "private/theme-current-resources-20261219/native-batch2/I07R2.ICO": "803b8ac407ee1779de11111ca80c64850de866a4bdabda976df63f100207a6eb",
+    "private/theme-current-resources-20261219/native-batch2/I08R2.ICO": "637b743a1de4f5e40097b4764c17a86632d1756156c746186902c9e6b1da7f22",
+    "private/theme-current-resources-20261219/native-batch2/FS5.TXT": "623d2d3eb1c405bfdca28a9d843e7a62c5fb3a1ebce5c18c439b1cb7b81bcdd4",
+    "private/theme-current-resources-20261219/native-batch2/FS26.TXT": "d31cd6e243e9af07f7e4325ef5410b258ba48256e4e294dae22761dd5b446515",
+    "private/theme-current-resources-20261219/native-batch2/FS32.TXT": "d5b8dbec54102f63286efcf565421ee5f405cd1d1a8c0a7b535ceb3da3f0f266",
+    "private/theme-current-resources-20261219/native-batch2/FS16.TXT": "2704cc46b99ec8f50eae2c87bbd332ce2ad9f12e5d0b4dbf4c0ccc6ae0a16c32",
+    "private/theme-current-resources-20261219/native-batch2/I11R3.ICO": "e4c3957bb6e8d08b143c1db6d6085781a2f770b3bd1a9e80fe62718bb31746e5",
+    "private/theme-current-resources-20261219/native-batch2/FS6.TXT": "1817ad8f1fd35feb998aecf763c6349467135fc933c9707790aa130ed060a9bc",
+    "private/theme-current-resources-20261219/native-batch2/I04R4.ICO": "77dc47302c894c213c68acf2928c2022eb7f84367dc51cb60d8b9a3919bfa483",
+    "private/theme-current-resources-20261219/native-batch2/SCN4.TXT": "4274ed39d0fb8d78d60601e6cb2c7a09b79860dd3a33fcae214656793e4da376",
+    "private/theme-current-resources-20261219/native-batch2/SCN12.TXT": "d30fd9141e6f3064f6fe3af24d799d97a0eb7ed6cf7e3fa9a4e210a835f2f4d0",
+    "private/theme-current-resources-20261219/native-batch2/FS7.TXT": "31be1fdc200a1dac8074b67b3a9cd67acae733a642827eab9918c1f927994eec",
+    "private/theme-current-resources-20261219/native-batch2/FS70.TXT": "f3170f383c7a49ad44b2e23e729dd531211850603626777faa04ed69d009790e",
+    "private/theme-current-resources-20261219/native-batch2/FS0.TXT": "74c91355724223934439b442089b93b98133b7d7e87a26630495ef7edc31688b",
+    "private/theme-current-resources-20261219/native-batch2/checkpoint.json": "2ef14c57ff2b8e27b826a6d5de0251f5354f46f499594f02721fa0fe99f875f4",
+    "private/theme-current-resources-20261219/native-batch2/FS61.TXT": "6eb86ad01ea8cbb5b9bb0294a2641374836fec5c3c8e02a3fb40aa380b8d766d",
+    "private/theme-current-resources-20261219/native-batch2/FS39.TXT": "9d74e76fa2b1a382bb11aad27fc119685fe89121bb30c2a6b0b736e021edde8c",
+    "private/theme-current-resources-20261219/native-batch2/FS62.TXT": "73fc4c9d2882235152d3b2db2e6ce9ecbe7c4155bdcaf8fdcf74f820c4029d8f",
+    "private/theme-current-resources-20261219/native-batch2/I12R3.ICO": "9520ccfe0841968502e587675bf44c29153153ba56891bb6672d25f6e7949598",
+    "private/theme-current-resources-20261219/native-batch2/FS76.TXT": "b51143b834aa739e90822511f274a5dadf2b440eb3ab1f58f10b0d18396644f8",
+    "private/theme-current-resources-20261219/native-batch2/SCN7.TXT": "cb99ce00bb1501bad38954b018738bb73f999426fc860bace0b22616297a9d3c",
+    "private/theme-current-resources-20261219/native-batch2/FS41.TXT": "20d7851efc88ad14ca2459d55307b15368aa767b1fd2beb38f7decbb4e8ba64e",
+    "private/theme-current-resources-20261219/native-batch2/FS38.TXT": "e370f6042affb772d9d05ebf5507846ae6ac2c40603f4d2212751a0dbb773202",
+    "private/theme-current-resources-20261219/native-batch2/I12R1.ICO": "78680908d80524d0c4e37a8654f340c8581ee400040d5f0ea4d952fb94959b35",
+    "private/theme-current-resources-20261219/native-batch2/I12R4.ICO": "cd035c58153f78748c603aa1f214248d84738ab0c8fbb90b7814d04487769105",
+    "private/theme-current-resources-20261219/native-batch2/FS19.TXT": "5f8c84cde3f17f51d93056c1d4441f9307825d53973787b30891cb738bc90ff9",
+    "private/theme-current-resources-20261219/native-batch2/I08R3.ICO": "8923c13824aef688beae9033a5304c86705e0cd914cd23253c6a17b8b7dbe569",
+    "private/theme-current-resources-20261219/native-batch2/restored.json": "af70c51179b6a43565444d2d00ca6cf256583772f141f5ee07c5c04067439932",
+    "private/theme-current-resources-20261219/native-batch2/FS23.TXT": "0709c684299fecfe276246317d67e6e255faab29cf308bca78528725187f472d",
+    "private/theme-current-resources-20261219/native-batch2/FS15.TXT": "150204b293cbc1316b3a7cf68b0aad8c877568641bb64cb3c42b179f747629e3",
+    "private/theme-current-resources-20261219/native-batch2/I05R1.ICO": "c0b1f04fb5585f0de460b759d365ae3021d61c462e5993b2c462e7c2c1044528",
+    "private/theme-current-resources-20261219/native-batch2/I04R1.ICO": "76905b69a3b0a753f752d12b976ab214d6b458e1d3fb68cf0efd30b21a8ea8f2",
+    "private/theme-current-resources-20261219/native-batch2/I08R1.ICO": "917559765a5d71b977601db99548ef9b0801887870a7466ffdac99a27c88507d",
+    "private/theme-current-resources-20261219/native-batch2/FS28.TXT": "24887717a59792b23fd780c156c66047463f3d1aeb5cbc143583cef0970e063d",
+    "private/theme-current-resources-20261219/native-batch2/SCN6.TXT": "a79730391f576584410acd29a5255e76e10267271cdb310c08264c5470b7c69d",
+    "private/theme-current-resources-20261219/native-batch2/FS10.TXT": "ad4a7ea4fe779f35d54ca125b3d758b1e91913592270c6e7187294ad3dd2f9ca",
+    "private/theme-current-resources-20261219/native-batch2/FS60.TXT": "9e2839f3136865a688b470eb8c00b22d8493b96a2e6ffb51dc0b3f86aa768aaa",
+    "private/theme-current-resources-20261219/native-batch2/FS51.TXT": "6a550372da7ff142956c7d2076b42e09bae76b2a3218530a87fb1e1b642e86d5",
+    "private/theme-current-resources-20261219/native-batch2/FS36.TXT": "89013b3fff55f29eca322c8b578712b43c8deb9a28dfe23d29fae67484f74e23",
+    "private/theme-current-resources-20261219/native-batch2/I12R2.ICO": "2ecbf3c1b4366d9869d1d9addc13c85173cedaf764d9956dd13c87d9f42b8d6d",
+    "private/theme-current-resources-20261219/native-batch2/FS9.TXT": "df98c42bf1a53de7a228d7c4b36ffb8970f9a353cf5cb4cdb8150664ab991f81",
+    "private/theme-current-resources-20261219/native-batch2/FS75.TXT": "bfe198e404b3be6978844f3196c4d676c062fd6a6d66eec7ae2a6290191729d1",
+    "private/theme-current-resources-20261219/native-batch2/I11R2.ICO": "3099fe407ac855ddd853107fc8e36ffab80103c596e222ee2f59ba7b811e14e9",
+    "private/theme-current-resources-20261219/native-batch2/FS58.TXT": "c3fc1fff06bf4cdb6ca23105ef62794c6fc24056aa4a8feb21422ca860775080",
+    "private/theme-current-resources-20261219/native-batch2/FS69.TXT": "7aa930bd28e5d0c1ff8c5833cf0d3c32cc37d0e42a853fde1ff3414ce54a7373",
+    "private/theme-current-resources-20261219/native-batch2/I06R4.ICO": "194d0c76c2e70cf8bcff9fd021fdcb834d95096d0c12d6bbecc1876f3d915313",
+    "private/theme-current-resources-20261219/native-batch2/FS67.TXT": "cad4c6533dedaf5dca261a8e7a2d697a0baa6d1cf8e8bda92d1a21e28ce62b6d",
+    "private/theme-current-resources-20261219/native-batch2/I06R3.ICO": "2f83e079d8b57961e40446b6ed6c8d4d1c1355f0c7b3c5618ba232d9603df300",
+    "private/theme-current-resources-20261219/native-batch2/I06R2.ICO": "29ac1e41f7f7111bc969e30c4575f09b8cbf003946044068a690d4eeaaeaabd0",
+    "private/theme-current-resources-20261219/batch-build-receipt4.json": "829e7cee4191094aa0034cbe11f42efacbc0e70e5d8b0f428aaf11dbdb8697a2",
+    "private/theme-current-resources-20261219/native-batch-verification.json": "593a87d9409d3d1f53945775b8bf3e90d8c73981c8d693d7dea7354cdf159280",
+    "private/theme-current-resources-20261219/batch-probe4/command-buttons.c": "de6245e8168b494eddda7960ae4400c65583b55f23399066413e229bafd8ee83",
+    "private/theme-current-resources-20261219/batch-probe4/W95BTNS.EXE": "bea17b1f100eb7c928c4042e9f80889543a1b38c887093655b12137aa4ba6e5f",
+    "private/theme-current-resources-20261219/batch-probe4/executed.exe": "bea17b1f100eb7c928c4042e9f80889543a1b38c887093655b12137aa4ba6e5f",
+    "private/cabsets/plus95/COOL.DLL": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+    "private/cabsets/plus95/DEFAULT.THM": "50cf592d2faa818c2a6f93f2ea21b8bf1a62d9674bbd79bee3785a0e79695205",
+    "private/cabsets/plus95/DA_COMP.ICO": "68f5dbb06473311d10c3fac52d5b3e9c78f3513cf5df006d83881956d8bbda2d",
+    "private/cabsets/plus95/DANGER~1.THM": "b3edfa0a2f98633e40349830238351fb9cae18ab55f70cc9c56ae35232025702",
+    "private/cabsets/plus95/DA_NET.ICO": "20f3995610790f4095501f2e73ecb5c91b5af09e1d6005a131ee896fe7168dbf",
+    "private/cabsets/plus95/DA_RECYF.ICO": "e8f49788d4afb2eedcfee5dd34442466e400c319ef9f0f27f659650b809331c8",
+    "private/cabsets/plus95/DA_RECYE.ICO": "ab98b08d53376fb1e2efce1c31811dae881c379e2c09a5fcd671760b73c6e808",
+    "private/cabsets/plus95/DV_COMP.ICO": "9239bc2f7de6eeff56f7f02f3b66d61bba58ea8965e5fde968652aef399c4aa9",
+    "private/cabsets/plus95/DAVINCI.THM": "0ad78ba4f04442374fa96bebe6f6ac6467463309b9a12defc83db19ce4ecf6b2",
+    "private/cabsets/plus95/DV_NET.ICO": "e143c794463c822eea7b08c77c1fadcd25fc7800148b87d73a7b71b7143641f0",
+    "private/cabsets/plus95/DV_RECYF.ICO": "5d53c3a5fc04b132f077029eb2dbd43bd787d9c7db2f8a5a326c05fb07eda2cd",
+    "private/cabsets/plus95/DV_RECYE.ICO": "e2052c6228faf12823df97f2e88ffc99e018004dcbba1667c59ccdb539eb0f61",
+    "private/cabsets/plus95/MO_COMP.ICO": "80cbb54df068352147e982a9cfe9590b1cde81d580dcf485d2fc28c59ee2d366",
+    "private/cabsets/plus95/MODERNE.THM": "749a049f5ad0c7756eb65f9e028a9a43e26c69923180468fe34c22eb9efcfb20",
+    "private/cabsets/plus95/MO_NET.ICO": "ddb97acdb8ca81624a6b6cffa492c9cbc36ed7405f31529e761c47c08f97e067",
+    "private/cabsets/plus95/MO_RECYF.ICO": "2a4df149a4b1880e161e7eb1ca8f3c44ce881c8de14d774f4e1fadcdaac548c0",
+    "private/cabsets/plus95/MO_RECYE.ICO": "1e4ec5683cb443c2c3587ec349993d04048dab618f887a7c98e9110fe266bca6",
+    "private/cabsets/plus95/MY_COMP.ICO": "76905b69a3b0a753f752d12b976ab214d6b458e1d3fb68cf0efd30b21a8ea8f2",
+    "private/cabsets/plus95/MYSTERY.THM": "681e8257455e4f36afe8bdf8862ae65fc6aa6fffb5dc4fd6668c7694b1809d11",
+    "private/cabsets/plus95/MY_NET.ICO": "1e58aeb39e65eaae8ef621ceb50558572656c626ca72ed60f09effaa9b11287e",
+    "private/cabsets/plus95/MY_RECYF.ICO": "715cf69caa54f61a50cc108695c3dfb92218512de36694eece57e507d157161e",
+    "private/cabsets/plus95/MY_RECYE.ICO": "77dc47302c894c213c68acf2928c2022eb7f84367dc51cb60d8b9a3919bfa483",
+    "private/cabsets/plus95/NA_COMP.ICO": "c0b1f04fb5585f0de460b759d365ae3021d61c462e5993b2c462e7c2c1044528",
+    "private/cabsets/plus95/NATURE.THM": "eec4b854f56b0837e5804c6a46fc9e96a73b3d28c05bda51413da81bf04d1a0e",
+    "private/cabsets/plus95/NA_NET.ICO": "7956d7b70013b3639611874b8749a0cb8356cff2fc68ffbc3df360ac9809f852",
+    "private/cabsets/plus95/NA_RECYF.ICO": "66b4069b89218e23461a31bf6df4c2a52286ff7fc3c9ddf60f8168419de30ec5",
+    "private/cabsets/plus95/NA_RECYE.ICO": "e0b176dfaa1cf3243b1aa2bd3c64ff3540cf7cce2d7facfcc395cd288f3f2726",
+    "private/cabsets/plus95/PC_COMP.ICO": "897068b157d834f69af34f03c2c65a03900d8f6c45e93bab5125fa95af20ad6c",
+    "private/cabsets/plus95/PCINSIDE.THM": "a124c15b234797b08163cd1201fe2de6775941507488228cdf77ab403a17a314",
+    "private/cabsets/plus95/PC_NET.ICO": "29ac1e41f7f7111bc969e30c4575f09b8cbf003946044068a690d4eeaaeaabd0",
+    "private/cabsets/plus95/PC_RECYF.ICO": "2f83e079d8b57961e40446b6ed6c8d4d1c1355f0c7b3c5618ba232d9603df300",
+    "private/cabsets/plus95/PC_RECYE.ICO": "194d0c76c2e70cf8bcff9fd021fdcb834d95096d0c12d6bbecc1876f3d915313",
+    "private/cabsets/plus95/SC_COMP.ICO": "f2dd91e24d4fc910c38742d5d8bbe414c362d015d98d49c647566f9b03ea3c62",
+    "private/cabsets/plus95/SCIENCE.THM": "aba066e69624593b17d6fd2c2451af23936685261bbeea4ba6c6bd78c153b0bf",
+    "private/cabsets/plus95/SC_NET.ICO": "803b8ac407ee1779de11111ca80c64850de866a4bdabda976df63f100207a6eb",
+    "private/cabsets/plus95/SC_RECYF.ICO": "024ec68e911f06efb6f9af61259009d09f2989cbb402e3a05ba1f65e9e3b4ef2",
+    "private/cabsets/plus95/SC_RECYE.ICO": "f9773142ff6888317b2f28b68080d2565b6d22017f92eef0240a5b9f64120d36",
+    "private/cabsets/plus95/SX_COMP.ICO": "917559765a5d71b977601db99548ef9b0801887870a7466ffdac99a27c88507d",
+    "private/cabsets/plus95/SIXTIES.THM": "996011dd5287ee3abe5f3b1b4e0f0ec3ee1f0ac761b3d55572d534e096c46a24",
+    "private/cabsets/plus95/SX_NET.ICO": "637b743a1de4f5e40097b4764c17a86632d1756156c746186902c9e6b1da7f22",
+    "private/cabsets/plus95/SX_RECYF.ICO": "8923c13824aef688beae9033a5304c86705e0cd914cd23253c6a17b8b7dbe569",
+    "private/cabsets/plus95/SX_RECYE.ICO": "63d1c01461e368e7336808cc248c0059b2aacc164a3831c698bad4d8b3b22b4a",
+    "private/cabsets/plus95/SP_COMP.ICO": "63a6dddab18a8d2ec3ecf14b5a102d9cc518ca78709456a03503084a8110b290",
+    "private/cabsets/plus95/SPORTS.THM": "2083f22147cf61185bed3e12f800627aa406648317600fc23c54452ac46217f1",
+    "private/cabsets/plus95/SP_NET.ICO": "427c708a0d222193fe72be0d0f83dae43d3ad18a36e557fd5ab3bf7fa2ad7d45",
+    "private/cabsets/plus95/SP_RECYF.ICO": "360e2a630aa1733a3cfe19aa69917f8d98801bfe2d1ad9d8cf9de013975dcf7c",
+    "private/cabsets/plus95/SP_RECYE.ICO": "1ee71381589167e5ee3ba1f4035e4f6ca20d53791902c9a11616119b5869c2b8",
+    "private/cabsets/plus95/TR_COMP.ICO": "c6143014f926eecf373cab4364f01b35c674e94dd7ea3417fcdec63ef18a1baf",
+    "private/cabsets/plus95/TRAVEL.THM": "ba6e7a6bc9389089218ba0930d3fa533875681172f7b2959f8b4130e12a3acbd",
+    "private/cabsets/plus95/TR_NET.ICO": "c30f80a0c33acbadc77530b392805f9ba0c72e717092c7caccfebaca7cbfd5d2",
+    "private/cabsets/plus95/TR_RECYF.ICO": "503ba92a86f2a80e49d764e858544ea865cae847be6dc69489cf783d43a55d9d",
+    "private/cabsets/plus95/TR_RECYE.ICO": "9fd8cf86371cc556dce47494e29ceb78bd86448287689c2310e085e6dda743f9",
+    "private/cabsets/plus95/WI_COMP.ICO": "865c19d376a9336cecd9cb303aec83ccd1f7719beef8046df16fcba3e63713f1",
+    "private/cabsets/plus95/WIN95.THM": "a6fcfe7d545ef642be0e7ba9971562d5229a3a28289282eab912ee92a0d86cbb",
+    "private/cabsets/plus95/WI_NET.ICO": "3099fe407ac855ddd853107fc8e36ffab80103c596e222ee2f59ba7b811e14e9",
+    "private/cabsets/plus95/WI_RECYF.ICO": "e4c3957bb6e8d08b143c1db6d6085781a2f770b3bd1a9e80fe62718bb31746e5",
+    "private/cabsets/plus95/WI_RECYE.ICO": "d7220347af40850445a1354a0fd7c1f139687f3da452b6952d1e30371ed24f2f",
+    "private/cabsets/plus95/WH_COMP.ICO": "78680908d80524d0c4e37a8654f340c8581ee400040d5f0ea4d952fb94959b35",
+    "private/cabsets/plus95/WIN95HC.THM": "88b6ef979ea6a02b935c8f41c2ea712678cdb6756620212fe1b1f5f1de5d2b93",
+    "private/cabsets/plus95/WH_NET.ICO": "2ecbf3c1b4366d9869d1d9addc13c85173cedaf764d9956dd13c87d9f42b8d6d",
+    "private/cabsets/plus95/WH_RECYF.ICO": "9520ccfe0841968502e587675bf44c29153153ba56891bb6672d25f6e7949598",
+    "private/cabsets/plus95/WH_RECYE.ICO": "cd035c58153f78748c603aa1f214248d84738ab0c8fbb90b7814d04487769105"
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "name": "Windows Default",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-windows-default-computer-32-4.png",
+            "small": "theme-icon-windows-default-computer-16-4.png"
+          },
+          "source": "private/cabsets/plus95/COOL.DLL",
+          "source_sha256": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+          "definition": "private/cabsets/plus95/DEFAULT.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/CDEF.DLL",
+          "resource_index": 16
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-windows-default-network-32-4.png",
+            "small": "theme-icon-windows-default-network-16-4.png"
+          },
+          "source": "private/cabsets/plus95/COOL.DLL",
+          "source_sha256": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+          "definition": "private/cabsets/plus95/DEFAULT.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/CDEF.DLL",
+          "resource_index": 17
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-windows-default-recycle-full-32-4.png",
+            "small": "theme-icon-windows-default-recycle-full-16-4.png"
+          },
+          "source": "private/cabsets/plus95/COOL.DLL",
+          "source_sha256": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+          "definition": "private/cabsets/plus95/DEFAULT.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/CDEF.DLL",
+          "resource_index": 21
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-windows-default-recycle-empty-32-4.png",
+            "small": "theme-icon-windows-default-recycle-empty-16-4.png"
+          },
+          "source": "private/cabsets/plus95/COOL.DLL",
+          "source_sha256": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+          "definition": "private/cabsets/plus95/DEFAULT.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/CDEF.DLL",
+          "resource_index": 20
+        }
+      }
+    },
+    {
+      "index": 1,
+      "name": "Dangerous Creatures (256 color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-da_comp-32-4.png",
+            "small": "theme-icon-da_comp-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DA_COMP.ICO",
+          "source_sha256": "68f5dbb06473311d10c3fac52d5b3e9c78f3513cf5df006d83881956d8bbda2d",
+          "definition": "private/cabsets/plus95/DANGER~1.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I01R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-da_net-32-4.png",
+            "small": "theme-icon-da_net-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DA_NET.ICO",
+          "source_sha256": "20f3995610790f4095501f2e73ecb5c91b5af09e1d6005a131ee896fe7168dbf",
+          "definition": "private/cabsets/plus95/DANGER~1.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I01R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-da_recyf-32-4.png",
+            "small": "theme-icon-da_recyf-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DA_RECYF.ICO",
+          "source_sha256": "e8f49788d4afb2eedcfee5dd34442466e400c319ef9f0f27f659650b809331c8",
+          "definition": "private/cabsets/plus95/DANGER~1.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I01R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-da_recye-32-4.png",
+            "small": "theme-icon-da_recye-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DA_RECYE.ICO",
+          "source_sha256": "ab98b08d53376fb1e2efce1c31811dae881c379e2c09a5fcd671760b73c6e808",
+          "definition": "private/cabsets/plus95/DANGER~1.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I01R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "name": "Leonardo da Vinci (256 color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-dv_comp-32-4.png",
+            "small": "theme-icon-dv_comp-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DV_COMP.ICO",
+          "source_sha256": "9239bc2f7de6eeff56f7f02f3b66d61bba58ea8965e5fde968652aef399c4aa9",
+          "definition": "private/cabsets/plus95/DAVINCI.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I02R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-dv_net-32-4.png",
+            "small": "theme-icon-dv_net-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DV_NET.ICO",
+          "source_sha256": "e143c794463c822eea7b08c77c1fadcd25fc7800148b87d73a7b71b7143641f0",
+          "definition": "private/cabsets/plus95/DAVINCI.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I02R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-dv_recyf-32-4.png",
+            "small": "theme-icon-dv_recyf-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DV_RECYF.ICO",
+          "source_sha256": "5d53c3a5fc04b132f077029eb2dbd43bd787d9c7db2f8a5a326c05fb07eda2cd",
+          "definition": "private/cabsets/plus95/DAVINCI.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I02R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-dv_recye-32-4.png",
+            "small": "theme-icon-dv_recye-16-4.png"
+          },
+          "source": "private/cabsets/plus95/DV_RECYE.ICO",
+          "source_sha256": "e2052c6228faf12823df97f2e88ffc99e018004dcbba1667c59ccdb539eb0f61",
+          "definition": "private/cabsets/plus95/DAVINCI.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I02R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "name": "The Golden Era (high color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-mo_comp-32-8.png",
+            "small": "theme-icon-mo_comp-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MO_COMP.ICO",
+          "source_sha256": "80cbb54df068352147e982a9cfe9590b1cde81d580dcf485d2fc28c59ee2d366",
+          "definition": "private/cabsets/plus95/MODERNE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I03R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-mo_net-32-8.png",
+            "small": "theme-icon-mo_net-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MO_NET.ICO",
+          "source_sha256": "ddb97acdb8ca81624a6b6cffa492c9cbc36ed7405f31529e761c47c08f97e067",
+          "definition": "private/cabsets/plus95/MODERNE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I03R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-mo_recyf-32-8.png",
+            "small": "theme-icon-mo_recyf-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MO_RECYF.ICO",
+          "source_sha256": "2a4df149a4b1880e161e7eb1ca8f3c44ce881c8de14d774f4e1fadcdaac548c0",
+          "definition": "private/cabsets/plus95/MODERNE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I03R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-mo_recye-32-8.png",
+            "small": "theme-icon-mo_recye-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MO_RECYE.ICO",
+          "source_sha256": "1e4ec5683cb443c2c3587ec349993d04048dab618f887a7c98e9110fe266bca6",
+          "definition": "private/cabsets/plus95/MODERNE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I03R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "name": "Mystery (high color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-my_comp-32-8.png",
+            "small": "theme-icon-my_comp-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MY_COMP.ICO",
+          "source_sha256": "76905b69a3b0a753f752d12b976ab214d6b458e1d3fb68cf0efd30b21a8ea8f2",
+          "definition": "private/cabsets/plus95/MYSTERY.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I04R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-my_net-32-8.png",
+            "small": "theme-icon-my_net-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MY_NET.ICO",
+          "source_sha256": "1e58aeb39e65eaae8ef621ceb50558572656c626ca72ed60f09effaa9b11287e",
+          "definition": "private/cabsets/plus95/MYSTERY.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I04R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-my_recyf-32-8.png",
+            "small": "theme-icon-my_recyf-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MY_RECYF.ICO",
+          "source_sha256": "715cf69caa54f61a50cc108695c3dfb92218512de36694eece57e507d157161e",
+          "definition": "private/cabsets/plus95/MYSTERY.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I04R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-my_recye-32-8.png",
+            "small": "theme-icon-my_recye-16-8.png"
+          },
+          "source": "private/cabsets/plus95/MY_RECYE.ICO",
+          "source_sha256": "77dc47302c894c213c68acf2928c2022eb7f84367dc51cb60d8b9a3919bfa483",
+          "definition": "private/cabsets/plus95/MYSTERY.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I04R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "name": "Nature (high color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-na_comp-32-8.png",
+            "small": "theme-icon-na_comp-16-8.png"
+          },
+          "source": "private/cabsets/plus95/NA_COMP.ICO",
+          "source_sha256": "c0b1f04fb5585f0de460b759d365ae3021d61c462e5993b2c462e7c2c1044528",
+          "definition": "private/cabsets/plus95/NATURE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I05R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-na_net-32-8.png",
+            "small": "theme-icon-na_net-16-8.png"
+          },
+          "source": "private/cabsets/plus95/NA_NET.ICO",
+          "source_sha256": "7956d7b70013b3639611874b8749a0cb8356cff2fc68ffbc3df360ac9809f852",
+          "definition": "private/cabsets/plus95/NATURE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I05R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-na_recyf-32-8.png",
+            "small": "theme-icon-na_recyf-16-8.png"
+          },
+          "source": "private/cabsets/plus95/NA_RECYF.ICO",
+          "source_sha256": "66b4069b89218e23461a31bf6df4c2a52286ff7fc3c9ddf60f8168419de30ec5",
+          "definition": "private/cabsets/plus95/NATURE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I05R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-na_recye-32-8.png",
+            "small": "theme-icon-na_recye-16-8.png"
+          },
+          "source": "private/cabsets/plus95/NA_RECYE.ICO",
+          "source_sha256": "e0b176dfaa1cf3243b1aa2bd3c64ff3540cf7cce2d7facfcc395cd288f3f2726",
+          "definition": "private/cabsets/plus95/NATURE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I05R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "name": "Inside your Computer (high color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-pc_comp-32-8.png",
+            "small": "theme-icon-pc_comp-16-8.png"
+          },
+          "source": "private/cabsets/plus95/PC_COMP.ICO",
+          "source_sha256": "897068b157d834f69af34f03c2c65a03900d8f6c45e93bab5125fa95af20ad6c",
+          "definition": "private/cabsets/plus95/PCINSIDE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I06R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-pc_net-32-8.png",
+            "small": "theme-icon-pc_net-16-8.png"
+          },
+          "source": "private/cabsets/plus95/PC_NET.ICO",
+          "source_sha256": "29ac1e41f7f7111bc969e30c4575f09b8cbf003946044068a690d4eeaaeaabd0",
+          "definition": "private/cabsets/plus95/PCINSIDE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I06R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-pc_recyf-32-8.png",
+            "small": "theme-icon-pc_recyf-16-8.png"
+          },
+          "source": "private/cabsets/plus95/PC_RECYF.ICO",
+          "source_sha256": "2f83e079d8b57961e40446b6ed6c8d4d1c1355f0c7b3c5618ba232d9603df300",
+          "definition": "private/cabsets/plus95/PCINSIDE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I06R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-pc_recye-32-8.png",
+            "small": "theme-icon-pc_recye-16-8.png"
+          },
+          "source": "private/cabsets/plus95/PC_RECYE.ICO",
+          "source_sha256": "194d0c76c2e70cf8bcff9fd021fdcb834d95096d0c12d6bbecc1876f3d915313",
+          "definition": "private/cabsets/plus95/PCINSIDE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I06R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "name": "Science (256 color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-sc_comp-32-4.png",
+            "small": "theme-icon-sc_comp-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SC_COMP.ICO",
+          "source_sha256": "f2dd91e24d4fc910c38742d5d8bbe414c362d015d98d49c647566f9b03ea3c62",
+          "definition": "private/cabsets/plus95/SCIENCE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I07R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-sc_net-32-4.png",
+            "small": "theme-icon-sc_net-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SC_NET.ICO",
+          "source_sha256": "803b8ac407ee1779de11111ca80c64850de866a4bdabda976df63f100207a6eb",
+          "definition": "private/cabsets/plus95/SCIENCE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I07R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-sc_recyf-32-4.png",
+            "small": "theme-icon-sc_recyf-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SC_RECYF.ICO",
+          "source_sha256": "024ec68e911f06efb6f9af61259009d09f2989cbb402e3a05ba1f65e9e3b4ef2",
+          "definition": "private/cabsets/plus95/SCIENCE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I07R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-sc_recye-32-4.png",
+            "small": "theme-icon-sc_recye-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SC_RECYE.ICO",
+          "source_sha256": "f9773142ff6888317b2f28b68080d2565b6d22017f92eef0240a5b9f64120d36",
+          "definition": "private/cabsets/plus95/SCIENCE.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I07R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "name": "The 60's USA (256 color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-sx_comp-32-4.png",
+            "small": "theme-icon-sx_comp-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SX_COMP.ICO",
+          "source_sha256": "917559765a5d71b977601db99548ef9b0801887870a7466ffdac99a27c88507d",
+          "definition": "private/cabsets/plus95/SIXTIES.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I08R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-sx_net-32-4.png",
+            "small": "theme-icon-sx_net-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SX_NET.ICO",
+          "source_sha256": "637b743a1de4f5e40097b4764c17a86632d1756156c746186902c9e6b1da7f22",
+          "definition": "private/cabsets/plus95/SIXTIES.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I08R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-sx_recyf-32-4.png",
+            "small": "theme-icon-sx_recyf-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SX_RECYF.ICO",
+          "source_sha256": "8923c13824aef688beae9033a5304c86705e0cd914cd23253c6a17b8b7dbe569",
+          "definition": "private/cabsets/plus95/SIXTIES.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I08R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-sx_recye-32-4.png",
+            "small": "theme-icon-sx_recye-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SX_RECYE.ICO",
+          "source_sha256": "63d1c01461e368e7336808cc248c0059b2aacc164a3831c698bad4d8b3b22b4a",
+          "definition": "private/cabsets/plus95/SIXTIES.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I08R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 9,
+      "name": "Sports (256 color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-sp_comp-32-4.png",
+            "small": "theme-icon-sp_comp-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SP_COMP.ICO",
+          "source_sha256": "63a6dddab18a8d2ec3ecf14b5a102d9cc518ca78709456a03503084a8110b290",
+          "definition": "private/cabsets/plus95/SPORTS.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I09R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-sp_net-32-4.png",
+            "small": "theme-icon-sp_net-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SP_NET.ICO",
+          "source_sha256": "427c708a0d222193fe72be0d0f83dae43d3ad18a36e557fd5ab3bf7fa2ad7d45",
+          "definition": "private/cabsets/plus95/SPORTS.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I09R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-sp_recyf-32-4.png",
+            "small": "theme-icon-sp_recyf-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SP_RECYF.ICO",
+          "source_sha256": "360e2a630aa1733a3cfe19aa69917f8d98801bfe2d1ad9d8cf9de013975dcf7c",
+          "definition": "private/cabsets/plus95/SPORTS.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I09R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-sp_recye-32-4.png",
+            "small": "theme-icon-sp_recye-16-4.png"
+          },
+          "source": "private/cabsets/plus95/SP_RECYE.ICO",
+          "source_sha256": "1ee71381589167e5ee3ba1f4035e4f6ca20d53791902c9a11616119b5869c2b8",
+          "definition": "private/cabsets/plus95/SPORTS.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I09R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 10,
+      "name": "Travel (high color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-tr_comp-32-8.png",
+            "small": "theme-icon-tr_comp-16-8.png"
+          },
+          "source": "private/cabsets/plus95/TR_COMP.ICO",
+          "source_sha256": "c6143014f926eecf373cab4364f01b35c674e94dd7ea3417fcdec63ef18a1baf",
+          "definition": "private/cabsets/plus95/TRAVEL.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I10R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-tr_net-32-8.png",
+            "small": "theme-icon-tr_net-16-8.png"
+          },
+          "source": "private/cabsets/plus95/TR_NET.ICO",
+          "source_sha256": "c30f80a0c33acbadc77530b392805f9ba0c72e717092c7caccfebaca7cbfd5d2",
+          "definition": "private/cabsets/plus95/TRAVEL.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I10R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-tr_recyf-32-8.png",
+            "small": "theme-icon-tr_recyf-16-8.png"
+          },
+          "source": "private/cabsets/plus95/TR_RECYF.ICO",
+          "source_sha256": "503ba92a86f2a80e49d764e858544ea865cae847be6dc69489cf783d43a55d9d",
+          "definition": "private/cabsets/plus95/TRAVEL.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I10R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-tr_recye-32-8.png",
+            "small": "theme-icon-tr_recye-16-8.png"
+          },
+          "source": "private/cabsets/plus95/TR_RECYE.ICO",
+          "source_sha256": "9fd8cf86371cc556dce47494e29ceb78bd86448287689c2310e085e6dda743f9",
+          "definition": "private/cabsets/plus95/TRAVEL.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I10R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 11,
+      "name": "Windows 95 (256 color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-wi_comp-32-4.png",
+            "small": "theme-icon-wi_comp-16-4.png"
+          },
+          "source": "private/cabsets/plus95/WI_COMP.ICO",
+          "source_sha256": "865c19d376a9336cecd9cb303aec83ccd1f7719beef8046df16fcba3e63713f1",
+          "definition": "private/cabsets/plus95/WIN95.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I11R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-wi_net-32-4.png",
+            "small": "theme-icon-wi_net-16-4.png"
+          },
+          "source": "private/cabsets/plus95/WI_NET.ICO",
+          "source_sha256": "3099fe407ac855ddd853107fc8e36ffab80103c596e222ee2f59ba7b811e14e9",
+          "definition": "private/cabsets/plus95/WIN95.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I11R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-wi_recyf-32-4.png",
+            "small": "theme-icon-wi_recyf-16-4.png"
+          },
+          "source": "private/cabsets/plus95/WI_RECYF.ICO",
+          "source_sha256": "e4c3957bb6e8d08b143c1db6d6085781a2f770b3bd1a9e80fe62718bb31746e5",
+          "definition": "private/cabsets/plus95/WIN95.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I11R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-wi_recye-32-4.png",
+            "small": "theme-icon-wi_recye-16-4.png"
+          },
+          "source": "private/cabsets/plus95/WI_RECYE.ICO",
+          "source_sha256": "d7220347af40850445a1354a0fd7c1f139687f3da452b6952d1e30371ed24f2f",
+          "definition": "private/cabsets/plus95/WIN95.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I11R4.ICO",
+          "resource_index": 0
+        }
+      }
+    },
+    {
+      "index": 12,
+      "name": "More Windows (high color)",
+      "roles": {
+        "computer": {
+          "row": 1,
+          "factory_pair": {
+            "large": "theme-icon-wh_comp-32-8.png",
+            "small": "theme-icon-wh_comp-16-8.png"
+          },
+          "source": "private/cabsets/plus95/WH_COMP.ICO",
+          "source_sha256": "78680908d80524d0c4e37a8654f340c8581ee400040d5f0ea4d952fb94959b35",
+          "definition": "private/cabsets/plus95/WIN95HC.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I12R1.ICO",
+          "resource_index": 0
+        },
+        "network": {
+          "row": 2,
+          "factory_pair": {
+            "large": "theme-icon-wh_net-32-8.png",
+            "small": "theme-icon-wh_net-16-8.png"
+          },
+          "source": "private/cabsets/plus95/WH_NET.ICO",
+          "source_sha256": "2ecbf3c1b4366d9869d1d9addc13c85173cedaf764d9956dd13c87d9f42b8d6d",
+          "definition": "private/cabsets/plus95/WIN95HC.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I12R2.ICO",
+          "resource_index": 0
+        },
+        "recycle-full": {
+          "row": 3,
+          "factory_pair": {
+            "large": "theme-icon-wh_recyf-32-8.png",
+            "small": "theme-icon-wh_recyf-16-8.png"
+          },
+          "source": "private/cabsets/plus95/WH_RECYF.ICO",
+          "source_sha256": "9520ccfe0841968502e587675bf44c29153153ba56891bb6672d25f6e7949598",
+          "definition": "private/cabsets/plus95/WIN95HC.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I12R3.ICO",
+          "resource_index": 0
+        },
+        "recycle-empty": {
+          "row": 4,
+          "factory_pair": {
+            "large": "theme-icon-wh_recye-32-8.png",
+            "small": "theme-icon-wh_recye-16-8.png"
+          },
+          "source": "private/cabsets/plus95/WH_RECYE.ICO",
+          "source_sha256": "cd035c58153f78748c603aa1f214248d84738ab0c8fbb90b7814d04487769105",
+          "definition": "private/cabsets/plus95/WIN95HC.THM",
+          "copied_source": "private/theme-current-resources-20261219/native-batch2/I12R4.ICO",
+          "resource_index": 0
+        }
+      }
+    }
+  ]
+}
