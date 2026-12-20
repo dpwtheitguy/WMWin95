@@ -2001,16 +2001,16 @@
       "id": "THEME-DATETIME",
       "title": "Date/Time system-theme inheritance",
       "owner": "root",
-      "implementation": "partial:dynamic semantic colors plus independent classic/IE4/Plus source-bound static frame roles,including weekday header;legacy combos and clock artwork remain incomplete.",
-      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance.",
+      "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete.",
+      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals.",
       "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
-      "next_action": "Qualify combo focus and popup lifetime without a profile-only exception;integrate measured75/362 outer widths,12/15popup rows and native1980..2099year. Then native clock/full-zone labels,map highlight,all input/ranges/effects/persistence/error/full-window/native larger/DPI gates.",
+      "next_action": "Verify fresh native dialog/actual preview values;qualify closed focus/inactive fields and palette history,per-zone daylight availability/Tab order,calendar/clock/full zone labels. Then actual effects/persistence/errors,full-window/all-theme/native resolutions/physical scaling.",
       "source_files": [
         "src/win95lx/apps/datetime.py",
         "tools/stage_property_sheet_roles.py",
         "config/property-sheet-role-reference.json"
       ],
-      "source_sha256": "83863ffe6dee19efbe2262ae28d52e48fa7ea81b3c0823599b5a495b76f7cefa",
+      "source_sha256": "d0ce659c7778db91f75955e669c563e46dfbc7435249ab994a1021e627414c4d",
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "config/datetime-color-reference.json",
@@ -2022,7 +2022,9 @@
         "private/datetime-theme-20261220/combo-native-closure1.json",
         "config/datetime-static-frame-validation.json",
         "private/datetime-theme-20261220/guest-frame-gate2/result.json",
-        "private/datetime-theme-20261220/frame-assets2-receipt.json"
+        "private/datetime-theme-20261220/frame-assets2-receipt.json",
+        "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+        "config/datetime-readonly-popup-reference.json"
       ],
       "blockers": [],
       "acceptance_dimensions": [
@@ -2037,35 +2039,86 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference.",
+          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
             "config/datetime-combo-reference.json",
-            "config/datetime-static-frame-validation.json"
+            "config/datetime-static-frame-validation.json",
+            "config/datetime-readonly-popup-reference.json"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference.",
+          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
             "config/datetime-combo-reference.json",
-            "config/datetime-static-frame-validation.json"
+            "config/datetime-static-frame-validation.json",
+            "config/datetime-readonly-popup-reference.json"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference.",
+          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
             "config/datetime-combo-reference.json",
-            "config/datetime-static-frame-validation.json"
+            "config/datetime-static-frame-validation.json",
+            "config/datetime-readonly-popup-reference.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DATETIME-READONLY-CHOICES",
+      "title": "Date/Time owned read-only ComboBox lists",
+      "owner": "root",
+      "implementation": "Shared ComboPopup loop plus read-only selection protocol,12/15rows,native geometry,semantic focus operation,expanded plain fields,owned-caption and dismissal lifecycle;editable WordPad defaults preserved.",
+      "validation": "Native renderer18/18 exact748476pixels;strict-context guest36/36popups1496952pixels,36/36expanded fields165186pixels,36/36captions243576pixels,no masks.84native input states/12restored jobs.78live preset cases;110targeted units pass,1old private-fixture skip,13new tests. Old source5 GUI reproduces Space/Alt-arrow defects.",
+      "delivery": "Frozen source7 candidate only;visibleV38/unsaved work preserved. Archive ed0bd60ee8cd5388223ab63506c4ac656e7cfa35cb02f0292df7edf63ccf2f26.",
+      "next_action": "Complete pressed arrow/repeat/wheel/typeahead/full modifier and ShiftTab behavior. Parent:match actual native preview data/fresh dialog,closed-field focus,daylight availability/Tab order,calendar/clock/zone labels,backend/error/persistence/scaling.",
+      "source_files": [
+        "src/win95lx/apps/property_choice.py",
+        "src/win95lx/apps/combo_popup.py",
+        "src/win95lx/apps/datetime.py",
+        "src/win95lx/control_panel/combo_list.py"
+      ],
+      "evidence": [
+        "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+        "config/datetime-readonly-popup-reference.json",
+        "private/datetime-theme-20261220/readonly-context-gate10/result.json",
+        "private/datetime-theme-20261220/readonly-native-closure7.json"
+      ],
+      "blockers": [],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Independent classic OSR2.5 readonly lists:6 native color/tab cases,12 exact guest popup/expanded-field/caption cases per region across800/1280;26live preset cases,actual held/key/tab/peer/drag/teardown checks. Not closed-focus/pressed art/full keyboard/all-theme/physical/full-applet acceptance.",
+          "evidence": [
+            "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+            "config/datetime-readonly-popup-reference.json"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Independent ie4 OSR2.5 readonly lists:6 native color/tab cases,12 exact guest popup/expanded-field/caption cases per region across800/1280;26live preset cases,actual held/key/tab/peer/drag/teardown checks. Not closed-focus/pressed art/full keyboard/all-theme/physical/full-applet acceptance.",
+          "evidence": [
+            "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+            "config/datetime-readonly-popup-reference.json"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Independent plus OSR2.5 readonly lists:6 native color/tab cases,12 exact guest popup/expanded-field/caption cases per region across800/1280;26live preset cases,actual held/key/tab/peer/drag/teardown checks. Not closed-focus/pressed art/full keyboard/all-theme/physical/full-applet acceptance.",
+          "evidence": [
+            "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+            "config/datetime-readonly-popup-reference.json"
           ]
         }
       }

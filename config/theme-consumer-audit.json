@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Planning index for34 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
+  "scope": "Planning index for35 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
   "profiles": [
     "osr2_5-classic",
     "osr2_5-ie4",
@@ -162,9 +162,11 @@
         "reports/CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md",
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "config/datetime-color-reference.json",
-        "config/datetime-static-frame-validation.json"
+        "config/datetime-static-frame-validation.json",
+        "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+        "config/datetime-readonly-popup-reference.json"
       ],
-      "remaining": "Dynamic colors and static role frames/weekday header now integrated in frozen owned guest candidate. Complete guest headers12/12 exact;78live preset cases and actual XTest edit/tab/daylight/Cancel pass. Legacy combo focus/popup and clock/full labels,full glyph/font/metric/native preset/effect/persistence/DPI/whole-applet parity remain incomplete. Wholewindow0/12 exact recorded;visibleV38 unchanged."
+      "remaining": "Static and expanded plain-field/popup theming now verified separately;closed focus/inactive fields,daylight eligibility and Tab order,calendar/clock/zone labels,native full presets/effects/persistence/errors/default placement/scaling/whole-applet parity remain incomplete. VisibleV38 unchanged."
     },
     {
       "id": "desktop_themes",
@@ -818,6 +820,28 @@
         "reports/WORDPAD_MENU_FOCUS_2026-12-20.md"
       ],
       "remaining": "Source33:66 affected units,84 full-window prior-state comparisons,18 menu-field and3 first-dismissal full-window comparisons pass;native loop phases/focus and3 staged inherited pointer schemes verified. All13 full presets,remaining menu commands,default-rate alignment,long-field/clipboard/Page/repeat behavior,native larger resolutions,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
+    },
+    {
+      "id": "property-choice",
+      "source": "src/win95lx/apps/property_choice.py",
+      "windows": [
+        "PropertyChoicePopup"
+      ],
+      "explicitly_requested": true,
+      "reference": "Independent classic/IE4/Plus OSR2.5 ComboLBox captures,13/16 metrics and contrasting colors.",
+      "status": "partial_evidence",
+      "required_regions": [
+        "body",
+        "text-and-fonts",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": [
+        "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+        "config/datetime-readonly-popup-reference.json"
+      ],
+      "remaining": "Source7 readonly DateTime popup:36native-color images and expanded fields/captions exact at two sizes;78live presets plus actual input/peer/teardown pass. Pressed art/repeat/wheel/typeahead/full modifier/physical and whole-applet gates remain incomplete."
     }
   ],
   "additional_shell_consumers": [

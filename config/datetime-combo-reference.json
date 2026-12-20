@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Candidate closed Date/Time ComboBox geometry and native focus-history diagnostics;integration held,not applet or whole-theme acceptance.",
+  "scope": "Date/Time ComboField geometry and focus-history diagnostics;qualified expanded plain state now integrated,closed focus remains held,not whole-applet acceptance.",
   "conditions": {
     "release": "OSR2.5",
     "screen": [
@@ -123,5 +123,9 @@
     "private/datetime-theme-20261220/check-closed2.py": "0922f99b22f8d32238024adb8395c04a48d78281d576a07a7e824e7807c1deda",
     "private/datetime-theme-20261220/combo-unit2/receipt.json": "68c06f4d627a57cc7b2c85b2ee6e00170fd4b9b8e214acd48f71cb288b3ddde9",
     "private/datetime-theme-20261220/combo-unit3/receipt.json": "86c0ba33df6abd019e8e81181023fe4e72e1db83cdb9beb5c57e64dc163e69f4"
+  },
+  "integration": {
+    "expanded_plain": "Qualified separately in config/datetime-readonly-popup-reference.json",
+    "closed_focused": "Held:3Plus timezone focused-field perimeter failures remain in this original component gate."
   }
 }

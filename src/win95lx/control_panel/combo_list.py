@@ -65,7 +65,7 @@ class ComboList:
     def step(self,delta):
         self.model.step(delta);self.reveal()
 
-    def draw(self,p,x=0,y=0):
+    def draw(self,p,x=0,y=0,*,focus_pattern=None):
         p.cr.save()
         try:
             p.cr.rectangle(x,y,self.width,self.height);p.cr.clip()
@@ -80,6 +80,10 @@ class ComboList:
                     selected=self.scroll+row==self.model.value
                     if selected:p.fill(x+1,top,client,self.model.row_height,'Hilight')
                     p.text(label,x+3,top,'HilightText'if selected else'WindowText')
+                    if selected and focus_pattern is not None:
+                        focus_pattern.draw(p,label,x+3,top,
+                                           (x+1,top,client,self.model.row_height),
+                                           (x+1,y+1))
             finally:p.cr.restore()
             if self.gutter:
                 bar=self.bar;bx=x+self.width-1-self.gutter;by=y+1

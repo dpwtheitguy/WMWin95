@@ -1,13 +1,25 @@
 # Date/Time dynamic theme colors — incomplete applet
 
+## Latest: read-only popup integration
+
+The expanded plain field now uses the shared ComboField,and Date/Time's12/15-row
+lists reuse the owned ComboPopup loop with a read-only model/focus operation.
+Final owned guest comparison passes36 complete popups,36 expanded fields and36
+active captions at800/1280 without masks.78 live preset cases,actual held/key/
+outside-click/peer/teardown tests and110 targeted units pass;one old independent
+private-fixture test skips. Closed focused/inactive fields and whole Date/Time
+parity remain held. Full evidence,intermediate failures,conditions and remaining
+work: [DATETIME_READONLY_POPUPS_2026-12-20.md](DATETIME_READONLY_POPUPS_2026-12-20.md).
+
 ## Static frame/header follow-up: guest verified, applet incomplete
 
 Date/Time now selects source-bound static frame roles independently for classic,
 IE4 and Plus. The existing PropertySheet model prepares both tabs outside paint
 and publishes the pair together. This fixes the weekday header, group borders,
 labels and other qualified fixed artwork. Clock/live values and entire legacy
-combo rectangles remain explicitly quarantined; the candidate ComboField below
-is still not integrated. Whole Date/Time/Themes parity and user-VM promotion
+combo rectangles remain explicitly quarantined in the static artwork;the later
+popup work above redraws expanded plain fields. Closed focus remains held.
+Whole Date/Time/Themes parity and user-VM promotion
 remain held.
 
 Setup accepts the pinned Date/Time native JSON packet directly and validates
@@ -66,8 +78,9 @@ native value/zone labels,input/ranges,effects,persistence,error and scaling.
 
 The candidate `control_panel/combo_field.py` draws a complete bounded read-only
 field, using shared scrollbar-face bevels, semantic colors and a caller-supplied
-prepared focus pattern. It is intentionally not connected to Date/Time yet.
-This is a candidate building block, not a completed ComboBox or applet.
+prepared focus pattern. At that earlier checkpoint it was not connected to
+Date/Time. Only its qualified expanded plain state is now integrated;closed
+focus remains held. It is not a completed ComboBox or applet.
 
 The native month outer field is75×21, not the current74×21 hit rectangle.
 The time-zone field is362×21 at(21,58); its popup shows15 rows, not the current

@@ -12,7 +12,7 @@ from win95lx.apps.popup_events import dismiss_and_replay,local_point
 
 
 class ComboPopup(Gtk.Window):
-    def __init__(self,owner,combo,font,rect,field_arrow,return_focus=None):
+    def __init__(self,owner,combo,font,rect,field_arrow,return_focus=None,*,max_rows=13):
         super().__init__(type=Gtk.WindowType.POPUP)
         self.owner=owner;self.combo=combo;self.font=font;self.anchor=rect;self.field_arrow=field_arrow
         self.finished=False;self.drag=None;self.armed=False;self.prefix='';self.prefix_time=0
@@ -24,7 +24,7 @@ class ComboPopup(Gtk.Window):
             combo.set_active(selected)
         if entry is not None:
             entry.grab_focus();entry.select_region(0,-1 if selected>=0 else 0)
-        self.list=ComboList(ComboBox(choices,selected),rect[2],self.metrics());self.list.open()
+        self.list=ComboList(ComboBox(choices,selected),rect[2],self.metrics(),max_rows=max_rows);self.list.open()
         self.entry=entry;self.updating=False
         self.committed_index=combo.get_active()
         self.committed_text=entry.get_text()if entry is not None else None

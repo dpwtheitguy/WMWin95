@@ -10,6 +10,23 @@ The weekday header is separately compared including glyphs and bevel;the
 legacy combos and clock remain unqualified. See
 `reports/DATETIME_THEME_COLORS_2026-12-20.md` for the current scoped evidence.
 
+For Date/Time read-only dropdowns,use `apps/property_choice.py`,which adapts a
+small selection protocol to the existing owned `ComboPopup` loop. It uses shared
+`ComboList` with an explicit precomputed focus pattern;editable WordPad retains
+its existing default without that border. Native read-only row focus uses
+WindowText/Window DC colors,not the closed ComboBox's HilightText/Hilight pair.
+Do not infer its brush from Plus alone. Native Date/Time keyboard changes commit
+immediately and Escape retains them;pointer hover is pending until release.
+Field press opens while held,and the first outside tab click is consumed.
+Only Date/Time's12/15-row use is qualified here;measure other consumers before
+migrating them. See `reports/DATETIME_READONLY_POPUPS_2026-12-20.md`.
+
+Compile generated GUI actors before upload,and check input files before starting
+a matrix. Match actual displayed control values and identities;system time or
+the first same-titled window alone cannot establish a fresh dialog preview.
+Keep harness failures separate from feature acceptance. A derived `ComboPopup`
+window also requires its own entry in the theme-consumer audit.
+
 The working target is Windows 95 OSR 2.5 with IE4 Desktop Update. The Visual Basic names are useful for identifying controls. The toolbox below is an implementation inventory and a work list. Availability across VB4, VB5, and VB6 and the precise version of each optional OCX still need verification.
 
 For Control Panel, keep classic, IE4 and Plus reference captures separate and record actual CPL versions. See the fidelity engineer instructions and `dev/capture_control_panel.py`. Raw automated tab labels are hypotheses until the images are reviewed. Static original artwork does not establish working controls; every changed setting needs a backend-effect, Apply/Cancel, failure and persistence check. Disabled features must explain their actual limitation, including when implementation is merely unfinished.

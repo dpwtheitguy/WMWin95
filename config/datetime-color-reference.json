@@ -381,6 +381,6 @@
       "HilightText"
     ],
     "evidence": "private/datetime-theme-20261220/focus-operation1.json",
-    "remaining": "Integrate qualified dynamic focus rendering;measure full client bounds and focused/unfocused/inactive/fresh behavior before accepting the control."
+    "remaining": "Closed-field focus/activation lifetime remains unqualified. Native full client/outer bounds and expanded plain states now have separate evidence in config/datetime-readonly-popup-reference.json;do not inherit focused or whole-applet acceptance."
   }
 }

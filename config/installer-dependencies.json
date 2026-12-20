@@ -1652,7 +1652,7 @@
     },
     {
       "kind": "datetime-color-role-validation",
-      "purpose": "Independent native Date/Time semantic roles and setup-generated source-bound static frame maps;dynamic combo/clock/input and whole applet acceptance remain incomplete.",
+      "purpose": "Native Date/Time role and read-only popup/input evidence;source-bound static planes generated during setup. Validation is scoped,not whole-applet acceptance.",
       "private_input": "private/datetime-theme-20261220",
       "reference": "config/datetime-color-reference.json",
       "validation_only": true,
@@ -1660,10 +1660,13 @@
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "private/datetime-theme-20261220/exports1.json",
-        "config/datetime-static-frame-validation.json"
+        "config/datetime-static-frame-validation.json",
+        "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
+        "config/datetime-readonly-popup-reference.json"
       ],
       "generated_assets": "Six profile/tab role planes and updated existing property-sheet-roles.json,prepared during setup;no click-time extraction.",
-      "additional_reference": "config/property-sheet-role-reference.json"
+      "additional_reference": "config/property-sheet-role-reference.json",
+      "additional_validation_reference": "config/datetime-readonly-popup-reference.json"
     }
   ],
   "installer_requirements": [

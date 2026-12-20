@@ -695,3 +695,21 @@ prevent whole-applet acceptance or visibleV38 replacement. Full3,107-file
 bundle/provenance validated before/after;all9 Add/Remove role planes unchanged.
 Evidence:config/datetime-static-frame-validation.json and
 reports/DATETIME_THEME_COLORS_2026-12-20.md.
+
+2026-12-20 Date/Time readonly dropdown checkpoint:shared owned ComboPopup now
+supports the measured12/15-row property-sheet lists through a small selection
+protocol. Native generic-renderer baseline0/18/7902differences becomes18/18exact.
+Final en_US/256-Color guest matrix at800/1280:36full popups1496952pixels,
+36expanded fields165186pixels and36active captions243576pixels all exact,no masks,
+with matched bounds and actual focus/DPI/font/palette metadata.84new native input
+states across12restored jobs verify callbacks,keys and held selection.110 targeted
+units pass,1old independent private fixture skips,13new tests.78live open-popup
+preset cases plus actual Tab/peer/thumb/teardown checks pass;old source5 reproduces
+Space/Alt-arrow discrepancies before correction. Combined owner+popup warm-paint
+medians2.26/2.30ms;no zero-cost/physical acceptance claim. Closed focus/inactive
+fields,pressed art/repeat/typeahead,wheel/full keyboard,per-zone daylight states,
+calendar/clock/zone labels,backend/persistence/error/all-theme/scaling and whole
+applet parity remain incomplete;visibleV38 unchanged. Native/guest snapshots,
+intermediate harness failures and final source7 identity are recorded in
+reports/DATETIME_READONLY_POPUPS_2026-12-20.md and
+config/datetime-readonly-popup-reference.json.

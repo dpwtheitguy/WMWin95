@@ -36,6 +36,12 @@ class ThemeConsumerAuditTests(unittest.TestCase):
             gui=root/'win95lx/apps/new_app.py';gui.parent.mkdir(parents=True);gui.write_text('def create(): return factory()\n')
             report=audit.check(root,dict(schema=1,consumers=[]))
             self.assertEqual(report['missing'],['src/win95lx/apps/new_app.py'])
+    def test_shared_combo_popup_subclass_needs_its_own_theme_evidence(self):
+        with tempfile.TemporaryDirectory()as temp:
+            root=Path(temp);(root/'new.py').write_text('class ReadOnly(ComboPopup): pass\n')
+            report=audit.check(root,dict(schema=1,consumers=[]))
+            self.assertFalse(report['passed']);self.assertEqual(report['missing'],['src/new.py'])
+            self.assertTrue(audit.check(root,dict(schema=1,consumers=[row('new')]))['passed'])
 
     def test_non_gui_module_does_not_create_false_entry(self):
         with tempfile.TemporaryDirectory()as temp:

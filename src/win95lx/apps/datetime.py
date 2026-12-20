@@ -31,6 +31,9 @@ class DateTimeWindow(PropertySheet):
         self.focus_action=('month',)
     def cleanup(self,*_):
         if self.timer:GLib.source_remove(self.timer);self.timer=None
+    def caption_focus(self,active):
+        from win95lx.shell.window_activation import visual_active
+        return super().caption_focus(bool(active or visual_active(self)))
     def tick(self):self.area.queue_draw();return True
     def value(self):return self.controller.edited or datetime.now(self.controller.pending.tzinfo).replace(tzinfo=None,microsecond=0)
     def edit(self,**values):
@@ -42,11 +45,17 @@ class DateTimeWindow(PropertySheet):
         self.area.queue_draw()
     def draw_content(self,p):
         value=self.value();prefs=self.controller.pending
+        popup=getattr(self,'win95_combo_popup',None)
+        expanded=popup is not None and not popup.finished
         if self.tab==0:
             # Dynamic fields retain the original control borders and arrows.
-            p.fill(33,82,51,16,'Hilight' if self.focus_action==('month',) else 'Window');p.text(calendar.month_name[value.month],34,83,'HilightText' if self.focus_action==('month',) else 'WindowText')
+            if expanded:
+                from win95lx.control_panel.combo_field import ComboField
+                ComboField((30,79,75,21)).draw(p,calendar.month_name[value.month],expanded=True)
+            else:
+                p.fill(33,82,51,16,'Hilight' if self.focus_action==('month',) else 'Window');p.text(calendar.month_name[value.month],34,83,'HilightText' if self.focus_action==('month',) else 'WindowText')
             p.fill(117,82,58,16,'Window');p.text(str(value.year),118,83,'WindowText')
-            self.hit((30,79,74,21),('month',));self.hit((114,79,63,21),('year',))
+            self.hit((30,79,75,21),('month',));self.hit((114,79,63,21),('year',))
             self.hit((178,80,16,10),('year-step',1));self.hit((178,90,16,10),('year-step',-1))
             p.fill(32,132,156,107,'Window')
             for row,week in enumerate(calendar.Calendar(firstweekday=6).monthdayscalendar(value.year,value.month)):
@@ -76,23 +85,38 @@ class DateTimeWindow(PropertySheet):
             p.fill(18,271,367,17,'ButtonFace');p.text(label,19,272,'WindowText')
         else:
             index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==prefs.zone)
-            p.fill(25,62,338,13,'Hilight' if self.focus_action==('zone',) else 'Window')
-            p.cr.save();p.cr.rectangle(25,62,338,13);p.cr.clip();p.text(self.zones[index][0],25,62,'HilightText' if self.focus_action==('zone',) else 'WindowText');p.cr.restore()
-            self.hit((22,59,360,21),('zone',));self.hit((21,278,360,16),('daylight',))
+            if expanded:
+                from win95lx.control_panel.combo_field import ComboField
+                ComboField((21,58,362,21)).draw(p,self.zones[index][0],expanded=True)
+            else:
+                p.fill(25,62,338,13,'Hilight' if self.focus_action==('zone',) else 'Window')
+                p.cr.save();p.cr.rectangle(25,62,338,13);p.cr.clip();p.text(self.zones[index][0],25,62,'HilightText' if self.focus_action==('zone',) else 'WindowText');p.cr.restore()
+            self.hit((21,58,362,21),('zone',));self.hit((21,278,360,16),('daylight',))
             if not prefs.daylight:p.fill(24,281,8,8,'Window')
     def step_time(self,amount):
         current=self.value();delta=(timedelta(hours=amount),timedelta(minutes=amount),timedelta(seconds=amount),timedelta(hours=12*amount))[self.segment]
         updated=current+delta
         if 1601<=updated.year<=9999:self.controller.edited=updated
         self.area.queue_draw()
+    def press(self,area,event):
+        if event.button==1:
+            for rect,action in reversed(self.hits):
+                if action[0]in ('month','zone')and self.contains(rect,event.x,event.y):
+                    # Native read-only fields open while the button is held,
+                    # allowing the same press to drag into a row and release.
+                    self.focus_action=action;self.pressed=None;self.action(action)
+                    self.area.queue_draw();return True
+        return super().press(area,event)
     def action(self,action):
         kind=action[0]
         if kind in ('month','zone'):
-            from win95lx.apps.choice_dialog import ChoicePopup
-            if kind=='month':ChoicePopup(self,(30,79,74,21),tuple(calendar.month_name[1:]),self.value().month-1,lambda index:self.edit(month=index+1))
+            from win95lx.apps.property_choice import PropertyChoicePopup
+            current=getattr(self,'win95_combo_popup',None)
+            if current is not None and not current.finished:return current.finish(None)
+            if kind=='month':PropertyChoicePopup(self,(30,79,75,21),tuple(calendar.month_name[1:]),self.value().month-1,lambda index:self.edit(month=index+1),max_rows=12)
             else:
                 index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==self.controller.pending.zone)
-                ChoicePopup(self,(22,59,360,21),tuple(label for label,zone,offset in self.zones),index,self.select_zone)
+                PropertyChoicePopup(self,(21,58,362,21),tuple(label for label,zone,offset in self.zones),index,self.select_zone,max_rows=15)
         elif kind=='daylight':self.controller.pending=replace(self.controller.pending,daylight=not self.controller.pending.daylight)
         elif kind=='year-step':self.edit(year=self.value().year+action[1])
         elif kind=='day':self.edit(day=action[1])
@@ -114,6 +138,7 @@ class DateTimeWindow(PropertySheet):
         text_input=not bool(event.state&(Gdk.ModifierType.MOD1_MASK|Gdk.ModifierType.CONTROL_MASK|Gdk.ModifierType.SUPER_MASK|Gdk.ModifierType.META_MASK))
         if action and action[0] in ('month','year','day','time','zone'):
             kind=action[0]
+            if kind in ('month','zone')and text_input and name=='space':return True
             if kind in ('month','zone') and (name=='F4' or name=='Down' and event.state&Gdk.ModifierType.MOD1_MASK):self.action(action);return True
             if kind=='time' and name in ('Left','Right'):self.segment=max(0,min(3,self.segment+(1 if name=='Right' else -1)));return True
             if name in ('Up','Down','Left','Right'):

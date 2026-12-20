@@ -23,6 +23,16 @@ class ListTests(unittest.TestCase):
         self.assertEqual(item.row_at(1,1),2);self.assertEqual(item.row_at(35.9,169.9),14)
         for x,y in((0,1),(36,1),(49,1),(1,0),(1,170),(1,171),(-1,5)):
             self.assertIsNone(item.row_at(x,y))
+    def test_readonly_focus_is_explicit_and_bounded_to_selected_row(self):
+        from unittest.mock import Mock
+        item=self.model();focus=Mock();p=Painter(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24,80,200)),Font())
+        item.draw(p,7,5,focus_pattern=focus)
+        focus.draw.assert_called_once_with(p,'10',10,6,(8,6,35,13),(8,6))
+        focus.reset_mock();item.draw(p);focus.draw.assert_not_called()
+    def test_datetime_fifteen_rows_preserve_native_selection_and_viewport(self):
+        item=ComboList(ComboBox(tuple(str(n)for n in range(52)),4),362,16,max_rows=15);item.open()
+        self.assertEqual((item.height,item.rows,item.scroll,item.maximum),(197,15,4,37))
+        item.step(14);self.assertEqual((item.model.value,item.scroll),(18,4))
     def test_native_thumb_geometry_for_both_metrics(self):
         for width,thumb,top in((13,116,31),(16,111,33)):
             item=self.model(width);self.assertEqual((item.bar.thumb,item.bar.thumb_top(item.scroll)),(thumb,top))
