@@ -443,26 +443,51 @@
         "scope": "Existing pinned private QA binary, not installed xvfb DEB acceptance"
       },
       "setup_followup": "Current guest APT lists do not locate xvfb (resolver exit100); refresh/qualify package sources during setup. Actual GUI checks use the declared hash-pinned provided binary. No installation performed."
+    },
+    "datetime-settings": {
+      "purpose": "Functional Date/Time timedate1 operations in the active non-admin guest session;setup only,never installed by a click",
+      "packages": [
+        "systemd",
+        "tzdata",
+        "polkitd"
+      ],
+      "services": [
+        "systemd-timedated.service (D-Bus activated)",
+        "polkit.service"
+      ],
+      "optional_services": [
+        "systemd-timesyncd.service or another timedated-supported NTP provider;manual time changes disable synchronization"
+      ],
+      "architecture": "Existing native amd64;no new foreign architecture or private source input.",
+      "checks": [
+        "Install existing scoped dev/guest_install_control_panel.sh policy and generated fixed-offset TZif files during guest setup;do not apply host policies.",
+        "Subject must be win95,local and active;verify actual no-prompt writes and rollback,not package presence.",
+        "Independent clock QA clone observed systemd/systemd-timesyncd255.4-1ubuntu8.18,tzdata2026e-0ubuntu0.24.04.1,polkitd124-2ubuntu1.24.04.4. No package installation/resolver transaction was run;versions43.log records existing packages.",
+        "Full clean-image policy provisioning and date-session parity remain incomplete;see reports/DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md."
+      ]
     }
   },
   "profiles": {
     "base": [
       "desktop",
       "taskbar-ui",
-      "audio"
+      "audio",
+      "datetime-settings"
     ],
     "windows95": [
       "desktop",
       "screensavers",
       "screensaver-opengl",
-      "audio"
+      "audio",
+      "datetime-settings"
     ],
     "development": [
       "desktop",
       "screensavers",
       "screensaver-opengl",
       "development",
-      "audio"
+      "audio",
+      "datetime-settings"
     ],
     "printers": [
       "desktop",
@@ -496,6 +521,10 @@
       "audio",
       "focus-qa",
       "audio-qa"
+    ],
+    "datetime-settings": [
+      "desktop",
+      "datetime-settings"
     ]
   },
   "private_assets": [

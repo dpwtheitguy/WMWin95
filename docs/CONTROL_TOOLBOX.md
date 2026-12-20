@@ -551,3 +551,10 @@ zone edits must not replace applied clock zone. Cache full native label at open
 and refresh after successful Apply. See DATETIME_APPLIED_ZONE_LABEL_2026-12-20
 for remaining clock rollback gaps. Setup catalog generation reads source once
 and publishes atomically to avoid modifying an inherited hardlink.
+
+Time-zone Apply uses the applied local wall clock,not UTC preservation;validate
+new-zone DST gaps before writes. timedated can reject a write while its previous
+NTP service job completes. Retry only that explicit pre-write busy rejection,
+bounded by time and attempts;permission and other failures must remain visible.
+Use the same writer during rollback. Date-session preview/Cancel-after-Apply is
+separate unfinished behavior. See DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.

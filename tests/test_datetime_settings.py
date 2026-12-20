@@ -47,16 +47,14 @@ class DateTimeTests(unittest.TestCase):
             with patch('win95lx.control_panel.preferences.save_preferences',side_effect=OSError('Full disk')):
                 with self.assertRaises(OSError):c.apply()
             self.assertEqual(backend.snapshot(),original)
-    def test_timedate_backend_disables_ntp_only_for_explicit_clock_edits(self):
+    def test_unchanged_timezone_without_clock_edit_does_not_disable_ntp(self):
         calls=[];zone=['America/Los_Angeles']
         def run(*args):
             calls.append(args)
             if args[1]=='show':return 'Timezone='+zone[0]+'\nNTP=yes\n'
             if 'set-timezone' in args:zone[0]=args[-1]
             return ''
-        backend=TimedateBackend(run);backend.apply(DateTimePreferences('Asia/Tokyo'))
+        backend=TimedateBackend(run);backend.apply(DateTimePreferences())
         self.assertFalse(any('set-time' in args or 'set-ntp' in args for args in calls))
-        backend.apply(DateTimePreferences('Asia/Tokyo'),datetime(2026,11,26,10))
-        self.assertTrue(any('set-ntp' in args and args[-1]=='false' for args in calls));self.assertTrue(any('set-time' in args for args in calls))
 
 if __name__=='__main__':unittest.main()

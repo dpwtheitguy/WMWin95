@@ -751,3 +751,12 @@ incomplete. See [report](DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md).
 pass. Six native clock-transaction diagnostics still fail1392pixels. Actual
 Linux clock effects and full applet remain unaccepted. See
 [report](DATETIME_APPLIED_ZONE_LABEL_2026-12-20.md).
+
+## Date/Time actual time-zone effects — 20 December 2026
+
+33 additional original states establish wall-preserving zone Apply and remaining
+native date rollback requirements. Actual active non-admin KVM effects pass six
+profile/resolution cases;24 full screenshots retained. A real timedated busy
+race was reproduced and corrected.119 targeted tests pass. Date preview/rollback
+and full native pixels remain incomplete;V38 unchanged. See
+[report](DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md).

@@ -196,6 +196,20 @@ class TimedateBackend:
     def __init__(self,runner=None):self.run=runner or self._run
     @staticmethod
     def _run(*args):return subprocess.run(args,check=True,capture_output=True,text=True,timeout=12).stdout
+    def _write(self,*args):
+        # timedated can return from SetNTP before its service job completes.
+        # This particular rejection occurs before a write;retry only it,with
+        # both an elapsed-time and attempt bound. Other failures stay visible.
+        deadline=time.monotonic()+2
+        for attempt in range(41):
+            started=time.monotonic()
+            try:
+                self.run('timedatectl','--no-ask-password',*args)
+                return started
+            except subprocess.CalledProcessError as error:
+                if ('Previous request is not finished, refusing.' not in (error.stderr or '')
+                        or attempt==40 or time.monotonic()>=deadline):raise
+                time.sleep(.025)
     def snapshot(self):
         text=self.run('timedatectl','show','--property=Timezone','--property=NTP')
         props=dict(line.split('=',1) for line in text.splitlines() if '=' in line)
@@ -211,21 +225,31 @@ class TimedateBackend:
         prefs.validate()
         timestamp=wall_timestamp(edited,prefs) if edited is not None else None
         before=self.snapshot()
-        if prefs.system_zone!=before[0]:self.run('timedatectl','--no-ask-password','set-timezone',prefs.system_zone)
+        changed_zone=prefs.system_zone!=before[0]
+        if changed_zone and edited is None:
+            # Win95 preserves the displayed local wall clock when applying a
+            # new zone. Linux set-timezone alone preserves UTC instead. Resolve
+            # and validate the intended wall time before the first write.
+            edited=datetime.fromtimestamp(before[2],_restore_tzinfo(before[0])).replace(tzinfo=None)
+            timestamp=wall_timestamp(edited,prefs)
+        if changed_zone:self._write('set-timezone',prefs.system_zone)
         if edited is not None:
-            if before[1]:self.run('timedatectl','--no-ask-password','set-ntp','false')
-            self.run('timedatectl','--no-ask-password','set-time',datetime.fromtimestamp(timestamp,prefs.tzinfo).strftime('%Y-%m-%d %H:%M:%S'))
-        if self.snapshot()[0]!=prefs.system_zone:raise RuntimeError('The system did not accept the time zone.')
+            if before[1]:self._write('set-ntp','false')
+            set_started=self._write('set-time',datetime.fromtimestamp(timestamp,prefs.tzinfo).strftime('%Y-%m-%d %H:%M:%S'))
+        after=self.snapshot()
+        if after[0]!=prefs.system_zone:raise RuntimeError('The system did not accept the time zone.')
+        if edited is not None and abs(after[2]-(timestamp+after[3]-set_started))>2:
+            raise RuntimeError('The system did not accept the clock change.')
     def restore(self,state):
         zone,ntp,instant,elapsed=state
-        self.run('timedatectl','--no-ask-password','set-timezone',zone)
+        self._write('set-timezone',zone)
         # Restore the clock only if it was explicitly changed, avoiding
         # needless privileged writes for an ordinary preference failure.
         if abs(time.time()-(instant+time.monotonic()-elapsed))>2:
-            self.run('timedatectl','--no-ask-password','set-ntp','false')
+            self._write('set-ntp','false')
             local=datetime.fromtimestamp(instant+time.monotonic()-elapsed,_restore_tzinfo(zone))
-            self.run('timedatectl','--no-ask-password','set-time',local.strftime('%Y-%m-%d %H:%M:%S'))
-        self.run('timedatectl','--no-ask-password','set-ntp','true' if ntp else 'false')
+            self._write('set-time',local.strftime('%Y-%m-%d %H:%M:%S'))
+        self._write('set-ntp','true' if ntp else 'false')
 
 class DateTimeController:
     def __init__(self,path,backend):
