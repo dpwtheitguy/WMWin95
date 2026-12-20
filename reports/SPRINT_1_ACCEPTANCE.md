@@ -608,3 +608,6 @@ Themes dialogs: V37 passes126 implementation-baseline full-window states at21mod
 
 
 V38 released72f13a0751dbfdfa:normal Start/Run AltF4 Save/Open checks pass at800/1280,12full-window inter-resolution states exact.31preferences/files unchanged,198source/3055assets exact and full provenance valid;before/visible snapshots retained. Fresh-session focus sentinel and pointer-before-opening capture corrections are test-only;failed runs preserved. Whole Themes/Plus lifecycle/DPI remain incomplete. See THEME_DIALOG_CLOSE_2026-12-19.md.
+
+
+V38 Themes customization revalidation:30distinct eight-provider workflows/30unique payloads pass as actual UID1001 at800×600,durable child exit0.30captures,source/assets inventories and full provenance verified;31user settings unchanged. Old V21 results are not silently inherited:22source paths/12loaded modules changed.1280successor is running,not accepted. See THEME_CUSTOMIZATION_REVALIDATION_2026-12-19.md.
