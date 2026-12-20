@@ -446,3 +446,17 @@ Theme-preview label regression: `dev/check_theme_preview_labels.py` uses `config
 
 
 Default Visuals full-window gate: `dev/check_theme_default_visuals.py` validates frozen guest source/assets and native metadata,then compares all six rows at both test sizes and initial/reopened states without masks. `tools/stage_theme_default_names.py` prepares display labels only from pinned selected-row readback;DLL extraction indices,PE group IDs and image IDs remain distinct. Use `dev/owned_x11.py` for owned GUI fixtures;its teardown stops only Wine prefixes within that temporary root before deleting it. See reports/THEME_TEST_BUILD_V36_2026-12-19.md for24 exact windows,actual effects and profile limitations.
+
+### Desktop Themes resource preview versus customization
+
+The Plus95 Pointers/Sounds/Visuals resource viewer is read-only. The native
+Visuals File Name Edit has ES_READONLY (0x800),verified in78 original captured
+row states;the dialog's Cancel command is disabled. Do not turn this preview
+into a theme editor to compensate for incomplete customization elsewhere.
+Manual sound assignments belong in Sounds Properties,pointer assignments in
+Mouse Properties,and wallpaper/screen-saver choices in Display Properties.
+Saving the resulting combination belongs to Desktop Themes → Current Windows
+settings → Save As. Validate those routes independently,including actual effects,
+Cancel/Apply and restart persistence. Dedicated desktop-icon customization needs
+its own native Plus/profile inventory;the preview and icon provider do not prove
+that UI exists or is complete. See THEME_CURRENT_RESOURCES_2026-12-19.md.

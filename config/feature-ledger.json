@@ -548,11 +548,11 @@
       },
       "current_resource_provenance_2026_12_19": {
         "status": "incomplete",
-        "implementation": "Candidate separates original resource identity,display text and actual backing path using complete unambiguous factory pairs;not delivered. Existing256-color preview variant selection confirmed,desktop factory pairs unchanged.",
-        "validation": "98 focused unit tests pass;6 prior-source Current-name failures and1 deliberate variant-removal failure. Native13-theme78-row/52-origin batch qualified;independent312 icon regions/199680pixels exact at800x600x8. Full candidate guest workflow/pixel gates pending.",
+        "implementation": "Candidate resource origins/display labels separated;filename scroll corrected to native290px viewport. Read-only preview retained. Manual Sounds/Mouse/Display/custom-icon/SaveAs routes need independent end-to-end acceptance.",
+        "validation": "109 focused tests pass,including7 storage checks. Interrupted72guest frames:59 exact,13 filename-scroll failures. Corrected actual host painter composites72wholewindows exact/9907200pixels;not guest acceptance. Original Visuals ES_READONLY verified78states. Native312icon regions exact. Full rebuilt guest workflow/larger gate held for storage.",
         "delivery": "Undelivered candidate frozen198source/3055assets with full inherited provenance validated. V36 remains live;guest test interrupted by host disk exhaustion/QMP nospace;user preferences verified unchanged after restart. No completed guest acceptance.",
         "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
-        "next_action": "Resolve host storage before full guest Current Apply/Cancel/reopen and screenshot gates. Read-only proposal lists12 olderV30-V35 snapshots;none deleted. Preserve V36 and original references. Cached/older-release/custom origins remain open."
+        "next_action": "Resolve storage with user before allocating tests,rebuild corrected source candidate and complete guest800/1280 Apply/Cancel/reopen/pixel gates. Validate manual customization routes;no full Themes or missing-release acceptance."
       }
     },
     {

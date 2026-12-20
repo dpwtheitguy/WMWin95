@@ -371,3 +371,23 @@ Do not substitute an offscreen GetDIBits conversion for visible pixels: four ext
 `make check-explorer-font-ownership` replays26 sealed existing/reopened states from the Plus OSR2.5 IE4 reference, verifies130 font identities/cells/Address extents and26 English toolbar plans, and retains the failing next-layout diagnostic. Wrong pre-Apply selection, missing profiles/owners, hidden Favorites toolbars, ambiguous visible owners, changed capture hashes and incomplete restoration must fail. A later changed CPL label must not silently rename an Apply action. The missing italic asset negative and constant-width Sports negative remain under private/theme-explorer-font-ownership-20261219. Original glyphs require the whole-string/framebuffer gates; matching extents alone is insufficient.
 
 For additive font catalogs, preserve old rows/files and explicitly qualify the new catalog before extending a gate input pin. The caption gate now accepts the independently qualified53/65/66 catalogs while retaining unchanged native pixel regions. The legacy font stager reproduces the exact65-record result after its one-request extension was added.
+
+## Host capacity before allocating guest test data
+
+A December19 Current Visuals run was interrupted by a full host filesystem;
+QMP confirmed `io-error` and virtio `nospace`. A successful SSH connection or an
+available guest filesystem does not establish host capacity. Before starting an
+owned guest matrix, check the host filesystem containing its writable disk:
+
+```sh
+python3 dev/check_vm_storage.py private/vm/xubuntu.qcow2 --required-free-mib 2048
+```
+
+Exit1 holds the allocating operation. The check is read-only and uses available
+unprivileged blocks,excluding root-reserved space. It does not reserve capacity;
+recheck after unexpected growth or I/O failure. Choose a larger requirement for
+snapshots,including the guest RAM state and expected disk growth;the2GiB example
+does not qualify a4GiB RAM checkpoint. Do not put this gate in read-only status,
+evidence export or recovery commands that may be needed when space is low.
+Preserve partial evidence and inspect the original process handle before retrying.
+Do not delete VM snapshots or reference assets as an automatic response.

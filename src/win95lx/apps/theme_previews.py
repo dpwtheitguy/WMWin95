@@ -698,10 +698,10 @@ class ThemePreviews(Gtk.Window):
         e=self.edit
         left,right=e.selection
         index=min(self.text_first,e.cursor)
-        while index<e.cursor and p.font.width(e.text[index:e.cursor])>288:index+=1
+        while index<e.cursor and p.font.width(e.text[index:e.cursor])>EDIT[2]-6:index+=1
         self.text_first=index
         text=e.text[index:]
-        p.cr.save();p.cr.rectangle(27,238,290,13);p.cr.clip()
+        p.cr.save();p.cr.rectangle(27,238,EDIT[2]-6,13);p.cr.clip()
         p.text(text,27,238,'WindowText')
         if self.focus=='edit':
             if left!=right:
