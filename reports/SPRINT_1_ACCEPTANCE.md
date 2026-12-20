@@ -611,3 +611,6 @@ V38 released72f13a0751dbfdfa:normal Start/Run AltF4 Save/Open checks pass at800/
 
 
 V38 Themes customization revalidation:30distinct eight-provider workflows/30unique payloads pass as actual UID1001 at800×600,durable child exit0.30captures,source/assets inventories and full provenance verified;31user settings unchanged. Old V21 results are not silently inherited:22source paths/12loaded modules changed.1280successor is running,not accepted. See THEME_CUSTOMIZATION_REVALIDATION_2026-12-19.md.
+
+
+V38 revalidation completed:30distinct eight-provider customization workflows pass at BOTH800/1280 with durable child0,30unique payloads/30captures per mode. Six partial-import Cancel/real-effect/controlled-failure rollback/retry/reopen cases per mode also pass,12frames per mode and53import units. All31real settings unchanged,complete source/art identities/provenance verified. No whole-native/error-pixel/audio-playback/animation/DPI or applet-completeness claim. See THEME_CUSTOMIZATION_REVALIDATION_2026-12-19.md and THEME_IMPORT_RECOVERY_V38_2026-12-19.md.
