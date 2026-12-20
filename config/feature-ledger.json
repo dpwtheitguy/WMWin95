@@ -2265,38 +2265,42 @@
       "id": "DATETIME-CALENDAR-YEAR-INPUT",
       "title": "Date/Time year input,spinner and calendar bounds",
       "owner": "root",
-      "implementation": "Live candidate uses shared classic year editing,async clipboard lifetime guards,caret and staged/silent date transactions.",
-      "validation": "176 targeted tests pass;18 actual isolated guest workflows and36 stock year regions/47628pixels pass. Caret phases paired explicitly;no masks. Full theme/repeat/drag/timing gates remain.",
-      "delivery": "Isolated clock QA candidate only;regular user VM unchanged.",
-      "next_action": "Measure and implement held spinner/selection drag;qualify all themes,external focus,actual failure recovery and performance.",
+      "implementation": "Shared year edit now supports pointer drag,double/Shift-click and owned short-hold repeat. Mouse tracking stages values and previews once on release;long-hold acceleration remains mismatched.",
+      "validation": "189 targeted tests;30 active guest workflows;60 exact stock year fields/79380pixels.48 native states/12 traces establish tracking and selections. Pressed artwork,full themes,timing,external focus remain incomplete.",
+      "delivery": "Frozen isolated year67 clock-QA candidate only;regular user VM unchanged.",
+      "next_action": "Implement measured long-hold acceleration/alignment;qualify pressed arrow/caret-on selection,external focus,all themes and timing/performance.",
       "evidence": [
         "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md",
         "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
-        "reports/DATETIME_YEAR_INPUT_2026-12-20.md"
+        "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
+        "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
       ],
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "OSR2.5 native discovery plus isolated Linux stock year input/field raster evidence. Whole year-control input/theme/timing matrix remains incomplete.",
+          "scope": "OSR2.5 native tracking/selection and short-hold Linux guest input/stock field raster evidence. Long-hold acceleration,full control states/themes/timing remain incomplete.",
           "evidence": [
             "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
-            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
+            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
+            "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "OSR2.5 native discovery plus isolated Linux stock year input/field raster evidence. Whole year-control input/theme/timing matrix remains incomplete.",
+          "scope": "OSR2.5 native tracking/selection and short-hold Linux guest input/stock field raster evidence. Long-hold acceleration,full control states/themes/timing remain incomplete.",
           "evidence": [
             "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
-            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
+            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
+            "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "OSR2.5 native discovery plus isolated Linux stock year input/field raster evidence. Whole year-control input/theme/timing matrix remains incomplete.",
+          "scope": "OSR2.5 native tracking/selection and short-hold Linux guest input/stock field raster evidence. Long-hold acceleration,full control states/themes/timing remain incomplete.",
           "evidence": [
             "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
-            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
+            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
+            "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
           ]
         }
       }

@@ -8,6 +8,7 @@ gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0')
 from gi.repository import Gdk
 from win95lx.apps.datetime import DateTimeWindow
 from win95lx.control_panel.year_edit import YearEdit
+from win95lx.control_panel.held_repeat import HeldRepeat
 
 
 class YearWindow(SimpleNamespace):
@@ -16,6 +17,7 @@ class YearWindow(SimpleNamespace):
     year_spin=DateTimeWindow.year_spin
     focus_changed=DateTimeWindow.focus_changed
     year_clipboard=DateTimeWindow.year_clipboard
+    year_position=DateTimeWindow.year_position
 
 
 class YearUiTests(TestCase):
@@ -79,3 +81,34 @@ class YearUiTests(TestCase):
         DateTimeWindow.draw_year(w,painter,1997)
         self.assertLessEqual(max(measured),60);self.assertLessEqual(len(measured),65)
         self.assertLessEqual(max(len(call.args[0])for call in painter.text.call_args_list),60)
+    def pointer_window(self):
+        w=self.window();w.shell=SimpleNamespace(font=SimpleNamespace(width=lambda text:len(text)*6))
+        w.hits=[((115,79,63,21),('year',)),((178,79,16,10),('year-step',1))]
+        w.contains=DateTimeWindow.contains;w.year_dragging=False;w.pressed=None
+        w.year_repeat=HeldRepeat(w.year_spin,Mock(return_value=1),Mock())
+        return w
+    def event(self,x,state=0,kind=Gdk.EventType.BUTTON_PRESS):
+        return SimpleNamespace(button=1,x=x,y=85,state=state,type=kind)
+    def test_drag_last_two_digits_matches_native_selection(self):
+        w=self.pointer_window();DateTimeWindow.press(w,None,self.event(130))
+        DateTimeWindow.motion(w,None,self.event(142));DateTimeWindow.release(w,None,self.event(142))
+        self.assertEqual((w.year_entry.anchor,w.year_entry.cursor),(2,4));self.assertFalse(w.year_dragging)
+        w.controller.preview_date.assert_not_called()
+    def test_reverse_drag_keeps_active_left_endpoint(self):
+        w=self.pointer_window();DateTimeWindow.press(w,None,self.event(142))
+        DateTimeWindow.motion(w,None,self.event(118));DateTimeWindow.release(w,None,self.event(118))
+        self.assertEqual((w.year_entry.anchor,w.year_entry.cursor),(4,0))
+    def test_double_click_and_shift_click_match_native_anchor(self):
+        w=self.pointer_window();DateTimeWindow.press(w,None,self.event(127,kind=Gdk.EventType._2BUTTON_PRESS))
+        self.assertEqual((w.year_entry.anchor,w.year_entry.cursor),(0,4))
+        DateTimeWindow.press(w,None,self.event(124,Gdk.ModifierType.SHIFT_MASK));DateTimeWindow.release(w,None,self.event(124))
+        self.assertEqual((w.year_entry.anchor,w.year_entry.cursor),(0,1))
+    def test_spinner_press_stages_then_release_previews_once(self):
+        w=self.pointer_window();DateTimeWindow.press(w,None,self.event(184))
+        w.controller.preview_date.assert_not_called();self.assertEqual(w.year_entry.text,'1998')
+        DateTimeWindow.release(w,None,self.event(184));w.controller.preview_date.assert_called_once_with(datetime(1998,11,4,14,12,30),mark_changed=True)
+        self.assertIsNone(w.year_repeat.command)
+    def test_synthetic_double_press_does_not_add_an_extra_spinner_step(self):
+        w=self.pointer_window();DateTimeWindow.press(w,None,self.event(184))
+        DateTimeWindow.press(w,None,self.event(184,kind=Gdk.EventType._2BUTTON_PRESS))
+        self.assertEqual(w.year_entry.text,'1998');self.assertEqual(w.controller.stage_date.call_count,1)

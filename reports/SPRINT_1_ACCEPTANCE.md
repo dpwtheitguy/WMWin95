@@ -782,3 +782,12 @@ and asset identities and clock restoration are preserved. The regular user VM
 is unchanged. Held repeat,drag selection,all-theme coverage,blink timing,
 failure/input-latency gates and the rest of Date/Time remain incomplete.
 See [year-field report](DATETIME_YEAR_INPUT_2026-12-20.md).
+
+## Year pointer selection and repeat — 20 December 2026
+
+Native tracking-loop evidence corrects the mouse transaction to stage while held
+and preview on release.30 actual guest workflows and60 exact year-field regions
+pass;189 targeted tests pass. Pointer drag/double/Shift selection and short-hold
+pause/resume work. Long-hold acceleration is discovered and still mismatched;
+pressed artwork,full themes/timing/focus and whole Date/Time remain incomplete.
+See [pointer report](DATETIME_YEAR_POINTER_2026-12-20.md).

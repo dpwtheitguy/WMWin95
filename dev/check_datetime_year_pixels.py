@@ -11,16 +11,16 @@ from pixels import read,write
 from compare import crop,compare_images
 
 
-def run(native_seal,source,evidence,output):
+def run(native_seal,source,evidence,output,*,run_name='year61',pointer_native_seal=None):
     native_seal,source,evidence,output=map(Path,(native_seal,source,evidence,output))
     if output.exists():raise ValueError('Preserve previous evidence; use a new output directory.')
     seal=json.loads(native_seal.read_bytes());pins=seal['inputs']
     if not seal['passed']:raise ValueError('Native discovery did not pass.')
     manifests=json.loads((evidence/'guest-source-manifest.json').read_bytes())
     if inventory(source)!=manifests:raise ValueError('Candidate differs from verified guest source.')
-    actual=evidence/'year61-evidence';receipt=json.loads((actual/'result.json').read_bytes())
+    actual=evidence/(run_name+'-evidence');receipt=json.loads((actual/'result.json').read_bytes())
     restored=json.loads((actual/'clock-restored.json').read_bytes())
-    if not receipt['passed']or len(receipt['cases'])!=18 or receipt['errors']or receipt['callback_errors']:
+    if not receipt['passed']or len(receipt['cases'])!=(30 if run_name=='year67'else 18) or receipt['errors']or receipt['callback_errors']:
         raise ValueError('Actual input workflows failed or were incomplete.')
     if not restored['passed']or abs(restored['clock_error_seconds'])>=2:raise ValueError('Clock restoration failed.')
     contexts={row['name']:row for row in json.loads((actual/'capture-contexts.json').read_bytes())}
@@ -66,6 +66,24 @@ def run(native_seal,source,evidence,output):
                 dest=output/name;dest.mkdir();write(dest/'native.png',63,21,expected[2]);write(dest/'actual.png',63,21,observed[2]);write(dest/'diff.png',63,21,diff)
                 panels=[pixel for row in range(21)for panel in(expected[2],observed[2],diff)for pixel in panel[row*63:(row+1)*63]]
                 write(dest/'comparison.png',189,21,panels);results.append(result)
+    if pointer_native_seal is not None:
+        pointer_native_seal=Path(pointer_native_seal);pointer=json.loads(pointer_native_seal.read_bytes())
+        if run_name!='year67'or not pointer['passed']:raise ValueError('Selection gate requires year67 input and sealed native discovery.')
+        for profile in ('classic','ie4','plus'):
+            for width in (800,1280):
+                for state,column,background in (
+                        ('e00',27,(255,255,255,255)),('f00',3,(0,0,128,255)),
+                        ('g00',27,(255,255,255,255)),('h00',9,(255,255,255,255))):
+                    name=f'{width}-{profile}-selection-{state}';context=contexts[name]
+                    if context['year_caret_visible']is not False or context['input_focus']['xid']!=context['window']['xid']:
+                        raise ValueError('Selection capture has unmatched caret/focus state.')
+                    observed=crop(checked(actual/(name+'.png'),context['image_sha256']),(115,79,63,21))
+                    native=pointer_native_seal.parent/'native-year65'/(profile+'-year65')/('state-'+state+'.png')
+                    expected=crop(checked(native,pointer['inputs'][str(native.resolve())]),(225,189,63,21))
+                    if {expected[2][row*63+column]for row in range(3,16)}!={background}:
+                        raise ValueError('Native selection caret is not off;preserve failure and capture the matching phase.')
+                    result,diff=compare_images(expected,observed,[]);result.update(name=name,profile=profile,state=state,caret_phase='off',native=str(native),actual=str(actual/(name+'.png')),native_resolution_matched=width==800,masks=[])
+                    dest=output/name;dest.mkdir();write(dest/'native.png',63,21,expected[2]);write(dest/'actual.png',63,21,observed[2]);write(dest/'diff.png',63,21,diff);results.append(result)
     if inventory(source)!=manifests:raise ValueError('Candidate changed during comparison.')
     for path,digest in inputs.items():
         if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest:raise ValueError('Capture changed during comparison.')
@@ -80,7 +98,8 @@ def run(native_seal,source,evidence,output):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('native-seal','source','evidence','output'):parser.add_argument('--'+name,type=Path,required=True)
-    args=parser.parse_args();result=run(args.native_seal,args.source,args.evidence,args.output)
+    parser.add_argument('--run-name',choices=('year61','year67'),default='year61');parser.add_argument('--pointer-native-seal',type=Path)
+    args=parser.parse_args();result=run(args.native_seal,args.source,args.evidence,args.output,run_name=args.run_name,pointer_native_seal=args.pointer_native_seal)
     print(json.dumps({key:value for key,value in result.items()if key not in ('inputs','results')}))
     return 0 if result['passed']else 1
 

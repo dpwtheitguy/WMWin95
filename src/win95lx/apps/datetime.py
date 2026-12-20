@@ -9,6 +9,7 @@ from win95lx.control_panel.datetime_settings import DateTimeController,TimedateB
 from win95lx.shell.widgets import SHADOW,TEAL
 from win95lx.control_panel.year_edit import YearEdit
 from win95lx.control_panel.caret import CaretClock
+from win95lx.control_panel.held_repeat import HeldRepeat
 
 class DateTimeWindow(PropertySheet):
     title='Date/Time Properties';asset_prefix='datetime';size=(404,341)
@@ -36,6 +37,8 @@ class DateTimeWindow(PropertySheet):
         self.focus_action=('month',)
         self.year_entry=YearEdit(str(self.value().year));self.year_focused=False
         self.year_paste_generation=0;self.year_closed=False;self.year_view_start=0
+        self.year_dragging=False
+        self.year_repeat=HeldRepeat(lambda amount:self.year_spin(amount),GLib.timeout_add,GLib.source_remove)
         self.year_caret=CaretClock(lambda:not self.year_closed and self.year_focused and self.is_active(),
             self.year_blink_interval,self.area.queue_draw,GLib.timeout_add,GLib.source_remove)
         self.connect('focus-in-event',lambda *_:self.year_caret.refresh())
@@ -51,6 +54,9 @@ class DateTimeWindow(PropertySheet):
         self.focus_action=('year',);self.year_caret.refresh(reset=True)
     def finish_year(self):
         if not getattr(self,'year_focused',False):return True
+        repeat=getattr(self,'year_repeat',None)
+        if repeat is not None:repeat.stop()
+        self.year_dragging=False
         year=self.year_entry.resolved();current=self.value()
         if year!=current.year:
             day=min(current.day,calendar.monthrange(year,current.month)[1])
@@ -95,6 +101,7 @@ class DateTimeWindow(PropertySheet):
         if self.timer:GLib.source_remove(self.timer);self.timer=None
         self.year_closed=True
         if hasattr(self,'year_caret'):self.year_caret.close()
+        if hasattr(self,'year_repeat'):self.year_repeat.close()
     def caption_focus(self,active):
         from win95lx.shell.window_activation import visual_active
         return super().caption_focus(bool(active or visual_active(self)))
@@ -197,15 +204,24 @@ class DateTimeWindow(PropertySheet):
         updated=current+delta
         if 1601<=updated.year<=9999:self.controller.edit_time(updated)
         self.area.queue_draw()
+    def year_position(self,x):
+        entry=self.year_entry;font=self.shell.font;start=self.year_view_start
+        return min(range(start,min(len(entry.text),start+60)+1),key=lambda i:abs(118+font.width(entry.text[start:i])-x))
     def press(self,area,event):
         if event.button==1:
             target=next((action for rect,action in reversed(self.hits) if self.contains(rect,event.x,event.y)),None)
             if target and target[0]=='year-step':
-                self.pressed=None;self.year_spin(target[1],preview=True);return True
+                if getattr(event,'type',None) in (Gdk.EventType._2BUTTON_PRESS,Gdk.EventType._3BUTTON_PRESS):return True
+                self.pressed=None;self.year_repeat.start(target[1]);return True
             if target==('year',):
-                self.enter_year();entry=self.year_entry;font=self.shell.font
-                position=min(range(self.year_view_start,min(len(entry.text),self.year_view_start+60)+1),key=lambda i:abs(118+font.width(entry.text[self.year_view_start:i])-event.x))
-                entry.cursor=entry.anchor=position;self.pressed=None;self.area.queue_draw();return True
+                self.enter_year();entry=self.year_entry;self.year_paste_generation+=1
+                if getattr(event,'type',None)==Gdk.EventType._2BUTTON_PRESS:
+                    entry.select_all();self.year_dragging=False
+                else:
+                    entry.cursor=self.year_position(event.x)
+                    if not getattr(event,'state',0)&Gdk.ModifierType.SHIFT_MASK:entry.anchor=entry.cursor
+                    self.year_dragging=True
+                self.pressed=None;self.area.queue_draw();return True
             if target and target[0] not in ('caption','cancel') and not self.finish_year():return True
             for rect,action in reversed(self.hits):
                 if action[0]in ('month','zone')and self.contains(rect,event.x,event.y):
@@ -214,6 +230,24 @@ class DateTimeWindow(PropertySheet):
                     self.focus_action=action;self.pressed=None;self.action(action)
                     self.area.queue_draw();return True
         return super().press(area,event)
+    def motion(self,area,event):
+        if self.year_dragging:
+            self.year_entry.cursor=self.year_position(event.x);self.year_paste_generation+=1
+            self.year_caret.refresh(reset=True);self.area.queue_draw();return True
+        if self.year_repeat.command is not None:
+            command=('year-step',self.year_repeat.command)
+            self.year_repeat.motion(any(action==command and self.contains(rect,event.x,event.y)for rect,action in self.hits))
+            self.area.queue_draw();return True
+        return super().motion(area,event)
+    def release(self,area,event):
+        if self.year_repeat.command is not None:
+            self.year_repeat.stop()
+            if self.finish_year():self.enter_year()
+            self.area.queue_draw();return True
+        if self.year_dragging:
+            self.year_dragging=False;self.year_entry.cursor=self.year_position(event.x)
+            self.year_caret.refresh(reset=True);self.area.queue_draw();return True
+        return super().release(area,event)
     def action(self,action):
         kind=action[0]
         if kind in ('month','zone'):
