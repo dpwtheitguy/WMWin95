@@ -816,3 +816,11 @@ Current binary-qualified candidate repeats an exact Dangerous applied window
 800/1280,with52 captures. These are controller-driven inventories,not native
 all-preset or full app acceptance. Repaint/fresh lifetime mismatches remain
 explicitly unaccepted. See [report](WORDPAD_PRESET_REVALIDATION_2026-12-20.md).
+
+## WordPad native preset sequence — 20 December 2026
+
+Independent Plus captures expose44 failing and8 exact fullwindow comparisons
+across13presets and existing/fresh states at two Linux sizes. Requests match;
+rendered caption/menu/lifetime gaps remain. The native VM is restored exactly.
+Three negative packet/source/profile guards pass;no deployment or full parity.
+See [report](WORDPAD_NATIVE_PRESET_GAPS_2026-12-20.md).
