@@ -9,6 +9,8 @@ COMMANDS = {
     'calc': ('accessory', 'calc'),
     'winmine': ('accessory', 'winmine'),
     'eventvwr': ('accessory', 'eventvwr'),
+    'winver': ('accessory', 'winver'),
+    'msinfo32': ('accessory', 'msinfo32'),
     'explorer': ('open', 'computer'),
     'control': ('open', 'control'),
     'desk.cpl': ('open', 'display'),
@@ -30,6 +32,8 @@ BROWSE_COMMANDS = (
     ('Local Disk (C:)', 'C:'),
     ('Minesweeper', 'winmine.exe'),
     ('Notepad', 'notepad.exe'),
+    ('System Information', 'msinfo32.exe'),
+    ('Windows Version', 'winver.exe'),
     ('Windows Explorer', 'explorer.exe'),
     ('WordPad', 'wordpad.exe'),
 )

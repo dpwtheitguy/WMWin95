@@ -467,6 +467,27 @@
         "Full clean-image policy provisioning and date-session parity remain incomplete;see reports/DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md.",
         "Date previews require the existing active-session clock policy before Apply;date-only Cancel restores opening synchronization policy,while applied manual time/zone retain manual-clock behavior. Actual cases and remaining provider-absence gaps:reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md. No new package,service,architecture or private asset for this increment."
       ]
+    },
+    "system-information": {
+      "purpose": "Winver and Office95-era System Information Linux adapters, core source modules and Run aliases",
+      "packages": [],
+      "existing_requirements": [
+        "desktop:python3/GTK3/GDK/Pango/PangoCairo/Cairo",
+        "Linux procfs and sysfs mounted read-only from the app perspective"
+      ],
+      "architecture": "Same architecture as core GTK/Python runtime; no x86 emulation required",
+      "optional_packages": [
+        "cups-client: lpstat -p -d, bounded four-second collection; absent package is reported in Printing and Help"
+      ],
+      "optional_services": [
+        "CUPS scheduler for configured printer inventory and GTK print backend; no service or package installation on app launch"
+      ],
+      "private_asset_inputs": "No new original assets. Existing core bitmap/dialog font/caption assets remain setup inputs. Original Winver reference captures stay private and are not runtime artwork.",
+      "checks": [
+        "Start > Run winver/winver.exe/msinfo32/msinfo32.exe including uppercase forms",
+        "Actual guest Linux inventory, asynchronous refresh, shutdown/cancellation, missing optional printing inventory, report save/overwrite/failure, copy and GTK print-to-file",
+        "Exact Office95 native window pixels and all-theme acceptance remain incomplete until separate evidence is delivered."
+      ]
     }
   },
   "profiles": {

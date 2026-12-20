@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Planning index for35 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
+  "scope": "Planning index for37 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
   "profiles": [
     "osr2_5-classic",
     "osr2_5-ie4",
@@ -842,6 +842,55 @@
         "config/datetime-readonly-popup-reference.json"
       ],
       "remaining": "Source7 readonly DateTime popup:36native-color images and expanded fields/captions exact at two sizes;78live presets plus actual input/peer/teardown pass. Pressed art/repeat/wheel/typeahead/full modifier/physical and whole-applet gates remain incomplete."
+    },
+    {
+      "id": "winver",
+      "source": "src/win95lx/apps/winver.py",
+      "windows": [
+        "WinverWindow"
+      ],
+      "explicitly_requested": true,
+      "reference": "Native WINVER.EXE OSR2.5 Classic/IE4/Plus, separately captured 2026-12-20.",
+      "status": "partial_evidence",
+      "required_regions": [
+        "caption",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": [
+        "reports/SYSTEM_INFORMATION_2026-12-20.md",
+        "private/system-information-qa-20261220/v9-evidence/",
+        "private/system-information-native-20261220/sealed/"
+      ]
+    },
+    {
+      "id": "system_information",
+      "source": "src/win95lx/apps/system_information.py",
+      "windows": [
+        "SystemInformationWindow"
+      ],
+      "explicitly_requested": true,
+      "reference": "Office95 Q136484 categories/provenance; exact Office95 UI unavailable, not a stock Win95 or Windows98 UI claim.",
+      "status": "partial_evidence",
+      "required_regions": [
+        "caption",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": [
+        "reports/SYSTEM_INFORMATION_2026-12-20.md",
+        "private/system-information-qa-20261220/v9-evidence/"
+      ]
     }
   ],
   "additional_shell_consumers": [

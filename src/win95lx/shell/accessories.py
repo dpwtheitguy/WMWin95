@@ -22,6 +22,7 @@ APPLICATIONS = {
     'wordpad': ('wordpad', 'build_window'),
     'calc': ('calculator', 'build_window'),
     'winmine': ('minesweeper', 'build_window'),
+    'msinfo32': ('system_information', 'SystemInformationWindow'),
 }
 
 # Explicit GTK gadget-node backgrounds prevent theme white/transparent troughs.
@@ -231,6 +232,9 @@ def build(kind, shell):
     if kind=='mouse':
         from win95lx.apps.mouse import MouseWindow
         return MouseWindow(shell)
+    if kind=='winver':
+        from win95lx.apps.winver import WinverWindow
+        return WinverWindow(shell)
     if kind=='eventvwr':
         window=shell.component_activation.create_viewer(shell)
     else:
@@ -238,6 +242,8 @@ def build(kind, shell):
         managed = getattr(shell, 'calculator_component_factory', None) if kind == 'calc' else None
         create = managed() if managed is not None else getattr(import_module(f'win95lx.apps.{module}'), factory)
         window = create(shell.assets) if kind in ('wordpad', 'winmine') else create()
+    if kind=='msinfo32':
+        window.shell=shell
     focus = window.get_focus()
     window.set_transient_for(shell)
     window.dialog_assets = shell.assets

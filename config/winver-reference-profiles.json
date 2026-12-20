@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "scope": "Independently captured OSR2.5 WINVER.EXE stock regions; no RTM/retailSP1/OSR1 inference.",
+  "regions": {
+    "caption": [
+      3,
+      3,
+      279,
+      17
+    ],
+    "ok-button": [
+      129,
+      118,
+      48,
+      26
+    ],
+    "left-border": [
+      0,
+      0,
+      3,
+      155
+    ]
+  },
+  "profiles": [
+    {
+      "id": "osr2_5-classic",
+      "image": "winver-classic-20261220/reference.png",
+      "sha256": "296e73404b11ff44d929c0ab49faa79d35af4b66dde22b49c74ba255312d617e",
+      "origin": [
+        100,
+        65
+      ],
+      "size": [
+        306,
+        155
+      ],
+      "depth": 8,
+      "dpi": 96,
+      "locale": 1033,
+      "kernel_version": "4.0.1111 C"
+    },
+    {
+      "id": "osr2_5-ie4",
+      "image": "winver-ie4-20261220/reference.png",
+      "sha256": "230e3a2ac89ee559beff45ee726c7786f8db3457535de37ee9a1b9b91454e219",
+      "origin": [
+        100,
+        65
+      ],
+      "size": [
+        306,
+        155
+      ],
+      "depth": 8,
+      "dpi": 96,
+      "locale": 1033,
+      "kernel_version": "4.0.1111 C"
+    },
+    {
+      "id": "osr2_5-plus",
+      "image": "winver-plus-20261220/reference.png",
+      "sha256": "230aed88d2ef2c4145f268863556bf31af2588fd29d293118dec18cdc4ff9369",
+      "origin": [
+        100,
+        65
+      ],
+      "size": [
+        306,
+        155
+      ],
+      "depth": 8,
+      "dpi": 96,
+      "locale": 1033,
+      "kernel_version": "4.0.1111 C"
+    }
+  ]
+}
