@@ -82,7 +82,7 @@ ZONES+=tuple((zone,zone,offset) for zone,offset in NATIVE_ZONE_MAP.values() if z
 
 def _native_zone_document(assets):
     data=json.loads((assets/'native-timezones.json').read_text())
-    if (not isinstance(data,dict) or data.get('schema') not in (None,2)
+    if (not isinstance(data,dict) or data.get('schema') not in (None,2,3)
             or not isinstance(data.get('zones'),list) or len(data['zones'])!=52):
         raise ValueError('Invalid native time-zone catalog.')
     rows=data['zones'];identities=set();labels=set()
@@ -94,8 +94,13 @@ def _native_zone_document(assets):
                 or type(row.get('offset')) is not int
                 or (row.get('zone'),row['offset'])!=NATIVE_ZONE_MAP[row['id']]):
             raise ValueError('Invalid native time-zone catalog entry.')
-        if data.get('schema')==2 and type(row.get('daylight_available')) is not bool:
+        if data.get('schema')in(2,3) and type(row.get('daylight_available')) is not bool:
             raise ValueError('Missing original daylight availability.')
+        if data.get('schema')==3:
+            for field in ('standard_name','daylight_name'):
+                value=row.get(field)
+                if not isinstance(value,str) or not 1<=len(value)<=31 or any(ord(c)<32 for c in value):
+                    raise ValueError('Invalid original time-zone name.')
         identities.add(row['id']);labels.add(row['display'])
     if rows!=sorted(rows,key=lambda row:(row['offset'],row['display'])):
         raise ValueError('Native time-zone catalog order differs.')
@@ -112,7 +117,7 @@ def native_daylight_catalog(assets):
     before enabling this behavior; do not guess from display names or offsets.
     """
     data=_native_zone_document(assets)
-    if data.get('schema')!=2:raise ValueError('Restage the original time-zone capability catalog.')
+    if data.get('schema')not in(2,3):raise ValueError('Restage the original time-zone capability catalog.')
     values={}
     for row in data['zones']:
         zone=row['zone'];enabled=row['daylight_available']
@@ -120,6 +125,26 @@ def native_daylight_catalog(assets):
             raise ValueError('Conflicting original daylight availability.')
         values[zone]=enabled
     return values
+
+
+def native_zone_configuration(assets):
+    """Load and validate the complete source-bound applet catalog once at open."""
+    data=_native_zone_document(assets)
+    if data.get('schema')!=3:raise ValueError('Restage the original time-zone name catalog.')
+    return (tuple((r['display'],r['zone'],r['offset'])for r in data['zones']),
+            {r['zone']:r['daylight_available']for r in data['zones']},
+            {r['zone']:(r['standard_name'],r['daylight_name'])for r in data['zones']})
+
+def current_zone_text(preferences,names,instant):
+    """Format an applied state;the caller owns the native refresh lifetime.
+
+    Current Linux ZoneInfo supplies season rules. Original names supply words,
+    never obsolete1995 transitions. Unknown Linux zones retain a visible fallback.
+    """
+    local=datetime.fromtimestamp(instant,preferences.tzinfo)
+    pair=names.get(preferences.zone)
+    name=pair[bool(local.dst())]if pair else(local.tzname()or preferences.zone)
+    return 'Current time zone:  '+name
 
 def fixed_zone_name(minutes):
     if type(minutes) is not int or not -720<=minutes<=840:raise ValueError('Invalid fixed time-zone offset')
@@ -204,9 +229,11 @@ class TimedateBackend:
 
 class DateTimeController:
     def __init__(self,path,backend):
-        self.path,self.backend=path,backend;self.applied=backend.preferences();self.pending=self.applied;self.edited=None
+        self.path,self.backend=path,backend;self.applied=backend.preferences();self.pending=self.applied;self.edited=None;self.apply_revision=0
         if path.exists():
-            try:self.applied=self.pending=DateTimePreferences(**json.loads(path.read_text())).validate()
+            try:
+                saved=DateTimePreferences(**json.loads(path.read_text())).validate()
+                if saved.system_zone==self.applied.system_zone:self.applied=self.pending=saved
             except (OSError,ValueError,TypeError):pass
     def cancel(self):self.pending=self.applied;self.edited=None
     def apply(self):
@@ -221,3 +248,4 @@ class DateTimeController:
             raise
         self.applied=self.pending;self.edited=None
         time.tzset()
+        self.apply_revision+=1

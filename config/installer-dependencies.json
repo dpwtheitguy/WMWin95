@@ -22,7 +22,9 @@
         "libxss1",
         "libsystemd0",
         "libxi6",
-        "gir1.2-pango-1.0"
+        "gir1.2-pango-1.0",
+        "tzdata",
+        "systemd"
       ],
       "checks": [
         "Python imports gi and cairo",
@@ -1668,7 +1670,7 @@
       "generated_assets": "Six profile/tab role planes and updated existing property-sheet-roles.json,prepared during setup;no click-time extraction.",
       "additional_reference": "config/property-sheet-role-reference.json",
       "additional_validation_reference": "config/datetime-readonly-popup-reference.json",
-      "time_zone_catalog": "Setup regenerates native-timezones.json schema2 from existing private/reference/classic-installed-versions/START.REG,including source-bound daylight availability;no new package,service or architecture. Legacy catalogs must be restaged before this candidate is installed."
+      "time_zone_catalog": "Setup schema3 from existing START.REG includes52 zone identities,availability and104 Std/Dlt fields;atomic publication preserves reused hardlinks. Legacy catalogs must restage;no new private input or architecture."
     }
   ],
   "installer_requirements": [

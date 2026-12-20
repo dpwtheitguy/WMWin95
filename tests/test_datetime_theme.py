@@ -23,7 +23,7 @@ class DateTimeThemeTests(unittest.TestCase):
         cls.reference=json.loads((Path(__file__).resolve().parents[1]/'config/datetime-color-reference.json').read_text())
     def draw(self,tab=0,focus=('month',),daylight=True):
         pending=NS(tzinfo=timezone.utc,zone='UTC',daylight=daylight)
-        window=NS(command_mnemonics={},daylight_enabled=lambda:True,tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
+        window=NS(zone_text='Current time zone:  UTC',command_mnemonics={},daylight_enabled=lambda:True,tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
         painter=Paint()
         with patch.object(Path,'read_bytes',side_effect=AssertionError('warm asset read')),patch.object(Path,'read_text',side_effect=AssertionError('warm text read')),patch('win95lx.control_panel.check_box.draw_unfocused_check_box')as checkbox:
             DateTimeWindow.draw_content(window,painter)
@@ -50,7 +50,7 @@ class DateTimeThemeTests(unittest.TestCase):
         self.assertIn(('1997',118,83,'WindowText'),painter.texts)
         self.assertIn((('ButtonFace',),{'brush':True}),painter.sources)
         self.assertIn((18,271,367,17,'ButtonFace'),painter.fills)
-        self.assertIn(('Current time zone: UTC',19,272,'WindowText'),painter.texts)
+        self.assertIn(('Current time zone:  UTC',19,272,'WindowText'),painter.texts)
     def test_zone_combo_and_unchecked_box_use_window_and_selection_roles(self):
         selected=self.draw(tab=1,focus=('zone',),daylight=False)
         self.assertIn((25,62,338,13,'Hilight'),selected.fills)

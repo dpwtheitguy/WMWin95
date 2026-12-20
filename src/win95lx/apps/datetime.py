@@ -1,11 +1,11 @@
 """Native Date/Time sheet, calendar, clock, civil-time editing and DST policy."""
-import calendar,math
+import calendar,math,time
 from datetime import datetime,timedelta
 from dataclasses import replace
 from pathlib import Path
 from gi.repository import Gdk,GLib
 from win95lx.apps.property_sheet import PropertySheet
-from win95lx.control_panel.datetime_settings import DateTimeController,TimedateBackend,ZONES,native_zone_catalog,native_daylight_catalog
+from win95lx.control_panel.datetime_settings import DateTimeController,TimedateBackend,ZONES,native_zone_configuration,current_zone_text
 from win95lx.shell.widgets import SHADOW,TEAL
 
 class DateTimeWindow(PropertySheet):
@@ -20,10 +20,11 @@ class DateTimeWindow(PropertySheet):
         # shared and source-bound. Older bundles retain the unqualified frame.
         self._frame_names=tuple(f'datetime-{profile}-{tab}-frame.png'for tab in self.tabs)
         return originals
-    def __init__(self,shell,backend=None):
+    def __init__(self,shell,backend=None,*,clock=None):
         super().__init__(shell);self.controller=DateTimeController(Path.home()/'.config/win95lx/datetime.json',backend or TimedateBackend())
-        self.zones=native_zone_catalog(self.assets)
-        self.daylight_catalog=native_daylight_catalog(self.assets)
+        self.zones,self.daylight_catalog,self.zone_names=native_zone_configuration(self.assets)
+        self.clock=clock or time.time
+        self.zone_text=current_zone_text(self.controller.applied,self.zone_names,self.clock())
         if self.controller.pending.zone not in {zone for label,zone,offset in self.zones}:
             prefs=self.controller.pending;offset=prefs.offset
             label='(GMT'+('+' if offset>=0 else '-')+f'{abs(offset)//60:02}:{abs(offset)%60:02}) '+prefs.zone.rsplit('/',1)[-1].replace('_',' ')
@@ -36,7 +37,7 @@ class DateTimeWindow(PropertySheet):
         from win95lx.shell.window_activation import visual_active
         return super().caption_focus(bool(active or visual_active(self)))
     def tick(self):self.area.queue_draw();return True
-    def value(self):return self.controller.edited or datetime.now(self.controller.pending.tzinfo).replace(tzinfo=None,microsecond=0)
+    def value(self):return self.controller.edited or datetime.fromtimestamp(self.clock(),self.controller.applied.tzinfo).replace(tzinfo=None,microsecond=0)
     def edit(self,**values):
         current=self.value();year=values.get('year',current.year);month=values.get('month',current.month)
         if not 1601<=year<=9999:self.error('Enter a year from 1601 through 9999.');return
@@ -82,8 +83,7 @@ class DateTimeWindow(PropertySheet):
                 self.hit((261+offset,224,p.font.width(part),16),('time',index))
                 if self.focus_action and self.focus_action[0]=='time' and self.segment==index:
                     p.fill(261+offset,224,p.font.width(part),14,'Hilight');p.text(part,261+offset,225,'HilightText')
-            label='Current time zone: '+(value.replace(tzinfo=prefs.tzinfo).tzname() or prefs.zone)
-            p.fill(18,271,367,17,'ButtonFace');p.text(label,19,272,'WindowText')
+            p.fill(18,271,367,17,'ButtonFace');p.text(self.zone_text,19,272,'WindowText')
         else:
             index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==prefs.zone)
             if expanded:
@@ -139,6 +139,13 @@ class DateTimeWindow(PropertySheet):
         elif kind=='time':
             if len(action)>1:self.segment=action[1]
         elif kind=='year':pass
+        elif kind=='apply':
+            before=self.controller.apply_revision
+            result=super().action(action)
+            if self.controller.apply_revision!=before:
+                self.zone_text=current_zone_text(self.controller.applied,self.zone_names,self.clock())
+                self.area.queue_draw()
+            return result
         else:return super().action(action)
         self.area.queue_draw()
     def daylight_enabled(self):

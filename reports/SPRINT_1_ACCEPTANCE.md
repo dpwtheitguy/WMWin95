@@ -744,3 +744,10 @@ runs now support live model dispatch. Latest100 targeted tests pass;30 fixed
 held-paint scenarios pass across800/1280,with the15-case old baseline reproducing
 failures. This is input acceptance only;focused pixels and whole Date/Time remain
 incomplete. See [report](DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md).
+
+## Date/Time applied zone labels — 20 December 2026
+
+66 full guest label regions/313170pixels exact at800/1280;110 targeted tests
+pass. Six native clock-transaction diagnostics still fail1392pixels. Actual
+Linux clock effects and full applet remain unaccepted. See
+[report](DATETIME_APPLIED_ZONE_LABEL_2026-12-20.md).

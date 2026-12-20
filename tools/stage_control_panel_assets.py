@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage reviewed native CPL art privately, retaining independent provenance."""
-import hashlib
+import hashlib,os,tempfile
 import json,re,struct
 from pathlib import Path
 from resources import extract
@@ -17,6 +17,7 @@ def parse_native_timezone_registry(text):
     against both transition months. Current Linux ZoneInfo still owns actual DST.
     """
     from win95lx.control_panel.datetime_settings import NATIVE_ZONE_MAP
+    text=text.replace('\r\n','\n').replace('\r','\n')
     rows=[];seen=set()
     for section in text.split('\n\n'):
         header=section.split('\n')[0]
@@ -37,8 +38,15 @@ def parse_native_timezone_registry(text):
         if (not 0<=standard_month<=12 or not 0<=daylight_month<=12
                 or bool(standard_month)!=bool(daylight_month)):
             raise ValueError('Invalid original time-zone transition months: '+key)
+        names=[]
+        for field in ('Std','Dlt'):
+            match=re.search(r'^"'+field+r'"="([^"\\]*)"$',section,re.M)
+            if not match or not 1<=len(match[1])<=31 or any(ord(c)<32 for c in match[1]):
+                raise ValueError('Invalid original time-zone name: '+key+' '+field)
+            names.append(match[1])
         rows.append(dict(id=key,display=display[1],zone=zone,offset=offset,
-                         daylight_available=bool(standard_month and daylight_month)))
+                         daylight_available=bool(standard_month and daylight_month),
+                         standard_name=names[0],daylight_name=names[1]))
     if seen!=set(NATIVE_ZONE_MAP) or len(rows)!=52:raise ValueError('Expected all52 original time zones.')
     if len({row['display'] for row in rows})!=52:raise ValueError('Duplicate original time-zone display label.')
     return sorted(rows,key=lambda row:(row['offset'],row['display']))
@@ -46,12 +54,24 @@ def parse_native_timezone_registry(text):
 
 def stage_timezone_catalog(registry,output):
     registry=Path(registry);output=Path(output)
-    rows=parse_native_timezone_registry(registry.read_text(errors='strict'))
+    raw=registry.read_bytes()
+    rows=parse_native_timezone_registry(raw.decode('utf-8'))
+    source=str(registry.relative_to(ROOT))
     dest=output/'native-timezones.json'
-    dest.write_text(json.dumps({'schema':2,'zones':rows},indent=2)+'\n')
-    return dict(source=str(registry.relative_to(ROOT)),
-                source_sha256=hashlib.sha256(registry.read_bytes()).hexdigest(),
-                type='TIME_ZONE_CATALOG',output=dest.name,count=len(rows),schema=2)
+    # Setup may inherit a hardlinked seed. Publish a new inode atomically so
+    # schema/data updates cannot mutate an already qualified bundle.
+    descriptor,temporary=tempfile.mkstemp(prefix=dest.name+'.',suffix='.tmp',dir=output)
+    path=Path(temporary)
+    try:
+        with os.fdopen(descriptor,'w',encoding='utf-8')as stream:
+            os.fchmod(stream.fileno(),0o644)
+            stream.write(json.dumps({'schema':3,'zones':rows},indent=2)+'\n')
+        path.replace(dest)
+    finally:
+        if path.exists():path.unlink()
+    return dict(source=source,
+                source_sha256=hashlib.sha256(raw).hexdigest(),
+                type='TIME_ZONE_CATALOG',output=dest.name,count=len(rows),schema=3)
 
 def stage(output):
     records=[]

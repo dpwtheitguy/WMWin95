@@ -543,3 +543,11 @@ and fixed runs. Date/Time now resolves Alt+D from its live tab/zone:Date-group
 focus and daylight toggling are different actions. Do not implement group focus
 by opening the target dropdown. See
 reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md.
+
+## Applied Date/Time labels
+
+Use native_zone_configuration once for schema3 names and availability. Pending
+zone edits must not replace applied clock zone. Cache full native label at open
+and refresh after successful Apply. See DATETIME_APPLIED_ZONE_LABEL_2026-12-20
+for remaining clock rollback gaps. Setup catalog generation reads source once
+and publishes atomically to avoid modifying an inherited hardlink.
