@@ -519,10 +519,17 @@ Menu ownership qualification: EntryCaret pauses its phase for a foreign GTK grab
 ## Date/Time daylight availability and checkbox roles
 
 `draw_unfocused_check_box` in control_panel/check_box.py is measured only for
-Date/Time's363×16 control at96dpi. Its disabled path is integrated;focused
+Date/Time's363×16 control at96dpi. Its enabled/disabled base is integrated;focused
 PATINVERT remains held and is not a Plus-name policy. Enabled checkbox ink uses
 WindowText;disabled text uses ButtonShadow plus offset ButtonHilight,not GrayText.
 Native capability data comes from setup's source-bound52-zone catalog. Disabling
 a checkbox must preserve its preference and exclude its action from pointer/key/
 Tab routing. Help must expose the reason. See
 reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md for exact states and remaining work.
+
+Checked and unchecked states both need complete dynamic repaint. Date/Time's
+quarantined8×8 checked bitmap patch remained stock under custom colors until
+both states were routed through the shared base renderer. A passing unchecked
+state cannot accept the checked state. See
+reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md for old/new guest
+pixels and the separately retained full focused-border failures.

@@ -94,13 +94,17 @@ class DateTimeWindow(PropertySheet):
                 p.cr.save();p.cr.rectangle(25,62,338,13);p.cr.clip();p.text(self.zones[index][0],25,62,'HilightText' if self.focus_action==('zone',) else 'WindowText');p.cr.restore()
             self.hit((21,58,362,21),('zone',))
             rect=(21,277,363,16)
-            if self.daylight_enabled():
+            enabled=self.daylight_enabled()
+            from win95lx.control_panel.check_box import draw_unfocused_check_box
+            # The original checked bitmap contains a quarantined8x8 patch.
+            # Render the complete base in both states so live themes cannot
+            # leave stock black/white pixels inside an enabled checked box.
+            draw_unfocused_check_box(p,'Automatically adjust clock for &daylight saving changes',rect,
+                                     checked=prefs.daylight,enabled=enabled)
+            if enabled:
                 self.hit(rect,('daylight',))
-                if not prefs.daylight:p.fill(24,281,8,8,'Window')
+                self.command_mnemonics['d']=('daylight',)
             else:
-                from win95lx.control_panel.check_box import draw_unfocused_check_box
-                draw_unfocused_check_box(p,'Automatically adjust clock for &daylight saving changes',rect,
-                                         checked=prefs.daylight,enabled=False)
                 self.disabled.append((rect,'The selected time zone has no daylight-saving changes in the original Windows time-zone catalog. Your automatic-adjustment preference is retained.'))
     def step_time(self,amount):
         current=self.value();delta=(timedelta(hours=amount),timedelta(minutes=amount),timedelta(seconds=amount),timedelta(hours=12*amount))[self.segment]

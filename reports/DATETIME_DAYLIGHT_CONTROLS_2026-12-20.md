@@ -1,5 +1,8 @@
 # Date/Time daylight controls — scoped candidate validation
 
+Historical f3cb4e8 checkpoint. Subsequent enabled-base/mnemonic work is in
+DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md.
+
 The candidate now disables the original daylight checkbox for the measured26
 non-DST entries, skips it in Tab order, ignores disabled pointer/command input,
 and retains the checked or unchecked global preference across zone selection.

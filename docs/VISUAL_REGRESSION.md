@@ -426,3 +426,15 @@ A fresh X11 session can legitimately report None or PointerRoot keyboard focus. 
 
 
 Reviewed guest scripts must have a unique remote path for each invocation. `dev/guest_admin.py --project-root <checkout-with-private-inputs> <reviewed-script>` now stages a UUID-named, owner-readable payload and removes only that invocation's file on exit. Replacing one fixed script while another shell reads it can mix tests and produce a misleading shell syntax error. Preserve the failed harness receipt separately from app failures. When deriving a capture recipe, substitute named paths/parameters rather than globally replacing digits: digest strings are immutable inputs, and a hash guard failure must stop before GUI interaction.
+
+## Focus and monochrome-pattern preflight
+
+For focus/XOR work,record native drawing-operation samples and the exact color-
+application/activation history. A stored monochrome bitmap and its on-screen
+pattern brush can disagree even when fonts,GetSysColor values and device-palette
+bytes match. Qualify the actual state instead of deriving dotted/solid behavior
+from a Plus or shell-generation label. Keep failed complete-border comparisons.
+See reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md for the measured cases,
+including the initial solid and later dotted states of the same Plus reference.
+A rejected constructed display-mode request is not proof of missing hardware;
+first enumerate native DEVMODE records and record the exact return code.

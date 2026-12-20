@@ -725,3 +725,13 @@ preference.54 prepared unfocused control states and36 actual guest disabled crop
 are exact;12 owned XTest scenarios and93 targeted tests pass. Focused border
 candidate still fails18 states and is held. No whole-applet/actual time-setting
 acceptance or visible V38 release. See [evidence report](DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md).
+
+## Date/Time Alt+D and checked theme patch — 20 December 2026
+
+Alt+D now follows native enabled/disabled behavior. The checked control's64-pixel
+stock patch was discovered and corrected. Latest96 targeted tests and12 actual
+owned input scenarios pass;72 complete unfocused guest controls compare418176
+pixels exactly. All12 focused diagnostics still fail only on border pixels and
+remain held. No applet completion or visible release is claimed. See
+[control evidence](DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md) and
+[native graphics investigation](NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md).

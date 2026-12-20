@@ -23,10 +23,12 @@ class DateTimeThemeTests(unittest.TestCase):
         cls.reference=json.loads((Path(__file__).resolve().parents[1]/'config/datetime-color-reference.json').read_text())
     def draw(self,tab=0,focus=('month',),daylight=True):
         pending=NS(tzinfo=timezone.utc,zone='UTC',daylight=daylight)
-        window=NS(daylight_enabled=lambda:True,tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
+        window=NS(command_mnemonics={},daylight_enabled=lambda:True,tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
         painter=Paint()
-        with patch.object(Path,'read_bytes',side_effect=AssertionError('warm asset read')),patch.object(Path,'read_text',side_effect=AssertionError('warm text read')):
+        with patch.object(Path,'read_bytes',side_effect=AssertionError('warm asset read')),patch.object(Path,'read_text',side_effect=AssertionError('warm text read')),patch('win95lx.control_panel.check_box.draw_unfocused_check_box')as checkbox:
             DateTimeWindow.draw_content(window,painter)
+            painter.checkbox_calls=checkbox.call_args_list
+        painter.window=window
         return painter
     def test_calendar_day_uses_caption_roles_not_list_selection_roles(self):
         painter=self.draw()
@@ -53,7 +55,33 @@ class DateTimeThemeTests(unittest.TestCase):
         selected=self.draw(tab=1,focus=('zone',),daylight=False)
         self.assertIn((25,62,338,13,'Hilight'),selected.fills)
         self.assertIn(('UTC',25,62,'HilightText'),selected.texts)
-        self.assertIn((24,281,8,8,'Window'),selected.fills)
+        self.assertEqual(selected.checkbox_calls[0].kwargs,dict(checked=False,enabled=True))
         plain=self.draw(tab=1,focus=('daylight',))
         self.assertIn((25,62,338,13,'Window'),plain.fills)
         self.assertIn(('UTC',25,62,'WindowText'),plain.texts)
+
+    def test_enabled_daylight_mnemonic_routes_through_shared_sheet_commands(self):
+        from gi.repository import Gdk
+        from win95lx.apps.property_sheet import PropertySheet
+        painter=self.draw(tab=1,focus=('zone',))
+        window=painter.window;window.action=Mock()
+        self.assertTrue(PropertySheet.key(window,None,NS(keyval=Gdk.KEY_d,state=Gdk.ModifierType.MOD1_MASK)))
+        self.assertEqual(window.focus_action,('daylight',))
+        window.action.assert_called_once_with(('daylight',))
+
+    def test_disabled_daylight_has_no_hit_target_or_mnemonic_and_keeps_reason(self):
+        window=NS(tab=1,focus_action=('zone',),controller=NS(pending=NS(zone='UTC',daylight=True)),
+                  value=lambda:datetime(1997,11,21),zones=(('UTC','UTC',0),),hit=Mock(),
+                  daylight_enabled=lambda:False,disabled=[],command_mnemonics={})
+        with patch('win95lx.control_panel.check_box.draw_unfocused_check_box')as draw:
+            DateTimeWindow.draw_content(window,Paint())
+        self.assertNotIn('d',window.command_mnemonics)
+        self.assertNotIn(('daylight',),[call.args[1]for call in window.hit.call_args_list])
+        self.assertIn('preference is retained',window.disabled[0][1])
+        self.assertEqual(draw.call_args.kwargs,dict(checked=True,enabled=False))
+
+    def test_checked_theme_base_is_redrawn_instead_of_reusing_stock_bitmap_patch(self):
+        painter=self.draw(tab=1,focus=('daylight',),daylight=True)
+        self.assertEqual(len(painter.checkbox_calls),1)
+        self.assertEqual(painter.checkbox_calls[0].args[2],(21,277,363,16))
+        self.assertEqual(painter.checkbox_calls[0].kwargs,dict(checked=True,enabled=True))
