@@ -34,7 +34,7 @@ def run(root,assets,reference,output):
     output.mkdir(exist_ok=False,parents=True);rows=[];old=deepcopy(appearance.values);old_state=appearance.color_state
     try:
         for profile,entries in spec['profiles'].items():
-            if len(entries)!=8:raise ValueError('Incomplete native list profile.')
+            if len(entries)!=spec.get('states_per_profile',8)or len({entry['state']for entry in entries})!=len(entries):raise ValueError('Incomplete native list profile.')
             for entry in entries:
                 image=checked(root,entry['image'],entry['image_sha256']);meta_path=checked(root,entry['metadata'],entry['metadata_sha256']);m=json.loads(meta_path.read_bytes())
                 if m['window']!=[80,65,600,411]or m['screen']!=[800,600]or m['bpp']!=8 or m['dpi']!=96 or m['lcid']!=1033 or m['os']!=[4,0,1111]:raise ValueError('Native list conditions differ.')
@@ -43,9 +43,18 @@ def run(root,assets,reference,output):
                 logfont=bytes.fromhex(control['font_hex'])
                 if logfont[28:].split(b'\0',1)[0]!=b'MS Sans Serif'or control['font_metrics'][0]!=13:raise ValueError('Unqualified list font.')
                 if 'size_combo'in m and (m['size_combo']['choices']!=spec['choices']or m['size_combo']['selected']!=spec['selected']or m['size_combo']['open']!=1):raise ValueError('Native list contents differ.')
+                selected=entry.get('selected',spec['selected'])
+                if 'list_state'in m:
+                    state=m['list_state']
+                    if (state['rect']!=spec['rect']or state['selected']!=selected
+                            or state['top']!=entry['scroll']or state['count']!=len(spec['choices'])
+                            or m['combo_state']['selected']!=selected or m['combo_state']['open']!=1):raise ValueError('Native list selection/viewport differs.')
                 colors={role:tuple((value>>shift)&255 for shift in(0,8,16))for role,value in zip(SYSTEM_COLORS,m['colors'])}
                 appearance.values['colors']=colors;appearance.color_state=SystemColors.prepare(colors,{})
-                x,y,width,height=spec['rect'];model=ComboList(ComboBox(tuple(spec['choices']),spec['selected']),width,entry['scrollbar_width'],spec['visible_rows']);model.open()
+                x,y,width,height=spec['rect'];model=ComboList(ComboBox(tuple(spec['choices']),selected),width,entry['scrollbar_width'],spec['visible_rows']);model.open()
+                if 'scroll'in entry:
+                    if type(entry['scroll'])is not int or not 0<=entry['scroll']<=model.maximum:raise ValueError('Invalid native viewport.')
+                    model.scroll=entry['scroll']
                 if model.height!=height:raise ValueError('Native list geometry differs.')
                 surface=cairo.ImageSurface(cairo.FORMAT_RGB24,width,height);model.draw(Painter(cairo.Context(surface),font))
                 dest=output/profile/entry['state'];dest.mkdir(parents=True);surface.write_to_png(str(dest/'actual.png'))

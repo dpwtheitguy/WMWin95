@@ -598,6 +598,8 @@ def build_window(assets=None):
             if entry:
                 entry.connect('changed',lambda *_:area.queue_draw())
                 entry.connect('notify::has-focus',lambda *_:area.queue_draw())
+                entry.connect('notify::cursor-position',lambda *_:area.queue_draw())
+                entry.connect('notify::selection-bound',lambda *_:area.queue_draw())
             return overlay
 
         def toolbar_button(self, icon, label, toggle=False):

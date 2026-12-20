@@ -4,7 +4,7 @@ Gtk retains the editable field/model; this popup owns its own grab, selection
 and viewport. Hover edits remain pending until release/Enter commits a row.
 """
 from gi.repository import Gtk,Gdk
-from win95lx.control_panel.combo_list import ComboList
+from win95lx.control_panel.combo_list import ComboList,opening_selection
 from win95lx.control_panel.theme_appearance import appearance
 from win95lx.shell.combo_box import ComboBox
 from win95lx.shell.widgets import Painter
@@ -18,8 +18,17 @@ class ComboPopup(Gtk.Window):
         self.finished=False;self.drag=None;self.armed=False;self.prefix='';self.prefix_time=0
         self.restore=return_focus if return_focus is not None else owner.get_focus();self.original=combo.get_active()
         choices=tuple(str(row[0])for row in combo.get_model())
-        selected=self.original if self.original>=0 else 0
+        entry=combo.get_child()if combo.get_has_entry()else None
+        selected=opening_selection(choices,entry.get_text())if entry is not None else self.original
+        if selected>=0 and selected!=self.original:
+            combo.set_active(selected)
+        if entry is not None:
+            entry.grab_focus();entry.select_region(0,-1 if selected>=0 else 0)
         self.list=ComboList(ComboBox(choices,selected),rect[2],self.metrics());self.list.open()
+        self.entry=entry;self.updating=False
+        self.committed_index=combo.get_active()
+        self.committed_text=entry.get_text()if entry is not None else None
+        self.entry_changed=entry.connect('changed',self.edited)if entry is not None else None
         self.set_transient_for(owner);self.set_decorated(False);self.set_resizable(False)
         self.set_skip_taskbar_hint(True);self.set_skip_pager_hint(True)
         preferences=getattr(owner,'win95_palette_preferences',None)
@@ -71,6 +80,8 @@ class ComboPopup(Gtk.Window):
     def cleanup(self,*_):
         self.finished=True
         if self.has_grab():self.grab_remove()
+        if self.entry is not None and self.entry_changed and self.entry.handler_is_connected(self.entry_changed):self.entry.disconnect(self.entry_changed)
+        self.entry_changed=None;self.entry=None
         if self.changed in appearance.listeners:appearance.listeners.remove(self.changed)
         owner=self.owner
         if owner is not None:
@@ -82,11 +93,40 @@ class ComboPopup(Gtk.Window):
     def finish(self,index,*,restore=True):
         if self.finished:return True
         owner,combo,focused=self.owner,self.combo,self.restore
+        entry=self.entry;committed_index=self.committed_index;committed_text=self.committed_text
         self.cleanup();self.destroy()
         if restore and owner.get_visible():
             owner.present()
             if focused is not None and focused.get_visible():focused.grab_focus()
-        if index is not None and owner.get_visible():combo.set_active(index)
+        if owner.get_visible():
+            if index is not None and index>=0:combo.set_active(index)
+            elif entry is not None:
+                combo.set_active(committed_index)
+                if committed_index<0:entry.set_text(committed_text)
+        return True
+
+    def keyboard_selection(self):
+        # Unlike pointer hover, native keyboard navigation changes the field
+        # immediately. Escape closes the list without undoing that change.
+        self.updating=True
+        try:self.combo.set_active(self.list.model.value)
+        finally:self.updating=False
+        self.committed_index=self.combo.get_active()
+        if self.entry is not None:
+            self.committed_text=self.entry.get_text()
+            self.entry.grab_focus();self.entry.select_region(0,-1)
+        self.area.queue_draw()
+
+    def edited(self,entry):
+        if self.finished or self.updating:return
+        self.list.model.value=-1
+        match=opening_selection(self.list.model.choices,entry.get_text())
+        self.list.scroll=max(0,min(match,self.list.maximum));self.area.queue_draw()
+
+    def edit_key(self,event):
+        copied=event.copy();copied.window=self.entry.get_window()
+        # Route editing to the existing Entry without moving the X11 grab.
+        self.entry.event(copied)
         return True
 
     def press(self,_widget,event):
@@ -155,10 +195,11 @@ class ComboPopup(Gtk.Window):
         if name in('Tab','ISO_Left_Tab'):
             owner=self.owner;self.finish(self.list.model.value)
             owner.child_focus(Gtk.DirectionType.TAB_BACKWARD if event.state&Gdk.ModifierType.SHIFT_MASK else Gtk.DirectionType.TAB_FORWARD);return True
-        if name in('Up','Down','Page_Up','Page_Down','Home','End'):
+        if name in('Up','Down','Page_Up','Page_Down','Home','End')and not(self.entry is not None and name in('Home','End')):
             if name in('Home','End'):self.list.model.value=0 if name=='Home'else len(self.list.model.choices)-1;self.list.reveal()
             else:self.list.step({'Up':-1,'Down':1,'Page_Up':-(self.list.rows-1),'Page_Down':self.list.rows-1}[name])
-            self.area.queue_draw();return True
+            self.keyboard_selection();return True
+        if self.entry is not None:return self.edit_key(event)
         code=Gdk.keyval_to_unicode(event.keyval)
         if code and chr(code).isprintable()and not event.state&(Gdk.ModifierType.CONTROL_MASK|Gdk.ModifierType.MOD1_MASK):
             char=chr(code).casefold();self.prefix=(self.prefix if event.time-self.prefix_time<1000 else'')+char;self.prefix_time=event.time
@@ -179,7 +220,7 @@ def install(owner,combo,font,width,field_arrow,*,return_focus=None):
         current=getattr(owner,'win95_combo_popup',None)
         if current is not None and not current.finished:return current.finish(None)
         entry=combo.get_child()if combo.get_has_entry()else None
-        if entry is not None:entry.grab_focus();entry.select_region(0,-1)
+        if entry is not None:entry.grab_focus()
         x,y=combo.translate_coordinates(owner,0,0)
         ComboPopup(owner,combo,font,(x,y,width,21),field_arrow,return_focus)
         return True

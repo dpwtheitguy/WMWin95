@@ -89,7 +89,7 @@ class InputFocus(unittest.TestCase):
 class PressNotifications(unittest.TestCase):
     def test_supplemental_double_and_triple_events_do_not_toggle_again(self):
         import gi
-        gi.require_version('Gtk','3.0')
+        gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0')
         from gi.repository import Gdk
         from win95lx.apps.combo_popup import ComboPopup
         from unittest.mock import Mock
@@ -101,3 +101,72 @@ class PressNotifications(unittest.TestCase):
         popup.finish.assert_called_once_with(None)
 
 if __name__=='__main__':unittest.main()
+
+
+class CustomOpening(unittest.TestCase):
+    def test_native_custom_and_prefix_opening_never_fabricates_a_first_row(self):
+        from win95lx.control_panel.combo_list import opening_selection
+        for text,index in(('18.5',-1),('7',15),('99',-1),('10',2)):
+            selected=opening_selection(CHOICES,text)
+            self.assertEqual(selected,index)
+            item=ComboList(ComboBox(CHOICES,selected),50);item.open()
+            self.assertEqual(item.scroll,max(0,min(index,3)))
+        item=ComboList(ComboBox(CHOICES,-1),50);item.open();item.step(1)
+        self.assertEqual((item.model.value,item.scroll),(0,0))
+
+    def test_keyboard_changes_field_immediately_and_escape_keeps_it(self):
+        import gi
+        gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0')
+        from gi.repository import Gdk
+        from win95lx.apps.combo_popup import ComboPopup
+        from unittest.mock import Mock
+        entry=Mock();combo=Mock();combo.get_has_entry.return_value=True;combo.get_child.return_value=entry
+        item=ComboList(ComboBox(CHOICES,-1),50);item.open()
+        popup=NS(finished=False,list=item,combo=combo,entry=entry,updating=False,area=Mock(),finish=Mock(return_value=True))
+        popup.keyboard_selection=lambda:ComboPopup.keyboard_selection(popup)
+        ComboPopup.key(popup,None,NS(keyval=Gdk.keyval_from_name('Down'),state=0))
+        combo.set_active.assert_called_once_with(0)
+        entry.select_region.assert_called_once_with(0,-1)
+        ComboPopup.key(popup,None,NS(keyval=Gdk.keyval_from_name('Escape'),state=0))
+        popup.finish.assert_called_once_with(None)
+        self.assertEqual(combo.set_active.call_count,1)
+
+
+class EditablePopup(unittest.TestCase):
+    def test_home_end_and_typing_route_to_edit_child_without_list_navigation(self):
+        import gi
+        gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0')
+        from gi.repository import Gdk
+        from win95lx.apps.combo_popup import ComboPopup
+        from unittest.mock import Mock
+        item=ComboList(ComboBox(CHOICES,2),50);item.open()
+        popup=NS(finished=False,list=item,entry=object(),edit_key=Mock(return_value=True),keyboard_selection=Mock())
+        for name in('Home','End','2','BackSpace'):
+            event=NS(keyval=Gdk.keyval_from_name(name),state=0)
+            self.assertTrue(ComboPopup.key(popup,None,event))
+        self.assertEqual(popup.edit_key.call_count,4)
+        popup.keyboard_selection.assert_not_called()
+        self.assertEqual((item.model.value,item.scroll),(2,2))
+
+    def test_typing_clears_selection_and_scrolls_to_prefix_without_committing(self):
+        from win95lx.apps.combo_popup import ComboPopup
+        from unittest.mock import Mock
+        item=ComboList(ComboBox(CHOICES,2),50);item.open()
+        popup=NS(finished=False,updating=False,list=item,area=Mock(),combo=Mock())
+        ComboPopup.edited(popup,NS(get_text=lambda:'2'))
+        self.assertEqual((item.model.value,item.scroll),(-1,3))
+        popup.combo.set_active.assert_not_called()
+        popup.updating=True;item.model.value=0
+        ComboPopup.edited(popup,NS(get_text=lambda:'99'))
+        self.assertEqual(item.model.value,0)
+
+    def test_close_discards_edit_text_but_preserves_last_keyboard_selection(self):
+        from win95lx.apps.combo_popup import ComboPopup
+        from unittest.mock import Mock
+        for index,text in((2,'10'),(-1,'18.5'),(0,'8')):
+            entry=Mock();combo=Mock()
+            popup=NS(finished=False,owner=NS(get_visible=lambda:True,present=Mock()),combo=combo,restore=None,entry=entry,committed_index=index,committed_text=text,cleanup=Mock(),destroy=Mock())
+            self.assertTrue(ComboPopup.finish(popup,-1))
+            combo.set_active.assert_called_once_with(index)
+            if index<0:entry.set_text.assert_called_once_with(text)
+            else:entry.set_text.assert_not_called()

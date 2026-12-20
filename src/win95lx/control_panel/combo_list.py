@@ -9,6 +9,16 @@ from win95lx.shell.combo_box import ComboBox
 from win95lx.shell.scrollbar import VerticalScrollbar,draw_scrollbar_face
 
 
+def opening_selection(choices,text):
+    """Native editable ComboBox opens at the first matching text prefix.
+
+    A valid custom size need not match a list row. Keep that state unselected
+    rather than silently turning18.5 into8. Native7 completes to72 on opening.
+    """
+    prefix=text.casefold()
+    return next((i for i,label in enumerate(choices)if label.casefold().startswith(prefix)),-1)
+
+
 @dataclass
 class ComboList:
     model: ComboBox

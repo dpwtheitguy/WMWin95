@@ -659,14 +659,14 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Native-drawn size ComboLBox integrates shared selection/scrollbar primitives,owner focus and live palette conversion;family combo remains GTK.",
-      "validation": "Candidate24 owned input passes800/1280 and palette0\u20133. Renderer24/24 exact205200 pixels. Full-window22/24 exact;two classic-hover13-pixel caret-phase discrepancies remain failed.37 WordPad unit tests plus21 combo/palette/audit tests;not whole-app acceptance.",
+      "implementation": "Source27 native numeric ComboLBox handles custom/prefix opening,pending hover,immediate keyboard selection and real Entry editing;family combo remains GTK.",
+      "validation": "Source27 owned input/palette0\u20133 pass800/1280.63 targeted tests pass. Renderer54/54 exact461700 pixels;initial full-window24/24 exact;fresh expanded800 full-window15/30 exact with15 missing13-pixel end carets. No app/profile completion.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Resolve caret-phase exact gates and native custom-size opening;qualify repeat/autoscroll,clipboard,all13 presets,larger metrics,persistence and physical scaling before promotion.",
+      "next_action": "Implement/validate native selected-field caret phases/timing,unmatched preselected text,Page keys,repeat/autoscroll and remaining clipboard/modifiers;continue all13 presets,metrics,persistence and physical scaling before promotion.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "ff10340c2bb37c99110ccfc928f25e4fc1808dcbeca2b3b582cbaed8d48db8eb",
+      "source_sha256": "407a71eaf1c8344fbb260bc7c7d832e5d58570ca0624e78ef12a382ae5970aad",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -689,7 +689,12 @@
         "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
         "config/combo-list-reference.json",
         "private/wordpad-theme-colors-20261219/official24-summary.json",
-        "private/wordpad-theme-colors-20261219/official24-large-summary.json"
+        "private/wordpad-theme-colors-20261219/official24-large-summary.json",
+        "private/wordpad-theme-colors-20261219/combo-gate3/result.json",
+        "private/wordpad-theme-colors-20261219/official27-summary.json",
+        "private/wordpad-theme-colors-20261219/official27-fresh-summary.json",
+        "private/wordpad-theme-colors-20261219/exports27.json",
+        "private/wordpad-theme-colors-20261219/evidence24-regression/terminal.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
