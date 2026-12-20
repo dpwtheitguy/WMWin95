@@ -345,6 +345,42 @@
     "private/datetime-theme-20261220/build.py": "87daddbc7bbaeff200c2f4ed30de726dcfe5c56f6e14e786c7f0aeb517a9152a",
     "private/datetime-theme-20261220/build-receipt.json": "6d636eac1be2021b74494a7bfe885b31b82bea0a29d0da81adc1c4deee771583",
     "private/datetime-theme-20261220/dynamic-role-points.json": "85039d92cc8526b932e19226830e020842181d4a94329aa21015e968bcd2a647",
-    "private/datetime-theme-20261220/dynamic-region-roles.json": "ea13510d2ac076aeb6a4e567b4a0e52773cf4c7085661c037fad6799bf909fd5"
+    "private/datetime-theme-20261220/dynamic-region-roles.json": "ea13510d2ac076aeb6a4e567b4a0e52773cf4c7085661c037fad6799bf909fd5",
+    "private/datetime-theme-20261220/classic-colors1/P00.BIN": "fb8b983959c77aca72219435e2529950f4c777a6a44136af47b472202a1739ef",
+    "private/datetime-theme-20261220/classic-colors1/P01.BIN": "fb8b983959c77aca72219435e2529950f4c777a6a44136af47b472202a1739ef",
+    "private/datetime-theme-20261220/classic-colors1/P10.BIN": "fb8b983959c77aca72219435e2529950f4c777a6a44136af47b472202a1739ef",
+    "private/datetime-theme-20261220/classic-colors1/P11.BIN": "fb8b983959c77aca72219435e2529950f4c777a6a44136af47b472202a1739ef",
+    "private/datetime-theme-20261220/classic-colors1/P20.BIN": "fb8b983959c77aca72219435e2529950f4c777a6a44136af47b472202a1739ef",
+    "private/datetime-theme-20261220/classic-colors1/P21.BIN": "fb8b983959c77aca72219435e2529950f4c777a6a44136af47b472202a1739ef",
+    "private/datetime-theme-20261220/ie4-colors1/P00.BIN": "637d8c6d5d17b24a06f184d182ec1f1fc5c8791cd25129d44892be21659cdec4",
+    "private/datetime-theme-20261220/ie4-colors1/P01.BIN": "637d8c6d5d17b24a06f184d182ec1f1fc5c8791cd25129d44892be21659cdec4",
+    "private/datetime-theme-20261220/ie4-colors1/P10.BIN": "637d8c6d5d17b24a06f184d182ec1f1fc5c8791cd25129d44892be21659cdec4",
+    "private/datetime-theme-20261220/ie4-colors1/P11.BIN": "637d8c6d5d17b24a06f184d182ec1f1fc5c8791cd25129d44892be21659cdec4",
+    "private/datetime-theme-20261220/ie4-colors1/P20.BIN": "637d8c6d5d17b24a06f184d182ec1f1fc5c8791cd25129d44892be21659cdec4",
+    "private/datetime-theme-20261220/ie4-colors1/P21.BIN": "637d8c6d5d17b24a06f184d182ec1f1fc5c8791cd25129d44892be21659cdec4",
+    "private/datetime-theme-20261220/plus-colors1/P00.BIN": "795a53b59b0f3712dc6b4082e7ce22dcff60328b9b6fdd185a3d5ae79222c72a",
+    "private/datetime-theme-20261220/plus-colors1/P01.BIN": "795a53b59b0f3712dc6b4082e7ce22dcff60328b9b6fdd185a3d5ae79222c72a",
+    "private/datetime-theme-20261220/plus-colors1/P10.BIN": "795a53b59b0f3712dc6b4082e7ce22dcff60328b9b6fdd185a3d5ae79222c72a",
+    "private/datetime-theme-20261220/plus-colors1/P11.BIN": "795a53b59b0f3712dc6b4082e7ce22dcff60328b9b6fdd185a3d5ae79222c72a",
+    "private/datetime-theme-20261220/plus-colors1/P20.BIN": "795a53b59b0f3712dc6b4082e7ce22dcff60328b9b6fdd185a3d5ae79222c72a",
+    "private/datetime-theme-20261220/plus-colors1/P21.BIN": "795a53b59b0f3712dc6b4082e7ce22dcff60328b9b6fdd185a3d5ae79222c72a",
+    "private/datetime-theme-20261220/focus-operation1.json": "aae0b08faaf1656c53dd3e50ea8b627d60cef7b18da3ae7e2eadf2890dfccffd",
+    "private/datetime-theme-20261220/palette-trace1.json": "9967e3dbd05b11b04340e00185443abcb2f835a36f6e88ac16dc8b7f69a14a3a",
+    "private/datetime-theme-20261220/provisional-frames2/report.json": "ce78694a95acab3401457ef8ba80aa83558837c2497520a0d221f0d0db49aa8e"
+  },
+  "focus_fringe_followup": {
+    "status": "candidate_operation_only",
+    "profile": "plus",
+    "changed_unclassified_pixels": {
+      "datetime": 8,
+      "timezone": 353
+    },
+    "operation": "Selected fill device index XOR selected-text device index;not RGB XOR or one fixed device index.",
+    "roles": [
+      "Hilight",
+      "HilightText"
+    ],
+    "evidence": "private/datetime-theme-20261220/focus-operation1.json",
+    "remaining": "Integrate qualified dynamic focus rendering;measure full client bounds and focused/unfocused/inactive/fresh behavior before accepting the control."
   }
 }
