@@ -771,3 +771,14 @@ A callback teardown guard prevents dead popup model access. Corrected modal
 capture timing has24 painted frames;older premature images remain invalid.
 Year behavior,teal clock artwork,focused controls and full applet remain
 incomplete. See [report](DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md).
+
+## Date/Time year input — 20 December 2026
+
+The candidate now uses shared classic year editing and distinct native text/
+keyboard-spinner/mouse-spinner transactions.18 actual non-admin guest workflows
+pass at two sizes/three profiles;36 stock year fields/47628pixels match without
+masks,with caret phases paired explicitly.176 targeted tests pass. Full source
+and asset identities and clock restoration are preserved. The regular user VM
+is unchanged. Held repeat,drag selection,all-theme coverage,blink timing,
+failure/input-latency gates and the rest of Date/Time remain incomplete.
+See [year-field report](DATETIME_YEAR_INPUT_2026-12-20.md).

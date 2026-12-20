@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import gi
 gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0')
 from win95lx.apps.datetime import DateTimeWindow
+from win95lx.control_panel.year_edit import YearEdit
 
 
 class Paint:
@@ -24,6 +25,7 @@ class DateTimeThemeTests(unittest.TestCase):
     def draw(self,tab=0,focus=('month',),daylight=True):
         pending=NS(tzinfo=timezone.utc,zone='UTC',daylight=daylight)
         window=NS(zone_text='Current time zone:  UTC',command_mnemonics={},daylight_enabled=lambda:True,tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
+        window.year_entry=YearEdit('1997');window.year_focused=False;window.year_view_start=0
         painter=Paint()
         with patch.object(Path,'read_bytes',side_effect=AssertionError('warm asset read')),patch.object(Path,'read_text',side_effect=AssertionError('warm text read')),patch('win95lx.control_panel.check_box.draw_unfocused_check_box')as checkbox:
             DateTimeWindow.draw_content(window,painter)
@@ -45,9 +47,9 @@ class DateTimeThemeTests(unittest.TestCase):
         self.assertIn(('November',34,83,'WindowText'),plain.texts)
     def test_plain_fields_and_clock_background_use_semantic_system_brushes(self):
         painter=self.draw()
-        for rect in ((117,82,58,16),(32,132,156,107),(259,224,72,16)):
+        for rect in ((117,81,59,17),(32,132,156,107),(259,224,72,16)):
             self.assertIn((*rect,'Window'),painter.fills)
-        self.assertIn(('1997',118,83,'WindowText'),painter.texts)
+        self.assertIn(('1997',118,82,'WindowText'),painter.texts)
         self.assertIn((('ButtonFace',),{'brush':True}),painter.sources)
         self.assertIn((18,271,367,17,'ButtonFace'),painter.fills)
         self.assertIn(('Current time zone:  UTC',19,272,'WindowText'),painter.texts)

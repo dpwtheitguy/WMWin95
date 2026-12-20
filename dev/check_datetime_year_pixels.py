@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Compare stock year fields, explicitly pairing focused caret phases; no masks."""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from candidate_scope import inventory
+from pixels import read,write
+from compare import crop,compare_images
+
+
+def run(native_seal,source,evidence,output):
+    native_seal,source,evidence,output=map(Path,(native_seal,source,evidence,output))
+    if output.exists():raise ValueError('Preserve previous evidence; use a new output directory.')
+    seal=json.loads(native_seal.read_bytes());pins=seal['inputs']
+    if not seal['passed']:raise ValueError('Native discovery did not pass.')
+    manifests=json.loads((evidence/'guest-source-manifest.json').read_bytes())
+    if inventory(source)!=manifests:raise ValueError('Candidate differs from verified guest source.')
+    actual=evidence/'year61-evidence';receipt=json.loads((actual/'result.json').read_bytes())
+    restored=json.loads((actual/'clock-restored.json').read_bytes())
+    if not receipt['passed']or len(receipt['cases'])!=18 or receipt['errors']or receipt['callback_errors']:
+        raise ValueError('Actual input workflows failed or were incomplete.')
+    if not restored['passed']or abs(restored['clock_error_seconds'])>=2:raise ValueError('Clock restoration failed.')
+    contexts={row['name']:row for row in json.loads((actual/'capture-contexts.json').read_bytes())}
+    inputs={};cache={}
+    def checked(path,pin=None):
+        path=path.resolve();data=path.read_bytes();digest=hashlib.sha256(data).hexdigest()
+        if pin is not None and digest!=pin:raise ValueError('Capture identity changed: '+str(path))
+        inputs[str(path)]=digest
+        if path not in cache:cache[path]=read(path)
+        return cache[path]
+    def phase(image,column):
+        ink={image[2][row*63+column]for row in range(3,16)}
+        if ink=={(0,0,0,255)}:return 'on'
+        if ink=={(255,255,255,255)}:return 'off'
+        raise ValueError('Unknown caret phase; do not choose by minimum pixel difference.')
+    output.mkdir();results=[]
+    native_root=native_seal.parent/'native-year60'
+    for profile in ('classic','ie4','plus'):
+        folder=native_root/(profile+'-year60')
+        for width,height in ((800,600),(1280,720)):
+            for state in ('a00','b00','d00','e00','g00','h00'):
+                name=f'{width}-{profile}-{state}';context=contexts[name];window=context['window'];screen=context['screen']
+                if (context['uid'],context['input_driver'],screen['size'],screen['depth'],screen['gdk_dpi'])!=(1001,'XTest',[width,height],24,96.0):
+                    raise ValueError('Guest capture context differs.')
+                if not window['active']or not window['fully_on_screen']or window['scale_factor']!=1 or context['input_focus']['xid']!=window['xid']:
+                    raise ValueError('Actual input focus or visibility differs.')
+                path=actual/(name+'.png');image=checked(path,context['image_sha256'])
+                if image[:2]!=(404,341):raise ValueError('Actual window geometry differs.')
+                observed=crop(image,(115,79,63,21));native=folder/('state-'+state+'.png');caret=None
+                if state in ('b00','d00','g00'):
+                    column=3 if state=='g00'else 27;caret=phase(observed,column)
+                    # Choose the first recorded frame with the same independently
+                    # classified blink state, never the smallest pixel delta.
+                    for index in range(16):
+                        candidate=folder/f'phase-{state}-{index}.png'
+                        frame=crop(checked(candidate,pins[str(candidate.resolve())]),(225,189,63,21))
+                        if phase(frame,column)==caret:native=candidate;break
+                    else:raise ValueError('No native capture of the requested caret phase.')
+                expected=crop(checked(native,pins[str(native.resolve())]),(225,189,63,21))
+                result,diff=compare_images(expected,observed,[])
+                result.update(name=name,profile=profile,state=state,caret_phase=caret,native=str(native),actual=str(path),
+                    native_resolution_matched=width==800,reference_rect=[225,189,63,21],actual_rect=[115,79,63,21],masks=[])
+                dest=output/name;dest.mkdir();write(dest/'native.png',63,21,expected[2]);write(dest/'actual.png',63,21,observed[2]);write(dest/'diff.png',63,21,diff)
+                panels=[pixel for row in range(21)for panel in(expected[2],observed[2],diff)for pixel in panel[row*63:(row+1)*63]]
+                write(dest/'comparison.png',189,21,panels);results.append(result)
+    if inventory(source)!=manifests:raise ValueError('Candidate changed during comparison.')
+    for path,digest in inputs.items():
+        if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest:raise ValueError('Capture changed during comparison.')
+    result={'passed':all(row['passed']for row in results),'regions':len(results),
+        'differing_pixels':sum(row['differing_pixels']for row in results),
+        'compared_pixels':sum(row['compared_pixels']for row in results),
+        'scope':'Stock year Edit63x21 only. Native800x600/8-bit vs Linux24-bit;1280x720 reuses native geometry. Phase-matched focused pixels do not establish blink timing,spinner repeat,drag,all themes or whole-applet parity.',
+        'native_seal_sha256':hashlib.sha256(native_seal.read_bytes()).hexdigest(),'inputs':inputs,'results':results}
+    (output/'report.json').write_text(json.dumps(result,indent=2)+'\n');return result
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ('native-seal','source','evidence','output'):parser.add_argument('--'+name,type=Path,required=True)
+    args=parser.parse_args();result=run(args.native_seal,args.source,args.evidence,args.output)
+    print(json.dumps({key:value for key,value in result.items()if key not in ('inputs','results')}))
+    return 0 if result['passed']else 1
+
+
+if __name__=='__main__':raise SystemExit(main())

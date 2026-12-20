@@ -62,6 +62,7 @@ class SelectionTests(unittest.TestCase):
     def test_native_field_opens_on_press_without_arming_a_second_release_action(self):
         window=NS(hits=[((30,79,75,21),('month',))],contains=DateTimeWindow.contains,
                   pressed=('month',),action=Mock(),area=Mock())
+        window.finish_year=lambda:DateTimeWindow.finish_year(window)
         result=DateTimeWindow.press(window,None,NS(button=1,x=100,y=90))
         self.assertTrue(result);self.assertIsNone(window.pressed)
         self.assertEqual(window.focus_action,('month',));window.action.assert_called_once_with(('month',))

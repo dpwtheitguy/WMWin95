@@ -3,10 +3,12 @@ import calendar,math,time,subprocess
 from datetime import datetime,timedelta
 from dataclasses import replace
 from pathlib import Path
-from gi.repository import Gdk,GLib
+from gi.repository import Gdk,GLib,Gtk
 from win95lx.apps.property_sheet import PropertySheet
 from win95lx.control_panel.datetime_settings import DateTimeController,TimedateBackend,ZONES,native_zone_configuration,current_zone_text
 from win95lx.shell.widgets import SHADOW,TEAL
+from win95lx.control_panel.year_edit import YearEdit
+from win95lx.control_panel.caret import CaretClock
 
 class DateTimeWindow(PropertySheet):
     title='Date/Time Properties';asset_prefix='datetime';size=(404,341)
@@ -32,6 +34,54 @@ class DateTimeWindow(PropertySheet):
         self.segment=0;self.digits='';self.digit_time=0;self.timer=GLib.timeout_add_seconds(1,self.tick);self.connect('destroy',self.cleanup)
         self.connect('delete-event',self.close_requested)
         self.focus_action=('month',)
+        self.year_entry=YearEdit(str(self.value().year));self.year_focused=False
+        self.year_paste_generation=0;self.year_closed=False;self.year_view_start=0
+        self.year_caret=CaretClock(lambda:not self.year_closed and self.year_focused and self.is_active(),
+            self.year_blink_interval,self.area.queue_draw,GLib.timeout_add,GLib.source_remove)
+        self.connect('focus-in-event',lambda *_:self.year_caret.refresh())
+        self.connect('focus-out-event',lambda *_:self.year_caret.refresh())
+    def year_blink_interval(self):
+        settings=Gtk.Settings.get_default()
+        return max(1,settings.get_property('gtk-cursor-blink-time')//2) if settings.get_property('gtk-cursor-blink') else 0
+    def enter_year(self,*,select_all=False):
+        if not self.year_focused:
+            self.year_entry.text=str(self.value().year);self.year_entry.cursor=self.year_entry.anchor=0
+            self.year_focused=True;self.year_view_start=0
+        if select_all:self.year_entry.select_all()
+        self.focus_action=('year',);self.year_caret.refresh(reset=True)
+    def finish_year(self):
+        if not getattr(self,'year_focused',False):return True
+        year=self.year_entry.resolved();current=self.value()
+        if year!=current.year:
+            day=min(current.day,calendar.monthrange(year,current.month)[1])
+            try:self.controller.preview_date(current.replace(year=year,day=day),mark_changed=self.year_entry.sheet_modified)
+            except (OSError,ValueError,RuntimeError,GLib.Error,subprocess.SubprocessError) as error:
+                self.error(error);self.focus_action=('year',);return False
+        self.year_entry.normalize();self.year_focused=False;self.year_paste_generation+=1
+        self.year_caret.refresh();return True
+    def year_spin(self,amount,*,preview=False):
+        self.enter_year();year=self.year_entry.spin(amount);current=self.value()
+        day=min(current.day,calendar.monthrange(year,current.month)[1])
+        self.controller.stage_date(current.replace(year=year,day=day))
+        if preview:
+            if not self.finish_year():return
+            self.enter_year()
+        self.year_caret.refresh(reset=True);self.area.queue_draw()
+    def year_clipboard(self,command):
+        entry=self.year_entry;clipboard=Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        self.year_paste_generation+=1;token=self.year_paste_generation
+        if command=='paste':
+            state=(entry.text,entry.cursor,entry.anchor)
+            def received(_clipboard,text):
+                if self.year_closed or not self.year_focused or token!=self.year_paste_generation or state!=(entry.text,entry.cursor,entry.anchor):return
+                entry.paste(text or'');self.year_caret.refresh(reset=True);self.area.queue_draw()
+            clipboard.request_text(received)
+        else:
+            entry.copy(lambda text:clipboard.set_text(text,-1),cut=command=='cut')
+            self.year_caret.refresh(reset=True);self.area.queue_draw()
+    def focus_changed(self):
+        if self.focus_action==('year',):self.enter_year(select_all=True)
+        else:self.finish_year()
     def close_requested(self,*_):self.action(('cancel',));return True
     def error(self,error):
         popup=getattr(self,'win95_combo_popup',None)
@@ -43,6 +93,8 @@ class DateTimeWindow(PropertySheet):
         message_box(self,self.title,'Date changes are previewed immediately. Choose OK to keep them.\n\nApply keeps changes to the time and time zone. Cancel restores the date shown when this window was opened and discards time or zone changes that have not been applied.',Gtk.MessageType.INFO)
     def cleanup(self,*_):
         if self.timer:GLib.source_remove(self.timer);self.timer=None
+        self.year_closed=True
+        if hasattr(self,'year_caret'):self.year_caret.close()
     def caption_focus(self,active):
         from win95lx.shell.window_activation import visual_active
         return super().caption_focus(bool(active or visual_active(self)))
@@ -71,9 +123,9 @@ class DateTimeWindow(PropertySheet):
                 ComboField((30,79,75,21)).draw(p,calendar.month_name[value.month],expanded=True)
             else:
                 p.fill(33,82,51,16,'Hilight' if self.focus_action==('month',) else 'Window');p.text(calendar.month_name[value.month],34,83,'HilightText' if self.focus_action==('month',) else 'WindowText')
-            p.fill(117,82,58,16,'Window');p.text(str(value.year),118,83,'WindowText')
-            self.hit((30,79,75,21),('month',));self.hit((114,79,63,21),('year',))
-            self.hit((178,80,16,10),('year-step',1));self.hit((178,90,16,10),('year-step',-1))
+            DateTimeWindow.draw_year(self,p,value.year)
+            self.hit((30,79,75,21),('month',));self.hit((115,79,63,21),('year',))
+            self.hit((178,79,16,10),('year-step',1));self.hit((178,89,16,10),('year-step',-1))
             p.fill(32,132,156,107,'Window')
             for row,week in enumerate(calendar.Calendar(firstweekday=6).monthdayscalendar(value.year,value.month)):
                 for column,day in enumerate(week):
@@ -121,6 +173,25 @@ class DateTimeWindow(PropertySheet):
                 self.command_mnemonics['d']=('daylight',)
             else:
                 self.disabled.append((rect,'The selected time zone has no daylight-saving changes in the original Windows time-zone catalog. Your automatic-adjustment preference is retained.'))
+    def draw_year(self,p,year):
+        entry=self.year_entry;active=self.year_focused
+        text=entry.text if active else str(year);start=self.year_view_start if active else 0
+        if active:
+            start=max(min(start,entry.cursor),entry.cursor-60)
+            while start<entry.cursor and p.font.width(text[start:entry.cursor])>56:start+=1
+            self.year_view_start=start
+        # Limit painted glyphs even after a legal30000-character zero-prefixed
+        # paste. The shared edit retains the full text for selection/clipboard.
+        visible=text[start:start+60];left,right=entry.selection
+        p.fill(117,81,59,17,'Window');p.cr.save();p.cr.rectangle(117,81,59,17);p.cr.clip()
+        p.text(visible,118,82,'WindowText')
+        if active and left!=right:
+            first=max(left,start);last=min(right,start+len(visible))
+            if last>first:
+                x=118+p.font.width(text[start:first]);width=p.font.width(text[first:last])
+                p.fill(x,82,width,13,'Hilight');p.text(text[first:last],x,82,'HilightText')
+        if active and self.year_caret.visible:p.fill(118+p.font.width(text[start:entry.cursor]),82,1,13,'WindowText')
+        p.cr.restore()
     def step_time(self,amount):
         current=self.value();delta=(timedelta(hours=amount),timedelta(minutes=amount),timedelta(seconds=amount),timedelta(hours=12*amount))[self.segment]
         updated=current+delta
@@ -128,6 +199,14 @@ class DateTimeWindow(PropertySheet):
         self.area.queue_draw()
     def press(self,area,event):
         if event.button==1:
+            target=next((action for rect,action in reversed(self.hits) if self.contains(rect,event.x,event.y)),None)
+            if target and target[0]=='year-step':
+                self.pressed=None;self.year_spin(target[1],preview=True);return True
+            if target==('year',):
+                self.enter_year();entry=self.year_entry;font=self.shell.font
+                position=min(range(self.year_view_start,min(len(entry.text),self.year_view_start+60)+1),key=lambda i:abs(118+font.width(entry.text[self.year_view_start:i])-event.x))
+                entry.cursor=entry.anchor=position;self.pressed=None;self.area.queue_draw();return True
+            if target and target[0] not in ('caption','cancel') and not self.finish_year():return True
             for rect,action in reversed(self.hits):
                 if action[0]in ('month','zone')and self.contains(rect,event.x,event.y):
                     # Native read-only fields open while the button is held,
@@ -148,24 +227,29 @@ class DateTimeWindow(PropertySheet):
         elif kind=='daylight':
             if not self.daylight_enabled():return
             self.controller.pending=replace(self.controller.pending,daylight=not self.controller.pending.daylight)
-        elif kind=='year-step':self.edit(year=self.value().year+action[1])
+        elif kind=='year-step':self.year_spin(action[1],preview=True)
         elif kind=='day':self.edit(day=action[1])
         elif kind=='time-step':self.step_time(action[1])
         elif kind=='time':
             if len(action)>1:self.segment=action[1]
         elif kind=='year':pass
         elif kind in ('cancel','ok'):
+            if kind=='ok' and not DateTimeWindow.finish_year(self):return
             try:self.controller.cancel() if kind=='cancel' else self.controller.commit()
             except (OSError,ValueError,RuntimeError,GLib.Error,subprocess.SubprocessError) as error:self.error(error);return
             self.destroy();return
         elif kind=='apply':
+            if not self.finish_year():return
             before=self.controller.apply_revision
             result=super().action(action)
             if self.controller.apply_revision!=before:
+                self.year_entry.sheet_modified=False
                 self.zone_text=current_zone_text(self.controller.applied,self.zone_names,self.clock())
                 self.area.queue_draw()
             return result
-        else:return super().action(action)
+        else:
+            if kind=='tab' and not self.finish_year():return
+            return super().action(action)
         self.area.queue_draw()
     def daylight_enabled(self):
         # A preexisting non-native Linux zone keeps its prior behavior. Only
@@ -182,9 +266,19 @@ class DateTimeWindow(PropertySheet):
         self.focus_action=('month',) if self.tab==0 else ('zone',)
     def key(self,window,event):
         name=Gdk.keyval_name(event.keyval)
+        if self.focus_action==('year',) and not event.state&Gdk.ModifierType.MOD1_MASK:
+            self.enter_year();ctrl=bool(event.state&Gdk.ModifierType.CONTROL_MASK);shift=bool(event.state&Gdk.ModifierType.SHIFT_MASK)
+            if not event.state&Gdk.ModifierType.MOD1_MASK:
+                command=self.year_entry.clipboard_command(name,ctrl,shift)
+                if command:self.year_clipboard(command);return True
+                if name in ('Up','Down') and not ctrl:self.year_spin(1 if name=='Up' else -1);return True
+                code=Gdk.keyval_to_unicode(event.keyval);text=chr(code) if code else ''
+                if self.year_entry.key(name,text,ctrl,shift):
+                    self.year_paste_generation+=1;self.year_caret.refresh(reset=True);self.area.queue_draw();return True
         if name and name.casefold()=='d' and event.state&Gdk.ModifierType.MOD1_MASK:
             # Input may precede the next paint:the cached mnemonic table is
             # presentation metadata,not authoritative control capability.
+            if not DateTimeWindow.finish_year(self):return True
             if self.tab==0:
                 self.focus_action=('month',);self.area.queue_draw()
             elif self.daylight_enabled():
