@@ -66,3 +66,28 @@ class DateTransactionTests(TestCase):
         self.system.instant=wall_timestamp(datetime(2026,2,8,2,30),DateTimePreferences());self.controller=DateTimeController(self.path,self.system.backend());calls=len(self.system.calls)
         with self.assertRaises(ValueError):self.controller.preview_date(datetime(2026,3,8,2,30))
         self.assertFalse(any('set-time'in row or 'set-timezone'in row or 'set-ntp'in row for row in self.system.calls[calls:]));self.assertFalse(self.controller.date_previewed)
+    def test_year_text_preview_does_not_enable_apply_but_cancel_still_restores(self):
+        c=self.controller;c.preview_date(datetime(1998,11,4,14,1,11),mark_changed=False)
+        self.assertEqual(self.system.local().year,1998);self.assertIsNone(c.edited);self.assertTrue(c.date_previewed)
+        c.cancel();self.assertEqual(self.system.local().year,1997);self.assertTrue(self.system.ntp)
+    def test_keyboard_year_spin_stages_without_writing_and_apply_remains_date_only(self):
+        c=self.controller;old=self.system.instant;c.stage_date(datetime(1998,11,4,14,1,11))
+        self.assertEqual(self.system.instant,old);self.assertTrue(c.date_staged);self.assertIsNotNone(c.edited)
+        self.advance(5);c.apply();self.assertEqual(self.system.local(),datetime(1998,11,4,14,1,16));self.assertTrue(c.date_previewed);self.assertFalse(c.manual_committed)
+        c.cancel();self.assertEqual(self.system.local().year,1997);self.assertTrue(self.system.ntp)
+    def test_silent_year_preview_keeps_existing_pending_time_and_apply_marker(self):
+        c=self.controller;c.edit_time(datetime(1997,11,4,16,1,11));c.preview_date(datetime(1998,11,4,16,1,11),mark_changed=False)
+        self.assertEqual(self.system.local().hour,14);self.assertTrue(c.time_pending);self.assertEqual(c.edited,datetime(1998,11,4,16,1,11))
+    def test_staged_year_cancel_without_preview_performs_no_clock_write(self):
+        c=self.controller;c.stage_date(datetime(1998,11,4,14,1,11));calls=len(self.system.calls);c.cancel()
+        self.assertEqual(len(self.system.calls),calls);self.assertFalse(c.date_staged);self.assertIsNone(c.edited)
+    def test_staged_year_failed_save_preserves_retry_and_live_clock(self):
+        c=self.controller;c.stage_date(datetime(1998,11,4,14,1,11));old=self.system.instant
+        with patch('win95lx.control_panel.preferences.save_preferences',side_effect=OSError('Full disk')):
+            with self.assertRaises(OSError):c.apply()
+        self.assertEqual(self.system.instant,old);self.assertTrue(c.date_staged);self.assertEqual(c.apply_revision,0)
+        self.advance(3);c.apply();self.assertEqual(self.system.local(),datetime(1998,11,4,14,1,14));self.assertFalse(c.date_staged)
+    def test_staged_year_and_pending_time_apply_together(self):
+        c=self.controller;c.edit_time(datetime(1997,11,4,16,1,11));c.stage_date(datetime(1998,11,4,16,1,11))
+        self.advance(3);c.apply();self.assertEqual(self.system.local(),datetime(1998,11,4,16,1,11));self.assertTrue(c.manual_committed)
+        c.cancel();self.assertEqual(self.system.local(),datetime(1997,11,4,16,1,11));self.assertFalse(self.system.ntp)

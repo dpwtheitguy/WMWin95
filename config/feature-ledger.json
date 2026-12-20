@@ -2265,19 +2265,34 @@
       "id": "DATETIME-CALENDAR-YEAR-INPUT",
       "title": "Date/Time year input,spinner and calendar bounds",
       "owner": "root",
-      "implementation": "Legacy year entry/spinner behavior remains unqualified;broader frontend range is not native spinner parity.",
-      "validation": "Classic-only5-state discovery:typing2000 retained1997;calendar Right changed day and Cancel restored it. This does not establish general read-only semantics.",
-      "delivery": "Evidence only;no new year feature acceptance.",
-      "next_action": "Trace selection/text/paste and actual spinner transitions in classic,IE4 and Plus;correct native range/boundaries before claiming parity.",
+      "implementation": "Candidate shared SingleLineEdit year adapter and staged/silent date transactions;live window integration pending.",
+      "validation": "Native year60 verifier passes24 states across classic/IE4/Plus;all references restored.75 Date/Time unit tests pass;no candidate Linux year UI acceptance.",
+      "delivery": "Source/model increment only;not deployed to user VM.",
+      "next_action": "Integrate focus/clipboard/caret/spinner;run exact native pixel and isolated guest input/backend gates.",
       "evidence": [
-        "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+        "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md",
+        "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
       ],
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Native classic-only discovery;no implementation/year input acceptance. Other profiles remain not_tested.",
+          "scope": "OSR2.5 native year discovery only;candidate model tests do not establish live Linux input or pixel acceptance.",
           "evidence": [
-            "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "OSR2.5 native year discovery only;candidate model tests do not establish live Linux input or pixel acceptance.",
+          "evidence": [
+            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "OSR2.5 native year discovery only;candidate model tests do not establish live Linux input or pixel acceptance.",
+          "evidence": [
+            "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md"
           ]
         }
       }

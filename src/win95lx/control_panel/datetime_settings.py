@@ -264,13 +264,16 @@ class TimedateBackend:
 class DateTimeController:
     def __init__(self,path,backend):
         self.path,self.backend=path,backend;self.applied=backend.preferences();self.pending=self.applied;self.edited=None;self.apply_revision=0
-        self.opening=backend.snapshot();self.date_previewed=False;self.time_pending=False;self.manual_committed=False
+        self.opening=backend.snapshot();self.date_previewed=False;self.date_staged=False;self.time_pending=False;self.manual_committed=False
         if path.exists():
             try:
                 saved=DateTimePreferences(**json.loads(path.read_text())).validate()
                 if saved.system_zone==self.applied.system_zone:self.applied=self.pending=saved
             except (OSError,ValueError,TypeError):pass
-    def preview_date(self,value):
+    def stage_date(self,value):
+        if not isinstance(value,datetime) or value.tzinfo is not None:raise ValueError('Enter a local date and time.')
+        self.edited=value;self.date_staged=True
+    def preview_date(self,value,*,mark_changed=True):
         if not isinstance(value,datetime) or value.tzinfo is not None:raise ValueError('Enter a local date and time.')
         before=self.backend.snapshot()
         # A pending time field must not leak into the global calendar preview.
@@ -282,7 +285,8 @@ class DateTimeController:
             try:self.backend.restore(before)
             except Exception as rollback_error:raise error from rollback_error
             raise
-        self.edited=value;self.date_previewed=True
+        if mark_changed or self.edited is not None:self.edited=value
+        self.date_previewed=True;self.date_staged=False
     def edit_time(self,value):
         if not isinstance(value,datetime) or value.tzinfo is not None:raise ValueError('Enter a local date and time.')
         self.edited=value;self.time_pending=True
@@ -294,7 +298,7 @@ class DateTimeController:
                 try:self.backend.restore(before)
                 except Exception as rollback_error:raise error from rollback_error
                 raise
-        self.pending=self.applied;self.edited=None;self.time_pending=False;self.date_previewed=False
+        self.pending=self.applied;self.edited=None;self.time_pending=False;self.date_previewed=False;self.date_staged=False
     def commit(self):
         self.apply();self.date_previewed=False
     def apply(self):
@@ -302,15 +306,17 @@ class DateTimeController:
         self.pending.validate()
         before=self.backend.snapshot()
         edited=self.edited
-        if edited is not None and self.date_previewed and not self.time_pending:
-            edited=datetime.fromtimestamp(before[2],self.applied.tzinfo).replace(tzinfo=None)
+        if edited is not None and (self.date_previewed or self.date_staged) and not self.time_pending:
+            current=datetime.fromtimestamp(before[2],self.applied.tzinfo).replace(tzinfo=None)
+            edited=current.replace(year=edited.year,month=edited.month,day=edited.day) if self.date_staged else current
         if edited is not None:wall_timestamp(edited,self.pending)
-        manual=self.pending!=self.applied or self.time_pending or (edited is not None and not self.date_previewed)
+        manual=self.pending!=self.applied or self.time_pending or (edited is not None and not self.date_previewed and not self.date_staged)
         try:self.backend.apply(self.pending,edited);save_preferences(self.pending,self.path)
         except Exception as error:
             try:self.backend.restore(before)
             except Exception as rollback_error:raise error from rollback_error
             raise
-        self.applied=self.pending;self.edited=None;self.time_pending=False;self.manual_committed|=manual
+        self.date_previewed|=self.date_staged
+        self.date_staged=False;self.applied=self.pending;self.edited=None;self.time_pending=False;self.manual_committed|=manual
         time.tzset()
         self.apply_revision+=1
