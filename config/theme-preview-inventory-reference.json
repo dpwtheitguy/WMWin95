@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "source": "private/cabsets/plus95/THEMES.EXE",
+  "source_sha256": "6bc99973f92db1a2e495cc03b4296ed699938e80d0e930fa86b2f0e96f2798e7",
+  "profile": "Extracted original English Plus95 THEMES.EXE;prepared OSR2.5 Plus configuration. RTM/OSR1 and other executables not inherited.",
+  "language": 1033,
+  "groups": {
+    "POINTERS": [64,65,66,67,68,69,70,71,72,73,74,75,76,77],
+    "SOUNDS": [80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99],
+    "VISUALS": [106,107,108,109,110,111]
+  },
+  "scope": "Label multiset and count only;STRINGTABLE order is not native list order. No artwork,keyboard,pointer,playback or persistence acceptance."
+}

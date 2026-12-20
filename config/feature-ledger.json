@@ -553,6 +553,14 @@
         "delivery": "Undelivered candidate frozen198source/3055assets with full inherited provenance validated. V36 remains live;guest test interrupted by host disk exhaustion/QMP nospace;user preferences verified unchanged after restart. No completed guest acceptance.",
         "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
         "next_action": "Resolve storage with user before allocating tests,rebuild corrected source candidate and complete guest800/1280 Apply/Cancel/reopen/pixel gates. Validate manual customization routes;no full Themes or missing-release acceptance."
+      },
+      "preview_resource_inventory_2026_12_19": {
+        "status": "incomplete",
+        "implementation": "Native-bound development guard verifies label multisets/counts from original English THEMES.EXE for14pointers,20sounds,6visuals. No runtime UI change.",
+        "validation": "Original source SHA pinned;all40labels/counts match.11new guard tests and8existing resource/dialog parser tests pass;actual Normal-select label mutation rejected. Ordering,animation,playback and guest input remain unaccepted.",
+        "delivery": "Development guard committed only;user buildV36 unchanged. Storage hold and snapshot approval remain pending.",
+        "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
+        "next_action": "Complete pointer/sound native whole-window and actual input/playback/animation checks once storage permits;do not infer behavior acceptance from resource inventory."
       }
     },
     {

@@ -911,6 +911,15 @@
         "private/theme-default-small-20261219/bundle-reproduction.json"
       ],
       "delivery": "V36 7b88576395846815:198 source unchanged,3055 assets. Seed-based complete bundle reproduction passes;standalone factory/public recipe promotion remains pending."
+    },
+    {
+      "kind": "theme-preview-original-label-inventory",
+      "catalog": "config/theme-preview-inventory-reference.json",
+      "private_inputs": [
+        "private/cabsets/plus95/THEMES.EXE"
+      ],
+      "source_sha256": "6bc99973f92db1a2e495cc03b4296ed699938e80d0e930fa86b2f0e96f2798e7",
+      "installation": "QA-only original resource input for dev/check_theme_preview_inventory.py. Existing Python3 standard library and PE reader;no runtime package,architecture,service or applet-click preparation. Original payload remains private. Does not establish other-profile or behavior acceptance."
     }
   ],
   "installer_requirements": [
