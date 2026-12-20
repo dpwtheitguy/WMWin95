@@ -561,6 +561,14 @@
         "delivery": "Development guard committed only;user buildV36 unchanged. Storage hold and snapshot approval remain pending.",
         "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
         "next_action": "Complete pointer/sound native whole-window and actual input/playback/animation checks once storage permits;do not infer behavior acceptance from resource inventory."
+      },
+      "sounds_preview_file_audit_2026_12_19": {
+        "status": "incomplete",
+        "implementation": "Existing waveform metadata/embedded-picture decoding and audio-worker lifetime audited;no runtime change. A mock-only race proposal was disproved by actual Python Popen semantics and rejected.",
+        "validation": "All166assigned factory WAVs decode;162pictures,4originals without pictures. All staged/source bytes and full asset provenance verified.38sound-related tests pass,including4new real silent-child lifecycle tests. No audible playback or native/guest UI acceptance.",
+        "delivery": "No new VM release. V36 unchanged;disk-capacity hold and snapshot approval pending.",
+        "evidence": "reports/THEME_CURRENT_RESOURCES_2026-12-19.md",
+        "next_action": "Actual guest sound selection,Play/Stop,natural completion,tab/close cancellation,error recovery and native picture comparisons after storage is available."
       }
     },
     {
