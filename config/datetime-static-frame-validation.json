@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Date/Time static theme frame/header checkpoint only;whole applet and Themes remain incomplete.",
+  "native_profiles": [
+    "osr2_5-classic",
+    "osr2_5-ie4",
+    "osr2_5-ie4-plus95"
+  ],
+  "native_conditions": {
+    "resolution": [
+      800,
+      600
+    ],
+    "depth": 8,
+    "dpi": 96,
+    "lcid": 1033,
+    "timedate_cpl": "4.0.0.950"
+  },
+  "guest_conditions": {
+    "resolutions": [
+      [
+        800,
+        600
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "depth": 24,
+    "dpi": 96,
+    "native_larger_resolution_or_physical_palette": "not_tested",
+    "calibration": "Pending date/time-zone edits enable Apply;full-window states therefore differ from unedited originals. This is not whole-window acceptance."
+  },
+  "accepted_regions": {
+    "static_prepared_frames": {
+      "comparisons": 18,
+      "pixels": 2079540,
+      "differences": 0,
+      "dynamic_quarantine": "Clock/live values and whole closed combos are separately unqualified."
+    },
+    "weekday_headers": {
+      "native_prepared_comparisons": 9,
+      "native_prepared_pixels": 25272,
+      "guest_comparisons": 12,
+      "guest_pixels": 33696,
+      "guest_differences": 0,
+      "old_guest_differences": 33696
+    }
+  },
+  "regression": {
+    "unit_pass": 108,
+    "new_unit_tests": 6,
+    "live_preset_cases": 78,
+    "input": "XTest year edit/Up/ShiftTab/tab/daylight/Cancel;no system clock or timezone Apply."
+  },
+  "open": "Combo geometry/focus/popup inputs,clock hands/full timezone label,map highlight,font/metric parity,actual effects/persistence/error/full-window/native resolutions/physical scaling remain incomplete.",
+  "pins": {
+    "private/datetime-theme-20261220/frame-assets2-receipt.json": "8df3a6140f4e41c79e4d2aac3296316f9ca28964887cd4a35280e71e1f1f05bc",
+    "private/datetime-theme-20261220/frame-stage2-reproduction.json": "1b619e6385723e9180fcdbba9fdce41a00ad8be37dd03a7c6a85eaf870922e77",
+    "private/datetime-theme-20261220/build-frame-qa2.json": "7dc46529a71f19a65145c8981251284c65c562403915f73c40b66e4102a4a690",
+    "private/datetime-theme-20261220/source-frame2-manifest.json": "ccf26399c2138d1d486b013bc9ea01c26e0eb82608fc0e3ef94db8b3712dd708",
+    "private/datetime-theme-20261220/frame-assets2-manifest.json": "5e8c86dc15e9e32c2c82d19b322bbb1d74562268f430e303e375c2f5ca8c9d42",
+    "private/datetime-theme-20261220/frame-exports2.json": "2d5c9d56ff536d54e80991259a9894a4dacfbc7d1d2468e3439b46405055c095",
+    "private/datetime-theme-20261220/frame-performance2.json": "91af61a588d5fefb0fb82cd913351d03335b56e83cd46f82796489d6c8f66cc2",
+    "private/datetime-theme-20261220/static-frame-gate1/result.json": "7384df79dc6f344271cbc433285fde84f1f28a20d3386c19c38e77ce3e7f305a",
+    "private/datetime-theme-20261220/guest-frame-gate2/result.json": "1084ac240038e887ac325f3b5be17e2f368c184af028557a032076ce75d8f1c1",
+    "private/datetime-theme-20261220/frame-unit2/receipt.json": "d0d2b4813d1fa18c65d2d9ee507540d50811d4774033ac9a7575d2255df1ad5e",
+    "private/datetime-theme-20261220/evidence-frame2/terminal.json": "e8ac9ccb464ed7e0f3e1f8a0845be193f8f13fb807e0f0bbed8d815b1860b49b",
+    "private/datetime-theme-20261220/evidence-frame2/qa-inputs.json": "5f7100531bfac6054bddbadbd27d15bd073728a83ff7e58fa20a33c7fa02ceba",
+    "private/datetime-theme-20261220/evidence-frame2/capture/inputs.json": "ef12b883c6a3d8686d5bc9b30e8fd9f584a3a91aae7b4cf0cc344caf2b0f4131",
+    "private/datetime-theme-20261220/evidence-frame2/capture/supervisor.json": "27a7f80b7a4500d23da51121f0ea85e8dec4eda7f92b1ca620defc10d86d05cd",
+    "private/datetime-theme-20261220/evidence-frame2/capture/result.json": "73e4d89be5d635cb5fdf76de290b7a1b2013e9aa76a49a3871b3e81a5bf63697",
+    "private/datetime-theme-20261220/evidence-frame2/capture/native-points.json": "c0751c4055d06f05642efa1e29007b23e3664f906ff10d7f58ddde3e0f0f75e8",
+    "private/datetime-theme-20261220/evidence-frame2/capture/preset-cases.json": "8eb7fb8764fc2ff879f11294c7fa9a5d3dc46bdce2f604636370d1779fd2ddcd",
+    "private/datetime-theme-20261220/evidence-frame2/capture/capture-environments.json": "1c1251492afd6b3e668c3a0300d4f9a877128a37cf200c592317c4a158ba830f",
+    "private/datetime-theme-20261220/evidence-frame2/capture/palette-engine.json": "0fba4d78ca179b1e37d92c371669d0e4469b1f11c99c66c6195082ee64ad79e1",
+    "private/datetime-theme-20261220/evidence-frame2-large/terminal.json": "7be2e284574eb0bbc14125b6fbd984a64e6e98dc1e25ea6925c298ddebc9822f",
+    "private/datetime-theme-20261220/evidence-frame2-large/qa-inputs.json": "768560b31df58688511215d36517cfa76b40277566eec4e5c2600c4499d55663",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/inputs.json": "ef12b883c6a3d8686d5bc9b30e8fd9f584a3a91aae7b4cf0cc344caf2b0f4131",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/supervisor.json": "f5742221d0459e30fbbec823869b2d108111d010552ea5617900d1b1e36111b5",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/result.json": "73e4d89be5d635cb5fdf76de290b7a1b2013e9aa76a49a3871b3e81a5bf63697",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/native-points.json": "c0751c4055d06f05642efa1e29007b23e3664f906ff10d7f58ddde3e0f0f75e8",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/preset-cases.json": "dbd2867cbca16b5be5083f9417c0f78bb5f8cb0bd5f968976c16e3331e6c87a8",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/capture-environments.json": "1f60d497e23b7eecfa8bf0ae8c8b5845b82f1bac8a5541caf0c821ef2f7c3a7e",
+    "private/datetime-theme-20261220/evidence-frame2-large/capture/palette-engine.json": "0fba4d78ca179b1e37d92c371669d0e4469b1f11c99c66c6195082ee64ad79e1"
+  }
+}

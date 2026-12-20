@@ -680,3 +680,18 @@ native year bounds and outside-tab first-click dismissal remain implementation
 work. Evidence and scope: DATETIME_THEME_COLORS_2026-12-20.md and
 config/datetime-combo-reference.json. Whole Themes/Control Panel and unavailable
 release/profile acceptance remain incomplete.
+
+2026-12-20 Date/Time static frame migration:existing property-frame preparation
+now selects independent classic/IE4/Plus role maps.18 prepared static cases
+compare2,079,540 pixels outside explicit live/quarantined regions with0diff;
+9 full prepared headers compare25,272pixels with0diff. New guest full weekday
+headers12/12 exact at800/1280,33,696pixels;old0/12 with33,696diff.108 targeted
+units pass,6new setup/cache guards;theme audit and its6 units pass separately.
+78 live preset cases and actual edit/tab/daylight/Cancel pass;780 warm paints
+forbid file reads. Apply medians4.54/4.45ms;no paired speedup/hardware claim.
+Fullwindow diagnostic0/12 exact remains visible;pending Apply state,legacy
+combo/clock/value/geometry and broader font/effect/persistence/scaling gates
+prevent whole-applet acceptance or visibleV38 replacement. Full3,107-file
+bundle/provenance validated before/after;all9 Add/Remove role planes unchanged.
+Evidence:config/datetime-static-frame-validation.json and
+reports/DATETIME_THEME_COLORS_2026-12-20.md.

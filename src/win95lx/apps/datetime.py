@@ -12,6 +12,14 @@ class DateTimeWindow(PropertySheet):
     title='Date/Time Properties';asset_prefix='datetime';size=(404,341)
     tabs=('datetime','timezone');tab_rects=((10,29,73,22),(83,29,61,22))
     buttons=((158,308,75,23),(239,308,75,23),(320,308,75,23))
+    def load_frames(self):
+        profile=getattr(self.shell,'control_panel_profile','ie4')
+        if profile not in ('classic','ie4','plus'):raise ValueError('Unknown Control Panel reference profile.')
+        originals=super().load_frames()
+        # Keys select independently measured roles; original bitmap files remain
+        # shared and source-bound. Older bundles retain the unqualified frame.
+        self._frame_names=tuple(f'datetime-{profile}-{tab}-frame.png'for tab in self.tabs)
+        return originals
     def __init__(self,shell,backend=None):
         super().__init__(shell);self.controller=DateTimeController(Path.home()/'.config/win95lx/datetime.json',backend or TimedateBackend())
         self.zones=native_zone_catalog(self.assets)

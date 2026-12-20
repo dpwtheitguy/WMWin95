@@ -1,5 +1,15 @@
 # Win95LX control toolbox
 
+Date/Time static theme frames reuse `control_panel/property_frames.py`,with
+independent classic/IE4/Plus keys bound to the original two bitmap files.
+`stage_property_sheet_roles.py` validates pinned native Date/Time JSON and
+explicit bounded dynamic/quarantined regions. Keep the runtime overpaint
+consumer in `asset-stage-dependencies.json` so geometry changes invalidate
+setup reuse. These regions are incomplete work,not fixed-art acceptance.
+The weekday header is separately compared including glyphs and bevel;the
+legacy combos and clock remain unqualified. See
+`reports/DATETIME_THEME_COLORS_2026-12-20.md` for the current scoped evidence.
+
 The working target is Windows 95 OSR 2.5 with IE4 Desktop Update. The Visual Basic names are useful for identifying controls. The toolbox below is an implementation inventory and a work list. Availability across VB4, VB5, and VB6 and the precise version of each optional OCX still need verification.
 
 For Control Panel, keep classic, IE4 and Plus reference captures separate and record actual CPL versions. See the fidelity engineer instructions and `dev/capture_control_panel.py`. Raw automated tab labels are hypotheses until the images are reviewed. Static original artwork does not establish working controls; every changed setting needs a backend-effect, Apply/Cancel, failure and persistence check. Disabled features must explain their actual limitation, including when implementation is merely unfinished.

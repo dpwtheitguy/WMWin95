@@ -1652,15 +1652,18 @@
     },
     {
       "kind": "datetime-color-role-validation",
-      "purpose": "Independent native Date/Time color roles for dynamic controls and upcoming source-bound static-frame migration;validation inputs only.",
+      "purpose": "Independent native Date/Time semantic roles and setup-generated source-bound static frame maps;dynamic combo/clock/input and whole applet acceptance remain incomplete.",
       "private_input": "private/datetime-theme-20261220",
       "reference": "config/datetime-color-reference.json",
       "validation_only": true,
-      "runtime_requirement": "No new runtime package,service,architecture or distributed asset;existing GTK/Cairo/palette engine and Date/Time artwork reused.",
+      "runtime_requirement": "No new runtime package,service or architecture;existing GTK/Cairo/palette engine and private Date/Time artwork generate six role planes during setup.",
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
-        "private/datetime-theme-20261220/exports1.json"
-      ]
+        "private/datetime-theme-20261220/exports1.json",
+        "config/datetime-static-frame-validation.json"
+      ],
+      "generated_assets": "Six profile/tab role planes and updated existing property-sheet-roles.json,prepared during setup;no click-time extraction.",
+      "additional_reference": "config/property-sheet-role-reference.json"
     }
   ],
   "installer_requirements": [

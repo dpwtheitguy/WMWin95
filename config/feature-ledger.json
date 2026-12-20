@@ -2001,14 +2001,16 @@
       "id": "THEME-DATETIME",
       "title": "Date/Time system-theme inheritance",
       "owner": "root",
-      "implementation": "partial: dynamic fields and clock-face background use independently measured semantic roles;captured static frames remain unconverted.",
-      "validation": "13 units pass,4 new.72 empty-background region comparisons/4668 pixels exact across native classic/IE4/Plus vectors and owned800/1280;12 header-strip comparisons fail1800 pixels.78 full-preset propagation cases preserve pending values;XTest year editing,tab,daylight andCancel pass. Not whole-field/window,all-native-theme or hardware acceptance. Closed-combo candidate69/72 full-field native comparisons pass;3 Plus timezone focus failures/1059pixels hold integration.132 native states sealed across11 restored jobs;activation/color-reset diagnostics do not yet qualify a focus lifetime rule. Targeted host suite54pass/1missing private-fixture skip.",
+      "implementation": "partial:dynamic semantic colors plus independent classic/IE4/Plus source-bound static frame roles,including weekday header;legacy combos and clock artwork remain incomplete.",
+      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance.",
       "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
-      "next_action": "Close measured static header/frame color failures while preserving combo gate;qualify focused combo lifecycle rather than hardcode profile-only brush. Native month/zone outer widths75/362 and popup rows12/15;native year1980\u20132099. Then full-window/input/effect/persistence/error/scaling gates.",
+      "next_action": "Qualify combo focus and popup lifetime without a profile-only exception;integrate measured75/362 outer widths,12/15popup rows and native1980..2099year. Then native clock/full-zone labels,map highlight,all input/ranges/effects/persistence/error/full-window/native larger/DPI gates.",
       "source_files": [
-        "src/win95lx/apps/datetime.py"
+        "src/win95lx/apps/datetime.py",
+        "tools/stage_property_sheet_roles.py",
+        "config/property-sheet-role-reference.json"
       ],
-      "source_sha256": "d84f507323648d97a0c115ab01815155f76f968254613dd960c77ddfaf058a83",
+      "source_sha256": "83863ffe6dee19efbe2262ae28d52e48fa7ea81b3c0823599b5a495b76f7cefa",
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "config/datetime-color-reference.json",
@@ -2017,7 +2019,10 @@
         "private/datetime-theme-20261220/exports2.json",
         "config/datetime-combo-reference.json",
         "private/datetime-theme-20261220/closed-gate2/result.json",
-        "private/datetime-theme-20261220/combo-native-closure1.json"
+        "private/datetime-theme-20261220/combo-native-closure1.json",
+        "config/datetime-static-frame-validation.json",
+        "private/datetime-theme-20261220/guest-frame-gate2/result.json",
+        "private/datetime-theme-20261220/frame-assets2-receipt.json"
       ],
       "blockers": [],
       "acceptance_dimensions": [
@@ -2032,32 +2037,35 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent classic OSR2.5 TIMEDATE4.0.0.950 native vectors/both tabs.24 dynamic empty-background comparisons across2 guest sizes exact;4 header strips fail.26 full-preset consumer propagation cases,not native preset parity. Larger guest is fixed-control comparison to native800. Full applet/fonts/clock/input/persistence/native larger/DPI remain incomplete. Closed-field candidate focus lifecycle is not accepted;see Date/Time combo reference record.",
+          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
-            "config/datetime-combo-reference.json"
+            "config/datetime-combo-reference.json",
+            "config/datetime-static-frame-validation.json"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent ie4 OSR2.5 TIMEDATE4.0.0.950 native vectors/both tabs.24 dynamic empty-background comparisons across2 guest sizes exact;4 header strips fail.26 full-preset consumer propagation cases,not native preset parity. Larger guest is fixed-control comparison to native800. Full applet/fonts/clock/input/persistence/native larger/DPI remain incomplete. Closed-field candidate focus lifecycle is not accepted;see Date/Time combo reference record.",
+          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
-            "config/datetime-combo-reference.json"
+            "config/datetime-combo-reference.json",
+            "config/datetime-static-frame-validation.json"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent plus OSR2.5 TIMEDATE4.0.0.950 native vectors/both tabs.24 dynamic empty-background comparisons across2 guest sizes exact;4 header strips fail.26 full-preset consumer propagation cases,not native preset parity. Larger guest is fixed-control comparison to native800. Full applet/fonts/clock/input/persistence/native larger/DPI remain incomplete. Closed-field candidate focus lifecycle is not accepted;see Date/Time combo reference record.",
+          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
-            "config/datetime-combo-reference.json"
+            "config/datetime-combo-reference.json",
+            "config/datetime-static-frame-validation.json"
           ]
         }
       }

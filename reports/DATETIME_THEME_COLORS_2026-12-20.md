@@ -1,5 +1,67 @@
 # Date/Time dynamic theme colors — incomplete applet
 
+## Static frame/header follow-up: guest verified, applet incomplete
+
+Date/Time now selects source-bound static frame roles independently for classic,
+IE4 and Plus. The existing PropertySheet model prepares both tabs outside paint
+and publishes the pair together. This fixes the weekday header, group borders,
+labels and other qualified fixed artwork. Clock/live values and entire legacy
+combo rectangles remain explicitly quarantined; the candidate ComboField below
+is still not integrated. Whole Date/Time/Themes parity and user-VM promotion
+remain held.
+
+Setup accepts the pinned Date/Time native JSON packet directly and validates
+its release, bounds, depth/DPI/locale and25 colors. Named dynamic/quarantined
+rectangles and clock-circle exclusions are bounded and recorded, rather than
+silently inferred as immutable artwork. Date/Time requires zero source-role
+mismatches and zero changing unclassified pixels outside those regions.
+Every native input, original frame and the runtime overpaint consumer is in the
+setup cache dependency closure. Six new guard tests exercise these contracts.
+
+| Check | Result |
+| --- | --- |
+| Prepared static pixels across18 profile/tab/color cases |2,079,540 compared;0 differences outside declared dynamic/quarantined regions |
+| Complete prepared weekday header,including text/bevel |9 comparisons;25,272 pixels;0 differences |
+| Old guest complete weekday headers,800/1280 |0/12 pass;33,696 differing pixels |
+| New guest complete weekday headers,800/1280 |12/12 pass;33,696 pixels;0 differences;no masks |
+| Targeted property-frame/setup/cache/DateTime units |108 pass;6 new;0 skips |
+| Live full-preset propagation with pending-state retention |78 cases across13 presets,3 consumer profiles,2 guest sizes |
+
+The full unmasked window diagnostics are also retained:0/12 are exact. The
+Linux fixture has pending clock/time-zone calibration edits and enabled Apply,
+unlike the unedited native references; existing combo/clock/value/geometry gaps
+also remain. These mismatched states cannot establish whole-window acceptance.
+The1280 guest uses native800 fixed-control regions,not native1280 or physical
+display/DPI acceptance. Actual X11 depth is24; no new hardware8-bit or rendering
+palette-mode acceptance is claimed. Font/metric requests and actual focus are
+recorded for every capture; full themed-font parity remains unaccepted.
+
+Frozen candidate archive SHA256:
+`4d26265051051ac6e5a29d224fb44a0a479d59fc8d437a96251badc70671c494`.
+It contains211 source files and eight asset deltas. Two stage runs reproduce
+all16 outputs exactly; all nine existing Add/Remove role definitions and planes
+remain unchanged. The complete3,107-file/3,106-record bundle validates internal
+provenance and external inventory before/after guest use. Its manifest SHA256
+is `80f0f36b4b13b54648922d93c9d84b3842bf576706fabac20f6722ce1e602ff0`.
+The same independently built ABI1 accelerator identity is logged per job.
+No package installation, host-volume adjustment, system clock/time-zone Apply
+or visibleV38 replacement occurred.
+
+Both owned guest jobs pass real XTest year editing,Up,Shift+Tab,page changes,
+daylight toggling and Cancel. Theme application preserves pending/applied values,
+edited date,focus and segment; Cancel tears down the timer without writing
+Date/Time preferences. All780 warm paints guard against file reads. Apply
+median/max is4.540/10.756ms at800 and4.447/8.731ms at1280. Warm-paint batch
+average median/max is0.923/1.179ms and0.880/1.676ms. These concurrent isolated
+measurements are not a paired speedup,hardware/boot result or zero-cost claim.
+
+Current evidence index: `config/datetime-static-frame-validation.json`.
+Private packets: `frame-assets2-receipt.json`,`frame-stage2-reproduction.json`,
+`static-frame-gate1`,`guest-frame-gate2`,`frame-unit2`,`frame-exports2.json`,
+`evidence-frame2` and `evidence-frame2-large` under the existing Date/Time
+directory. Next:qualify combo focus/popup lifetime,then clock geometry and full
+native value/zone labels,input/ranges,effects,persistence,error and scaling.
+
 ## Closed-field follow-up: integration held
 
 The candidate `control_panel/combo_field.py` draws a complete bounded read-only
@@ -53,7 +115,10 @@ Native RTM/OSR1 and other missing release evidence remains not_tested.
 
 Date/Time now paints its dynamic month/year/calendar/time fields, time-zone selector, unchecked daylight box, clock face and time-zone-description background through semantic system colors. The calendar's selected day uses **ActiveTitle/TitleText**, rather than Hilight/HilightText. This distinction was measured in the originals; the same default blue did not identify the role.
 
-The static captured frame is still unconverted. Its weekday header should use InactiveTitle/InactiveTitleText and remains a demonstrated failure. This checkpoint is source-only and holds user-VM promotion; visible V38 and unsaved user work remain unchanged. Date/Time, Themes and whole Control Panel parity are not complete.
+The original dynamic-only checkpoint below left the static frame and weekday
+header unconverted. The later static-frame follow-up above corrects that scoped
+failure;its original failing evidence is preserved. VisibleV38 and unsaved user
+work remain unchanged. Date/Time,Themes and whole Control Panel parity are not complete.
 
 ## Independent original evidence
 
