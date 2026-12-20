@@ -808,3 +808,11 @@ capture transfer, controlled failure/retry and closing while held. The prior60
 stock year regions remain exact; new focus-state pixels await caret-phase
 pairing. Regular user VM unchanged; whole applet/themes remain incomplete.
 See [report](DATETIME_YEAR_FOCUS_2026-12-20.md).
+
+## Current WordPad preset revalidation — 20 December 2026
+
+Current binary-qualified candidate repeats an exact Dangerous applied window
+(246600pixels).13 preset inheritance/text-selection retention flows pass at both
+800/1280,with52 captures. These are controller-driven inventories,not native
+all-preset or full app acceptance. Repaint/fresh lifetime mismatches remain
+explicitly unaccepted. See [report](WORDPAD_PRESET_REVALIDATION_2026-12-20.md).

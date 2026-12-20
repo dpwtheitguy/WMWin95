@@ -661,7 +661,7 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Source33 numeric ComboLBox/caret honors owned versus menu grabs, frozen menu phases and native first-click menubar dismissal. Theme damage/performance changes retained; family control remains limited.",
-      "validation": "66 affected units pass;84 full-window caret/custom-key comparisons exact:42 matched-native800 and42 fixed-region Linux1280. In addition18 menu-field comparisons and3 matched800 first-dismissal full windows pass with zero masks/differences. Actual non-admin pointer/keys,three inherited cursor schemes including all4 tested animated frames pass. Whole menu/app/all-theme parity remains incomplete.",
+      "validation": "66 affected units pass;84 full-window caret/custom-key comparisons exact:42 matched-native800 and42 fixed-region Linux1280. In addition18 menu-field comparisons and3 matched800 first-dismissal full windows pass with zero masks/differences. Actual non-admin pointer/keys,three inherited cursor schemes including all4 tested animated frames pass. Whole menu/app/all-theme parity remains incomplete. Current binary-qualified source revalidation:one Dangerous applied full window exact;13 preset controller-driven text/selection retention flows pass at each of800/1280,52captures. Full native all-preset acceptance remains missing.",
       "delivery": "Source33 Git checkpoint;visible V38 and user work preserved,no promotion or functional-level switch.",
       "next_action": "Resume all13 full preset/font/metric consumer and Control Panel theme matrix;align fresh-session caret rate;finish long fields,clipboard/Page/repeat/autoscroll,persistence,remaining WordPad commands,native larger-resolution and physical scaling gates.",
       "source_files": [
@@ -708,7 +708,8 @@
         "private/wordpad-theme-colors-20261219/caret-gate6/result.json",
         "private/wordpad-theme-colors-20261219/official33-fresh-summary.json",
         "private/wordpad-theme-colors-20261219/menu-field-gate2/result.json",
-        "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json"
+        "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json",
+        "reports/WORDPAD_PRESET_REVALIDATION_2026-12-20.md"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
