@@ -38,11 +38,16 @@ class DateTimeWindow(PropertySheet):
         self.year_entry=YearEdit(str(self.value().year));self.year_focused=False
         self.year_paste_generation=0;self.year_closed=False;self.year_view_start=0
         self.year_dragging=False
+        self.year_finishing=False;self.year_error_active=False
+        self.year_window_focused=False
         self.year_repeat=HeldRepeat(self.repeat_year,GLib.timeout_add,GLib.source_remove)
-        self.year_caret=CaretClock(lambda:not self.year_closed and self.year_focused and self.is_active(),
+        self.year_caret=CaretClock(lambda:not self.year_closed and self.year_focused and self.year_window_focused,
             self.year_blink_interval,self.area.queue_draw,GLib.timeout_add,GLib.source_remove)
-        self.connect('focus-in-event',lambda *_:self.year_caret.refresh())
-        self.connect('focus-out-event',lambda *_:self.year_caret.refresh())
+        self.connect_after('focus-in-event',self.year_focus_in)
+        self.connect_after('focus-out-event',self.year_focus_out)
+        for widget in (self,self.area):
+            widget.connect('grab-broken-event',self.year_grab_broken)
+            widget.connect('event-after',self.year_event_after)
     def year_blink_interval(self):
         settings=Gtk.Settings.get_default()
         return max(1,settings.get_property('gtk-cursor-blink-time')//2) if settings.get_property('gtk-cursor-blink') else 0
@@ -53,6 +58,11 @@ class DateTimeWindow(PropertySheet):
         if select_all:self.year_entry.select_all()
         self.focus_action=('year',);self.year_caret.refresh(reset=True)
     def finish_year(self):
+        if getattr(self,'year_finishing',False):return False
+        self.year_finishing=True
+        try:return DateTimeWindow._finish_year(self)
+        finally:self.year_finishing=False
+    def _finish_year(self):
         if not getattr(self,'year_focused',False):return True
         repeat=getattr(self,'year_repeat',None)
         if repeat is not None:repeat.stop()
@@ -65,6 +75,40 @@ class DateTimeWindow(PropertySheet):
                 self.error(error);self.focus_action=('year',);return False
         self.year_entry.normalize();self.year_focused=False;self.year_paste_generation+=1
         self.year_caret.refresh();return True
+    def year_focus_in(self,*_):
+        if self.year_closed:return False
+        from win95lx.shell.window_activation import has_input_focus
+        self.year_window_focused=has_input_focus(self)
+        if not self.year_window_focused:self.year_caret.refresh();return False
+        if self.focus_action==('year',):self.enter_year()
+        else:self.year_caret.refresh()
+        return False
+    def year_focus_out(self,*_):
+        if self.year_closed:return False
+        from win95lx.shell.window_activation import has_input_focus
+        self.year_window_focused=has_input_focus(self)
+        self.year_caret.refresh()
+        if self.year_finishing or self.year_error_active:return False
+        # GDK can deliver virtual FocusOut while the X11 owner is unchanged.
+        if not self.year_window_focused:self.finish_year();self.area.queue_draw()
+        return False
+    def year_event_after(self,widget,event):
+        # A GTK controller can consume the specialized event signal. Ownership
+        # teardown must also observe the post-dispatch event,without consuming it.
+        if event.type==Gdk.EventType.GRAB_BROKEN:self.year_grab_broken(widget,event)
+    def year_grab_broken(self,_widget,event):
+        payload=getattr(event,'grab_broken',event)
+        if self.year_closed or getattr(payload,'keyboard',False)or self.year_finishing or self.year_error_active:return False
+        if self.year_repeat.command is not None or self.year_dragging:
+            if self.finish_year():
+                from win95lx.shell.window_activation import has_input_focus
+                if has_input_focus(self):self.enter_year()
+            self.area.queue_draw()
+        return False
+    def close_year_input(self):
+        self.year_closed=True;self.year_dragging=False
+        if hasattr(self,'year_repeat'):self.year_repeat.close()
+        if hasattr(self,'year_caret'):self.year_caret.close()
     def repeat_year(self,amount):self.year_spin(amount,held_elapsed=self.year_repeat.elapsed)
     def year_spin(self,amount,*,preview=False,held_elapsed=None):
         self.enter_year()
@@ -93,21 +137,22 @@ class DateTimeWindow(PropertySheet):
         else:self.finish_year()
     def close_requested(self,*_):self.action(('cancel',));return True
     def error(self,error):
-        popup=getattr(self,'win95_combo_popup',None)
-        if popup is not None and not popup.finished:popup.finish(None)
-        return super().error(error)
+        prior=getattr(self,'year_error_active',False);self.year_error_active=True
+        try:
+            popup=getattr(self,'win95_combo_popup',None)
+            if popup is not None and not popup.finished:popup.finish(None)
+            return super().error(error)
+        finally:self.year_error_active=prior
     def help(self):
         from gi.repository import Gtk
         from win95lx.apps.dialogs import message_box
         message_box(self,self.title,'Date changes are previewed immediately. Choose OK to keep them.\n\nApply keeps changes to the time and time zone. Cancel restores the date shown when this window was opened and discards time or zone changes that have not been applied.',Gtk.MessageType.INFO)
     def cleanup(self,*_):
         if self.timer:GLib.source_remove(self.timer);self.timer=None
-        self.year_closed=True
-        if hasattr(self,'year_caret'):self.year_caret.close()
-        if hasattr(self,'year_repeat'):self.year_repeat.close()
+        DateTimeWindow.close_year_input(self)
     def caption_focus(self,active):
-        from win95lx.shell.window_activation import visual_active
-        return super().caption_focus(bool(active or visual_active(self)))
+        from win95lx.shell.window_activation import visual_active,has_input_focus
+        return super().caption_focus(bool(active or has_input_focus(self) or visual_active(self)))
     def tick(self):self.area.queue_draw();return True
     def value(self):
         if getattr(self.controller,'time_pending',False):return self.controller.edited
@@ -274,6 +319,7 @@ class DateTimeWindow(PropertySheet):
             if kind=='ok' and not DateTimeWindow.finish_year(self):return
             try:self.controller.cancel() if kind=='cancel' else self.controller.commit()
             except (OSError,ValueError,RuntimeError,GLib.Error,subprocess.SubprocessError) as error:self.error(error);return
+            DateTimeWindow.close_year_input(self)
             self.destroy();return
         elif kind=='apply':
             if not self.finish_year():return

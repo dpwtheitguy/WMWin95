@@ -18,12 +18,18 @@ class YearWindow(SimpleNamespace):
     focus_changed=DateTimeWindow.focus_changed
     year_clipboard=DateTimeWindow.year_clipboard
     year_position=DateTimeWindow.year_position
+    year_focus_in=DateTimeWindow.year_focus_in
+    year_focus_out=DateTimeWindow.year_focus_out
+    year_grab_broken=DateTimeWindow.year_grab_broken
+    year_event_after=DateTimeWindow.year_event_after
 
 
 class YearUiTests(TestCase):
     def window(self):
         return YearWindow(year_entry=YearEdit('1997'),year_focused=False,
             year_paste_generation=0,year_closed=False,year_view_start=0,
+            year_finishing=False,year_error_active=False,
+            year_window_focused=True,
             focus_action=('month',),year_caret=Mock(),controller=Mock(),
             value=lambda:datetime(1997,11,4,14,12,30),area=Mock(),error=Mock())
     def key(self,w,name,state=0):
@@ -119,3 +125,57 @@ class YearUiTests(TestCase):
     def test_keyboard_arrow_remains_single_step_after_a_long_pointer_hold(self):
         w=self.window();w.enter_year();w.year_entry.text='2012';w.year_repeat=SimpleNamespace(elapsed=3.)
         self.key(w,'Up');self.assertEqual(w.year_entry.text,'2013');w.controller.preview_date.assert_not_called()
+    def test_actual_focus_loss_stops_repeat_and_previews_current_year(self):
+        w=self.pointer_window();w.year_repeat.start(1)
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=False):w.year_focus_out()
+        self.assertIsNone(w.year_repeat.command);self.assertFalse(w.year_dragging)
+        w.controller.preview_date.assert_called_once_with(datetime(1998,11,4,14,12,30),mark_changed=True)
+    def test_virtual_focus_out_does_not_stop_or_commit_tracking(self):
+        w=self.pointer_window();w.year_repeat.start(1)
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=True):w.year_focus_out()
+        self.assertEqual(w.year_repeat.command,1);w.controller.preview_date.assert_not_called()
+    def test_error_dialog_focus_out_cannot_recursively_preview(self):
+        w=self.window();w.enter_year(select_all=True);w.year_entry.paste('2000');w.year_error_active=True
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=False):w.year_focus_out()
+        w.controller.preview_date.assert_not_called();self.assertTrue(w.year_focused)
+    def test_preview_error_focus_callback_is_guarded_and_remains_retryable(self):
+        w=self.window();w.enter_year(select_all=True);w.year_entry.paste('2000')
+        w.controller.preview_date.side_effect=OSError('Clock denied')
+        w.error=lambda error:w.year_focus_out()
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=False):self.assertFalse(w.finish_year())
+        self.assertEqual(w.controller.preview_date.call_count,1);self.assertTrue(w.year_focused);self.assertFalse(w.year_finishing)
+        w.controller.preview_date.side_effect=None;self.assertTrue(w.finish_year())
+    def test_pointer_capture_break_commits_once_and_retains_focused_year(self):
+        w=self.pointer_window();w.year_repeat.start(1)
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=True):
+            w.year_grab_broken(None,SimpleNamespace(keyboard=False));w.year_grab_broken(None,SimpleNamespace(keyboard=False))
+        self.assertEqual(w.controller.preview_date.call_count,1);self.assertIsNone(w.year_repeat.command);self.assertTrue(w.year_focused)
+    def test_keyboard_grab_break_does_not_cancel_pointer_capture(self):
+        w=self.pointer_window();w.year_repeat.start(1);w.year_grab_broken(None,SimpleNamespace(keyboard=True))
+        self.assertEqual(w.year_repeat.command,1);w.controller.preview_date.assert_not_called()
+    def test_focus_return_restores_caret_without_select_all(self):
+        w=self.window();w.focus_action=('year',)
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=True):w.year_focus_in()
+        self.assertTrue(w.year_focused);self.assertEqual(w.year_entry.selection,[0,0]);w.year_caret.refresh.assert_called_once_with(reset=True)
+    def test_closed_input_ignores_late_focus_events(self):
+        w=self.pointer_window();w.year_repeat.start(1);DateTimeWindow.close_year_input(w)
+        w.year_focus_out();w.year_focus_in();w.year_grab_broken(None,SimpleNamespace(keyboard=False))
+        self.assertTrue(w.year_closed);self.assertTrue(w.year_repeat.closed);w.controller.preview_date.assert_not_called()
+    def test_virtual_focus_in_does_not_reactivate_year_or_caret(self):
+        w=self.window();w.focus_action=('year',)
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=False):w.year_focus_in()
+        self.assertFalse(w.year_focused);self.assertFalse(w.year_window_focused)
+    def test_real_gdk_grab_union_keyboard_flag_is_respected(self):
+        w=self.pointer_window();w.year_repeat.start(1);event=Gdk.Event.new(Gdk.EventType.GRAB_BROKEN)
+        event.grab_broken.keyboard=True;w.year_event_after(None,event)
+        self.assertEqual(w.year_repeat.command,1);w.controller.preview_date.assert_not_called()
+    def test_event_after_cancels_tracking_once_even_if_specialized_signal_was_consumed(self):
+        w=self.pointer_window();w.year_repeat.start(1);event=Gdk.Event.new(Gdk.EventType.GRAB_BROKEN)
+        event.grab_broken.keyboard=False
+        with patch('win95lx.shell.window_activation.has_input_focus',return_value=True):
+            w.year_event_after(None,event);w.year_grab_broken(None,event)
+        self.assertIsNone(w.year_repeat.command);self.assertEqual(w.controller.preview_date.call_count,1)
+    def test_event_after_does_not_intercept_ordinary_pointer_events(self):
+        w=self.pointer_window();w.year_repeat.start(1)
+        w.year_event_after(None,SimpleNamespace(type=Gdk.EventType.MOTION_NOTIFY))
+        self.assertEqual(w.year_repeat.command,1);w.controller.preview_date.assert_not_called()

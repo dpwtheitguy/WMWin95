@@ -800,3 +800,11 @@ resets acceleration after leaving the arrow.368 native model transitions match;
 The failed pre-release-snapshot harness assertion and corrected rerun remain
 preserved. Pressed artwork,capture/focus loss,full themes,timing and whole
 Date/Time remain incomplete. See [report](DATETIME_YEAR_ACCELERATION_2026-12-20.md).
+
+## Year focus and capture recovery — 20 December 2026
+
+210 targeted tests and72 isolated guest workflows pass, including focus loss,
+capture transfer, controlled failure/retry and closing while held. The prior60
+stock year regions remain exact; new focus-state pixels await caret-phase
+pairing. Regular user VM unchanged; whole applet/themes remain incomplete.
+See [report](DATETIME_YEAR_FOCUS_2026-12-20.md).
