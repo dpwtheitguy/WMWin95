@@ -1,8 +1,9 @@
 import sys,unittest,struct,json
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from win95lx.assets.cursors import decode,PointerLibrary
+from win95lx.assets.cursors import decode,PointerLibrary,CursorTimeline
 
 def cur(white=False,invert=False):
  dib=struct.pack('<IiiHHIIiiII',40,1,2,1,1,0,8,0,0,2,0)+bytes([0,0,0,0,255,255,255,0])+bytes([128 if white else 0,0,0,0,128 if invert else 0,0,0,0])
@@ -33,3 +34,27 @@ class CursorTests(unittest.TestCase):
    lib=PointerLibrary(root)
    for time,expected in ((0,'B'),(99,'B'),(100,'A'),(299,'A'),(300,'B'),(349,'B'),(350,'B')):self.assertEqual(lib.frame('(None)','arrow',time)['file'],expected)
    self.assertTrue(lib.animated('(None)'))
+
+
+class PreparedCursorTimelineTests(unittest.TestCase):
+ def test_unequal_rates_repeat_steps_and_wrap(self):
+  value=CursorTimeline.from_bytes(ani())
+  for elapsed,frame in [(0,1),(99.999,1),(100,0),(299.999,0),(300,1),(349.999,1),(350,1),(450,0),(700,1)]:
+   with self.subTest(elapsed=elapsed):self.assertIs(value.frame_at(elapsed),value.frames[frame])
+  self.assertTrue(value.animated)
+ def test_static_cur_has_no_animation_requirement(self):
+  value=CursorTimeline.from_bytes(cur())
+  self.assertFalse(value.animated)
+  self.assertIs(value.frame_at(0),value.frame_at(10**12))
+ def test_repeated_single_frame_ani_is_visually_static(self):
+  data=ani().replace(struct.pack('<3I',1,0,1),struct.pack('<3I',0,0,0),1)
+  self.assertFalse(CursorTimeline.from_bytes(data).animated)
+ def test_lookup_never_reads_or_decodes(self):
+  value=CursorTimeline.from_bytes(ani())
+  with patch('win95lx.assets.cursors.decode',side_effect=AssertionError('warm decode')),patch.object(Path,'read_bytes',side_effect=AssertionError('warm read')):
+   for elapsed in range(10000):value.frame_at(elapsed)
+ def test_source_hotspot_and_inversion_survive_preparation(self):
+  value=CursorTimeline.from_bytes(cur(True,True))
+  self.assertEqual(value.frame_at(0).hotspot,(0,0));self.assertEqual(value.frame_at(0).invert,((0,0),))
+ def test_bad_input_never_publishes_a_timeline(self):
+  with self.assertRaises(ValueError):CursorTimeline.from_bytes(ani()[:-10])

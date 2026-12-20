@@ -614,3 +614,6 @@ V38 Themes customization revalidation:30distinct eight-provider workflows/30uniq
 
 
 V38 revalidation completed:30distinct eight-provider customization workflows pass at BOTH800/1280 with durable child0,30unique payloads/30captures per mode. Six partial-import Cancel/real-effect/controlled-failure rollback/retry/reopen cases per mode also pass,12frames per mode and53import units. All31real settings unchanged,complete source/art identities/provenance verified. No whole-native/error-pixel/audio-playback/animation/DPI or applet-completeness claim. See THEME_CUSTOMIZATION_REVALIDATION_2026-12-19.md and THEME_IMPORT_RECOVERY_V38_2026-12-19.md.
+
+
+Imported cursor defect documented:override ANI takes static GdkPixbuf/CUR-header path;28of39original Plus files fail host loading,all39decode through existing decoder. New preparation-only timeline has11unit passes and nonadmin guest microbenchmark with zero warm reads/decodes;not wired/released. Independent original API403/428steps exact,25held(size/last-frame);reference restored exactly. Runtime transport/timer/CPU and whole-native preview gates remain open. See IMPORTED_CURSOR_TIMELINE_2026-12-19.md.

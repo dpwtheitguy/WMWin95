@@ -1,5 +1,7 @@
 """Original CUR/ANI decoding and staged cursor timelines, without GTK imports."""
 from dataclasses import dataclass
+from bisect import bisect_right
+from itertools import accumulate
 from functools import lru_cache
 import json,struct
 from pathlib import Path
@@ -69,6 +71,34 @@ def decode(data):
     rates=integers(b'rate',[rate]*nsteps)
     if len(sequence)!=nsteps or any(i>=nframes for i in sequence) or any(not 0<r<=3600 for r in rates):raise ValueError('Invalid ANI timeline.')
     return frames,sequence,[r*1000/60 for r in rates]
+
+
+@dataclass(frozen=True)
+class CursorTimeline:
+    """Decoded source frames and a prepared timeline; frame lookup does no I/O.
+
+    Source dimensions/hotspots are retained. Native-size conversion, palette
+    realization and GTK cursor preparation belong to the consumer's preparation
+    step, never this clock lookup. This does not itself start a timer.
+    """
+    frames: tuple
+    sequence: tuple
+    ends_ms: tuple
+    duration_ms: float
+    animated: bool
+
+    @classmethod
+    def from_bytes(cls, data):
+        frames, sequence, durations = decode(data)
+        ends = tuple(accumulate(durations))
+        return cls(tuple(frames), tuple(sequence), ends, ends[-1],
+                   len(set(sequence)) > 1)
+
+    def step_at(self, elapsed_ms):
+        return bisect_right(self.ends_ms, elapsed_ms % self.duration_ms)
+
+    def frame_at(self, elapsed_ms):
+        return self.frames[self.sequence[self.step_at(elapsed_ms)]]
 
 
 class PointerLibrary:
