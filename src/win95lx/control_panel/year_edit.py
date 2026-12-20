@@ -4,6 +4,7 @@ Builds on the shared classic single-line selection/clipboard model. Native
 OSR2.5 evidence:year57/58/59. Kernel preview/commit belongs to the owner.
 """
 from dataclasses import dataclass
+import math
 from win95lx.shell.text_entry import SingleLineEdit
 
 @dataclass
@@ -48,6 +49,22 @@ class YearEdit(SingleLineEdit):
     def spin(self,delta):
         if type(delta)is not int:raise ValueError('Invalid year step.')
         value=self.minimum+(self.resolved()-self.minimum+delta)%(self.maximum-self.minimum+1)
+        self.text=str(value);self.cursor=self.anchor=0;self.sheet_modified=True
+        return value
+
+    def spin_held(self,direction,elapsed):
+        """Measured year66 alignment/wrap,not a general UpDown acceleration table."""
+        if type(direction)is not int or direction not in (-1,1):raise ValueError('Invalid held year direction.')
+        if type(elapsed)not in (int,float)or not math.isfinite(elapsed)or elapsed<0:raise ValueError('Invalid held year time.')
+        increment=5 if elapsed>=2 else 1
+        value=self.resolved()
+        # On acceleration,Win95 aligns in the direction of travel,then takes
+        # the five-year step:2012→2020,2099→2090. Overflow wraps to the endpoint,
+        # rather than carrying a remainder through the whole range.
+        aligned=((value+increment-1)//increment if direction>0 else value//increment)*increment
+        value=aligned+direction*increment
+        if value>self.maximum:value=self.minimum
+        elif value<self.minimum:value=self.maximum
         self.text=str(value);self.cursor=self.anchor=0;self.sheet_modified=True
         return value
 

@@ -20,7 +20,8 @@ def run(native_seal,source,evidence,output,*,run_name='year61',pointer_native_se
     if inventory(source)!=manifests:raise ValueError('Candidate differs from verified guest source.')
     actual=evidence/(run_name+'-evidence');receipt=json.loads((actual/'result.json').read_bytes())
     restored=json.loads((actual/'clock-restored.json').read_bytes())
-    if not receipt['passed']or len(receipt['cases'])!=(30 if run_name=='year67'else 18) or receipt['errors']or receipt['callback_errors']:
+    expected_workflows={'year61':18,'year67':30,'year72':42}[run_name]
+    if not receipt['passed']or len(receipt['cases'])!=expected_workflows or receipt['errors']or receipt['callback_errors']:
         raise ValueError('Actual input workflows failed or were incomplete.')
     if not restored['passed']or abs(restored['clock_error_seconds'])>=2:raise ValueError('Clock restoration failed.')
     contexts={row['name']:row for row in json.loads((actual/'capture-contexts.json').read_bytes())}
@@ -68,7 +69,7 @@ def run(native_seal,source,evidence,output,*,run_name='year61',pointer_native_se
                 write(dest/'comparison.png',189,21,panels);results.append(result)
     if pointer_native_seal is not None:
         pointer_native_seal=Path(pointer_native_seal);pointer=json.loads(pointer_native_seal.read_bytes())
-        if run_name!='year67'or not pointer['passed']:raise ValueError('Selection gate requires year67 input and sealed native discovery.')
+        if run_name not in ('year67','year72')or not pointer['passed']:raise ValueError('Selection gate requires pointer input and sealed native discovery.')
         for profile in ('classic','ie4','plus'):
             for width in (800,1280):
                 for state,column,background in (
@@ -98,7 +99,7 @@ def run(native_seal,source,evidence,output,*,run_name='year61',pointer_native_se
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('native-seal','source','evidence','output'):parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--run-name',choices=('year61','year67'),default='year61');parser.add_argument('--pointer-native-seal',type=Path)
+    parser.add_argument('--run-name',choices=('year61','year67','year72'),default='year61');parser.add_argument('--pointer-native-seal',type=Path)
     args=parser.parse_args();result=run(args.native_seal,args.source,args.evidence,args.output,run_name=args.run_name,pointer_native_seal=args.pointer_native_seal)
     print(json.dumps({key:value for key,value in result.items()if key not in ('inputs','results')}))
     return 0 if result['passed']else 1

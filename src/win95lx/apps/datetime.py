@@ -38,7 +38,7 @@ class DateTimeWindow(PropertySheet):
         self.year_entry=YearEdit(str(self.value().year));self.year_focused=False
         self.year_paste_generation=0;self.year_closed=False;self.year_view_start=0
         self.year_dragging=False
-        self.year_repeat=HeldRepeat(lambda amount:self.year_spin(amount),GLib.timeout_add,GLib.source_remove)
+        self.year_repeat=HeldRepeat(self.repeat_year,GLib.timeout_add,GLib.source_remove)
         self.year_caret=CaretClock(lambda:not self.year_closed and self.year_focused and self.is_active(),
             self.year_blink_interval,self.area.queue_draw,GLib.timeout_add,GLib.source_remove)
         self.connect('focus-in-event',lambda *_:self.year_caret.refresh())
@@ -65,8 +65,11 @@ class DateTimeWindow(PropertySheet):
                 self.error(error);self.focus_action=('year',);return False
         self.year_entry.normalize();self.year_focused=False;self.year_paste_generation+=1
         self.year_caret.refresh();return True
-    def year_spin(self,amount,*,preview=False):
-        self.enter_year();year=self.year_entry.spin(amount);current=self.value()
+    def repeat_year(self,amount):self.year_spin(amount,held_elapsed=self.year_repeat.elapsed)
+    def year_spin(self,amount,*,preview=False,held_elapsed=None):
+        self.enter_year()
+        year=self.year_entry.spin(amount)if held_elapsed is None else self.year_entry.spin_held(amount,held_elapsed)
+        current=self.value()
         day=min(current.day,calendar.monthrange(year,current.month)[1])
         self.controller.stage_date(current.replace(year=year,day=day))
         if preview:

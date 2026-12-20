@@ -2265,42 +2265,46 @@
       "id": "DATETIME-CALENDAR-YEAR-INPUT",
       "title": "Date/Time year input,spinner and calendar bounds",
       "owner": "root",
-      "implementation": "Shared year edit now supports pointer drag,double/Shift-click and owned short-hold repeat. Mouse tracking stages values and previews once on release;long-hold acceleration remains mismatched.",
-      "validation": "189 targeted tests;30 active guest workflows;60 exact stock year fields/79380pixels.48 native states/12 traces establish tracking and selections. Pressed artwork,full themes,timing,external focus remain incomplete.",
-      "delivery": "Frozen isolated year67 clock-QA candidate only;regular user VM unchanged.",
-      "next_action": "Implement measured long-hold acceleration/alignment;qualify pressed arrow/caret-on selection,external focus,all themes and timing/performance.",
+      "implementation": "Year adapter supports measured five-year hold alignment/endpoint wrapping;monotonic elapsed resets on pointer re-entry. Keyboard stays single-step;release performs one date preview.",
+      "validation": "198 targeted tests;368 native model transitions match vs234 previous-policy misses;42 actual guest workflows and60 exact stock year fields/79380pixels pass. Exact timing,pressed artwork,focus loss and full themes remain incomplete.",
+      "delivery": "Same frozen215-file candidate in isolated year72 clock QA;regular user VM unchanged.",
+      "next_action": "Qualify pressed arrow/caret-on selection and capture/focus-loss teardown;complete independent color/all-theme and actual failure/timing/performance gates.",
       "evidence": [
         "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md",
         "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
         "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
-        "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
+        "reports/DATETIME_YEAR_POINTER_2026-12-20.md",
+        "reports/DATETIME_YEAR_ACCELERATION_2026-12-20.md"
       ],
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "OSR2.5 native tracking/selection and short-hold Linux guest input/stock field raster evidence. Long-hold acceleration,full control states/themes/timing remain incomplete.",
+          "scope": "OSR2.5 native value-transition and isolated guest accelerated-hold/selection/stock field raster evidence. Exact timing,pressed artwork,focus loss and full control/theme matrix remain incomplete.",
           "evidence": [
             "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
             "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
-            "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
+            "reports/DATETIME_YEAR_POINTER_2026-12-20.md",
+            "reports/DATETIME_YEAR_ACCELERATION_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "OSR2.5 native tracking/selection and short-hold Linux guest input/stock field raster evidence. Long-hold acceleration,full control states/themes/timing remain incomplete.",
+          "scope": "OSR2.5 native value-transition and isolated guest accelerated-hold/selection/stock field raster evidence. Exact timing,pressed artwork,focus loss and full control/theme matrix remain incomplete.",
           "evidence": [
             "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
             "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
-            "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
+            "reports/DATETIME_YEAR_POINTER_2026-12-20.md",
+            "reports/DATETIME_YEAR_ACCELERATION_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "OSR2.5 native tracking/selection and short-hold Linux guest input/stock field raster evidence. Long-hold acceleration,full control states/themes/timing remain incomplete.",
+          "scope": "OSR2.5 native value-transition and isolated guest accelerated-hold/selection/stock field raster evidence. Exact timing,pressed artwork,focus loss and full control/theme matrix remain incomplete.",
           "evidence": [
             "reports/DATETIME_YEAR_INPUT_2026-12-20.md",
             "reports/DATETIME_YEAR_DISCOVERY_2026-12-20.md",
-            "reports/DATETIME_YEAR_POINTER_2026-12-20.md"
+            "reports/DATETIME_YEAR_POINTER_2026-12-20.md",
+            "reports/DATETIME_YEAR_ACCELERATION_2026-12-20.md"
           ]
         }
       }

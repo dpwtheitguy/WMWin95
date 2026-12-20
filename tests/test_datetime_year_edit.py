@@ -34,3 +34,17 @@ class YearEditTests(unittest.TestCase):
         e.select_all();before=e.text;self.assertFalse(e.paste('9'*30001));self.assertEqual(e.text,before)
     def test_accept_clears_only_the_control_modified_flag(self):
         e=self.year();e.spin(1);e.accept(2000);self.assertEqual(e.text,'2000');self.assertFalse(e.sheet_modified)
+    def test_acceleration_aligns_then_steps_as_observed_in_native_trace(self):
+        for year,direction,result in ((2012,1,2020),(2020,1,2025),(2099,-1,2090),(2090,-1,2085)):
+            with self.subTest(year=year,direction=direction):self.assertEqual(YearEdit(str(year)).spin_held(direction,2.1),result)
+    def test_accelerated_overflow_wraps_to_endpoint_without_modulo_remainder(self):
+        self.assertEqual(YearEdit('1982').spin_held(-1,2.1),2099)
+        self.assertEqual(YearEdit('2095').spin_held(1,2.1),1980)
+    def test_short_hold_and_returned_pointer_use_single_steps(self):
+        e=YearEdit('2012');self.assertEqual(e.spin_held(1,1.9),2013);self.assertEqual(e.spin_held(1,.1),2014)
+    def test_invalid_hold_inputs_do_not_change_the_edit(self):
+        for direction,elapsed in ((0,2),(2,2),(1,-1),(1,float('nan')),(1,float('inf')),(1,True)):
+            e=self.year()
+            with self.subTest(direction=direction,elapsed=elapsed):
+                with self.assertRaises(ValueError):e.spin_held(direction,elapsed)
+                self.assertEqual(e.text,'1997');self.assertFalse(e.sheet_modified)

@@ -791,3 +791,12 @@ pass;189 targeted tests pass. Pointer drag/double/Shift selection and short-hold
 pause/resume work. Long-hold acceleration is discovered and still mismatched;
 pressed artwork,full themes/timing/focus and whole Date/Time remain incomplete.
 See [pointer report](DATETIME_YEAR_POINTER_2026-12-20.md).
+
+## Year hold acceleration — 20 December 2026
+
+The candidate now follows measured five-year alignment/endpoint wrapping and
+resets acceleration after leaving the arrow.368 native model transitions match;
+42 actual guest workflows,60 exact year fields and198 targeted tests pass.
+The failed pre-release-snapshot harness assertion and corrected rerun remain
+preserved. Pressed artwork,capture/focus loss,full themes,timing and whole
+Date/Time remain incomplete. See [report](DATETIME_YEAR_ACCELERATION_2026-12-20.md).

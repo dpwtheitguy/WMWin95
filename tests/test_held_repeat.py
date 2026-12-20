@@ -32,3 +32,13 @@ class RepeatTests(TestCase):
         self.assertIsNone(self.repeat.command);self.assertFalse(self.timers)
     def test_closed_owner_ignores_new_press(self):
         self.repeat.close();self.repeat.start(1);self.assertFalse(self.calls);self.assertFalse(self.timers)
+    def test_elapsed_uses_monotonic_clock_and_does_not_reset_for_inside_motion(self):
+        now=[10.];self.repeat.clock=lambda:now[0];self.repeat.start(1);now[0]=12.1
+        self.repeat.motion(True);self.assertAlmostEqual(self.repeat.elapsed,2.1)
+    def test_leave_and_return_reset_acceleration_without_restarting_repeat_delay(self):
+        now=[10.];self.repeat.clock=lambda:now[0];self.repeat.start(1);now[0]=13.;self.repeat.motion(False)
+        self.assertEqual(self.repeat.elapsed,0);now[0]=14.;self.repeat.motion(True);self.assertEqual(self.repeat.elapsed,0)
+        now[0]=14.1;self.tick();self.assertEqual(self.delays,[500,100]);self.assertAlmostEqual(self.repeat.elapsed,.1)
+    def test_stop_clears_elapsed_state(self):
+        now=[10.];self.repeat.clock=lambda:now[0];self.repeat.start(1);now[0]=13.;self.repeat.stop()
+        self.assertEqual(self.repeat.elapsed,0);self.assertIsNone(self.repeat.entered)

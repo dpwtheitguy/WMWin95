@@ -112,3 +112,10 @@ class YearUiTests(TestCase):
         w=self.pointer_window();DateTimeWindow.press(w,None,self.event(184))
         DateTimeWindow.press(w,None,self.event(184,kind=Gdk.EventType._2BUTTON_PRESS))
         self.assertEqual(w.year_entry.text,'1998');self.assertEqual(w.controller.stage_date.call_count,1)
+    def test_held_repeat_routes_elapsed_time_to_accelerated_model(self):
+        w=self.window();w.enter_year();w.year_entry.text='2012';w.year_repeat=SimpleNamespace(elapsed=3.)
+        DateTimeWindow.repeat_year(w,1);self.assertEqual(w.year_entry.text,'2020')
+        self.assertEqual(w.controller.stage_date.call_args.args[0].year,2020);w.controller.preview_date.assert_not_called()
+    def test_keyboard_arrow_remains_single_step_after_a_long_pointer_hold(self):
+        w=self.window();w.enter_year();w.year_entry.text='2012';w.year_repeat=SimpleNamespace(elapsed=3.)
+        self.key(w,'Up');self.assertEqual(w.year_entry.text,'2013');w.controller.preview_date.assert_not_called()

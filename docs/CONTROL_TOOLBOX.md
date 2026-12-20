@@ -53,10 +53,12 @@ classic selection model. `control_panel/held_repeat.py` owns a cancellable
 500/100ms pointer-repeat timer;its callback stages values rather than performing
 privileged writes. The year consumer previews the final date on release,matching
 native tracking-loop evidence. Preserve generation guards and teardown;ignore
-GTK supplemental double-press notifications on spinner arrows. Long-hold native
-acceleration and pressed-arrow artwork remain incomplete,so this is not a
+GTK supplemental double-press notifications on spinner arrows. The year adapter
+uses elapsed monotonic hold time for its measured five-year acceleration and
+alignment;leaving resets acceleration without restarting the repeat delay.
+Pressed-arrow artwork and exact timing remain incomplete,so this is not a
 universally accepted spinner. Qualify other consumers independently. See
-`reports/DATETIME_YEAR_POINTER_2026-12-20.md` for native/guest evidence and limits.
+`reports/DATETIME_YEAR_ACCELERATION_2026-12-20.md` for native/guest evidence and limits.
 
 | Family | Candidates |
 | --- | --- |
