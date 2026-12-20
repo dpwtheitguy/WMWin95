@@ -1,0 +1,40 @@
+---
+name: win95lx-apps
+description: Build or extend Win95LX Retro applications, applets and their packages, including native controls, theme inheritance and Start Run launch acceptance.
+---
+
+# Build Win95LX Retro apps
+
+Read the checkout's AGENTS.md, WIN95LX_PLAN.md and
+docs/agents/windows95-fidelity-engineer.md. Reuse the control toolbox and the
+win95lx-controls, win95lx-themes and win95lx-focus workflows where applicable.
+Keep actual effects, input, errors, persistence and native visuals in the
+acceptance evidence; a working subset remains incomplete.
+
+## Required Start → Run entry point
+
+User requirement,20 December2026:every Retro app we build and install must be
+launchable through Start → Run using its traditional Windows command. Ordinary
+Linux apps are exempt from this requirement.
+
+- Preserve the original command and its applicable `.exe` form,case-insensitively.
+  Microsoft Word uses `winword` and `winword.exe`;do not repoint WordPad's
+  existing `write`/`wordpad` aliases. For a new Retro app without a historical
+  command,choose and document a stable Windows-style name without collisions.
+- Applets retain their native `control`/CPL entry points;do not invent executable
+  aliases for DLL/CPL names merely to satisfy this gate.
+- Include the package entry point and Run registration in installation/upgrade
+  work. A binary on PATH,a desktop shortcut or direct process launch does not
+  prove that the Win95LX Run dispatcher can launch it.
+- Resolve the executable name independently from arguments. Preserve argument
+  and filename case;pass an argument vector rather than shell-evaluating input.
+  Where file arguments are supported,test a quoted filename containing spaces.
+- Respect optional-component availability and preserve unrelated aliases/user
+  shortcuts during upgrade/removal. Use win95lx-start-menu for menu placement.
+
+Before accepting the app,add resolver/unit regressions for both command forms,
+case handling and collisions. In a packaged guest,open Start → Run and launch
+each form,then verify the correct app/window opens. Check missing/uninstalled
+handling and upgrade/removal where supported. Record command names,package
+identity,actual launch evidence and unresolved gaps in the feature ledger.
+The ledger records acceptance;it is not the runtime alias registry.

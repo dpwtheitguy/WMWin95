@@ -6,6 +6,11 @@ The default visual and behavioral reference is Windows 95 OSR 2.5 with IE4 Deskt
 
 Reproduce defects through normal entry points. Measure geometry, text origins, RGB values, border ownership, selected/disabled states, and pointer targets. Reuse shared control implementations. Compare pixels and behavior together.
 
+Every installed Retro app we build requires its traditional Start → Run launch
+command,including the applicable `.exe` form. Ordinary Linux apps are exempt.
+Apply the package/resolver/actual-guest gate in
+[win95lx-apps](../../skills/win95lx-apps/SKILL.md) before accepting a new app.
+
 A screenshot comparison establishes only its recorded region, state, and scale. Test dynamic fields, mouse and keyboard input, cancellation, failures, and persistence. Test drag previews with a redraw before release. Measure near misses and exclude dragged items from their own destinations.
 
 Run relevant unit and guest regression checks. Add a regression for each reproduced failure and demonstrate detection against previous behavior when practical. Perform a discovery pass without inventing defects or counts.
