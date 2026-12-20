@@ -605,3 +605,6 @@ V37 f0b8b042f95314a9 delivered:Current original resource labels and290pxfilename
 
 
 Themes dialogs: V37 passes126 implementation-baseline full-window states at21modes with settings/files unchanged. Shared FileDialog AltF4 Cancel candidate has5unit regressions,5original native cancellation cases and8isolated guest cases including edited filename/list focus; full asset provenance verified and V38 staged, not activated. Earlier held-opening-key fixture rejected and corrected. No DPI/hardware/full-Theme acceptance. See THEME_DIALOG_CLOSE_2026-12-19.md.
+
+
+V38 released72f13a0751dbfdfa:normal Start/Run AltF4 Save/Open checks pass at800/1280,12full-window inter-resolution states exact.31preferences/files unchanged,198source/3055assets exact and full provenance valid;before/visible snapshots retained. Fresh-session focus sentinel and pointer-before-opening capture corrections are test-only;failed runs preserved. Whole Themes/Plus lifecycle/DPI remain incomplete. See THEME_DIALOG_CLOSE_2026-12-19.md.

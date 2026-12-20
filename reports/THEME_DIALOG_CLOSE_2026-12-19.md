@@ -1,6 +1,6 @@
 # Themes dialog compatibility and common-dialog close — 19 December 2026
 
-V38 candidate `72f13a0751dbfdfa` is staged, not activated. V37 remains the visible release. Whole Themes, functional-level integration and full Control Panel parity remain incomplete.
+V38 `72f13a0751dbfdfa` is active in the visible user VM. Whole Themes, functional-level integration and full Control Panel parity remain incomplete.
 
 ## Verified change
 
@@ -18,6 +18,10 @@ V37 passes126 full-window states across20modern resolutions plus800×600: main, 
 
 An earlier actor pumped GTK while its opening key chord remained held inside the modal loop. That fixture is rejected for edited-field acceptance. Corrected tests release opening keys before dispatch and independently query X11 modifier state and actual typed text. Preserve the rejected evidence; do not compensate in product focus logic.
 
-No artwork changed in the close fix. Earlier V37 native pixel evidence remains scoped to its recorded source and states; no new full-window pixel equivalence is claimed for V38. Live normal-route validation, activation and working snapshot remain pending. No performance improvement claimed.
+No artwork changed in the close fix. Earlier V37 native pixel evidence remains scoped to its recorded source and states; no new full-window pixel equivalence is claimed for V38. Live normal-route validation, activation and before/working snapshots now pass. No performance improvement claimed.
 
-Evidence: `private/themes-modern-dialogs-20261219/run2/report.json` (126states); `public-smoke/report.json`; `close-evidence3/{800x600,1280x720}/result.json`; `close-evidence3/done.json`; `stage-v38.sh`; `private/themes-file-close-native-20261219/qualified-report.json` (5native cases). Earlier/rejected runs retained separately.
+Normal Start/Run entry at800×600 and1280×720 passes12full-window states with zero inter-resolution differences and actual AltF4 cancellation in Save/Open. All31preferences and saved theme files remain unchanged;installed198source/3055assets match frozen inventories and full provenance validates. Non-admin Shell UID1001 reads the new release. Captures are implementation-to-implementation, not new native pixel acceptance. Before/visible snapshots:theme-v38-before-20261219 and theme-v38-visible-20261219.
+
+The first live actor rejected legitimate fresh-session PointerRoot focus;probe now records sentinel focus explicitly. A subsequent run found101cursor-shaped pixels in the first preview. Parking the pointer before opening each state eliminates the discrepancy in the accepted12-state run;the failed capture remains preserved. Cause beyond this capture-sequence dependence is not established. No artwork was masked or changed.
+
+Evidence: `private/themes-modern-dialogs-20261219/run2/report.json` (126states); `public-smoke/report.json`; `close-evidence3/{800x600,1280x720}/result.json`; `close-evidence3/done.json`; `stage-v38.sh`; `live-v38-3/report.json`; `delivery/job/readback.json`; `snapshot-v38-before.json`; `snapshot-v38-visible.json`; `private/themes-file-close-native-20261219/qualified-report.json` (5native cases). Earlier/rejected runs retained separately.

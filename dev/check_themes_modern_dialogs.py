@@ -12,6 +12,7 @@ parser.add_argument('--project-root',type=Path,default=CODE_ROOT)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--expected-release',required=True)
 parser.add_argument('--limit',type=int,default=21,help='Bounded subset for diagnostics;default21 includes800reference and20modern targets')
+parser.add_argument('--cancel-key',choices=('escape','alt-f4'),default='escape',help='Real keyboard cancellation path for Save/Open dialogs')
 a=parser.parse_args()
 if not 1<=a.limit<=21:parser.error('Limit must be1..21.')
 r=a.project_root.resolve();w=CODE_ROOT;p=CODE_ROOT/'dev'
@@ -73,14 +74,14 @@ def close_owned():
 try:
  close_owned()
  for mode in (((800,600),)+MODERN_MODES)[:a.limit]:
-  guest(f'from win95lx.display_modes import set_resolution;set_resolution({mode[0]},{mode[1]})');time.sleep(.35)
+  guest(f'from win95lx.display_modes import set_resolution;set_resolution({mode[0]},{mode[1]})');time.sleep(.35);move(mode[0]-2,mode[1]-2);time.sleep(.2)
   key('ctrl','esc');key('r');key('ctrl','a');typing('control themes.cpl');key('ret');time.sleep(.5);parent=capture('current-main','Desktop Themes');x,y,pw,ph=parent['rect'];assert(x,y)==((mode[0]-pw)//2,(mode[1]-28-ph)//2),(mode,parent)
   click(parent,160,45);key('end');key('up');key('ret');key('alt','p');time.sleep(.18)
   for tab in range(3):
    preview=focused('Preview Windows Default');click(preview,75,89 if tab!=2 else 121);capture('preview-'+str(tab),'Preview Windows Default')
    if tab<2:key('ctrl','tab')
-  key('alt','f4');parent=focused('Desktop Themes');click(parent,160,45);key('home');key('ret');key('alt','s');time.sleep(.15);save=focused('Save Theme');typing('resolution check');key('Tab');capture('save','Save Theme');key('Escape');parent=focused('Desktop Themes')
-  click(parent,160,45);key('end');key('ret');time.sleep(.15);opened=focused('Open Theme');key('Tab');capture('open','Open Theme');key('Escape');focused('Desktop Themes');key('alt','f4');print('Completed Themes dialogs',mode,len(rows),flush=True)
+  key('alt','f4');parent=focused('Desktop Themes');click(parent,160,45);key('home');key('ret');key('alt','s');time.sleep(.15);save=focused('Save Theme');typing('resolution check');key('Tab');capture('save','Save Theme');key(*(('alt','f4')if a.cancel_key=='alt-f4' else('esc',)));parent=focused('Desktop Themes')
+  click(parent,160,45);key('end');key('ret');time.sleep(.15);opened=focused('Open Theme');key('Tab');capture('open','Open Theme');key(*(('alt','f4')if a.cancel_key=='alt-f4' else('esc',)));focused('Desktop Themes');key('alt','f4');print('Completed Themes dialogs',mode,len(rows),flush=True)
 except BaseException as error:
  failure=repr(error)
  try:
@@ -93,4 +94,4 @@ finally:
   finally:
    guest(f'from win95lx.display_modes import set_resolution;set_resolution({original[0]},{original[1]})');after=json.loads(guest(state_code));(output/'after.json').write_text(json.dumps(after,indent=2)+'\n');unchanged=before==after
  finally:q.close()
- report=dict(passed=failure is None and len(rows)==6*a.limit and unchanged,completed_states=len(rows),settings_and_files_unchanged=unchanged,restored_mode=original,failure=failure,checks=rows,scope='Visible V37guest main/named-preview/Save/Open bounds,keyboard and absolute-pointer compatibility across20modern modes+800;implementation800baseline only,no native pixel orDPI/hardware acceptance');(output/'report.json').write_text(json.dumps(report,indent=2)+'\n');assert unchanged,'Saved files/config/source changed'
+ report=dict(passed=failure is None and len(rows)==6*a.limit and unchanged,completed_states=len(rows),settings_and_files_unchanged=unchanged,restored_mode=original,failure=failure,checks=rows,cancel_key=a.cancel_key,release=a.expected_release,scope='Visible guest main/named-preview/Save/Open bounds,keyboard and absolute-pointer compatibility across20modern modes+800;implementation800baseline only,no native pixel orDPI/hardware acceptance');(output/'report.json').write_text(json.dumps(report,indent=2)+'\n');assert unchanged,'Saved files/config/source changed'
