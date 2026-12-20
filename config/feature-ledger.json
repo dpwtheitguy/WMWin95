@@ -2002,9 +2002,9 @@
       "title": "Date/Time system-theme inheritance",
       "owner": "root",
       "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete.",
-      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals.",
+      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals. Native daylight inventory:156 actual zone states across3 prepared profiles;26 enabled/26 disabled per profile,checked retained;original registry TZI availability agrees in all156 states. Discovery only;runtime gap remains.",
       "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
-      "next_action": "Verify fresh native dialog/actual preview values;qualify closed focus/inactive fields and palette history,per-zone daylight availability/Tab order,calendar/clock/full zone labels. Then actual effects/persistence/errors,full-window/all-theme/native resolutions/physical scaling.",
+      "next_action": "Implement per-zone daylight availability using measured26/26 native catalog after disabled/unchecked artwork and input qualification;preserve checked preference. Verify fresh native dialog/actual preview values;qualify closed focus/inactive fields and palette history,per-zone daylight availability/Tab order,calendar/clock/full zone labels. Then actual effects/persistence/errors,full-window/all-theme/native resolutions/physical scaling.",
       "source_files": [
         "src/win95lx/apps/datetime.py",
         "tools/stage_property_sheet_roles.py",
@@ -2024,7 +2024,8 @@
         "private/datetime-theme-20261220/guest-frame-gate2/result.json",
         "private/datetime-theme-20261220/frame-assets2-receipt.json",
         "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
-        "config/datetime-readonly-popup-reference.json"
+        "config/datetime-readonly-popup-reference.json",
+        "reports/DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md"
       ],
       "blockers": [],
       "acceptance_dimensions": [

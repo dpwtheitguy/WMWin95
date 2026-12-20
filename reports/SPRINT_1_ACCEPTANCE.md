@@ -713,3 +713,7 @@ applet parity remain incomplete;visibleV38 unchanged. Native/guest snapshots,
 intermediate harness failures and final source7 identity are recorded in
 reports/DATETIME_READONLY_POPUPS_2026-12-20.md and
 config/datetime-readonly-popup-reference.json.
+
+## Date/Time daylight inventory — 20 December 2026
+
+Reference discovery:156 actual zone states across classic/IE4/Plus;26 enabled and26 disabled per profile,check retained. Original TZI join has0 mismatches. All3 snapshots restored exactly/media unchanged/running. Runtime availability remains incomplete. See [inventory](DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md).
