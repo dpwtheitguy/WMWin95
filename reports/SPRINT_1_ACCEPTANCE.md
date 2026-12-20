@@ -735,3 +735,12 @@ pixels exactly. All12 focused diagnostics still fail only on border pixels and
 remain held. No applet completion or visible release is claimed. See
 [control evidence](DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md) and
 [native graphics investigation](NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md).
+
+## Date/Time prepaint keyboard routing — 20 December 2026
+
+The prior paint-built mnemonic mapping could misroute Alt+D across a zone or tab
+change. Native27-state focus evidence and paired old/fixed owned-XTest stress
+runs now support live model dispatch. Latest100 targeted tests pass;30 fixed
+held-paint scenarios pass across800/1280,with the15-case old baseline reproducing
+failures. This is input acceptance only;focused pixels and whole Date/Time remain
+incomplete. See [report](DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md).

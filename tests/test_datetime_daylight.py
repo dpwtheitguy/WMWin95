@@ -38,3 +38,31 @@ class DaylightTests(unittest.TestCase):
             self.assertIn(('daylight',),DateTimeWindow.focus_order(w))
     def test_non_native_linux_zone_keeps_prior_enabled_behavior(self):
         self.assertTrue(self.window('Europe/Paris',True).daylight_enabled())
+
+    def test_disabled_alt_d_ignores_stale_enabled_command_before_repaint(self):
+        from gi.repository import Gdk
+        for checked in (False,True):
+            w=self.window('Asia/Kolkata',checked);w.focus_action=('zone',)
+            w.command_mnemonics={'d':('daylight',)};w.action=Mock()
+            before=w.controller.pending
+            self.assertTrue(DateTimeWindow.key(w,None,NS(keyval=Gdk.KEY_d,state=Gdk.ModifierType.MOD1_MASK)))
+            self.assertEqual(w.focus_action,('zone',));self.assertEqual(w.controller.pending,before)
+            w.action.assert_not_called()
+    def test_enabled_alt_d_works_before_any_command_table_repaint(self):
+        from gi.repository import Gdk
+        w=self.window('America/Los_Angeles',True);w.focus_action=('zone',);w.command_mnemonics={}
+        w.action=lambda action:DateTimeWindow.action(w,action)
+        self.assertTrue(DateTimeWindow.key(w,None,NS(keyval=Gdk.KEY_d,state=Gdk.ModifierType.MOD1_MASK)))
+        self.assertEqual(w.focus_action,('daylight',));self.assertFalse(w.controller.pending.daylight)
+    def test_date_group_alt_d_focuses_month_without_toggling_hidden_checkbox(self):
+        from gi.repository import Gdk
+        w=self.window('America/Los_Angeles',True);w.tab=0;w.focus_action=('year',)
+        w.command_mnemonics={'d':('daylight',)};w.action=Mock();before=w.controller.pending
+        self.assertTrue(DateTimeWindow.key(w,None,NS(keyval=Gdk.KEY_d,state=Gdk.ModifierType.MOD1_MASK)))
+        self.assertEqual(w.focus_action,('month',));self.assertEqual(w.controller.pending,before)
+        w.action.assert_not_called()
+    def test_tab_transition_clears_stale_daylight_mapping_before_repaint(self):
+        w=self.window('America/Los_Angeles',True);w.tab=0
+        w.command_mnemonics={'d':('daylight',),'a':('apply',)}
+        DateTimeWindow.tab_changed(w)
+        self.assertEqual(w.focus_action,('month',));self.assertEqual(w.command_mnemonics,{'a':('apply',)})

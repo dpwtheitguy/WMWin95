@@ -533,3 +533,13 @@ both states were routed through the shared base renderer. A passing unchecked
 state cannot accept the checked state. See
 reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md for old/new guest
 pixels and the separately retained full focused-border failures.
+
+## Shortcut capability must survive a held paint
+
+A paint-built mnemonic table is presentation metadata,not authoritative enabled
+state. Test real key input while Gdk window updates are frozen and assert that
+no draw occurred between a model/tab change and dispatch. Preserve both old
+and fixed runs. Date/Time now resolves Alt+D from its live tab/zone:Date-group
+focus and daylight toggling are different actions. Do not implement group focus
+by opening the target dropdown. See
+reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md.

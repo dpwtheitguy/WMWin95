@@ -2002,10 +2002,10 @@
       "id": "THEME-DATETIME",
       "title": "Date/Time system-theme inheritance",
       "owner": "root",
-      "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete. Candidate daylight availability/Tab/input guard and measured disabled checkbox now integrated;enabled focus remains held. Enabled checked/unchecked base now repaints all theme roles;Alt+D follows availability.",
-      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals. Native daylight inventory:156 actual zone states across3 prepared profiles;26 enabled/26 disabled per profile,checked retained;original registry TZI availability agrees in all156 states. Discovery only;runtime gap remains. Daylight checkpoint:72 native additional states;54 unfocused prepared controls exact/313632pixels;36 guest disabled controls exact/209088pixels across800/1280;12 actual XTest scenarios pass;93 targeted units pass,10new. Full applet/Apply/hardware not accepted. Latest96 targeted tests and12 owned XTest scenarios pass.72 full unfocused guest controls exact/418176pixels;checked64-pixel stock patch corrected.12 focused diagnostics still fail only on native border;no masking or full acceptance.",
+      "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete. Candidate daylight availability/Tab/input guard and measured disabled checkbox now integrated;enabled focus remains held. Enabled checked/unchecked base now repaints all theme roles;Alt+D follows availability. Alt+D now resolves live tab/zone capability before paint;Date group focuses month.",
+      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals. Native daylight inventory:156 actual zone states across3 prepared profiles;26 enabled/26 disabled per profile,checked retained;original registry TZI availability agrees in all156 states. Discovery only;runtime gap remains. Daylight checkpoint:72 native additional states;54 unfocused prepared controls exact/313632pixels;36 guest disabled controls exact/209088pixels across800/1280;12 actual XTest scenarios pass;93 targeted units pass,10new. Full applet/Apply/hardware not accepted. Latest96 targeted tests and12 owned XTest scenarios pass.72 full unfocused guest controls exact/418176pixels;checked64-pixel stock patch corrected.12 focused diagnostics still fail only on native border;no masking or full acceptance. Latest100 targeted tests pass.27 native states plus30 fixed held-paint XTest cases at800/1280;paired15-case old baseline reproduces incorrect behavior. Input scope only;no inherited new visual acceptance.",
       "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
-      "next_action": "Investigate native pattern-brush realization with actual enumerated display modes/fresh controlled sheet. Qualify focused/pressed checkbox,all-preset/font/scaling states;continue calendar/clock/full-zone labels and actual Apply/persistence/errors/full-window gates.",
+      "next_action": "Measure applied versus pending zone label/clock preview (native24 Static723 remains Pacific after pending India);qualify full names,calendar/clock/year bounds and actual effects/rollback/persistence. Continue held focused-pattern,pressed and all-preset/font/scaling gates.",
       "source_files": [
         "src/win95lx/apps/datetime.py",
         "tools/stage_property_sheet_roles.py",
@@ -2014,7 +2014,7 @@
         "src/win95lx/control_panel/datetime_settings.py",
         "tools/stage_control_panel_assets.py"
       ],
-      "source_sha256": "bc13ff491cdbee61f942f3728870b90c853ca61b781a5c34d832239feeff6d5b",
+      "source_sha256": "26be8a780d86c821d973bab688d96af794083bacaa50f2d029583b3960460d7a",
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "config/datetime-color-reference.json",
@@ -2032,7 +2032,8 @@
         "reports/DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md",
         "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md",
         "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
-        "reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md"
+        "reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md",
+        "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
       ],
       "blockers": [],
       "acceptance_dimensions": [
@@ -2047,7 +2048,7 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete. Latest base and Alt+D evidence does not accept focused borders.",
+          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete. Latest base and Alt+D evidence does not accept focused borders. Live Alt+D/group focus has paired owned stress evidence;whole visual/backend parity remains incomplete.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
@@ -2056,12 +2057,13 @@
             "config/datetime-static-frame-validation.json",
             "config/datetime-readonly-popup-reference.json",
             "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md",
-            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md"
+            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
+            "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete. Latest base and Alt+D evidence does not accept focused borders.",
+          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete. Latest base and Alt+D evidence does not accept focused borders. Live Alt+D/group focus has paired owned stress evidence;whole visual/backend parity remains incomplete.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
@@ -2070,12 +2072,13 @@
             "config/datetime-static-frame-validation.json",
             "config/datetime-readonly-popup-reference.json",
             "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md",
-            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md"
+            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
+            "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete. Latest base and Alt+D evidence does not accept focused borders.",
+          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete. Latest base and Alt+D evidence does not accept focused borders. Live Alt+D/group focus has paired owned stress evidence;whole visual/backend parity remains incomplete.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
@@ -2084,7 +2087,8 @@
             "config/datetime-static-frame-validation.json",
             "config/datetime-readonly-popup-reference.json",
             "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md",
-            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md"
+            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
+            "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         }
       }
@@ -2141,37 +2145,42 @@
       "id": "DATETIME-DAYLIGHT-CONTROL",
       "title": "Date/Time daylight availability,base artwork and input",
       "owner": "root",
-      "implementation": "Native52-zone availability,retained preference,disabled guards/Help,shared themed base and Alt+D. Focused/pressed states remain incomplete.",
-      "validation": "Latest96 targeted tests;15 native mnemonic states;12 latest owned XTest scenarios;72 full unfocused guest controls exact/418176pixels.12 full focused comparisons fail only at borders. No actual privileged Apply/persistence/hardware acceptance.",
+      "implementation": "Native52-zone availability,retained preference,disabled guards/Help,shared themed base and Alt+D. Focused/pressed states remain incomplete. Alt+D now resolves live tab/zone capability before paint;Date group focuses month.",
+      "validation": "Latest96 targeted tests;15 native mnemonic states;12 latest owned XTest scenarios;72 full unfocused guest controls exact/418176pixels.12 full focused comparisons fail only at borders. No actual privileged Apply/persistence/hardware acceptance. Latest100 targeted tests pass.27 native states plus30 fixed held-paint XTest cases at800/1280;paired15-case old baseline reproduces incorrect behavior. Input scope only;no inherited new visual acceptance.",
       "delivery": "Validated source candidate only;visible V38 untouched.",
-      "next_action": "Qualify focus realization and pressed state,all13 preset/fonts/scaling,then actual Apply/Cancel/persistence/errors with original full-window comparison.",
+      "next_action": "Measure applied versus pending zone label/clock preview (native24 Static723 remains Pacific after pending India);qualify full names,calendar/clock/year bounds and actual effects/rollback/persistence. Continue held focused-pattern,pressed and all-preset/font/scaling gates.",
       "evidence": [
         "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
-        "reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md"
+        "reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md",
+        "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
       ],
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent original and owned guest daylight base/input evidence. Full focus,pressed,all-preset/DPI/hardware and backend-effect acceptance remains missing.",
+          "scope": "Independent original and owned guest daylight base/input evidence. Full focus,pressed,all-preset/DPI/hardware and backend-effect acceptance remains missing. Live Alt+D/group focus has paired owned stress evidence;whole visual/backend parity remains incomplete.",
           "evidence": [
-            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md"
+            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
+            "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent original and owned guest daylight base/input evidence. Full focus,pressed,all-preset/DPI/hardware and backend-effect acceptance remains missing.",
+          "scope": "Independent original and owned guest daylight base/input evidence. Full focus,pressed,all-preset/DPI/hardware and backend-effect acceptance remains missing. Live Alt+D/group focus has paired owned stress evidence;whole visual/backend parity remains incomplete.",
           "evidence": [
-            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md"
+            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
+            "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent original and owned guest daylight base/input evidence. Full focus,pressed,all-preset/DPI/hardware and backend-effect acceptance remains missing.",
+          "scope": "Independent original and owned guest daylight base/input evidence. Full focus,pressed,all-preset/DPI/hardware and backend-effect acceptance remains missing. Live Alt+D/group focus has paired owned stress evidence;whole visual/backend parity remains incomplete.",
           "evidence": [
-            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md"
+            "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
+            "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         }
-      }
+      },
+      "source_sha256": "26be8a780d86c821d973bab688d96af794083bacaa50f2d029583b3960460d7a"
     }
   ],
   "dimensions": {

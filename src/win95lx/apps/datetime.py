@@ -151,9 +151,20 @@ class DateTimeWindow(PropertySheet):
         order+=[('ok',),('cancel',)]
         if self.controller.pending!=self.controller.applied or self.controller.edited is not None:order+=[('apply',)]
         return order
-    def tab_changed(self):self.focus_action=('month',) if self.tab==0 else ('zone',)
+    def tab_changed(self):
+        self.command_mnemonics.pop('d',None)
+        self.focus_action=('month',) if self.tab==0 else ('zone',)
     def key(self,window,event):
-        name=Gdk.keyval_name(event.keyval);action=self.focus_action;value=self.value()
+        name=Gdk.keyval_name(event.keyval)
+        if name and name.casefold()=='d' and event.state&Gdk.ModifierType.MOD1_MASK:
+            # Input may precede the next paint:the cached mnemonic table is
+            # presentation metadata,not authoritative control capability.
+            if self.tab==0:
+                self.focus_action=('month',);self.area.queue_draw()
+            elif self.daylight_enabled():
+                self.focus_action=('daylight',);self.action(('daylight',))
+            return True
+        action=self.focus_action;value=self.value()
         text_input=not bool(event.state&(Gdk.ModifierType.MOD1_MASK|Gdk.ModifierType.CONTROL_MASK|Gdk.ModifierType.SUPER_MASK|Gdk.ModifierType.META_MASK))
         if action and action[0] in ('month','year','day','time','zone'):
             kind=action[0]
