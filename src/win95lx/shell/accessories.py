@@ -278,7 +278,17 @@ def build(kind, shell):
     context.add_class('win95-accessory-frame')
     context.add_provider(style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     window.add(frame)
-    if getattr(window, 'win95_native_frame', False):
+    if getattr(window,'win95_role_frame',False):
+        def native_role_edges(widget,cr):
+            from win95lx.shell.window_caption import draw_frame_edges
+            width,height=widget.get_allocated_width(),widget.get_allocated_height()
+            if appearance.color_state is not None and appearance.color_state.dynamic:
+                from win95lx.assets.live_regions import LiveContext
+                cr=LiveContext(cr,width,height);qualified_caption_regions.append(cr.region)
+            draw_frame_edges(Painter(cr,shell.font),width,height,active=window.is_active())
+            return False
+        frame.connect_after('draw',native_role_edges)
+    elif getattr(window, 'win95_native_frame', False):
         def native_edges(widget, cr):
             p = Painter(cr, shell.font)
             w, h = widget.get_allocated_width(), widget.get_allocated_height()
@@ -410,8 +420,12 @@ def build(kind, shell):
         title_x = getattr(window, 'win95_caption_text_x', 18 if kind == 'winmine' else 20)
         context.rectangle(title_x, 0, width - 54 - title_x, 18)
         context.clip()
-        painter.text(window.get_title() or '', title_x, 2,
-                     'TitleText' if window.is_active() else 'InactiveTitleText', bold=True)
+        if getattr(window,'win95_caption_font_role',False):
+            from win95lx.shell.window_caption import draw_text
+            draw_text(painter,window.get_title()or'',(title_x,0,max(0,width-54-title_x),18),active=window.is_active())
+        else:
+            painter.text(window.get_title() or '', title_x, 2,
+                         'TitleText' if window.is_active() else 'InactiveTitleText', bold=True)
         context.restore()
         painter.caption_button('minimize', width - 52, 2)
         painter.caption_button('restore' if restored_bounds else 'maximize', width - 36, 2)

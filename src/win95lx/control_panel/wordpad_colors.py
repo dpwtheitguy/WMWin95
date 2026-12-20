@@ -33,5 +33,5 @@ def css(runtime):
 .win95-wordpad textview text selection {{background:{Hilight};color:{HilightText};}}
 .win95-wordpad .status {{border-top-color:{ButtonShadow};}}
 .win95-wordpad scrolledwindow.wordpad-editor {{border-color:{WindowFrame} {ButtonFace} {ButtonFace} {WindowFrame};}}
-.win95-wordpad .wordpad-editor-frame {{border-color:{ButtonShadow} {ButtonHilight} {ButtonHilight} {ButtonShadow};}}
+.win95-wordpad .wordpad-editor-frame {{border-color:{ButtonShadow} {ButtonHilight} {ButtonFace} {ButtonShadow};}}
 '''.format(**c)).encode('ascii')

@@ -29,6 +29,7 @@ class LiveContext:
         self.region=LiveRegion(width,height)
         self.tags=cairo.Context(self.region.mask)
         self.tags.set_antialias(ctx.get_antialias())
+        self.tags.set_fill_rule(ctx.get_fill_rule())
         self._tag=False
         self._sources=[]
         self._masks={}
@@ -55,6 +56,10 @@ class LiveContext:
     def set_antialias(self,mode):
         self.native.set_antialias(mode)
         self.tags.set_antialias(mode)
+
+    def set_fill_rule(self,rule):
+        self.native.set_fill_rule(rule)
+        self.tags.set_fill_rule(rule)
 
     def _path(self):
         self.tags.set_matrix(self.native.get_matrix())

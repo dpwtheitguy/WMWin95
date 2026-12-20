@@ -220,11 +220,11 @@ CSS = b"""
 }
 .win95-wordpad scrolledwindow.wordpad-editor {
     border: 1px solid; border-color: #000 #c0c0c0 #c0c0c0 #000;
-    border-radius: 0; padding: 0; box-shadow: none;
+    border-radius: 0; padding: 0; box-shadow: none; border-bottom-width: 0;
 }
 .win95-wordpad .wordpad-editor-frame {
     border: 1px solid; border-top-width: 0;
-    border-color: #808080 #fff #fff #808080;
+    border-color: #808080 #fff #c0c0c0 #808080;
     border-radius: 0; padding: 0; box-shadow: none;
 }
 """
@@ -253,6 +253,9 @@ def build_window(assets=None):
             super().__init__()
             self.set_default_size(610, 420)
             self.get_style_context().add_class('win95-wordpad')
+            self.win95_caption_font_role=True
+            self.win95_role_frame=True
+            self.win95_frame_spacing=1
             provider = Gtk.CssProvider()
             provider.load_from_data(CSS+SCROLLBAR_STYLE)
             Gtk.StyleContext.add_provider_for_screen(
@@ -288,6 +291,7 @@ def build_window(assets=None):
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             self.add(box)
             bar = Gtk.MenuBar()
+            self.menubar=bar
             bar.get_style_context().add_class('wordpad-menubar')
             self.add_menu(bar, '_File', (
                 ('_New', '<Control>n', self.new),
@@ -319,6 +323,8 @@ def build_window(assets=None):
             self.add_menu(bar, '_Help', (
                 ('_About WordPad', None, self.about),
             ))
+            from win95lx.control_panel.menu_typography import install_wordpad_headings
+            if self._control_font:install_wordpad_headings(bar,self._control_font)
             box.pack_start(bar, False, False, 0)
 
             files = self.toolbar(box)
@@ -411,9 +417,20 @@ def build_window(assets=None):
                 editor_frame.connect_after('draw',editor_edge)
             box.pack_start(editor_frame,True,True,0)
             self.view.set_left_margin(7)
-            self.status = Gtk.Label(label='For Help, press F1', xalign=0)
-            self.status.set_size_request(-1, 18)
+            self.status=Gtk.Box()
+            self.status_label=Gtk.Label(label='For Help, press F1',xalign=0)
+            self.status_label.set_opacity(0)
+            self.status.pack_start(self.status_label,True,True,0)
+            self.status.set_size_request(-1,18)
             self.status.get_style_context().add_class('status')
+            self.status.get_accessible().set_name('For Help, press F1')
+            if self._control_font:
+                from win95lx.control_panel.status_bar import draw_wordpad_status
+                def status_draw(widget,context):
+                    draw_wordpad_status(Painter(context,self._control_font),self.status_label.get_text(),widget.get_allocated_width())
+                    return False
+                self.status.connect_after('draw',status_draw)
+            else:self.status_label.set_opacity(1)
             box.pack_start(self.status, False, False, 0)
             self.set_focus(self.view)
             self.sync_formatting()
@@ -810,8 +827,8 @@ def build_window(assets=None):
             runs = self.snapshot() if runs is None else runs
             self.dirty = runs != self.saved
             name = self.path.name if self.path else 'Document'
-            self.set_title(f'{name}{" *" if self.dirty else ""} - WordPad')
-            self.status.set_text('Modified' if self.dirty else 'For Help, press F1')
+            self.set_title(f'{name} - WordPad')
+            self.status_label.set_text('For Help, press F1')
 
         def message(self, title, detail):
             message_box(self, 'WordPad', f'{title}\n\n{detail}', Gtk.MessageType.ERROR)

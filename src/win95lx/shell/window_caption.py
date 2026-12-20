@@ -57,6 +57,42 @@ class CaptionLayout:
     system_menu:tuple
 
 
+def draw_frame_edges(p,width,height,*,active=True):
+    """Measured four-pixel restored resizable frame, without covering children.
+
+    The third ring is ActiveBorder/InactiveBorder, not ButtonFace. Native
+    stock colors hide that distinction; independent vectors establish it.
+    """
+    if any(type(v)is not int or v<9 for v in(width,height)):
+        raise ValueError('Invalid restored frame bounds.')
+    p.cr.save()
+    try:
+        import cairo
+        p.cr.rectangle(0,0,width,height)
+        p.cr.rectangle(4,4,width-8,height-8)
+        p.cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD);p.cr.clip()
+        p.window_frame(0,0,width,height)
+        p.fill(2,2,width-4,height-4,'ActiveBorder'if active else'InactiveBorder')
+        p.fill(3,3,width-6,height-6,'ButtonFace')
+        p.fill(width-1,0,1,1,'ButtonDkShadow')
+        p.fill(0,height-1,1,1,'ButtonDkShadow')
+    finally:p.cr.restore()
+
+
+def draw_text(p,title,rect,*,active=True):
+    """Use the system caption face once; never synthesize bold over bold GDI.
+
+    Geometry remains supplied by the caller's separately qualified layout.
+    """
+    font=appearance.font('caption',p.font)
+    tx,ty,tw,th=rect
+    p.cr.save();p.cr.rectangle(tx,ty,tw,th);p.cr.clip()
+    try:
+        p.text(title,tx,ty+max(0,(th-font.height)//2),
+               'TitleText'if active else'InactiveTitleText',bold=font is p.font,role='caption')
+    finally:p.cr.restore()
+
+
 def draw(p,title,layout,*,active=True,icon=None,glyphs=None,hit=None,owner=None):
     """Paint a normal-state caption and publish exactly its command rectangles.
 
@@ -72,12 +108,7 @@ def draw(p,title,layout,*,active=True,icon=None,glyphs=None,hit=None,owner=None)
     p.cr.save();p.cr.rectangle(x,y,w,h);p.cr.clip()
     try:
         p.fill(x,y,w,h,'ActiveTitle'if active else'InactiveTitle')
-        font=appearance.font('caption',p.font)
-        tx,ty,tw,th=layout.text
-        p.cr.save();p.cr.rectangle(tx,ty,tw,th);p.cr.clip()
-        p.text(title,tx,ty+max(0,(th-font.height)//2),
-               'TitleText'if active else'InactiveTitleText',bold=font is p.font,role='caption')
-        p.cr.restore()
+        draw_text(p,title,layout.text,active=active)
         if type(icon)is ResolvedIcon:icon.paint(p,*layout.icon[:2])
         elif icon is not None:p.image(icon,*layout.icon[:2])
         qualified=True

@@ -469,3 +469,6 @@ that UI exists or is complete. See THEME_CURRENT_RESOURCES_2026-12-19.md.
 
 
 WordPad bitmap lifetime: `control_panel/wordpad_art.py` wraps the source-bound shared role frames only for explicitly catalogued lifetime planes. Marker DDB colors retain birth device indices; XOR uses cached birth ButtonText. Prepare on appearance changes, draw cached surfaces, preserve tagged coverage on reuse. Three-profile native fresh/causal gates:882 comparisons,994968pixels exact; see WORDPAD_THEME_COLORS_2026-12-20.md. Do not apply this lifetime policy to unrelated controls or infer truecolor/dither/mode-switch acceptance. Caption/menu/status and whole-window parity remain separate gates.
+
+
+WordPad chrome typography: reuse `window_caption.draw_text` and opt-in restored `draw_frame_edges`; `control_panel/menu_typography` preserves original GtkAccelLabel ownership and measures per-font heading widths. `status_bar.draw_wordpad_status` uses the independently measured control font, not the NCM status request. `LiveContext.set_fill_rule` mirrors Cairo clip holes into coverage. Native validator: `tools/check_wordpad_typography.py`, pinned `config/wordpad-typography-reference.json`, complete asset inventory required. See WORDPAD_CHROME_2026-12-20.md for72 primitive passes,50 remaining whole-window differences and unfinished larger metrics/workflows.

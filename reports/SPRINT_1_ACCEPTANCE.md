@@ -637,3 +637,9 @@ Final source200 shared-sheet/focus candidate:18 exact native row/input compariso
 
 
 WordPad lifetime follow-up: native birth-device-index/XOR marker defect corrected;882 prepared runtime-art comparisons pass994968 pixels,including previously failing fresh states. Candidate5 ordinary nonadmin guest launch and XTest edit/selection/clipboard preservation across themes pass;source202/assets3099 verified.19 WordPad tests pass. Whole-window7490-pixel font/border failure remains;visibleV38 unchanged. See WORDPAD_THEME_COLORS_2026-12-20.md.
+
+
+20 December WordPad chrome:72 native primitive comparisons pass717192 pixels across independent OSR2.5 configurations; expanded gate caught/fixed a Menu-versus-ButtonFace seam. Caption/menu/status/frame and shared even-odd coverage are corrected. Candidate9 guest click/hover/Escape and live edit preservation pass at800/1280; whole-window remains50 differing pixels,no masks. No full-app/themes/scaling acceptance or visibleVM promotion. See WORDPAD_CHROME_2026-12-20.md.
+
+
+Final WordPad chrome candidate10 independently repeats normal nonadmin menu/editor input at800/1280,204 source/3099 assets verified,whole Dangerous50/default35 pixels different. No visibleVM promotion. The contrast-seam primitive gate remains72/72 exact. See WORDPAD_CHROME_2026-12-20.md for frozen archives and residual work.

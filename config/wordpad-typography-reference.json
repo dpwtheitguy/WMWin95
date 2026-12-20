@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "scope": "English96dpi OSR2.5 WordPad4.0.950.0 restored600x411 at800x600x8: stock, independent color vectors and native NCM font lifetime states. No whole-app/other-preset/DPI/profile acceptance.",
+  "conditions": {
+    "window": [
+      80,
+      65,
+      600,
+      411
+    ],
+    "screen": [
+      800,
+      600
+    ],
+    "bpp": 8,
+    "dpi": 96,
+    "lcid": 1033,
+    "os": [
+      4,
+      0,
+      1111
+    ]
+  },
+  "labels": [
+    "_File",
+    "_Edit",
+    "_View",
+    "_Insert",
+    "F_ormat",
+    "_Help"
+  ],
+  "regions": {
+    "caption_text": [
+      104,
+      69,
+      518,
+      18
+    ],
+    "menu_band": [
+      84,
+      88,
+      592,
+      20
+    ],
+    "status_band": [
+      84,
+      454,
+      592,
+      18
+    ],
+    "restored_frame": {
+      "rect": [
+        80,
+        65,
+        600,
+        411
+      ],
+      "ring": 4
+    }
+  },
+  "status_control_font": "Actual HWND59393 remains MS Sans Serif,-11,400 in both existing and freshly launched themed windows; not the requested NCM status font.",
+  "cases": [
+    {
+      "profile": "osr2_5-classic",
+      "group": "vectors",
+      "state": "stock",
+      "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/stock.json",
+      "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-stock.png"
+    },
+    {
+      "profile": "osr2_5-classic",
+      "group": "vectors",
+      "state": "cal1",
+      "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal1.json",
+      "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal1.png"
+    },
+    {
+      "profile": "osr2_5-classic",
+      "group": "vectors",
+      "state": "cal2",
+      "metadata": "private/theme-wordpad-color-roles-20261219/classic-colors1/cal2.json",
+      "image": "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal2.png"
+    },
+    {
+      "profile": "osr2_5-classic",
+      "group": "font-lifetime",
+      "state": "stock",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/stock.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-stock.png"
+    },
+    {
+      "profile": "osr2_5-classic",
+      "group": "font-lifetime",
+      "state": "cal1",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal1.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal1.png"
+    },
+    {
+      "profile": "osr2_5-classic",
+      "group": "font-lifetime",
+      "state": "cal2",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal2.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal2.png"
+    },
+    {
+      "profile": "osr2_5-ie4",
+      "group": "vectors",
+      "state": "stock",
+      "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/stock.json",
+      "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-stock.png"
+    },
+    {
+      "profile": "osr2_5-ie4",
+      "group": "vectors",
+      "state": "cal1",
+      "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal1.json",
+      "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal1.png"
+    },
+    {
+      "profile": "osr2_5-ie4",
+      "group": "vectors",
+      "state": "cal2",
+      "metadata": "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal2.json",
+      "image": "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal2.png"
+    },
+    {
+      "profile": "osr2_5-ie4",
+      "group": "font-lifetime",
+      "state": "stock",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/stock.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-stock.png"
+    },
+    {
+      "profile": "osr2_5-ie4",
+      "group": "font-lifetime",
+      "state": "cal1",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal1.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal1.png"
+    },
+    {
+      "profile": "osr2_5-ie4",
+      "group": "font-lifetime",
+      "state": "cal2",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal2.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal2.png"
+    },
+    {
+      "profile": "osr2_5-ie4-plus95",
+      "group": "vectors",
+      "state": "stock",
+      "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/stock.json",
+      "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-stock.png"
+    },
+    {
+      "profile": "osr2_5-ie4-plus95",
+      "group": "vectors",
+      "state": "cal1",
+      "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal1.json",
+      "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal1.png"
+    },
+    {
+      "profile": "osr2_5-ie4-plus95",
+      "group": "vectors",
+      "state": "cal2",
+      "metadata": "private/theme-wordpad-color-roles-20261219/plus-colors1/cal2.json",
+      "image": "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal2.png"
+    },
+    {
+      "profile": "osr2_5-ie4-plus95",
+      "group": "font-lifetime",
+      "state": "stock",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/stock.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-stock.png"
+    },
+    {
+      "profile": "osr2_5-ie4-plus95",
+      "group": "font-lifetime",
+      "state": "cal1",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal1.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal1.png"
+    },
+    {
+      "profile": "osr2_5-ie4-plus95",
+      "group": "font-lifetime",
+      "state": "cal2",
+      "metadata": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal2.json",
+      "image": "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal2.png"
+    }
+  ],
+  "pins": {
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/probe.c": "33297d0c72cb983fc57bdc1d770fcf77204807601f8b937455d382d79c2f8a66",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/capture.py": "9c973a0c64051e4c0733da84c04b0105fe9efd27bfa6b1f31da5d0a4efb7f03f",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/build-receipt.json": "29ff4de9afa1302ce78bf51e59193bb07ac58a71d3a81cf3077f53ceab9bba33",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/restore-diff.json": "cc29b88e0fab6e721e89fb05bcd2d4c3a38eb3f82a566365bc100bc9394cbf9f",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/stock.json": "ff424aa4bf0089509d1e5856c687127012f258f2c40a4113e1f9e1c3bfe8465e",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/state-stock.png": "02c66316628d7ca7afd6ab0e2efccfa265888eb6215e3d896b634184f553ef23",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/cal1.json": "2495cf7506781cf6f26c8233c1bcee6bff4acc2170383bb85e39ccd6a6614efd",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal1.png": "2837f6e00dae7a8968f57f1bacb5ec2bea283cd2005b81afb60a984a27a839bc",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/cal2.json": "1e6c7524b6484a39a832b3da183315f00c42dd520a2c0f9c94ed30e6534ce362",
+    "private/theme-wordpad-color-roles-20261219/classic-colors1/state-cal2.png": "2a9b1911c6d49bcd1a143e9ca7043d2f35cf406cf645e4d9ec07d987a52b14da",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/probe.c": "b185017e6273d4b9c2586ebe8f3c8f0034bdc54312ec2b0e288f2f0dd486efd1",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/capture.py": "cd3c5f5972739af4790ca47bc85961bb1cf8bec0a56064e858155a0fc18a0e22",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/build-receipt.json": "95846167ff81a935e72248ab25e5b2af543548bce0d42ec591c07cda8f3b5e96",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/restore-diff.json": "9b7cdc429d218607d02b58d3acec20a0e86ba2a7e6b00cebd59a56f588129890",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/stock.json": "bc2b2b039aebef06ce381331582e26c2c4504f7b263fb6c82be0fe585f8f7ded",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-stock.png": "93289f80f764cb74268bba32d2756b057814ea579481a7d98be55983acd7c255",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal1.json": "1230b0de922e9e9d336fd2a5b96d12866f0e544d3fce7b9c39b4fc37e2dcd24f",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal1.png": "4dc0589e4f74a56dcd341bf2d10e7e5b5703ac766ddfd3daaa2a595cba263b53",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/cal2.json": "c206a6eb7d3be1a7742c3a45d0eb1d12b3fb39963799dcd4c5e7c566385da0d0",
+    "private/wordpad-theme-colors-20261219/native-font-life/classic-font1/state-cal2.png": "32e73b45e38544cddf8354e813a88e74394e160cda67c3c11dae562f2eed0918",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/probe.c": "33297d0c72cb983fc57bdc1d770fcf77204807601f8b937455d382d79c2f8a66",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/capture.py": "9c973a0c64051e4c0733da84c04b0105fe9efd27bfa6b1f31da5d0a4efb7f03f",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/build-receipt.json": "29ff4de9afa1302ce78bf51e59193bb07ac58a71d3a81cf3077f53ceab9bba33",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/restore-diff.json": "d8d377550428f884a305012d951da29470f4f5af4fa78f59eed6bb1e9f8deb90",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/stock.json": "fa1890c9717a2547dd0d504444ca236bd714302ab234694155cb6e1fb14a3e30",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-stock.png": "5456fb0d5fef23399e7acb3526849aafd8cc2cde3972b303e70d52eea62fa02e",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal1.json": "8759e04350f736e1234d8aaf230abaef57a1bf596f981fd46f3cb95f7c2cdb4c",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal1.png": "d4bb997c787116f8a61f9460a8a444056cc9f0b1e9265b11f504c4cd66bf22d2",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/cal2.json": "be92b8260fc37769e88c111741201576366c560ddd97749d1cd8c39996348afe",
+    "private/theme-wordpad-color-roles-20261219/ie4-colors1/state-cal2.png": "b12a51529d66c0f03681c9ebaec1a8a879b2fe51738c416ee808c691029c688f",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/probe.c": "b185017e6273d4b9c2586ebe8f3c8f0034bdc54312ec2b0e288f2f0dd486efd1",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/capture.py": "cd3c5f5972739af4790ca47bc85961bb1cf8bec0a56064e858155a0fc18a0e22",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/build-receipt.json": "95846167ff81a935e72248ab25e5b2af543548bce0d42ec591c07cda8f3b5e96",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/restore-diff.json": "a2039959c5026e21b3fb3459fe19357980e4e3fb17794735c6dbcaf178fe4ce5",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/stock.json": "af31129ecc526de9984f2627b65c15dc95b0699913f64e6b35a4b032481add12",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-stock.png": "96bc651c110c4acf1627e2924bb34ed483520bd870ac39bc9ed88172623d3b14",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal1.json": "6b3ea99d3af53f598c768dfaa5d30fedb222804aec5583d8ec70b6b6ab602fad",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal1.png": "b244c961a580fb76ee08837e0d55b141ac64290d4764eae85febc49e38154c97",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/cal2.json": "8349280e95245f40181379fbf32457bd86754903bb6a02dcbf99d99755eee58a",
+    "private/wordpad-theme-colors-20261219/native-font-life/ie4-font1/state-cal2.png": "e5a9b5c11cf880882717cdd70017bb3dbf3f8bd0aef39b3364290e87be0ba1c9",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/probe.c": "33297d0c72cb983fc57bdc1d770fcf77204807601f8b937455d382d79c2f8a66",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/capture.py": "9c973a0c64051e4c0733da84c04b0105fe9efd27bfa6b1f31da5d0a4efb7f03f",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/build-receipt.json": "29ff4de9afa1302ce78bf51e59193bb07ac58a71d3a81cf3077f53ceab9bba33",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/restore-diff.json": "ac6b4831389fabeccd6be515c691859249807bc91755d104cc1b440edb9a127a",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/stock.json": "6794051f4567b141412f6785b0c8db35b83a0205ffe0b2b6e4ddd9f38a91c940",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/state-stock.png": "cdec6ff151e5af2c97e90afb91a8f1818004b9225279c8b78ffde970fe9282d7",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/cal1.json": "6b505371a6bd08a32ca8e8173f8652a25cf5ff472e483eb2aa786f26c5b73038",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal1.png": "46396db8429f9ff84f64a44e3a39dfa477907e3cf73b93210922fb0a52dbdb86",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/cal2.json": "5e65bb511d07b94d0424815fe855a5f0df7fa4c0c68ab37df4221e7bb35e6c68",
+    "private/theme-wordpad-color-roles-20261219/plus-colors1/state-cal2.png": "a724e6796725973c9dab5d53c81a966f13e31492aa7e8a1986e3c55f96ba1d0d",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/probe.c": "b185017e6273d4b9c2586ebe8f3c8f0034bdc54312ec2b0e288f2f0dd486efd1",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/capture.py": "cd3c5f5972739af4790ca47bc85961bb1cf8bec0a56064e858155a0fc18a0e22",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/build-receipt.json": "95846167ff81a935e72248ab25e5b2af543548bce0d42ec591c07cda8f3b5e96",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/restore-diff.json": "dfbd72c402f7a63fb72f59b10c660ddf8659332a060ac775270fb28582d22105",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/stock.json": "5a2f38fbd4e38c3e81f605509f93e0083583e5dba608935267e74cbc1e001222",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-stock.png": "ca21d053a18999a5c7c880d489f760f6249bee3db186a3160dfa0e1a9d4d8d7f",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal1.json": "ce19d5b1b0372b9a89fbd81728cc8470539b9e3fe9e9b0152d37522bbbf378b4",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal1.png": "33656b6f786bb901f6f06e804af00983066e3f272c1e6de35892277d90c613f2",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/cal2.json": "076670ec765562faa108e4288417a3f45d5041d1eb2cffa9bc4cacd5cbcb38d9",
+    "private/wordpad-theme-colors-20261219/native-font-life/plus-font1/state-cal2.png": "7a0160acfcb68df9557fc67a990c4567584d7064f23e68e995df2bfc7859c347",
+    "private/theme-wordpad-audit-20261219/plus-compare1/themed.json": "bd122985d5bed58c0d762a664177c08620e5fc5dd2cd53d90b63f2fe5099ac17"
+  },
+  "font_lifetime_requested_values_from": {
+    "metadata": "private/theme-wordpad-audit-20261219/plus-compare1/themed.json",
+    "sha256": "bd122985d5bed58c0d762a664177c08620e5fc5dd2cd53d90b63f2fe5099ac17"
+  }
+}
