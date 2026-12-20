@@ -848,3 +848,13 @@ menu bands now match,removing163944 wrong pixels.77 tests and both guest input
 matrices pass;wholewindows remain16/52 exact. Added measured menubar cost is
 0.174–0.227ms/draw;no zero-cost or full-app claim. See
 [report](WORDPAD_LIVE_PALETTE_2026-12-20.md).
+
+## Winver and System Information commands — 20 December 2026
+
+Integrated traditional Run aliases and original private Winver icon/body layout.
+Agent v10 passes36 guest scenarios repeated at800/1280 and30 named native
+Winver region comparisons across three OSR2.5 configurations. Combined-source
+targeted backend/alias,asset,audit and live-palette units pass. Guest evidence
+belongs to the agent source,not the combined release;not deployed. Exact Office95
+MSInfo visuals,classic Print UI,indexed-mode integration and packaged Run gates
+remain incomplete. See [report](SYSTEM_INFORMATION_2026-12-20.md).

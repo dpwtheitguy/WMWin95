@@ -2322,6 +2322,57 @@
           ]
         }
       }
+    },
+    {
+      "id": "APP-SYSTEM-INFORMATION-COMMANDS",
+      "title": "Windows95-era Winver and Office95 System Information Run commands",
+      "owner": "root",
+      "implementation": "Integrated winver/msinfo32 bare and .exe aliases with case-insensitive resolver. Native small Winver layout/original private icon; factual Win95LX identity. Read-only Linux system/display/process/module/optional printing inventory, Find/Copy/Refresh/Save/Print.",
+      "validation": "Agent v10 source:36 distinct guest scenarios repeated at800/1280,30 exact named Winver native region comparisons across three prepared OSR2.5 configurations;134 captures reviewed. Combined source targeted units pass; no combined-source guest/package acceptance inherited.",
+      "delivery": "Integrated into codex/theme-audio-gui; not packaged or deployed to visible user VM.",
+      "next_action": "Validate combined core package/upgrade and Run in isolated guest; Office95 reference inventory, classic Print UI, indexed palette/theme integration and remaining native/physical input gates.",
+      "source_files": [
+        "src/win95lx/apps/winver.py",
+        "src/win95lx/apps/system_information.py",
+        "src/win95lx/control_panel/diagnostic_inventory.py",
+        "src/win95lx/shell/run_dialog.py",
+        "src/win95lx/shell/accessories.py",
+        "tools/stage_winver_assets.py"
+      ],
+      "evidence": [
+        "reports/SYSTEM_INFORMATION_2026-12-20.md",
+        "private/system-information-qa-20261220/final-summary.json",
+        "private/system-information-qa-20261220/root-integration1/receipt.json"
+      ],
+      "blockers": [
+        "Exact authorized Office95 MSInfo32 reference executable is unavailable; functionality is implemented but historical pixel parity remains not_tested."
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Winver stock caption,OK,left border,original icon and icon/body whitespace only; two adapted identity strings retain measured bounds. OSR2.5 native800x600/8bpp against isolated candidate800/1280 truecolor. No full-window/MSInfo/nonstock/release acceptance.",
+          "evidence": [
+            "reports/SYSTEM_INFORMATION_2026-12-20.md",
+            "private/system-information-qa-20261220/final-summary.json"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Winver stock caption,OK,left border,original icon and icon/body whitespace only; two adapted identity strings retain measured bounds. OSR2.5 native800x600/8bpp against isolated candidate800/1280 truecolor. No full-window/MSInfo/nonstock/release acceptance.",
+          "evidence": [
+            "reports/SYSTEM_INFORMATION_2026-12-20.md",
+            "private/system-information-qa-20261220/final-summary.json"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Winver stock caption,OK,left border,original icon and icon/body whitespace only; two adapted identity strings retain measured bounds. OSR2.5 native800x600/8bpp against isolated candidate800/1280 truecolor. No full-window/MSInfo/nonstock/release acceptance.",
+          "evidence": [
+            "reports/SYSTEM_INFORMATION_2026-12-20.md",
+            "private/system-information-qa-20261220/final-summary.json"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {
