@@ -582,3 +582,6 @@ V34 delivered native Visuals solid black focus frame;39 units,216 guest row/inpu
 
 
 V35 delivered nine Themes preview WindowText label roles and teardown-safe live repaint.47 units;216 actual guest row/input cases,108 page-label checks,all13 color presets/two sizes,live changes/rollback on three pages.90 exact label regions plus16 list regressions and normal USB desktop checks pass.31 settings preserved;two snapshots verified. Initial missing-listener failure, tooltip interference and anomalous native paint capture preserved;two repeated native sessions qualify the stable edge. Whole Themes remains incomplete; see THEME_PREVIEW_LABELS_2026-12-19.md.
+
+
+Default-theme asset cause identified: preparation erased DEFAULT.THM's four COOL.DLL associations. Candidate now retains original32/16px pairs;58 targeted units pass and four32px native regions match exactly.16px/full bundle/Apply/filename gates pending,V35 remains live. A rejected model fallback passed24 guest row cases but failed empty-bin pixels and was removed. Suspected main clipping was disproved by full-frame decoded equality; no workaround. See THEME_DEFAULT_ICONS_2026-12-19.md.

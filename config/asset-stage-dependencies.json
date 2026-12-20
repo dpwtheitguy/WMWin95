@@ -274,6 +274,7 @@
         "src/win95lx/control_panel/wallpaper.py",
         "src/win95lx/shell/widgets.py",
         "tools/pixels.py",
+        "tools/resources.py",
         "tools/stage_theme_icons.py"
       ]
     },
@@ -283,7 +284,8 @@
         "private/reference/media/plus/PLUS.INF"
       ],
       "notes": [
-        "Input path absence is significant, including optional evidence/media roots; hash complete recursive directory path inventory and bytes."
+        "Input path absence is significant, including optional evidence/media roots; hash complete recursive directory path inventory and bytes.",
+        "DEFAULT.THM retains its COOL.DLL icon indices and emits eight original two-size4bpp assets; hash producer/helper closure and full Plus input inventory. Native16px and complete delivery gates remain pending."
       ],
       "upstream_outputs": [
         "themes-library.json from stage_theme_icons, preserving icon/saver definitions"
@@ -300,7 +302,9 @@
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/wallpaper.py",
         "src/win95lx/shell/widgets.py",
-        "tools/stage_theme_appearance.py"
+        "tools/resources.py",
+        "tools/stage_theme_appearance.py",
+        "tools/stage_theme_icons.py"
       ]
     },
     "stage_theme_customization_assets": {

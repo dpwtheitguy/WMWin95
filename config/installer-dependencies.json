@@ -864,6 +864,26 @@
         "private/theme-namespace-small-20261219/native2-plus"
       ],
       "installation": "During setup run stage_namespace_small_icons after base assets. Preserve original16px group18 variants; default IE4 artifact, separate classic/Plus profile records. Existing Python PNG decoder only; no new package, architecture, service, host font installation or applet-click extraction."
+    },
+    {
+      "kind": "desktop-themes-default-icon-setup-extension",
+      "status": "candidate_prepared_not_delivered",
+      "private_inputs": [
+        "private/cabsets/plus95/COOL.DLL",
+        "private/cabsets/plus95/DEFAULT.THM"
+      ],
+      "input_sha256": {
+        "private/cabsets/plus95/COOL.DLL": "7edea8f57a00b0c0ad60c1fa21ab22bb2b5c6def1d9a3054a67aa5819942114a",
+        "private/cabsets/plus95/DEFAULT.THM": "50cf592d2faa818c2a6f93f2ea21b8bf1a62d9674bbd79bee3785a0e79695205"
+      },
+      "runtime_packages": [],
+      "services": [],
+      "architectures": [],
+      "installation": "Setup only: stage_theme_appearance retains DEFAULT.THM associations and prepares original32/16px4bpp COOL.DLL variants through stage_theme_icons.stage_default. Do not extract/install from an applet handler. Full bundle and native16px/guest effects gates remain.",
+      "evidence": [
+        "reports/THEME_DEFAULT_ICONS_2026-12-19.md",
+        "private/theme-default-visuals-20261219/prepared/provenance.json"
+      ]
     }
   ],
   "installer_requirements": [

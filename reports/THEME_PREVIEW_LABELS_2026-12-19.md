@@ -22,4 +22,7 @@ Public reproducible checker: dev/check_theme_preview_labels.py with config/theme
 
 ## Remaining work
 
-Current icon filenames/resource provenance, valid native pointer assignment semantics, modern/stale tooltip behavior, main-sheet clipping/body theme inheritance, app consumer colors/fonts/metrics, and functional-level switching remain incomplete. Saver animation preview remains separately deferred. This increment does not accept whole-window or whole-applet parity.
+Current icon filenames/resource provenance, valid native pointer assignment semantics, modern/stale tooltip behavior, body theme inheritance, app consumer colors/fonts/metrics, and functional-level switching remain incomplete. Saver animation preview remains separately deferred. This increment does not accept whole-window or whole-applet parity.
+
+
+Follow-up correction: the suspected main-sheet clipping was disproved by decoded full-window comparison: reopened,moved,isolated guest and offscreen frames match266,541pixels exactly. See THEME_DEFAULT_ICONS_2026-12-19.md. No clipping workaround was introduced.

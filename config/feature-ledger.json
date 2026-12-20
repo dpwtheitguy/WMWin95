@@ -508,7 +508,7 @@
         "status": "incomplete",
         "report": "Pointers, Sounds, etc... opens Preview with a Visuals tab that appears unfinished in the user VM.",
         "source": "src/win95lx/apps/theme_previews.py",
-        "required_followup": "Current icon filename/resource provenance and valid pointer assignment semantics; stale tooltip,main-sheet clipping and remaining app/theme parity. Whole Themes and missing releases remain incomplete.",
+        "required_followup": "Complete original Windows Default icon/filename preparation and actual Apply/reset validation; stale tooltip and remaining app/theme parity. Suspected main clipping disproved by full decoded equality.",
         "priority": "Themes completion; screen-saver animation preview remains separately deferred.",
         "evidence": "reports/THEME_VISUALS_AUDIT_2026-12-19.md",
         "validation": "36 related units;48 UID1001 isolated row/input cases at800/1280; actual normal Run and USB selection. Stock78x62 network picture exact at native800,zero/4836pixels. Provider custom/reset checked directly, not Apply UI.",
@@ -535,7 +535,15 @@
           "validation": "47 units;216 guest row/input cases,108 label-page checks,live color/rollback all3pages at800/1280.90 exact label regions plus16 list regressions. Native800 PlusOSR2.5 only;larger fixed-raster compatibility. Initial failures preserved;two independent native repeats qualify stable edge.",
           "delivery": "V35 524ee2c82d4da682 active,198 source/3047 assets,31 settings unchanged,both snapshots verified.",
           "evidence": "reports/THEME_PREVIEW_LABELS_2026-12-19.md",
-          "next_action": "Current filename/resource semantics,tooltip fidelity,main-sheet clipping and broader app theme inheritance;no missing-release inheritance."
+          "next_action": "Default icon/filename semantics,tooltip fidelity and broader app theme inheritance;no missing-release inheritance."
+        },
+        "default_icon_preparation_2026_12_19": {
+          "status": "incomplete",
+          "implementation": "Candidate producer retains DEFAULT.THM COOL.DLL indices16/17/20/21 and prepares eight32/16px4bpp outputs;no runtime delivery.",
+          "validation": "58 targeted units including six default-asset tests;previous producer fails integration regression. Four native32px regions/4096pixels exact.16px and actual Apply/Cancel/reset,persistence,filename and complete bundle gates pending.",
+          "evidence": "reports/THEME_DEFAULT_ICONS_2026-12-19.md",
+          "delivery": "Not promoted;V35 remains live. Rejected generic fallback failed empty-bin picture by258pixels and was removed.",
+          "next_action": "Qualify16px source/filename bindings,complete bundle and guest effects;correct native probe stale theme diagnostic. No missing-release inheritance."
         }
       }
     },
