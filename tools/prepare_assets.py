@@ -143,6 +143,7 @@ def main():
     jobs += [('stage_screensaver_assets',savers),('theme_descriptions',descriptions),('stage_fonts_assets','stage'),('collect_font_library',fonts)]
     records=[];upstream=set();report=[];started=time.perf_counter()
     jobs.append(('stage_addremove_assets','stage'))
+    jobs.append(('stage_property_sheet_roles','stage'))
     jobs.append(('stage_setup_icon','stage'))
     jobs.append(('stage_taskbar_assets','stage'))
     jobs.append(('stage_start_customization_assets','stage'))

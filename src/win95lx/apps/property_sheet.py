@@ -23,7 +23,11 @@ class PropertySheet(Gtk.Window):
         self.shell=shell;self.assets=self.dialog_assets=shell.assets
         self.set_transient_for(shell);self.set_decorated(False);self.set_resizable(False)
         self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
+        self._frame_names=()
         self.frames=self.load_frames()
+        from win95lx.control_panel.property_frames import load
+        self._theme_frames=load(self.assets,self._frame_names,self.frames) if self._frame_names else None
+        self._theme_models=[self._theme_frames] if self._theme_frames is not None else []
         icon=self.assets/f'cpl-{self.asset_prefix}-32.png'
         if icon.exists():self.set_icon(GdkPixbuf.Pixbuf.new_from_file(str(icon)))
         self.tab=0;self.hits=[];self.disabled=[];self.button_specs=[];self.command_mnemonics={};self.command_actions={('ok',),('cancel',)};self.focus_action=None;self.pressed=None;self.press_inside=True;self.dragging=None;self.caption_drag=None;self.caption_active=True
@@ -45,7 +49,8 @@ class PropertySheet(Gtk.Window):
             begin_frame=self._qualified_palette_regions.clear)
 
     def load_frames(self):
-        return [cairo.ImageSurface.create_from_png(str(self.assets/f'{self.asset_prefix}-{tab}-frame.png')) for tab in self.tabs]
+        self._frame_names=tuple(f'{self.asset_prefix}-{tab}-frame.png'for tab in self.tabs)
+        return [cairo.ImageSurface.create_from_png(str(self.assets/name))for name in self._frame_names]
 
     def qualify_palette_region(self,region):
         """Register already-resolved pixels in physical window coordinates.
@@ -66,10 +71,22 @@ class PropertySheet(Gtk.Window):
         x,y,w,h=rect
         return (x,y+self.body_offset,w,h) if y>=22 else (x,y+self.body_offset//2,w,h)
     def _appearance_changed(self):
+        from win95lx.control_panel.property_frames import prepare_all
+        prepare_all(self._theme_models,appearance.values['colors'],appearance.color_state)
         self.area.set_size_request(*self.physical_size)
         if self.get_realized():self.resize(*self.physical_size)
         self.area.queue_draw()
+    def register_theme_model(self,model):
+        if model is not None:
+            model.prepare(appearance.values['colors'],appearance.color_state)
+            self._theme_models.append(model)
+        return model
+
     def _appearance_destroyed(self,*_):
+        for model in self._theme_models:model.close()
+        self._theme_frames=None
+        self._theme_models.clear()
+        if hasattr(self,'_qualified_palette_regions'):self._qualified_palette_regions.clear()
         if self._appearance_changed in appearance.listeners:appearance.listeners.remove(self._appearance_changed)
     def _appearance_event(self,handler,area,event):
         if not self.body_offset:return handler(area,event)
@@ -104,7 +121,7 @@ class PropertySheet(Gtk.Window):
             p.text(self.title,5,3+max(0,(17+delta-font.height)//2),'TitleText' if self.caption_active else 'InactiveTitleText',bold=font is self.shell.font,role='caption')
             # Original caption command glyphs stay centered and are never palette-swapped.
             for x in (w-39,w-21):
-                p.cr.save();p.cr.rectangle(x,4+delta//2,16,15);p.cr.clip();p.image(self.frames[self.tab],0,delta//2);p.cr.restore()
+                p.cr.save();p.cr.rectangle(x,4+delta//2,16,15);p.cr.clip();self._paint_frame(p,0,delta//2);p.cr.restore()
         return result
 
     def mapped(self,*_):
@@ -119,8 +136,12 @@ class PropertySheet(Gtk.Window):
         if command:self.command_actions.add(action)
     @staticmethod
     def contains(rect,x,y):a,b,w,h=rect;return a<=x<a+w and b<=y<b+h
+    def _paint_frame(self,p,x=0,y=0):
+        if self._theme_frames is None:p.image(self.frames[self.tab],x,y)
+        else:self._theme_frames.draw(p,self.tab,x,y)
+
     def sprite(self,p,rect,x,y):
-        sx,sy,w,h=rect;p.cr.save();p.cr.rectangle(x,y,w,h);p.cr.clip();p.image(self.frames[self.tab],x-sx,y-sy);p.cr.restore()
+        sx,sy,w,h=rect;p.cr.save();p.cr.rectangle(x,y,w,h);p.cr.clip();self._paint_frame(p,x-sx,y-sy);p.cr.restore()
 
     def button(self,p,label,rect,action,enabled=True,reason=None):
         # Defer painting until every command is registered: native sheets have
@@ -130,7 +151,8 @@ class PropertySheet(Gtk.Window):
         elif reason:self.disabled.append((rect,reason))
 
     def draw(self,_area,cr):
-        self.hits=[];self.disabled=[];self.button_specs=[];self.command_mnemonics={};self.command_actions=set();p=Painter(cr,self.shell.font);p.image(self.frames[self.tab],0,0)
+        self.hits=[];self.disabled=[];self.button_specs=[];self.command_mnemonics={};self.command_actions=set();p=Painter(cr,self.shell.font)
+        self._paint_frame(p)
         w,h=self.size
         if not self.caption_active:
             p.fill(3,3,w-6,17,SHADOW);p.text(self.title,5,4,LIGHT,bold=True)

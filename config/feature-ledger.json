@@ -1804,9 +1804,9 @@
       "id": "ADDREMOVE-THEME-COLORS",
       "title": "Add/Remove Programs full theme inheritance",
       "owner": "root",
-      "implementation": "candidate_partial",
-      "validation": "Four contrasting-role unit checks;prior exact V38source fails3,new helper passes4. All31AddRemove units and6theme-audit units pass. Native color captures preserved across prepared OSR2.5classic/IE4/Plus;role ambiguity holds staging,not candidate acceptance.",
-      "delivery": "Not delivered. Visible V38body/check artwork remains stock-gray;live list/text candidate only in development checkout.",
+      "implementation": "partial: shared source-bound prepared property-sheet frames, atomic refresh/destruction and profile selection; fixed native owner-drawn checks preserved",
+      "validation": "Partial: native OSR2.5 classic/IE4/Plus stock and two independent role vectors qualified; 27 native fixed-checkbox states exact. Latest isolated UID1001 candidate passes36 body/intro regions per800x600 and1280x720,304560 total pixels0 differences; physical input, whole-window, font/metric and all13-preset gates remain open.15 new unit contracts pass;31 AddRemove and13 bundle tests pass.",
+      "delivery": "Draft candidate only; visible V38 unchanged. See reports/PROPERTY_SHEET_THEME_COLORS_2026-12-19.md.",
       "next_action": "Disambiguate native role vectors,stage cached body/check planes with exact source identities;then all13themes/custom contrast,live/reopen/keyboard/pointer/ApplyCancel and warm repaint latency tests before release.",
       "source_files": [
         "src/win95lx/apps/addremove.py",

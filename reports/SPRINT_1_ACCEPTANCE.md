@@ -623,3 +623,7 @@ User AddRemove theme report:fixed captured body and explicit live list/text colo
 
 
 Shared theming priority broadened per user:AddRemove,DateTime,allCPL bodies and WordPad. V38source inventory16direct PropertySheet consumers is review scope,not proof all fail. Fresh actual nonadmin V38WordPad4-state capture matches native configuredcolors/fonts/metrics but whole600x411image fails213186pixels,no masks;paired image preserved. No applet or all-profile acceptance. See CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md and WORDPAD_THEME_V38_2026-12-19.md.
+
+## 19 December: shared property-sheet theme candidate
+
+See PROPERTY_SHEET_THEME_COLORS_2026-12-19.md. Latest isolated Add/Remove rendering passes72 native-region comparisons across800/1280 and three OSR2.5 configurations;304,560 pixels,0 differences.15 new contracts/producer tests pass. No whole-applet or release acceptance; visible V38 unchanged. Remaining all-preset, focus, input, font/metric and performance gates are explicit in that report.

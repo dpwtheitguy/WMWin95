@@ -156,8 +156,6 @@ class AddRemoveWindow(ComponentList,PropertySheet):
   super().__init__(shell)
   profile=getattr(shell,'control_panel_profile','ie4')
   if profile not in ('classic','ie4','plus'):raise ValueError('Unknown Control Panel reference profile.')
-  paths=[self.assets/f'addremove-{profile}-{tab}-frame.png'for tab in self.tabs]
-  if all(path.is_file()for path in paths):self.frames=[cairo.ImageSurface.create_from_png(str(path))for path in paths]
   inactive=self.assets/f'addremove-{profile}-inactive-caption.png'
   self.inactive_caption=cairo.ImageSurface.create_from_png(str(inactive))if inactive.is_file()else None
   self.load_art();self.area.connect('scroll-event',self.wheel);self.connect('destroy',self.closed);self.focus_action=('install',)
@@ -183,6 +181,13 @@ class AddRemoveWindow(ComponentList,PropertySheet):
     return False
    GLib.idle_add(done)
   Thread(target=worker,daemon=True).start()
+ def load_frames(self):
+  profile=getattr(self.shell,'control_panel_profile','ie4')
+  if profile not in ('classic','ie4','plus'):raise ValueError('Unknown Control Panel reference profile.')
+  names=tuple(f'addremove-{profile}-{tab}-frame.png'for tab in self.tabs)
+  if not all((self.assets/name).is_file()for name in names):return super().load_frames()
+  self._frame_names=names
+  return [cairo.ImageSurface.create_from_png(str(self.assets/name))for name in names]
  def closed(self,*_):
   self.alive=False;self.generation+=1;self.cancel_event.set()
   for child in tuple(self.children):child.destroy()

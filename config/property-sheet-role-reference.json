@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "scope": "Prepared OSR2.5 classic/IE4/Plus color roles,800x600x8,96dpi,English1033. Unknown pixels remain fixed;no whole-applet/font/input acceptance.",
+  "pins": {
+    "private/addremove-theme-20261219/native5-classic/ORIGINAL.CPL": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6",
+    "private/addremove-theme-20261219/native5-classic/COLORS.EXE": "e44bcb35ea86688ba454976a5d9f077eccfb6d3accd0e5e7dc85a85988261a8f",
+    "private/addremove-theme-20261219/native5-classic/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e",
+    "private/addremove-theme-20261219/build5.json": "996f78d0ab6f4f3bb3bc08c5f2ed019999c66053badc7601c8cd1409bbfcac6e",
+    "private/addremove-theme-20261219/native7-classic/ORIGINAL.CPL": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6",
+    "private/addremove-theme-20261219/native7-classic/COLORS.EXE": "44eaa1fa9144435a47aec025c26d5daee79b0bcac61037c16c010b90149172d5",
+    "private/addremove-theme-20261219/native7-classic/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e",
+    "private/addremove-theme-20261219/build7.json": "edefe8a023e5bffc795065beed0a3535c8e44b55fcd90375ca0e5fa793faa6c6",
+    "private/addremove-theme-20261219/native5-ie4/ORIGINAL.CPL": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6",
+    "private/addremove-theme-20261219/native5-ie4/COLORS.EXE": "e44bcb35ea86688ba454976a5d9f077eccfb6d3accd0e5e7dc85a85988261a8f",
+    "private/addremove-theme-20261219/native5-ie4/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e",
+    "private/addremove-theme-20261219/native7-ie4/ORIGINAL.CPL": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6",
+    "private/addremove-theme-20261219/native7-ie4/COLORS.EXE": "44eaa1fa9144435a47aec025c26d5daee79b0bcac61037c16c010b90149172d5",
+    "private/addremove-theme-20261219/native7-ie4/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e",
+    "private/addremove-theme-20261219/native5-plus/ORIGINAL.CPL": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6",
+    "private/addremove-theme-20261219/native5-plus/COLORS.EXE": "e44bcb35ea86688ba454976a5d9f077eccfb6d3accd0e5e7dc85a85988261a8f",
+    "private/addremove-theme-20261219/native5-plus/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e",
+    "private/addremove-theme-20261219/native7-plus/ORIGINAL.CPL": "0c3942d94b8401c59385544f0832570def5f8189328896990765d0bed8f21fa6",
+    "private/addremove-theme-20261219/native7-plus/COLORS.EXE": "44eaa1fa9144435a47aec025c26d5daee79b0bcac61037c16c010b90149172d5",
+    "private/addremove-theme-20261219/native7-plus/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e"
+  },
+  "frames": [
+    {
+      "asset": "addremove-classic-install-frame.png",
+      "source_sha256": "528495288114fb22963cc5ef9afd8cb6295a9a863e36852fad8de5446d023f31",
+      "profile": "classic",
+      "tab": 0,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-classic/color-0-tab-0.png",
+        "image_sha256": "012b269006ebb922228969bbf56bf1e5b04d36056c91fbedffaae3caf78b07ff",
+        "metadata": "private/addremove-theme-20261219/native5-classic/STATE0.TXT",
+        "metadata_sha256": "127d3c2ccbc1dc81f24b4cf288587a318154a656115400daa9625dfe0a604eb4"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-1-tab-0.png",
+        "image_sha256": "69c3d74bbcbd03a39183ff80954792ea5f349a938ee6972c3902ad95342cc826",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE0.TXT",
+        "metadata_sha256": "e21fba43c626c94f62ec42a12c0ed7afbafb9da37287aea94746e035979161fd"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-2-tab-0.png",
+        "image_sha256": "001c13babcdeb30dff4eaee224794bcfb8b07be5a24a020ef171b1f17e0bab52",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE3.TXT",
+        "metadata_sha256": "9ec776c3c2516b0a8663ea34c1ea02c45947a3e76ad4ad90a4dc077f201c7c27"
+      }
+    },
+    {
+      "asset": "addremove-classic-windows-setup-frame.png",
+      "source_sha256": "324dc9c5fea98e377a1e8dbc5dc580171d15bebb43ad3b02750f3c38c0e6aeb9",
+      "profile": "classic",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-classic/color-0-tab-1.png",
+        "image_sha256": "e2c253d719017c422744569f28888dc13fd8f322bac6165b251978e75f96335c",
+        "metadata": "private/addremove-theme-20261219/native5-classic/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-1-tab-1.png",
+        "image_sha256": "410966c3a7bb869b2e2fbe8b362e37f94301ac9ff8cd173c13b543f127ccb71a",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-2-tab-1.png",
+        "image_sha256": "cda22d470465cac90d34f01ad98facd7e769d15e6263866b6b962c3839b5de2f",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      }
+    },
+    {
+      "asset": "addremove-classic-startup-disk-frame.png",
+      "source_sha256": "008a7cc4db6274492aec03f521b640f5845fde5fccc4fc54dce1d66798adb02b",
+      "profile": "classic",
+      "tab": 2,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-classic/color-0-tab-2.png",
+        "image_sha256": "7f93e5c22117df9f60f88462a9da3d1e51dc091c895109509fd2fd37f191a381",
+        "metadata": "private/addremove-theme-20261219/native5-classic/STATE2.TXT",
+        "metadata_sha256": "4fdefe89537622af26a0cfd7b7ac5aa649f1d3866addd6e92d36c282f4e9806a"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-1-tab-2.png",
+        "image_sha256": "d827ac7d8d50061d03251611302352e477bd840cb4a2d1566be59dd32698d392",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE2.TXT",
+        "metadata_sha256": "bc286131eb77d3d7ed84594088bb05f1ef13370e3d39e393a1f6cc106a6aab3e"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-2-tab-2.png",
+        "image_sha256": "9b616f65bcb771381252fcaddcd0f2668011fdb202703a4d65d8cd0383f99c2f",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE5.TXT",
+        "metadata_sha256": "a5d3944ddfdbe498a87e2784d81120af48fdda28d13544bb8ccff2529936a0ba"
+      }
+    },
+    {
+      "asset": "addremove-ie4-install-frame.png",
+      "source_sha256": "d0f7b1443a8296060808ea3fdaed19d9799b0ff8a00bb583c5006613e0a816c7",
+      "profile": "ie4",
+      "tab": 0,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-ie4/color-0-tab-0.png",
+        "image_sha256": "fa755d7936b4d7238cd94ee149ce10764fd4eb8edf8a1d9cc92f2da26f7815e8",
+        "metadata": "private/addremove-theme-20261219/native5-ie4/STATE0.TXT",
+        "metadata_sha256": "127d3c2ccbc1dc81f24b4cf288587a318154a656115400daa9625dfe0a604eb4"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-1-tab-0.png",
+        "image_sha256": "1cfeaf0f8d97992bb2815315cc8fc93a841350c8bfa56f5dcae6a44b293344e3",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE0.TXT",
+        "metadata_sha256": "e21fba43c626c94f62ec42a12c0ed7afbafb9da37287aea94746e035979161fd"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-2-tab-0.png",
+        "image_sha256": "306ebff29adc1746feae02fc93a3830f308823f3e2c55f6fea878405662986fc",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE3.TXT",
+        "metadata_sha256": "9ec776c3c2516b0a8663ea34c1ea02c45947a3e76ad4ad90a4dc077f201c7c27"
+      }
+    },
+    {
+      "asset": "addremove-ie4-windows-setup-frame.png",
+      "source_sha256": "41e5489158b0cf6b6b1a177d4c6527a32b15ea8b26f3f46a9fae673c4f0ab248",
+      "profile": "ie4",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-ie4/color-0-tab-1.png",
+        "image_sha256": "62f5e9e0cbdf0ba46cd266109ae2588fab37d248d8c67fe096cbe3f2dc8ca6ca",
+        "metadata": "private/addremove-theme-20261219/native5-ie4/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-1-tab-1.png",
+        "image_sha256": "b93db30f626465b2c2fb3bffc60a58a5781ce57d5eddb5778731f88ae75d96c8",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-2-tab-1.png",
+        "image_sha256": "95d74ec61f04957eb3da346543067197aa69e2c4d7f180099352d7db71d17a55",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      }
+    },
+    {
+      "asset": "addremove-ie4-startup-disk-frame.png",
+      "source_sha256": "008a7cc4db6274492aec03f521b640f5845fde5fccc4fc54dce1d66798adb02b",
+      "profile": "ie4",
+      "tab": 2,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-ie4/color-0-tab-2.png",
+        "image_sha256": "d136a9171ed398db0d1b32893574ad14192ef9bb3597bf8cb36367cb4d03963f",
+        "metadata": "private/addremove-theme-20261219/native5-ie4/STATE2.TXT",
+        "metadata_sha256": "4fdefe89537622af26a0cfd7b7ac5aa649f1d3866addd6e92d36c282f4e9806a"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-1-tab-2.png",
+        "image_sha256": "e9117376f08b027a6eed21b1778dd3a371848981c4a9eb80bcc1a8e6f6c7c736",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE2.TXT",
+        "metadata_sha256": "bc286131eb77d3d7ed84594088bb05f1ef13370e3d39e393a1f6cc106a6aab3e"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-2-tab-2.png",
+        "image_sha256": "135c4d3a8e99a0cd0459996c5213386a574677afd1600b483f6cf1a0d9ef0fb1",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE5.TXT",
+        "metadata_sha256": "a5d3944ddfdbe498a87e2784d81120af48fdda28d13544bb8ccff2529936a0ba"
+      }
+    },
+    {
+      "asset": "addremove-plus-install-frame.png",
+      "source_sha256": "4cdff6574db3ca007a613bb68373d08312ddbdab490e761e20170f6ddda42c0c",
+      "profile": "plus",
+      "tab": 0,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-plus/color-0-tab-0.png",
+        "image_sha256": "c5380459204f1b865dc84faa1e921c7375389b16e44744dd111316e767e56877",
+        "metadata": "private/addremove-theme-20261219/native5-plus/STATE0.TXT",
+        "metadata_sha256": "127d3c2ccbc1dc81f24b4cf288587a318154a656115400daa9625dfe0a604eb4"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-1-tab-0.png",
+        "image_sha256": "2a889e86a608f5a1f69b7f73153acbdcc76d37e013a803f9a480f9117b646cff",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE0.TXT",
+        "metadata_sha256": "e21fba43c626c94f62ec42a12c0ed7afbafb9da37287aea94746e035979161fd"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-2-tab-0.png",
+        "image_sha256": "6fc0c2f1ab3b05f29da1a9b82c2198a18022ceec93359f1c460bb36d477c3940",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE3.TXT",
+        "metadata_sha256": "9ec776c3c2516b0a8663ea34c1ea02c45947a3e76ad4ad90a4dc077f201c7c27"
+      }
+    },
+    {
+      "asset": "addremove-plus-windows-setup-frame.png",
+      "source_sha256": "062bb97d1be862fd385ac20def12f7bb814f52f09cf59708ce0812f498a95bc2",
+      "profile": "plus",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-plus/color-0-tab-1.png",
+        "image_sha256": "1552d24f47df54ac6d38ac2f8fd7fd5a1ac1ba87e8be27e1136c2c4d10e87b61",
+        "metadata": "private/addremove-theme-20261219/native5-plus/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-1-tab-1.png",
+        "image_sha256": "75e2d3de908ee408e92406f1f7a1344f6a994fa20dfc71d83626df4eabf97c68",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-2-tab-1.png",
+        "image_sha256": "42325c7972ea19318d3251b782f559bac03eb095f7adef2709e72bf74c296fd8",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      }
+    },
+    {
+      "asset": "addremove-plus-startup-disk-frame.png",
+      "source_sha256": "008a7cc4db6274492aec03f521b640f5845fde5fccc4fc54dce1d66798adb02b",
+      "profile": "plus",
+      "tab": 2,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-plus/color-0-tab-2.png",
+        "image_sha256": "61efeee474fb812e3b4aa30b3dece20b5ca367935bec548b157aa91a99e77410",
+        "metadata": "private/addremove-theme-20261219/native5-plus/STATE2.TXT",
+        "metadata_sha256": "4fdefe89537622af26a0cfd7b7ac5aa649f1d3866addd6e92d36c282f4e9806a"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-1-tab-2.png",
+        "image_sha256": "27d080cc5f26ccb35328be3dc6845f54e1696b1bcc91ff1acc1b6f5ecffd98ca",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE2.TXT",
+        "metadata_sha256": "bc286131eb77d3d7ed84594088bb05f1ef13370e3d39e393a1f6cc106a6aab3e"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-2-tab-2.png",
+        "image_sha256": "f58148d3eb5673d65fe988523b2d2ac39489cc88172fe4be33ac6e4d49bcb77c",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE5.TXT",
+        "metadata_sha256": "a5d3944ddfdbe498a87e2784d81120af48fdda28d13544bb8ccff2529936a0ba"
+      }
+    }
+  ],
+  "fixed_art": [
+    {
+      "asset": "addremove-check-checked.png",
+      "source_sha256": "a804322d6bbc7d02c80d9f83419cc45730fe1d3972b82246a17d61a1681e6508",
+      "profile": "classic",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-classic/color-0-tab-1.png",
+        "image_sha256": "e2c253d719017c422744569f28888dc13fd8f322bac6165b251978e75f96335c",
+        "metadata": "private/addremove-theme-20261219/native5-classic/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-1-tab-1.png",
+        "image_sha256": "410966c3a7bb869b2e2fbe8b362e37f94301ac9ff8cd173c13b543f127ccb71a",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-2-tab-1.png",
+        "image_sha256": "cda22d470465cac90d34f01ad98facd7e769d15e6263866b6b962c3839b5de2f",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-classic-check-checked.png",
+      "region": [
+        28,
+        128,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-partial.png",
+      "source_sha256": "c337c9743b8985b53d99e516ae790742401e14c3aef2b4134de5116341d7915e",
+      "profile": "classic",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-classic/color-0-tab-1.png",
+        "image_sha256": "e2c253d719017c422744569f28888dc13fd8f322bac6165b251978e75f96335c",
+        "metadata": "private/addremove-theme-20261219/native5-classic/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-1-tab-1.png",
+        "image_sha256": "410966c3a7bb869b2e2fbe8b362e37f94301ac9ff8cd173c13b543f127ccb71a",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-2-tab-1.png",
+        "image_sha256": "cda22d470465cac90d34f01ad98facd7e769d15e6263866b6b962c3839b5de2f",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-classic-check-partial.png",
+      "region": [
+        28,
+        146,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-unchecked.png",
+      "source_sha256": "a1f3fdaf306948dff629028ffbe27bf1b5b8be2002871a00986f5e4631cdd934",
+      "profile": "classic",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-classic/color-0-tab-1.png",
+        "image_sha256": "e2c253d719017c422744569f28888dc13fd8f322bac6165b251978e75f96335c",
+        "metadata": "private/addremove-theme-20261219/native5-classic/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-1-tab-1.png",
+        "image_sha256": "410966c3a7bb869b2e2fbe8b362e37f94301ac9ff8cd173c13b543f127ccb71a",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-classic/color-2-tab-1.png",
+        "image_sha256": "cda22d470465cac90d34f01ad98facd7e769d15e6263866b6b962c3839b5de2f",
+        "metadata": "private/addremove-theme-20261219/native7-classic/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-classic-check-unchecked.png",
+      "region": [
+        28,
+        182,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-checked.png",
+      "source_sha256": "a804322d6bbc7d02c80d9f83419cc45730fe1d3972b82246a17d61a1681e6508",
+      "profile": "ie4",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-ie4/color-0-tab-1.png",
+        "image_sha256": "62f5e9e0cbdf0ba46cd266109ae2588fab37d248d8c67fe096cbe3f2dc8ca6ca",
+        "metadata": "private/addremove-theme-20261219/native5-ie4/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-1-tab-1.png",
+        "image_sha256": "b93db30f626465b2c2fb3bffc60a58a5781ce57d5eddb5778731f88ae75d96c8",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-2-tab-1.png",
+        "image_sha256": "95d74ec61f04957eb3da346543067197aa69e2c4d7f180099352d7db71d17a55",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-ie4-check-checked.png",
+      "region": [
+        28,
+        128,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-partial.png",
+      "source_sha256": "c337c9743b8985b53d99e516ae790742401e14c3aef2b4134de5116341d7915e",
+      "profile": "ie4",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-ie4/color-0-tab-1.png",
+        "image_sha256": "62f5e9e0cbdf0ba46cd266109ae2588fab37d248d8c67fe096cbe3f2dc8ca6ca",
+        "metadata": "private/addremove-theme-20261219/native5-ie4/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-1-tab-1.png",
+        "image_sha256": "b93db30f626465b2c2fb3bffc60a58a5781ce57d5eddb5778731f88ae75d96c8",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-2-tab-1.png",
+        "image_sha256": "95d74ec61f04957eb3da346543067197aa69e2c4d7f180099352d7db71d17a55",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-ie4-check-partial.png",
+      "region": [
+        28,
+        146,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-unchecked.png",
+      "source_sha256": "a1f3fdaf306948dff629028ffbe27bf1b5b8be2002871a00986f5e4631cdd934",
+      "profile": "ie4",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-ie4/color-0-tab-1.png",
+        "image_sha256": "62f5e9e0cbdf0ba46cd266109ae2588fab37d248d8c67fe096cbe3f2dc8ca6ca",
+        "metadata": "private/addremove-theme-20261219/native5-ie4/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-1-tab-1.png",
+        "image_sha256": "b93db30f626465b2c2fb3bffc60a58a5781ce57d5eddb5778731f88ae75d96c8",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-ie4/color-2-tab-1.png",
+        "image_sha256": "95d74ec61f04957eb3da346543067197aa69e2c4d7f180099352d7db71d17a55",
+        "metadata": "private/addremove-theme-20261219/native7-ie4/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-ie4-check-unchecked.png",
+      "region": [
+        28,
+        182,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-checked.png",
+      "source_sha256": "a804322d6bbc7d02c80d9f83419cc45730fe1d3972b82246a17d61a1681e6508",
+      "profile": "plus",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-plus/color-0-tab-1.png",
+        "image_sha256": "1552d24f47df54ac6d38ac2f8fd7fd5a1ac1ba87e8be27e1136c2c4d10e87b61",
+        "metadata": "private/addremove-theme-20261219/native5-plus/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-1-tab-1.png",
+        "image_sha256": "75e2d3de908ee408e92406f1f7a1344f6a994fa20dfc71d83626df4eabf97c68",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-2-tab-1.png",
+        "image_sha256": "42325c7972ea19318d3251b782f559bac03eb095f7adef2709e72bf74c296fd8",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-plus-check-checked.png",
+      "region": [
+        28,
+        128,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-partial.png",
+      "source_sha256": "c337c9743b8985b53d99e516ae790742401e14c3aef2b4134de5116341d7915e",
+      "profile": "plus",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-plus/color-0-tab-1.png",
+        "image_sha256": "1552d24f47df54ac6d38ac2f8fd7fd5a1ac1ba87e8be27e1136c2c4d10e87b61",
+        "metadata": "private/addremove-theme-20261219/native5-plus/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-1-tab-1.png",
+        "image_sha256": "75e2d3de908ee408e92406f1f7a1344f6a994fa20dfc71d83626df4eabf97c68",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-2-tab-1.png",
+        "image_sha256": "42325c7972ea19318d3251b782f559bac03eb095f7adef2709e72bf74c296fd8",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-plus-check-partial.png",
+      "region": [
+        28,
+        146,
+        11,
+        11
+      ]
+    },
+    {
+      "asset": "addremove-check-unchecked.png",
+      "source_sha256": "a1f3fdaf306948dff629028ffbe27bf1b5b8be2002871a00986f5e4631cdd934",
+      "profile": "plus",
+      "tab": 1,
+      "stock": {
+        "image": "private/addremove-theme-20261219/native5-plus/color-0-tab-1.png",
+        "image_sha256": "1552d24f47df54ac6d38ac2f8fd7fd5a1ac1ba87e8be27e1136c2c4d10e87b61",
+        "metadata": "private/addremove-theme-20261219/native5-plus/STATE1.TXT",
+        "metadata_sha256": "b3393503076fff96b85f297a900a232cd38b8350baa161133d7e08dc917ce402"
+      },
+      "first": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-1-tab-1.png",
+        "image_sha256": "75e2d3de908ee408e92406f1f7a1344f6a994fa20dfc71d83626df4eabf97c68",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE1.TXT",
+        "metadata_sha256": "1c8c8df4c9dba17327677e1d085f4b67a6b4c1e7daaaca7ab82a0ed14c1a0601"
+      },
+      "second": {
+        "image": "private/addremove-theme-20261219/native7-plus/color-2-tab-1.png",
+        "image_sha256": "42325c7972ea19318d3251b782f559bac03eb095f7adef2709e72bf74c296fd8",
+        "metadata": "private/addremove-theme-20261219/native7-plus/STATE4.TXT",
+        "metadata_sha256": "d81900aae31731cca2b680c134ef7265279e30d57a81b433911cccb3cb34adb5"
+      },
+      "key": "addremove-plus-check-unchecked.png",
+      "region": [
+        28,
+        182,
+        11,
+        11
+      ]
+    }
+  ]
+}
