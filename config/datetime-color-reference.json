@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "scope": "Native Date/Time color-vector roles only;not full applet,clock geometry,font,physical input or whole-theme acceptance.",
+  "profiles": {
+    "classic": {
+      "conditions": {
+        "os": [
+          4,
+          0,
+          1111
+        ],
+        "screen": [
+          800,
+          600
+        ],
+        "bpp": 8,
+        "dpi": 96,
+        "lcid": 1033,
+        "window": [
+          110,
+          110,
+          404,
+          341
+        ],
+        "versions": [
+          {
+            "name": "GDI32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "USER32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "SHELL32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              1111
+            ]
+          },
+          {
+            "name": "COMCTL32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              70,
+              0,
+              1146
+            ]
+          },
+          {
+            "name": "EXPLORER.EXE",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "TIMEDATE.CPL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          }
+        ]
+      },
+      "roles": {
+        "month_selected": "Hilight",
+        "year_background": "Window",
+        "calendar_header": "InactiveTitle",
+        "calendar_body": "Window",
+        "clock_face": "ButtonFace",
+        "time_background": "Window",
+        "zone_label_background": "ButtonFace"
+      },
+      "calendar_selected_background": "ActiveTitle",
+      "calendar_selected_text": "TitleText",
+      "calendar_text": "WindowText",
+      "field_text": "WindowText",
+      "status": "partial_native_evidence"
+    },
+    "ie4": {
+      "conditions": {
+        "os": [
+          4,
+          0,
+          1111
+        ],
+        "screen": [
+          800,
+          600
+        ],
+        "bpp": 8,
+        "dpi": 96,
+        "lcid": 1033,
+        "window": [
+          110,
+          110,
+          404,
+          341
+        ],
+        "versions": [
+          {
+            "name": "GDI32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "USER32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "SHELL32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              72,
+              2106,
+              4
+            ]
+          },
+          {
+            "name": "COMCTL32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              72,
+              2106,
+              4
+            ]
+          },
+          {
+            "name": "EXPLORER.EXE",
+            "available": 1,
+            "file_version": [
+              4,
+              72,
+              2106,
+              4
+            ]
+          },
+          {
+            "name": "TIMEDATE.CPL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          }
+        ]
+      },
+      "roles": {
+        "month_selected": "Hilight",
+        "year_background": "Window",
+        "calendar_header": "InactiveTitle",
+        "calendar_body": "Window",
+        "clock_face": "ButtonFace",
+        "time_background": "Window",
+        "zone_label_background": "ButtonFace"
+      },
+      "calendar_selected_background": "ActiveTitle",
+      "calendar_selected_text": "TitleText",
+      "calendar_text": "WindowText",
+      "field_text": "WindowText",
+      "status": "partial_native_evidence"
+    },
+    "plus": {
+      "conditions": {
+        "os": [
+          4,
+          0,
+          1111
+        ],
+        "screen": [
+          800,
+          600
+        ],
+        "bpp": 8,
+        "dpi": 96,
+        "lcid": 1033,
+        "window": [
+          110,
+          110,
+          404,
+          341
+        ],
+        "versions": [
+          {
+            "name": "GDI32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "USER32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          },
+          {
+            "name": "SHELL32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              72,
+              2106,
+              4
+            ]
+          },
+          {
+            "name": "COMCTL32.DLL",
+            "available": 1,
+            "file_version": [
+              4,
+              72,
+              2106,
+              4
+            ]
+          },
+          {
+            "name": "EXPLORER.EXE",
+            "available": 1,
+            "file_version": [
+              4,
+              72,
+              2106,
+              4
+            ]
+          },
+          {
+            "name": "TIMEDATE.CPL",
+            "available": 1,
+            "file_version": [
+              4,
+              0,
+              0,
+              950
+            ]
+          }
+        ]
+      },
+      "roles": {
+        "month_selected": "Hilight",
+        "year_background": "Window",
+        "calendar_header": "InactiveTitle",
+        "calendar_body": "Window",
+        "clock_face": "ButtonFace",
+        "time_background": "Window",
+        "zone_label_background": "ButtonFace"
+      },
+      "calendar_selected_background": "ActiveTitle",
+      "calendar_selected_text": "TitleText",
+      "calendar_text": "WindowText",
+      "field_text": "WindowText",
+      "status": "partial_native_evidence"
+    }
+  },
+  "pins": {
+    "private/datetime-theme-20261220/classic-colors1/s00.json": "fa94d700573b2141de44d72c3364ea3c19987ef1ed0a781cfdd02b11241bb903",
+    "private/datetime-theme-20261220/classic-colors1/s01.json": "4fa92d18dc7549c8334e05e964be0a53a3a0cb28b099b1a21680419183e26514",
+    "private/datetime-theme-20261220/classic-colors1/s10.json": "b1ae6f95a402a204e005293ce614f28fd8896ee80754974569462ab2fd08173e",
+    "private/datetime-theme-20261220/classic-colors1/s11.json": "6b6a11213ec7446444c63889b4c4550a99f14a90d8c9df9043e6d583841a77c8",
+    "private/datetime-theme-20261220/classic-colors1/s20.json": "1cb80e3450ea21c4052cbcc96d407aabae64f387d6ac94445369bd23047cede9",
+    "private/datetime-theme-20261220/classic-colors1/s21.json": "fe255f2b70d37b60a50b64c03f63d59f9865c04b79972d6fe47fdab2b7cb052d",
+    "private/datetime-theme-20261220/classic-colors1/state-s00.png": "2b705f135095ccd6037ee345c4513e9f3d86f6173ba58902e3982021140d9b36",
+    "private/datetime-theme-20261220/classic-colors1/state-s01.png": "e5b91f65008d4b21c85dff1fdc40b1087e20e28a524dcc18b68ab2f0eff7abe9",
+    "private/datetime-theme-20261220/classic-colors1/state-s10.png": "be93601a057ef42ca8712921f58ce6e9083abe3d1cb018389452ae8af84aa00d",
+    "private/datetime-theme-20261220/classic-colors1/state-s11.png": "22206504e0216e5db1cf0d4bd0c5d2ba85404585742df100bf9beb14ead6eb31",
+    "private/datetime-theme-20261220/classic-colors1/state-s20.png": "1d915e6e9c141426fcd3b2c17802483318a1345a59f761db099b62d12604d446",
+    "private/datetime-theme-20261220/classic-colors1/state-s21.png": "ad7ab1133f19d5fc7e16c915b90a611e4eea07e544af975b7b1f4d060b36f588",
+    "private/datetime-theme-20261220/classic-colors1/ORIG.CPL": "4aa68b393e3301921c89ddbe5e8b6ed1300ae3572d020920745a34eab5637c91",
+    "private/datetime-theme-20261220/classic-colors1/restore-diff.json": "8f7476bd2c4f9f218c12419c0e00d87a9740199a63e1b6083ad8bfa9ff97c738",
+    "private/datetime-theme-20261220/ie4-colors1/s00.json": "eef7ee8fa218e21a484357b1a74419c50cd80354da8363440c4cfe79887b5812",
+    "private/datetime-theme-20261220/ie4-colors1/s01.json": "76ec0d4fc30be0473e5daa01208f35ff4bba947b695935b3d42e53b820d573cc",
+    "private/datetime-theme-20261220/ie4-colors1/s10.json": "63b93b413555a6f849ad0f0d96769e72b04a7b930533e3020c8bdc6b595ecbf4",
+    "private/datetime-theme-20261220/ie4-colors1/s11.json": "cb864802c89adc31b22340e320003a7c22bd1f0146de730fe49b8ed27eee527f",
+    "private/datetime-theme-20261220/ie4-colors1/s20.json": "3ae7ce585c854d20d2d1f3a0b90272a1c03d97df7881e0b3f94aab2102040829",
+    "private/datetime-theme-20261220/ie4-colors1/s21.json": "142f074e20fae67a3fc2693befb2faa39997ca9e946fdb3b9fa13b942072b786",
+    "private/datetime-theme-20261220/ie4-colors1/state-s00.png": "980872dc233372f180b97226fe83330b7bd33c08283188b75d456e8f9e7dc57f",
+    "private/datetime-theme-20261220/ie4-colors1/state-s01.png": "882637851c06947aee4647ae3562b3b6860c3228eeb1f796a5337cf6c5c75846",
+    "private/datetime-theme-20261220/ie4-colors1/state-s10.png": "a8c803fca1d07c62f1dc198535e91b77c75b442fc9348b9e6a2d7218503b0f09",
+    "private/datetime-theme-20261220/ie4-colors1/state-s11.png": "a4c0a34db990006da3792c34bf8f546bcff020e2138dcb1d6cc939e167d182b5",
+    "private/datetime-theme-20261220/ie4-colors1/state-s20.png": "96d6fa60907ef2ca68bbef1b99583083e57139d61d771e856e63f5372d065726",
+    "private/datetime-theme-20261220/ie4-colors1/state-s21.png": "2ac5e0299dfb13ab9360d47bd1f663bc0a6f12da310572816f079b795ebb7274",
+    "private/datetime-theme-20261220/ie4-colors1/ORIG.CPL": "4aa68b393e3301921c89ddbe5e8b6ed1300ae3572d020920745a34eab5637c91",
+    "private/datetime-theme-20261220/ie4-colors1/restore-diff.json": "71d0af3566aca0e234a82c0540ba58cbed9283176c0da643747504eda23e6e1b",
+    "private/datetime-theme-20261220/plus-colors1/s00.json": "1811a40d8f2e8c2bc05dc993208ab7c564003cb6f80241c009063d08f67f8a55",
+    "private/datetime-theme-20261220/plus-colors1/s01.json": "c9d608b3f734ded4387c1da469b5d9a1e8ed511ad97322d92f7c7e8afcb2d407",
+    "private/datetime-theme-20261220/plus-colors1/s10.json": "7a88e456ceebfeb5322ffaf3af5c4bf4af27a5643a825828b453395c95a427bc",
+    "private/datetime-theme-20261220/plus-colors1/s11.json": "8c220c0f5234beef35311fc7a7d4da7686bbb3ba85fcd88698f00e22adbf9afe",
+    "private/datetime-theme-20261220/plus-colors1/s20.json": "4361eb563d8d60bf9333ab89a9159dfe36d832f452caec95b690ff6fc5bfc1d3",
+    "private/datetime-theme-20261220/plus-colors1/s21.json": "4436247d85be3714551feb945fdf8446b6d7683972224afb1c163baac5ac9ff1",
+    "private/datetime-theme-20261220/plus-colors1/state-s00.png": "5e0bd5360c012a80bc0460a2c37055c4e3a500c3c7781afb24b1e44ba000e712",
+    "private/datetime-theme-20261220/plus-colors1/state-s01.png": "d0b847c7f99859f1ed091714d11f2562156a122a1f490a97f1f28121bff6e45d",
+    "private/datetime-theme-20261220/plus-colors1/state-s10.png": "07426ffaae62fa2ac3162ae5630b948de1cfd0dc1892ace405f849a226a4038d",
+    "private/datetime-theme-20261220/plus-colors1/state-s11.png": "e15c98edccd187bba3b5b1010f9bc2f46a737bbacd344d6801dbf05937bd07ff",
+    "private/datetime-theme-20261220/plus-colors1/state-s20.png": "d9a90bb8a79ece74922e202cfd37d9212426b1d67255a162c5495686d66e5d30",
+    "private/datetime-theme-20261220/plus-colors1/state-s21.png": "bbca3130473c440deca3e2e773346520b61c6bf7020ab0e974cee559765dcef1",
+    "private/datetime-theme-20261220/plus-colors1/ORIG.CPL": "4aa68b393e3301921c89ddbe5e8b6ed1300ae3572d020920745a34eab5637c91",
+    "private/datetime-theme-20261220/plus-colors1/restore-diff.json": "558f37568fea64cb3d929083980aebf143aa361acf0c791f4db2f11d7d181e82",
+    "private/datetime-theme-20261220/probe.c": "e0fc023714fe75e62cbbe883765468dad3a2e94f5bfb8eae6ba8b015b9caf23a",
+    "private/datetime-theme-20261220/capture.py": "4b4aa78fa6f2e5ab96e1ef6c3387842f4f0564ee42a029d7c5258cba81a05433",
+    "private/datetime-theme-20261220/build.py": "87daddbc7bbaeff200c2f4ed30de726dcfe5c56f6e14e786c7f0aeb517a9152a",
+    "private/datetime-theme-20261220/build-receipt.json": "6d636eac1be2021b74494a7bfe885b31b82bea0a29d0da81adc1c4deee771583",
+    "private/datetime-theme-20261220/dynamic-role-points.json": "85039d92cc8526b932e19226830e020842181d4a94329aa21015e968bcd2a647",
+    "private/datetime-theme-20261220/dynamic-region-roles.json": "ea13510d2ac076aeb6a4e567b4a0e52773cf4c7085661c037fad6799bf909fd5"
+  }
+}

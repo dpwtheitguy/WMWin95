@@ -23,7 +23,7 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated. V38 actual nonadmin800x600 rerun:30distinct8provider workflows/30unique payloads,30captures,durable child0,complete inventory/provenance passes and31real settings unchanged.1280rerun active,not accepted;old source acceptance not inherited. V38 1280successor terminal child0:30distinct scenarios/30payloads verified;same scenario set as800. Six partial imports per800/1280 pass real Cancel/effect/controlled-write rollback/retry/reopen;53import units pass. Complete export/source/art/provenance/31settings readback verified.",
       "delivery": "Visible V38 72f13a0751dbfdfa:shared FileDialog AltF4 Cancel;5native cancellations,8isolated edited-field cases,12normal-route inter-resolution full windows pass;31preferences unchanged,198source/3055assets exact,provenance and before/visible snapshots verified. Whole Themes remains incomplete.",
-      "next_action": "System-wide theme inheritance priority:AddRemove+DateTime prepared property-sheet bodies/dynamic controls,and WordPad scoped CSS/art. Fresh V38WordPad full-window comparison fails213186pixels. Finish source-bound native role gates before release;cursor loader/performance,other apps,DPI and optional Plus lifecycle remain open.",
+      "next_action": "Complete Date/Time source-bound static frame migration and native clock/control/text parity;dynamic colors have scoped guest evidence. Then continue all-app/applet theme matrix,remaining WordPad commands/font family and native full-preset/DPI gates. VisibleV38 has not inherited source33/DateTime candidate acceptance.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py",
@@ -59,7 +59,8 @@
         "reports/THEME_IMPORT_RECOVERY_V38_2026-12-19.md",
         "reports/IMPORTED_CURSOR_TIMELINE_2026-12-19.md",
         "reports/CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md",
-        "reports/WORDPAD_THEME_V38_2026-12-19.md"
+        "reports/WORDPAD_THEME_V38_2026-12-19.md",
+        "reports/DATETIME_THEME_COLORS_2026-12-20.md"
       ],
       "blockers": [],
       "variants": {
@@ -1993,6 +1994,65 @@
           "status": "not_tested",
           "scope": "Release/component reference unavailable;no inheritance.",
           "evidence": []
+        }
+      }
+    },
+    {
+      "id": "THEME-DATETIME",
+      "title": "Date/Time system-theme inheritance",
+      "owner": "root",
+      "implementation": "partial: dynamic fields and clock-face background use independently measured semantic roles;captured static frames remain unconverted.",
+      "validation": "13 units pass,4 new.72 empty-background region comparisons/4668 pixels exact across native classic/IE4/Plus vectors and owned800/1280;12 header-strip comparisons fail1800 pixels.78 full-preset propagation cases preserve pending values;XTest year editing,tab,daylight andCancel pass. Not whole-field/window,all-native-theme or hardware acceptance.",
+      "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
+      "next_action": "Migrate static Date/Time frames/header via pinned native roles;qualify clock hands,fringes,text/full-zone names,map highlights,focused time fields and native input/ranges;then full-window/effect/persistence/error/native-resolution and physical scaling gates.",
+      "source_files": [
+        "src/win95lx/apps/datetime.py"
+      ],
+      "source_sha256": "d84f507323648d97a0c115ab01815155f76f968254613dd960c77ddfaf058a83",
+      "evidence": [
+        "reports/DATETIME_THEME_COLORS_2026-12-20.md",
+        "config/datetime-color-reference.json",
+        "private/datetime-theme-20261220/region-gate3/result.json",
+        "private/datetime-theme-20261220/exports1.json",
+        "private/datetime-theme-20261220/exports2.json"
+      ],
+      "blockers": [],
+      "acceptance_dimensions": [
+        "windows_release",
+        "shell_generation",
+        "plus_pack",
+        "plus_components",
+        "active_desktop",
+        "folder_web_view",
+        "capture_conditions"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Independent classic OSR2.5 TIMEDATE4.0.0.950 native vectors/both tabs.24 dynamic empty-background comparisons across2 guest sizes exact;4 header strips fail.26 full-preset consumer propagation cases,not native preset parity. Larger guest is fixed-control comparison to native800. Full applet/fonts/clock/input/persistence/native larger/DPI remain incomplete.",
+          "evidence": [
+            "reports/DATETIME_THEME_COLORS_2026-12-20.md",
+            "config/datetime-color-reference.json",
+            "private/datetime-theme-20261220/region-gate3/result.json"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Independent ie4 OSR2.5 TIMEDATE4.0.0.950 native vectors/both tabs.24 dynamic empty-background comparisons across2 guest sizes exact;4 header strips fail.26 full-preset consumer propagation cases,not native preset parity. Larger guest is fixed-control comparison to native800. Full applet/fonts/clock/input/persistence/native larger/DPI remain incomplete.",
+          "evidence": [
+            "reports/DATETIME_THEME_COLORS_2026-12-20.md",
+            "config/datetime-color-reference.json",
+            "private/datetime-theme-20261220/region-gate3/result.json"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Independent plus OSR2.5 TIMEDATE4.0.0.950 native vectors/both tabs.24 dynamic empty-background comparisons across2 guest sizes exact;4 header strips fail.26 full-preset consumer propagation cases,not native preset parity. Larger guest is fixed-control comparison to native800. Full applet/fonts/clock/input/persistence/native larger/DPI remain incomplete.",
+          "evidence": [
+            "reports/DATETIME_THEME_COLORS_2026-12-20.md",
+            "config/datetime-color-reference.json",
+            "private/datetime-theme-20261220/region-gate3/result.json"
+          ]
         }
       }
     }

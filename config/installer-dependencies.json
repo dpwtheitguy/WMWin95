@@ -1649,6 +1649,18 @@
       "private_input": "private/wordpad-theme-colors-20261219/native-engine1.so",
       "binary_sha256": "78b964e8af37e5882da2bf734b22fab02fa762a8df222c0361e511b37418d8d4",
       "note": "C source matches the installed V38 source;new compiler output is not byte-identical to V38 and needs independent guest pixel/effect validation."
+    },
+    {
+      "kind": "datetime-color-role-validation",
+      "purpose": "Independent native Date/Time color roles for dynamic controls and upcoming source-bound static-frame migration;validation inputs only.",
+      "private_input": "private/datetime-theme-20261220",
+      "reference": "config/datetime-color-reference.json",
+      "validation_only": true,
+      "runtime_requirement": "No new runtime package,service,architecture or distributed asset;existing GTK/Cairo/palette engine and Date/Time artwork reused.",
+      "evidence": [
+        "reports/DATETIME_THEME_COLORS_2026-12-20.md",
+        "private/datetime-theme-20261220/exports1.json"
+      ]
     }
   ],
   "installer_requirements": [

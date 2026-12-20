@@ -6,7 +6,7 @@ from pathlib import Path
 from gi.repository import Gdk,GLib
 from win95lx.apps.property_sheet import PropertySheet
 from win95lx.control_panel.datetime_settings import DateTimeController,TimedateBackend,ZONES,native_zone_catalog
-from win95lx.shell.widgets import FACE,BLACK,LIGHT,NAVY,SHADOW,TEAL
+from win95lx.shell.widgets import SHADOW,TEAL
 
 class DateTimeWindow(PropertySheet):
     title='Date/Time Properties';asset_prefix='datetime';size=(404,341)
@@ -36,42 +36,42 @@ class DateTimeWindow(PropertySheet):
         value=self.value();prefs=self.controller.pending
         if self.tab==0:
             # Dynamic fields retain the original control borders and arrows.
-            p.fill(33,82,51,16,NAVY if self.focus_action==('month',) else LIGHT);p.text(calendar.month_name[value.month],34,83,LIGHT if self.focus_action==('month',) else BLACK)
-            p.fill(117,82,58,16,LIGHT);p.text(str(value.year),118,83)
+            p.fill(33,82,51,16,'Hilight' if self.focus_action==('month',) else 'Window');p.text(calendar.month_name[value.month],34,83,'HilightText' if self.focus_action==('month',) else 'WindowText')
+            p.fill(117,82,58,16,'Window');p.text(str(value.year),118,83,'WindowText')
             self.hit((30,79,74,21),('month',));self.hit((114,79,63,21),('year',))
             self.hit((178,80,16,10),('year-step',1));self.hit((178,90,16,10),('year-step',-1))
-            p.fill(32,132,156,107,LIGHT)
+            p.fill(32,132,156,107,'Window')
             for row,week in enumerate(calendar.Calendar(firstweekday=6).monthdayscalendar(value.year,value.month)):
                 for column,day in enumerate(week):
                     if not day:continue
                     label=str(day);x=40+round(column*22.5);y=135+row*18
-                    if day==value.day:p.fill(x-1,y-1,p.font.width(label)+2,13,NAVY)
-                    p.text(label,x,y,LIGHT if day==value.day else BLACK);self.hit((32+round(column*22.5),133+row*18,22,18),('day',day))
+                    if day==value.day:p.fill(x-1,y-1,p.font.width(label)+2,13,'ActiveTitle')
+                    p.text(label,x,y,'TitleText' if day==value.day else 'WindowText');self.hit((32+round(column*22.5),133+row*18,22,18),('day',day))
             # Original dial markings stay untouched. The old hands lie wholly
             # inside this circle, so they are erased before drawing live hands.
-            p.cr.set_source_rgb(*(c/255 for c in FACE));p.cr.arc(295,145,57,0,math.tau);p.cr.fill()
+            p.source('ButtonFace',brush=True);p.cr.arc(295,145,57,0,math.tau);p.cr.fill()
             for angle,length,width,color in (((value.hour%12+value.minute/60)*math.tau/12,34,5,TEAL),((value.minute+value.second/60)*math.tau/60,48,3,TEAL),(value.second*math.tau/60,50,1,SHADOW)):
                 dx,dy=math.sin(angle),-math.cos(angle);px,py=-dy,dx
                 points=((295+dx*length,145+dy*length),(295+px*width,145+py*width),(295-dx*9,145-dy*9),(295-px*width,145-py*width))
                 p.cr.set_source_rgb(*(c/255 for c in color));p.cr.move_to(*points[0])
                 for point in points[1:]:p.cr.line_to(*point)
                 p.cr.close_path();p.cr.fill()
-            text=value.strftime('%I:%M:%S %p').lstrip('0');p.fill(259,224,72,16,LIGHT);p.text(text,261,225)
+            text=value.strftime('%I:%M:%S %p').lstrip('0');p.fill(259,224,72,16,'Window');p.text(text,261,225,'WindowText')
             self.hit((257,222,76,21),('time',));self.hit((334,222,16,10),('time-step',1));self.hit((334,232,16,10),('time-step',-1))
             hour=str(value.hour%12 or 12);parts=(hour,f'{value.minute:02}',f'{value.second:02}',value.strftime('%p'))
             offsets=(0,p.font.width(hour+':'),p.font.width(hour+':00:'),p.font.width(hour+':00:00 '))
             for index,(part,offset) in enumerate(zip(parts,offsets)):
                 self.hit((261+offset,224,p.font.width(part),16),('time',index))
                 if self.focus_action and self.focus_action[0]=='time' and self.segment==index:
-                    p.fill(261+offset,224,p.font.width(part),14,NAVY);p.text(part,261+offset,225,LIGHT)
+                    p.fill(261+offset,224,p.font.width(part),14,'Hilight');p.text(part,261+offset,225,'HilightText')
             label='Current time zone: '+(value.replace(tzinfo=prefs.tzinfo).tzname() or prefs.zone)
-            p.fill(18,271,367,17,FACE);p.text(label,19,272)
+            p.fill(18,271,367,17,'ButtonFace');p.text(label,19,272,'WindowText')
         else:
             index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==prefs.zone)
-            p.fill(25,62,338,13,NAVY if self.focus_action==('zone',) else LIGHT)
-            p.cr.save();p.cr.rectangle(25,62,338,13);p.cr.clip();p.text(self.zones[index][0],25,62,LIGHT if self.focus_action==('zone',) else BLACK);p.cr.restore()
+            p.fill(25,62,338,13,'Hilight' if self.focus_action==('zone',) else 'Window')
+            p.cr.save();p.cr.rectangle(25,62,338,13);p.cr.clip();p.text(self.zones[index][0],25,62,'HilightText' if self.focus_action==('zone',) else 'WindowText');p.cr.restore()
             self.hit((22,59,360,21),('zone',));self.hit((21,278,360,16),('daylight',))
-            if not prefs.daylight:p.fill(24,281,8,8,LIGHT)
+            if not prefs.daylight:p.fill(24,281,8,8,'Window')
     def step_time(self,amount):
         current=self.value();delta=(timedelta(hours=amount),timedelta(minutes=amount),timedelta(seconds=amount),timedelta(hours=12*amount))[self.segment]
         updated=current+delta

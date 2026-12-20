@@ -159,8 +159,11 @@
         "dialogs"
       ],
       "evidence": [
-        "reports/CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md"
-      ]
+        "reports/CONTROL_PANEL_THEME_INHERITANCE_2026-12-19.md",
+        "reports/DATETIME_THEME_COLORS_2026-12-20.md",
+        "config/datetime-color-reference.json"
+      ],
+      "remaining": "Dynamic field/clock-face semantic colors:72 named empty-background comparisons exact at two owned sizes,78 full preset/profile propagation cases and real XTest edit/tab/daylight/Cancel pass. Static frames/header,full control/glyph/clock art,all-native presets,persistence/device/DPI/whole-applet parity incomplete. VisibleV38 unchanged; source-only checkpoint."
     },
     {
       "id": "desktop_themes",
