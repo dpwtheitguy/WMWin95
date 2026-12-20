@@ -1,5 +1,56 @@
 # Date/Time dynamic theme colors — incomplete applet
 
+## Closed-field follow-up: integration held
+
+The candidate `control_panel/combo_field.py` draws a complete bounded read-only
+field, using shared scrollbar-face bevels, semantic colors and a caller-supplied
+prepared focus pattern. It is intentionally not connected to Date/Time yet.
+This is a candidate building block, not a completed ComboBox or applet.
+
+The native month outer field is75×21, not the current74×21 hit rectangle.
+The time-zone field is362×21 at(21,58); its popup shows15 rows, not the current
+ChoicePopup default12. Month shows12. The native year spinner reports1980–2099.
+Native open-list captures also show the first outside tab click dismissing the
+list while retaining the existing tab. These are concrete remaining functional
+and geometry defects; the new renderer does not itself correct their handlers.
+
+`native-states2` supplies90 captures across the three prepared profiles, three
+color vectors, both pages and focused/tab-focused/inactive/open/outside-click
+states. Four follow-up packets supply42 stock-color focus-history diagnostics.
+All11 capture jobs finished, restored their original snapshots with zero pixel
+differences and unchanged media, and left their references running. Raw source,
+binary, metadata, screenshot and media hashes were verified in
+`private/datetime-theme-20261220/combo-native-closure1.json`.
+
+The unmasked full-field candidate comparison is **69/72 exact** over330,372
+pixels. The three failures are353 perimeter pixels each in the Plus time-zone
+focused field. No exception mask or per-image expected-style override makes
+these pass. `closed-gate1` and the repeated `closed-gate2` retain all failures.
+
+The initial profile-only focus hypothesis was contradicted by native input
+history. In `native-focus-cause5`, peer activation/re-entry changes the Plus
+time-zone border from dotted to solid. The repeated `native-focus-cause6`
+instead retains a dotted zone border immediately after re-entry, then shows a
+solid month border; reapplying identical system colors restores dotted output.
+Classic/IE4 remained solid in the recorded diagnostics. This identifies a
+native state/history discrepancy, **not** a qualified activation-only rule.
+Do not implement a hardcoded Plus/time-zone exception from these screenshots.
+
+Ten new unit tests cover native field/selection geometry, invalid bounds,
+open versus closed selection, live color reads, label/arrow/outer clipping,
+paint clip restoration on failure, prepared-focus ownership, selection-color
+device-index operations and cached preparation. The targeted host suites total
+54 passes and one unavailable independent-private-fixture skip. An initial
+Date/Time discovery invocation lacked PYTHONPATH; rerunning with the production
+source path passes all13 Date/Time units. These are not new guest-input or
+performance acceptance. No runtime dependency, asset extraction, visible guest
+deployment or whole-applet acceptance was added in this follow-up.
+
+The compact public record is `config/datetime-combo-reference.json`. Next work
+must close the static-frame/weekday-header color failures and qualify the combo
+focus lifetime, then integrate and validate real popup/keyboard/pointer effects.
+Native RTM/OSR1 and other missing release evidence remains not_tested.
+
 Date/Time now paints its dynamic month/year/calendar/time fields, time-zone selector, unchecked daylight box, clock face and time-zone-description background through semantic system colors. The calendar's selected day uses **ActiveTitle/TitleText**, rather than Hilight/HilightText. This distinction was measured in the originals; the same default blue did not identify the role.
 
 The static captured frame is still unconverted. Its weekday header should use InactiveTitle/InactiveTitleText and remains a demonstrated failure. This checkpoint is source-only and holds user-VM promotion; visible V38 and unsaved user work remain unchanged. Date/Time, Themes and whole Control Panel parity are not complete.

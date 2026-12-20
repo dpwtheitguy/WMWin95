@@ -668,3 +668,15 @@ Source31 adds native selected/plain caret phases,live settings and timer teardow
 
 
 2026-12-20 Date/Time dynamic theme checkpoint:13 units pass,4 new;independent classic/IE4/Plus native vectors identify calendar day ActiveTitle/TitleText and weekday InactiveTitle/InactiveTitleText.72 named empty-background comparisons/4668 pixels now exact at800/1280;old baseline0/36 at800.78 full-preset propagation cases with real guest edit/tab/daylight/Cancel and pending preservation pass. Static header retains12 failures/1800 pixels;whole applet and user-VM release held. Original references restored0diff/media unchanged;visibleV38 preserved. See reports/DATETIME_THEME_COLORS_2026-12-20.md for captures,clock-region diagnostic,performance,private input inventory and remaining frame/control/effect gates.
+
+2026-12-20 closed Date/Time fields: candidate shared renderer and ten new units
+added;54 targeted host tests pass,one independent-private-fixture test skips.
+Unmasked native field gate remains69/72 exact;three Plus focus-perimeter
+failures total1059 pixels.132 native state captures across11 restored jobs
+verify geometry and expose focus-history variation,including a contradictory
+repeat of an activation-only hypothesis. No hardcoded profile exception,
+consumer integration or user-VM promotion. Popup rows12/15,outer widths75/362,
+native year bounds and outside-tab first-click dismissal remain implementation
+work. Evidence and scope: DATETIME_THEME_COLORS_2026-12-20.md and
+config/datetime-combo-reference.json. Whole Themes/Control Panel and unavailable
+release/profile acceptance remain incomplete.

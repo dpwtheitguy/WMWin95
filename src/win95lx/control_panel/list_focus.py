@@ -64,3 +64,15 @@ def prepare(state,*,dotted=False):
   if len(tile)!=64 or len(set(tile))!=1:return None
   return _prepared(palette,(ink,background,tile[0],text),bool(dotted))
  except (KeyError,ValueError):return None
+
+
+def prepare_combo(state,*,dotted=False):
+ """Closed ComboBox DC uses selection colors, unlike the APPWIZ list DC."""
+ if state is None:return None
+ palette=tuple(state.palette)
+ try:
+  ink,background=(device_index(palette.index(state.effective[role]))for role in ('HilightText','Hilight'))
+  tile=state.indices['Hilight']
+  if len(tile)!=64 or len(set(tile))!=1:return None
+  return _prepared(palette,(ink,background,tile[0],ink),bool(dotted))
+ except (KeyError,ValueError):return None

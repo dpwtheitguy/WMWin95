@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import cairo
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from win95lx.control_panel.list_focus import prepare
+from win95lx.control_panel.list_focus import prepare, prepare_combo
 from win95lx.control_panel.system_colors import SystemColors
 from win95lx.control_panel.theme_appearance import DEFAULT_COLORS
 from win95lx.apps.theme_frame import SYSTEM_COLORS
@@ -57,5 +57,23 @@ class ListFocusTests(unittest.TestCase):
    prepare(state).draw(NS(cr=cr,font=None),'',0,0,(0,0,10,13),(0,0),empty=True)
    surface.flush();import struct
    self.assertTrue(all(struct.unpack_from('=I',surface.get_data(),4*x)[0]&0xffffff==0 for x in range(10)))
+ def test_combo_dc_uses_selection_colors_in_each_native_vector(self):
+  # Native timezone/month perimeter captures use HilightText/Hilight DC colors,
+  # unlike the APPWIZ list's WindowText/Window pair. These expected VGA colors
+  # are measured outputs, not RGB inversion of the input color.
+  for vector,expected in ((None,(255,255,0)),(0,(128,128,0)),(1,(128,0,0))):
+   surface=cairo.ImageSurface(cairo.FORMAT_RGB24,10,13);cr=cairo.Context(surface)
+   model=prepare_combo(self.state(vector),dotted=True);self.assertIsNotNone(model)
+   model.draw(NS(cr=cr,font=None),'',0,0,(0,0,10,13),(0,0))
+   surface.flush();value=__import__('struct').unpack_from('=I',surface.get_data(),0)[0]
+   self.assertEqual(((value>>16)&255,(value>>8)&255,value&255),expected)
+ def test_combo_unprepared_or_patterned_selection_remains_unqualified(self):
+  self.assertIsNone(prepare_combo(None));state=self.state()
+  self.assertIsNone(prepare_combo(NS(palette=state.palette,effective=state.effective,
+                                   indices=dict(state.indices,Hilight=bytes(range(64))))))
+ def test_combo_preparation_is_cached_separately_from_list_dc(self):
+  state=self.state(0)
+  self.assertIs(prepare_combo(state,dotted=True),prepare_combo(state,dotted=True))
+  self.assertIsNot(prepare_combo(state,dotted=True),prepare(state,dotted=True))
 
 if __name__=='__main__':unittest.main()

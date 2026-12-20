@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "scope": "Candidate closed Date/Time ComboBox geometry and native focus-history diagnostics;integration held,not applet or whole-theme acceptance.",
+  "conditions": {
+    "release": "OSR2.5",
+    "screen": [
+      800,
+      600
+    ],
+    "bits_per_pixel": 8,
+    "dpi": 96,
+    "lcid": 1033,
+    "cpl": "TIMEDATE.CPL4.0.0.950",
+    "profiles": [
+      "classic",
+      "ie4",
+      "plus"
+    ]
+  },
+  "fields": {
+    "month": {
+      "rect": [
+        30,
+        79,
+        75,
+        21
+      ],
+      "client": [
+        32,
+        81,
+        55,
+        17
+      ],
+      "selection": [
+        33,
+        82,
+        53,
+        15
+      ],
+      "arrow_width": 16,
+      "popup_rows": 12
+    },
+    "timezone": {
+      "rect": [
+        21,
+        58,
+        362,
+        21
+      ],
+      "client": [
+        23,
+        60,
+        342,
+        17
+      ],
+      "selection": [
+        24,
+        61,
+        340,
+        15
+      ],
+      "arrow_width": 16,
+      "popup_rows": 15
+    }
+  },
+  "renderer_gate": {
+    "comparisons": 72,
+    "passing": 69,
+    "failing": 3,
+    "differing_pixels": 1059,
+    "masks": [],
+    "held": "Plus focused timezone perimeter:353 differing pixels in each of3 color vectors. No per-image expected-style override introduced."
+  },
+  "history": "Stock Plus focus presentation is not stable under a profile-only rule. Peer activation was associated with solid focus in cause5;cause6 timezone remained dotted immediately after reactivation while the subsequent month was solid. Reapplying identical system colors restored dotted output. Timing/control-history cause remains unqualified.",
+  "pins": {
+    "private/datetime-theme-20261220/native-states2/classic-states2/receipt.json": "803c91c65145096596020e281d938066d854c8f2d1ea3c8a4214e8579fe8096d",
+    "private/datetime-theme-20261220/native-states2/classic-states2/restore-diff.json": "b9de714a69f4fb0d80cc595562b08217603508b4a82fb683bbb2386fe46db0c6",
+    "private/datetime-theme-20261220/native-states2/classic-states2/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-states2/classic-states2/build-receipt.json": "b0e435993ad43d9c8d350e394f55b52d16a0aab5421ea42fa813fba46e8f2fdd",
+    "private/datetime-theme-20261220/native-states2/ie4-states2/receipt.json": "5a7c505e133c3e7087bb6bef4c28faf56370e7ca2fcdfb5fca6db7f4f2a35c34",
+    "private/datetime-theme-20261220/native-states2/ie4-states2/restore-diff.json": "a7fa91aabe3b7752280ec26f315ed0e761f3a3a0bec901bc6b29bf0c3c33381d",
+    "private/datetime-theme-20261220/native-states2/ie4-states2/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-states2/ie4-states2/build-receipt.json": "b0e435993ad43d9c8d350e394f55b52d16a0aab5421ea42fa813fba46e8f2fdd",
+    "private/datetime-theme-20261220/native-states2/plus-states2/receipt.json": "9d0f194d8d6be5590d2a96fb2477f70127942a7b4c8c02603c8a9403e0b0a730",
+    "private/datetime-theme-20261220/native-states2/plus-states2/restore-diff.json": "edadf5f80f1a64a70b53746ed9fdcc6fb00e6c83dfaacd83f0e7b85f390148d7",
+    "private/datetime-theme-20261220/native-states2/plus-states2/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-states2/plus-states2/build-receipt.json": "b0e435993ad43d9c8d350e394f55b52d16a0aab5421ea42fa813fba46e8f2fdd",
+    "private/datetime-theme-20261220/native-focus-cause3/classic-cause3/receipt.json": "ea522fbd37d2ec5f9256badf4d98f55e5949db478607127832361b12f6c89bb8",
+    "private/datetime-theme-20261220/native-focus-cause3/classic-cause3/restore-diff.json": "b76468d8508cc06ad1b4edbae94d4b7ad3c0e111942a20e4d62704df5e45e20c",
+    "private/datetime-theme-20261220/native-focus-cause3/classic-cause3/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause3/classic-cause3/build-receipt.json": "685109575936589b3fffbd30c86df44f035516b2f5a9f0fdce5b8a3815ef649d",
+    "private/datetime-theme-20261220/native-focus-cause3/ie4-cause3/receipt.json": "79b003cf9f5ec718a1018556b03d2cbade3593dec575710d4da88df8b248042d",
+    "private/datetime-theme-20261220/native-focus-cause3/ie4-cause3/restore-diff.json": "b0364a5cf03fe0556a3c5652b5866c140b037c86dd6dcf2f16f228cb13c6e029",
+    "private/datetime-theme-20261220/native-focus-cause3/ie4-cause3/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause3/ie4-cause3/build-receipt.json": "685109575936589b3fffbd30c86df44f035516b2f5a9f0fdce5b8a3815ef649d",
+    "private/datetime-theme-20261220/native-focus-cause3/plus-cause3/receipt.json": "7ee2b6dda97aff2e2b63fea214c0189c85a9b8f827df0ef3b49412a6779300e3",
+    "private/datetime-theme-20261220/native-focus-cause3/plus-cause3/restore-diff.json": "b2c3aef95e322749ab808aa7f24e68e23c3d144ee912c6734f0d184cc41b47c1",
+    "private/datetime-theme-20261220/native-focus-cause3/plus-cause3/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause3/plus-cause3/build-receipt.json": "685109575936589b3fffbd30c86df44f035516b2f5a9f0fdce5b8a3815ef649d",
+    "private/datetime-theme-20261220/native-focus-cause4/plus-cause4/receipt.json": "4058ca2522476fb1f5156ddba28ec407140224314c6615752e19280d755bbbf2",
+    "private/datetime-theme-20261220/native-focus-cause4/plus-cause4/restore-diff.json": "d7ddd8dfbb6e5003062669907e428ce35b034a016176c20fe0a248986ee223c5",
+    "private/datetime-theme-20261220/native-focus-cause4/plus-cause4/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause4/plus-cause4/build-receipt.json": "0cb6b1e5349e48c5e3b39a1fe5cf0e692d795e4a12c11ab2809011100d1b3c85",
+    "private/datetime-theme-20261220/native-focus-cause5/plus-cause5/receipt.json": "4e7ceccee4f5c5c6f9fb8a350836c862d2b1606a8f0c73f2ec8a74b3d0a65996",
+    "private/datetime-theme-20261220/native-focus-cause5/plus-cause5/restore-diff.json": "3f5f850eb62b5c75df0eb8d26985e14c474c50499980e86f3ee735ddb1c3ec4c",
+    "private/datetime-theme-20261220/native-focus-cause5/plus-cause5/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause5/plus-cause5/build-receipt.json": "2b56090eed4a682d5394407f7250ec7a95de319ac19af14846a6fb4bd5c74af8",
+    "private/datetime-theme-20261220/native-focus-cause6/classic-cause6/receipt.json": "8d334ada17ff758175d64bc5b3390fd98b87b15786ab14ebe8b9173c21db38bf",
+    "private/datetime-theme-20261220/native-focus-cause6/classic-cause6/restore-diff.json": "1fb5501a46a80367b0a6e3f45793d9bf75b59efca4f12fec62449540fde1451e",
+    "private/datetime-theme-20261220/native-focus-cause6/classic-cause6/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause6/classic-cause6/build-receipt.json": "a108b39f2626c48b6e1a520266376ab08cc152f9cd792570a676654eea1cc807",
+    "private/datetime-theme-20261220/native-focus-cause6/ie4-cause6/receipt.json": "eaf29420a565ff726e409e31c84ce08481d4d135293c59d9d0c29450b9bb2cdf",
+    "private/datetime-theme-20261220/native-focus-cause6/ie4-cause6/restore-diff.json": "01c69c331c92dee0dba9f2e3d2479a28d945885b4e3f6a3cb2d04660e651999a",
+    "private/datetime-theme-20261220/native-focus-cause6/ie4-cause6/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause6/ie4-cause6/build-receipt.json": "a108b39f2626c48b6e1a520266376ab08cc152f9cd792570a676654eea1cc807",
+    "private/datetime-theme-20261220/native-focus-cause6/plus-cause6/receipt.json": "70d45205305b39b0161a763b2668e4f944b01d7c1c4b1a4e0c84ce149211ee50",
+    "private/datetime-theme-20261220/native-focus-cause6/plus-cause6/restore-diff.json": "508a0c299aea96f2a5217311aaeb2389de53044a0eaddeb1363ef66da2af5d5d",
+    "private/datetime-theme-20261220/native-focus-cause6/plus-cause6/final-status.json": "3b87554029276a95ee81d468c1b7ed27521ebecb27a8ff5743f2ce7b4f0912f5",
+    "private/datetime-theme-20261220/native-focus-cause6/plus-cause6/build-receipt.json": "a108b39f2626c48b6e1a520266376ab08cc152f9cd792570a676654eea1cc807",
+    "private/datetime-theme-20261220/combo-native-closure1.json": "0a74946a7dd58db85ec8c9938c6e87ea5d52bfaa8f2731acb47fd875cb8cc237",
+    "private/datetime-theme-20261220/focus-cause-summary1.json": "dfe9d00754c4cce908c09210fd632cafbd782bd7d2e0c100d6b09f80298147d0",
+    "private/datetime-theme-20261220/closed-gate2/result.json": "bbb3971e13181763cc5e4ac8603fee8957d1235c232a996ff38616b1139ece22",
+    "private/datetime-theme-20261220/check-closed2.py": "0922f99b22f8d32238024adb8395c04a48d78281d576a07a7e824e7807c1deda",
+    "private/datetime-theme-20261220/combo-unit2/receipt.json": "68c06f4d627a57cc7b2c85b2ee6e00170fd4b9b8e214acd48f71cb288b3ddde9",
+    "private/datetime-theme-20261220/combo-unit3/receipt.json": "86c0ba33df6abd019e8e81181023fe4e72e1db83cdb9beb5c57e64dc163e69f4"
+  }
+}
