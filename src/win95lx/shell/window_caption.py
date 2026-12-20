@@ -57,6 +57,21 @@ class CaptionLayout:
     system_menu:tuple
 
 
+def frame_damage_visible(cr,width,height):
+    """Whether GTK's damage clip can touch the measured four-pixel frame.
+
+    A device-pixel guard keeps fractional/antialiased boundary samples on the
+    ordinary drawing path. Interior child redraws need no frame coverage plane.
+    """
+    if any(type(v)is not int or v<9 for v in(width,height)):
+        raise ValueError('Invalid restored frame bounds.')
+    x1,y1,x2,y2=cr.clip_extents()
+    if x1>=x2 or y1>=y2:return False
+    ax,ay=cr.device_to_user_distance(1,0);bx,by=cr.device_to_user_distance(0,1)
+    gx=abs(ax)+abs(bx);gy=abs(ay)+abs(by)
+    return not(x1>=4+gx and y1>=4+gy and x2<=width-4-gx and y2<=height-4-gy)
+
+
 def draw_frame_edges(p,width,height,*,active=True):
     """Measured four-pixel restored resizable frame, without covering children.
 

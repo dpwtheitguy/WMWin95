@@ -659,14 +659,14 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Source27 native numeric ComboLBox handles custom/prefix opening,pending hover,immediate keyboard selection and real Entry editing;family combo remains GTK.",
-      "validation": "Source27 owned input/palette0\u20133 pass800/1280.63 targeted tests pass. Renderer54/54 exact461700 pixels;initial full-window24/24 exact;fresh expanded800 full-window15/30 exact with15 missing13-pixel end carets. No app/profile completion.",
+      "implementation": "Source31 numeric ComboLBox and active-only field caret honor live session settings;pointwise damage conversion and empty-frame coverage skip reduce repaint work. Family control remains limited.",
+      "validation": "132 targeted units pass;108 full-window comparisons exact0 masks:54 matched native800,54 fixed-window Linux1280 checks against native800. Actual nonadmin input,palette0\u20133,both caret phases,settings and teardown pass. Native-engine ABI/hash recorded;4K active/inactive CPU remains measured,not zero-cost or hardware acceptance.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Implement/validate native selected-field caret phases/timing,unmatched preselected text,Page keys,repeat/autoscroll and remaining clipboard/modifiers;continue all13 presets,metrics,persistence and physical scaling before promotion.",
+      "next_action": "Verify effective popup cursor;align fresh-session caret rate with reference;finish13 preset/font/metric and nonuniform brush cases,clipboard/Page/repeat/autoscroll,persistence,native larger-resolution and physical scaling gates;complete remaining WordPad functionality.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "407a71eaf1c8344fbb260bc7c7d832e5d58570ca0624e78ef12a382ae5970aad",
+      "source_sha256": "84709122d303cc25fd9235ef5f0f05c3fe2aa5da80cb1ddfe27ad720b0d8c449",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -694,7 +694,14 @@
         "private/wordpad-theme-colors-20261219/official27-summary.json",
         "private/wordpad-theme-colors-20261219/official27-fresh-summary.json",
         "private/wordpad-theme-colors-20261219/exports27.json",
-        "private/wordpad-theme-colors-20261219/evidence24-regression/terminal.json"
+        "private/wordpad-theme-colors-20261219/evidence24-regression/terminal.json",
+        "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
+        "config/entry-caret-reference.json",
+        "private/wordpad-theme-colors-20261219/caret-gate3/result.json",
+        "private/wordpad-theme-colors-20261219/official31-summary.json",
+        "private/wordpad-theme-colors-20261219/official31-fresh-summary.json",
+        "private/wordpad-theme-colors-20261219/exports31.json",
+        "private/wordpad-theme-colors-20261219/caret-performance-native-analysis1.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -712,35 +719,50 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Independently qualified birth-scroll13 family/size role variants.",
+          "scope": "Independent native classic OSR2.5 reference:source31 has18 exact600x411 comparisons at matched800 and18 fixed-region Linux1280 comparisons against native800,no masks. Includes selected/plain caret phases and custom/key states. Native-engine ABI/SHA recorded. No all-preset,full-app,runtime functional-level switch,larger-native,DPI or physical-input acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
             "reports/WORDPAD_CHROME_2026-12-20.md",
             "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
-            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
+            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md",
+            "config/entry-caret-reference.json",
+            "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
+            "private/wordpad-theme-colors-20261219/caret-gate3/result.json",
+            "private/wordpad-theme-colors-20261219/official31-summary.json",
+            "private/wordpad-theme-colors-20261219/official31-fresh-summary.json"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Independently qualified birth-scroll13 family/size role variants.",
+          "scope": "Independent native ie4 OSR2.5 reference:source31 has18 exact600x411 comparisons at matched800 and18 fixed-region Linux1280 comparisons against native800,no masks. Includes selected/plain caret phases and custom/key states. Native-engine ABI/SHA recorded. No all-preset,full-app,runtime functional-level switch,larger-native,DPI or physical-input acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
             "reports/WORDPAD_CHROME_2026-12-20.md",
             "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
-            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
+            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md",
+            "config/entry-caret-reference.json",
+            "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
+            "private/wordpad-theme-colors-20261219/caret-gate3/result.json",
+            "private/wordpad-theme-colors-20261219/official31-summary.json",
+            "private/wordpad-theme-colors-20261219/official31-fresh-summary.json"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Candidate13 settled existing empty Dangerous window matches246600 pixels at800/1280;stock800 same window exact. No fresh/all-preset/full-app inheritance. Independently qualified birth-scroll13 family/size role variants. Candidate15 existing/fresh empty Dangerous whole windows exact at800/1280,full native theme values matched. Open combo popup is visually failed;not full-app/all-theme acceptance. Source17 native size inventory/Entry Ctrl+A/custom-size input fixed;empty whole-window matches retained. Popup appearance remains failed.",
+          "scope": "Independent native plus OSR2.5 reference:source31 has18 exact600x411 comparisons at matched800 and18 fixed-region Linux1280 comparisons against native800,no masks. Includes selected/plain caret phases and custom/key states. Native-engine ABI/SHA recorded. No all-preset,full-app,runtime functional-level switch,larger-native,DPI or physical-input acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
             "reports/WORDPAD_CHROME_2026-12-20.md",
             "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
-            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
+            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md",
+            "config/entry-caret-reference.json",
+            "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
+            "private/wordpad-theme-colors-20261219/caret-gate3/result.json",
+            "private/wordpad-theme-colors-20261219/official31-summary.json",
+            "private/wordpad-theme-colors-20261219/official31-fresh-summary.json"
           ]
         }
       }

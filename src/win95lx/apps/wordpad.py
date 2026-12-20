@@ -563,6 +563,10 @@ def build_window(assets=None):
             combo.set_size_request(width,21)
             overlay.add_overlay(combo)
             entry=combo.get_child() if combo.get_has_entry() else None
+            caret=None
+            if entry is not None:
+                from win95lx.apps.entry_caret import EntryCaret
+                caret=EntryCaret(self,combo,entry,area)
             if name=='size-field':
                 from win95lx.apps.combo_popup import install
                 install(self,combo,font,width,button_width,return_focus=self.view)
@@ -586,7 +590,7 @@ def build_window(assets=None):
                             left=3+font.width(text[:start])
                             p.fill(left,3,font.width(text[start:end]),font.height,'Hilight')
                             p.text(text[start:end],left,3,'HilightText')
-                        else:
+                        if caret is not None and caret.visible:
                             left=3+font.width(text[:entry.get_position()])
                             from win95lx.control_panel.wordpad_colors import caret_color
                             from win95lx.control_panel.theme_appearance import appearance

@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "scope": "Native OSR2.5 configured WordPad field caret phases,not whole-app or all-profile acceptance.",
+  "rect": [
+    80,
+    65,
+    600,
+    411
+  ],
+  "profiles": {
+    "classic": {
+      "selected": {
+        "point": [
+          351,
+          145
+        ],
+        "images": {
+          "on": "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/mopen-phase-0.png",
+          "off": "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/mopen-phase-10.png"
+        },
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/mopen.json",
+        "blink_ms": 500
+      },
+      "plain": {
+        "point": [
+          339,
+          145
+        ],
+        "images": {
+          "off": "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/custom-phase-0.png",
+          "on": "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/custom-phase-10.png"
+        },
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/custom.json",
+        "blink_ms": 500
+      }
+    },
+    "ie4": {
+      "selected": {
+        "point": [
+          351,
+          145
+        ],
+        "images": {
+          "off": "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/mopen-phase-0.png",
+          "on": "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/mopen-phase-10.png"
+        },
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/mopen.json",
+        "blink_ms": 500
+      },
+      "plain": {
+        "point": [
+          339,
+          145
+        ],
+        "images": {
+          "off": "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/custom-phase-0.png",
+          "on": "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/custom-phase-10.png"
+        },
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/custom.json",
+        "blink_ms": 500
+      }
+    },
+    "plus": {
+      "selected": {
+        "point": [
+          351,
+          145
+        ],
+        "images": {
+          "on": "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/mopen-phase-0.png",
+          "off": "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/mopen-phase-19.png"
+        },
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/mopen.json",
+        "blink_ms": 500
+      },
+      "plain": {
+        "point": [
+          339,
+          145
+        ],
+        "images": {
+          "on": "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/custom-phase-0.png",
+          "off": "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/custom-phase-1.png"
+        },
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/custom.json",
+        "blink_ms": 500
+      }
+    }
+  },
+  "pins": {
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/probe.c": "51bbf6a8b51b9ed3d8601d959e165e933478540cc41ad9b70a762984a2e0fc09",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/WPCRT1.EXE": "5f92fb530fb198c785b527015ec25f67c0b80f196d123ee7ff7cb4f73c916504",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/build.py": "fe2ef4dfbad54fc4716ea074e07728371c27bedbf5493ce497f4db189b91d09e",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/build-receipt.json": "17512b7339c0165f64ddb335de96685dde44283dfe7f6965e0c874f1a528c0d3",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/capture.py": "4da3d13e5102afec0de1ad3dc2d499d2ff04ab570f047730dd9570fb16c41cf2",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/receipt.json": "25c3a1bb6d1630114dda4ce2483b0622fa9963779db2012236d73a8722794c15",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/restore-diff.json": "ae3b5285a5fa07059a4d002ef26bfc5eefd1671c6b6d5cfd55d96d3391e5d377",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/selected-timing.json": "78fa80c9b1290fcbf6cb4daffd5d89f0deb195344a14f69d21fd190ad389443f",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/plain-timing.json": "aa40b13187fc330c0d78048f58309474525ac069f530b54e1ca161d139a41e26",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/mopen-phase-0.png": "c7a2b873b6fe40b35a3ed161fec345771e258d9bbc104dab704b65ec3b252bef",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/mopen-phase-10.png": "e778384e3e9df8ec383ad953d5036488d7324b3c96263cb489af66400e85c559",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/mopen.json": "5e5b5e415c2018624e97fee18e834025a06a9968341e407a334950d9ce47f792",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/custom-phase-0.png": "7b831bd343be80c00a40712be278b4a89309cfd615fa9a5ba4755ac1082c0734",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/custom-phase-10.png": "baa583b72775cffe8d1cd1dbb2d36de4db99018726413f8690524cc8dffeb79f",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/classic-caret1/custom.json": "0d13d5b93b686db3e4f27852fa7d3341b85162cce7e752416d125b2433a02cb4",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/probe.c": "51bbf6a8b51b9ed3d8601d959e165e933478540cc41ad9b70a762984a2e0fc09",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/WPCRT1.EXE": "5f92fb530fb198c785b527015ec25f67c0b80f196d123ee7ff7cb4f73c916504",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/build.py": "fe2ef4dfbad54fc4716ea074e07728371c27bedbf5493ce497f4db189b91d09e",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/build-receipt.json": "17512b7339c0165f64ddb335de96685dde44283dfe7f6965e0c874f1a528c0d3",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/capture.py": "4da3d13e5102afec0de1ad3dc2d499d2ff04ab570f047730dd9570fb16c41cf2",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/receipt.json": "05bb1f7f0c699f1588c1bdc797f8607aea037ed3c80c69c5b5e3de21e83f9152",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/restore-diff.json": "a53d0ab6adb1c88bd9b13d9e527aa26179571faa48bacc3728076a2821c89e40",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/selected-timing.json": "3512585091db50c2604ebd254dd81f709c2717335ce3857c961ba77029d70a95",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/plain-timing.json": "9b5f981c6039c9af08783691c2338207553c8d8004065d5443efd670b2323782",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/mopen-phase-0.png": "b6e0f58ed959614c8186c6e43135ab0c7e9eac1ec88a1254f93b3aed213019c0",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/mopen-phase-10.png": "9ab40123055c1cf59ee3213ea34f8f0ad4d0ffafee9659304d424706855be670",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/mopen.json": "5df0bfd3e9c3c73be464006ea032be95c83696cc43ba659f719945969ebd5551",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/custom-phase-0.png": "c93b398aeb23f38eafa1ec38b24849ac6bbbd2a54dafc1c475422b4139834fb8",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/custom-phase-10.png": "10bbfec9644c5d360ab2699f7bf3c2b69b0a1208023161228ce8ebb2eba9f7db",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/ie4-caret1/custom.json": "384974d92baacd08be46064d0608f021ad4efbe56f254e708b6c1a9c640cc714",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/probe.c": "51bbf6a8b51b9ed3d8601d959e165e933478540cc41ad9b70a762984a2e0fc09",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/WPCRT1.EXE": "5f92fb530fb198c785b527015ec25f67c0b80f196d123ee7ff7cb4f73c916504",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/build.py": "fe2ef4dfbad54fc4716ea074e07728371c27bedbf5493ce497f4db189b91d09e",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/build-receipt.json": "17512b7339c0165f64ddb335de96685dde44283dfe7f6965e0c874f1a528c0d3",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/capture.py": "4da3d13e5102afec0de1ad3dc2d499d2ff04ab570f047730dd9570fb16c41cf2",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/receipt.json": "2efa8d247d5f3cd08fa2187f357844ffd82efb2445b45f0a4f2414dfb5eda222",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/restore-diff.json": "087ffb417ffe48c798cd7ff8422c8c48655f82ad0cc01d0e44da11a268920377",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/selected-timing.json": "56be7211b2a427e96e786984289434745d1259c98312dfc0a82bb31b5494f48e",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/plain-timing.json": "a4d54e15911126beb44e9b55bd00668d1e15b0a294005910d63ff24dd602a713",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/mopen-phase-0.png": "a8a5e599e103052f9313a4239e7e75a7404bedfb5e692c389a802e3e4391aba8",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/mopen-phase-19.png": "787af92656b87fa8f6cdcd08afc351f39d0a1a91e00d53c2c84a40f9ec571813",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/mopen.json": "0881d43293172027c699afbb5b01a097c294182c4c5a04e67f08e94b39fa4a11",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/custom-phase-0.png": "af2e3291d69594c9aaeeb7d30ced820c9dceb17532c67ca88fb01660fb63fd7d",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/custom-phase-1.png": "ef858b4d59025e75c562d664610a121622d6d07fb71fa608f2eacdc166205dbb",
+    "private/wordpad-theme-colors-20261219/native-combo-caret1/plus-caret1/custom.json": "da409d940534b78b53533283a09fd981b314d6e014fb7a37c2279cf8474b4abe"
+  }
+}

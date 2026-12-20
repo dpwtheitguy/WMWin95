@@ -108,7 +108,7 @@ def color_256(value):
 
 def install_palette_filter(widget, preferences, *, qualified_regions=None, begin_frame=None):
     """Quantize GTK accessory/dialog contents after children have rendered."""
-    import cairo
+    import cairo,math
     # Owned popup windows share the live provider, not a copied palette value.
     widget.win95_palette_preferences=preferences
     state = []
@@ -126,14 +126,37 @@ def install_palette_filter(widget, preferences, *, qualified_regions=None, begin
         if palette == 3:
             return False
         pattern = context.pop_group()
-        image = cairo.ImageSurface(cairo.FORMAT_RGB24,widget.get_allocated_width(),widget.get_allocated_height())
+        left=top=0;full_width=width=widget.get_allocated_width();full_height=height=widget.get_allocated_height()
+        if palette in(0,2):
+            # These conversions are pointwise. Avoid quantizing a full window
+            # for a caret-sized GTK damage clip. The256-color path retains its
+            # whole-surface color-count and qualified-region semantics.
+            x1,y1,x2,y2=context.clip_extents()
+            if x1>=x2 or y1>=y2:return False
+            # Retain neighboring samples used when Cairo filters a scaled
+            # source. A tight crop changes edge interpolation into transparency.
+            left=max(0,min(width,math.floor(x1)-2));top=max(0,min(height,math.floor(y1)-2))
+            right=max(left,min(width,math.ceil(x2)+2));bottom=max(top,min(height,math.ceil(y2)+2))
+            width=right-left;height=bottom-top
+            if not width or not height:return False
+        image = cairo.ImageSurface(cairo.FORMAT_RGB24,width,height)
         canvas = cairo.Context(image)
+        canvas.translate(-left,-top)
         canvas.set_source(pattern)
         canvas.paint()
         converted=color_surface(image,palette)
         if qualified_regions is not None:
             from win95lx.assets.qualified_surface import preserve_qualified
             converted=preserve_qualified(converted,palette,qualified_regions(),original=image)
+        if(left,top,width,height)!=(0,0,full_width,full_height):
+            # Keep Cairo's original source geometry and sampling phase,
+            # including RGB565 edge rounding under fractional scaling. Only
+            # damage pixels were quantized; untouched group pixels are black.
+            frame=cairo.ImageSurface(converted.get_format(),full_width,full_height)
+            frame_context=cairo.Context(frame)
+            frame_context.set_source_surface(converted,left,top)
+            frame_context.rectangle(left,top,width,height);frame_context.fill()
+            converted=frame
         context.set_source_surface(converted,0,0)
         context.paint()
         return False

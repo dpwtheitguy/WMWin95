@@ -622,7 +622,7 @@
       ],
       "explicitly_requested": true,
       "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
-      "status": "failed",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -645,10 +645,12 @@
         "config/wordpad-typography-reference.json",
         "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
         "reports/WORDPAD_COMBO_METRICS_2026-12-20.md",
-        "reports/WORDPAD_COMBO_POPUP_2026-12-20.md"
+        "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
+        "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
+        "config/entry-caret-reference.json"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "Source27 input/palette tests pass800/1280;54 native renderer states and24 initial full windows exact. Fresh expanded800 gate15/30 exact;remaining15 each miss13 selected-field end-caret pixels. Caret animation,dedicated repeat/autoscroll,Page keys,clipboard,persistence,all13 complete presets and physical scaling remain unaccepted. VisibleV38 unchanged."
+      "remaining": "Source31:132 targeted units pass;108 full-window comparisons exact,54 matched-native800 and54 fixed-region Linux1280. Caret phases/preferences/teardown verified with recorded accelerator. All13 full presets,default-rate alignment,long-field and clipboard/Page/repeat behavior,pointer shape,native larger resolution,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",
@@ -805,9 +807,11 @@
       ],
       "evidence": [
         "config/combo-list-reference.json",
-        "reports/WORDPAD_COMBO_POPUP_2026-12-20.md"
+        "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
+        "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
+        "config/entry-caret-reference.json"
       ],
-      "remaining": "Source27 input/palette tests pass800/1280;54 native renderer states and24 initial full windows exact. Fresh expanded800 gate15/30 exact;remaining15 each miss13 selected-field end-caret pixels. Caret animation,dedicated repeat/autoscroll,Page keys,clipboard,persistence,all13 complete presets and physical scaling remain unaccepted. VisibleV38 unchanged."
+      "remaining": "Source31:132 targeted units pass;108 full-window comparisons exact,54 matched-native800 and54 fixed-region Linux1280. Caret phases/preferences/teardown verified with recorded accelerator. All13 full presets,default-rate alignment,long-field and clipboard/Page/repeat behavior,pointer shape,native larger resolution,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
     }
   ],
   "additional_shell_consumers": [

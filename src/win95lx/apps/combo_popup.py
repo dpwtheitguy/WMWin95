@@ -53,6 +53,8 @@ class ComboPopup(Gtk.Window):
         owner.win95_combo_popup=self
         self.position();self.show_all();self.grab_add();self.present()
         self.get_window().focus(Gdk.CURRENT_TIME);owner.queue_draw()
+        from win95lx.apps.entry_caret import refresh
+        refresh(combo)
 
     def lost_focus(self,*_):
         from win95lx.shell.window_activation import has_input_focus
@@ -88,6 +90,9 @@ class ComboPopup(Gtk.Window):
             if getattr(owner,'win95_combo_popup',None)is self:owner.win95_combo_popup=None
             if self.parent_destroy and owner.handler_is_connected(self.parent_destroy):owner.disconnect(self.parent_destroy)
             owner.queue_draw()
+        if self.combo is not None:
+            from win95lx.apps.entry_caret import refresh
+            refresh(self.combo)
         self.parent_destroy=None;self.owner=None;self.combo=None;self.restore=None
 
     def finish(self,index,*,restore=True):

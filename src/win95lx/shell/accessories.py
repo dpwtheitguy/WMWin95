@@ -281,8 +281,9 @@ def build(kind, shell):
     window.add(frame)
     if getattr(window,'win95_role_frame',False):
         def native_role_edges(widget,cr):
-            from win95lx.shell.window_caption import draw_frame_edges
+            from win95lx.shell.window_caption import draw_frame_edges,frame_damage_visible
             width,height=widget.get_allocated_width(),widget.get_allocated_height()
+            if not frame_damage_visible(cr,width,height):return False
             if appearance.color_state is not None and appearance.color_state.dynamic:
                 from win95lx.assets.live_regions import LiveContext
                 cr=LiveContext(cr,width,height);qualified_caption_regions.append(cr.region)
