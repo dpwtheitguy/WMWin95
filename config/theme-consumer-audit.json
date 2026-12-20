@@ -647,10 +647,11 @@
         "reports/WORDPAD_COMBO_METRICS_2026-12-20.md",
         "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
         "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
-        "config/entry-caret-reference.json"
+        "config/entry-caret-reference.json",
+        "reports/WORDPAD_MENU_FOCUS_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "Source31:132 targeted units pass;108 full-window comparisons exact,54 matched-native800 and54 fixed-region Linux1280. Caret phases/preferences/teardown verified with recorded accelerator. All13 full presets,default-rate alignment,long-field and clipboard/Page/repeat behavior,pointer shape,native larger resolution,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
+      "remaining": "Source33:66 affected units,84 full-window prior-state comparisons,18 menu-field and3 first-dismissal full-window comparisons pass;native loop phases/focus and3 staged inherited pointer schemes verified. All13 full presets,remaining menu commands,default-rate alignment,long-field/clipboard/Page/repeat behavior,native larger resolutions,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",
@@ -809,9 +810,10 @@
         "config/combo-list-reference.json",
         "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
         "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
-        "config/entry-caret-reference.json"
+        "config/entry-caret-reference.json",
+        "reports/WORDPAD_MENU_FOCUS_2026-12-20.md"
       ],
-      "remaining": "Source31:132 targeted units pass;108 full-window comparisons exact,54 matched-native800 and54 fixed-region Linux1280. Caret phases/preferences/teardown verified with recorded accelerator. All13 full presets,default-rate alignment,long-field and clipboard/Page/repeat behavior,pointer shape,native larger resolution,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
+      "remaining": "Source33:66 affected units,84 full-window prior-state comparisons,18 menu-field and3 first-dismissal full-window comparisons pass;native loop phases/focus and3 staged inherited pointer schemes verified. All13 full presets,remaining menu commands,default-rate alignment,long-field/clipboard/Page/repeat behavior,native larger resolutions,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
     }
   ],
   "additional_shell_consumers": [

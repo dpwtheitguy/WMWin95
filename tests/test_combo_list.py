@@ -170,3 +170,32 @@ class EditablePopup(unittest.TestCase):
             combo.set_active.assert_called_once_with(index)
             if index<0:entry.set_text.assert_called_once_with(text)
             else:entry.set_text.assert_not_called()
+
+
+class OutsideClickFocusTests(unittest.TestCase):
+    def test_owner_menu_restores_document_but_peer_click_does_not_raise_owner(self):
+        import gi
+        gi.require_version('Gtk','3.0')
+        from gi.repository import Gdk
+        from unittest.mock import Mock
+        from win95lx.apps.combo_popup import ComboPopup
+        owner=NS(get_position=lambda:(80,65),get_size=lambda:(600,411))
+        popup=NS(finished=False,list=NS(width=50,height=171),get_position=lambda:(336,163),owner=owner,anchor=(256,66,50,21),field_arrow=13,finish=Mock(return_value=True))
+        with patch('win95lx.apps.combo_popup.dismiss_and_replay',side_effect=lambda e,f:f()):
+            for x,y,restore in((100,100,True),(750,100,False),(70,100,False),(100,500,False)):
+                popup.finish.reset_mock()
+                ComboPopup.press(popup,None,NS(type=Gdk.EventType.BUTTON_PRESS,x_root=x,y_root=y,button=1))
+                popup.finish.assert_called_once_with(None,restore=restore)
+
+    def test_first_owner_menubar_click_is_consumed_after_native_closeup(self):
+        import gi
+        gi.require_version('Gtk','3.0')
+        from gi.repository import Gdk
+        from unittest.mock import Mock
+        from win95lx.apps.combo_popup import ComboPopup
+        bar=NS(get_mapped=lambda:True,translate_coordinates=lambda owner,x,y:(4,22),get_allocated_width=lambda:592,get_allocated_height=lambda:20)
+        owner=NS(get_position=lambda:(80,65),get_size=lambda:(600,411),menubar=bar)
+        popup=NS(finished=False,list=NS(width=50,height=171),get_position=lambda:(336,163),owner=owner,anchor=(256,66,50,21),field_arrow=13,finish=Mock(return_value=True))
+        with patch('win95lx.apps.combo_popup.dismiss_and_replay')as replay:
+            ComboPopup.press(popup,None,NS(type=Gdk.EventType.BUTTON_PRESS,x_root=100,y_root=96,button=1))
+        popup.finish.assert_called_once_with(None);replay.assert_not_called()

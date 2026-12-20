@@ -7,10 +7,10 @@ class EntryCaret:
     def __init__(self,owner,combo,entry,area):
         self.owner=owner;self.combo=combo;self.entry=entry;self.area=area
         self.settings=Gtk.Settings.get_default();self.signals=[];self.closed=False
-        self.clock=CaretClock(self.active,self.interval,area.queue_draw,GLib.timeout_add,GLib.source_remove)
+        self.clock=CaretClock(self.active,self.interval,area.queue_draw,GLib.timeout_add,GLib.source_remove,self.paused)
         for signal in('changed','notify::cursor-position','notify::selection-bound'):
             self.bind(entry,signal,lambda *_:self.refresh(reset=True))
-        for widget,signals in((entry,('notify::has-focus','map','unmap')),
+        for widget,signals in((entry,('notify::has-focus','map','unmap','grab-notify')),
                                (owner,('notify::is-active','focus-in-event','focus-out-event'))):
             for signal in signals:self.bind(widget,signal,lambda *_:self.refresh())
         for signal in('notify::gtk-cursor-blink','notify::gtk-cursor-blink-time'):
@@ -27,6 +27,10 @@ class EntryCaret:
         popup=getattr(self.owner,'win95_combo_popup',None)
         owned=popup is not None and not popup.finished and popup.combo is self.combo and popup.get_visible()
         return owned or(self.owner.is_active()and self.owner.get_focus()is self.entry)
+
+    def paused(self):
+        grab=Gtk.grab_get_current()
+        return grab is not None and grab is not getattr(self.owner,'win95_combo_popup',None)
 
     def interval(self):
         if not self.settings.get_property('gtk-cursor-blink'):return 0

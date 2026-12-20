@@ -53,6 +53,27 @@ class ClockTests(unittest.TestCase):
         self.active=True;self.clock.refresh();self.active=False;self.scheduler.fire()
         self.assertEqual(self.scheduler.pending,{});self.assertFalse(self.clock.active)
 
+    def test_menu_pause_preserves_both_phases_and_resumes_one_timer(self):
+        for visible in(True,False):
+            paused=[False];self.clock.is_paused=lambda:paused[0]
+            self.active=True;self.clock.refresh(reset=True)
+            if not visible:self.scheduler.fire()
+            stale=next(iter(self.scheduler.pending.values()))
+            paused[0]=True;self.clock.refresh()
+            self.assertEqual(self.clock.visible,visible);self.assertEqual(self.scheduler.pending,{})
+            self.assertFalse(stale());self.assertEqual(self.scheduler.pending,{})
+            paused[0]=False;self.clock.refresh()
+            self.assertEqual(self.clock.visible,visible);self.assertEqual(len(self.scheduler.pending),1)
+            self.scheduler.fire();self.assertEqual(self.clock.visible,not visible)
+            self.clock.stop()
+
+    def test_paused_focus_loss_and_destroy_cannot_resume_a_stale_caret(self):
+        self.active=True;self.clock.refresh();self.clock.is_paused=lambda:True
+        self.clock.refresh();self.active=False;self.clock.refresh()
+        self.assertFalse(self.clock.visible);self.assertEqual(self.scheduler.pending,{})
+        self.clock.close();self.active=True;self.clock.refresh()
+        self.assertFalse(self.clock.visible);self.assertEqual(self.scheduler.pending,{})
+
 
 class Widget:
     def __init__(self):self.signals={};self.next=0;self.mapped=True
@@ -71,7 +92,7 @@ class BindingTests(unittest.TestCase):
         owner=Widget();combo=Widget();entry=Widget();area=Widget();area.queue_draw=Mock()
         owner.is_active=lambda:False;owner.get_focus=lambda:entry
         scheduler=Scheduler()
-        with patch('win95lx.apps.entry_caret.Gtk.Settings.get_default',return_value=settings),patch('win95lx.apps.entry_caret.GLib.timeout_add',scheduler.add),patch('win95lx.apps.entry_caret.GLib.source_remove',scheduler.remove):
+        with patch('win95lx.apps.entry_caret.Gtk.grab_get_current',return_value=None),patch('win95lx.apps.entry_caret.Gtk.Settings.get_default',return_value=settings),patch('win95lx.apps.entry_caret.GLib.timeout_add',scheduler.add),patch('win95lx.apps.entry_caret.GLib.source_remove',scheduler.remove):
             caret=EntryCaret(owner,combo,entry,area);self.assertEqual(scheduler.pending,{})
             owner.win95_combo_popup=NS(finished=False,combo=combo,get_visible=lambda:True)
             caret.refresh();self.assertTrue(caret.visible);self.assertEqual(scheduler.delays,[500])
@@ -81,3 +102,12 @@ class BindingTests(unittest.TestCase):
             caret.close();caret.close();self.assertEqual(scheduler.pending,{})
             self.assertTrue(all(not w.signals for w in(owner,entry,area,settings)))
             self.assertIsNone(combo.win95_entry_caret)
+
+    def test_only_foreign_grab_pauses_entry_clock(self):
+        import gi
+        gi.require_version('Gtk','3.0')
+        from win95lx.apps.entry_caret import EntryCaret
+        owner=NS(win95_combo_popup=object());caret=NS(owner=owner)
+        for grab,paused in((None,False),(owner.win95_combo_popup,False),(object(),True)):
+            with patch('win95lx.apps.entry_caret.Gtk.grab_get_current',return_value=grab):
+                self.assertEqual(EntryCaret.paused(caret),paused)

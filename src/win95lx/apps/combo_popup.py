@@ -143,7 +143,19 @@ class ComboPopup(Gtk.Window):
             # A second arrow press closes the list; replaying it would reopen.
             rx,ry=getattr(event,'x_root',-1)-wx,getattr(event,'y_root',-1)-wy
             if ax+aw-self.field_arrow-2<=rx<ax+aw and ay<=ry<ay+ah:return self.finish(None)
-            return dismiss_and_replay(event,lambda:self.finish(None,restore=False))
+            # A click on this owner's menu returns native WordPad focus to
+            # the document before entering the menu loop. A peer click must
+            # never reactivate the old owner while dismissing its popup.
+            bar=getattr(self.owner,'menubar',None)
+            if event.button==1 and bar is not None and bar.get_mapped():
+                bx,by=bar.translate_coordinates(self.owner,0,0)
+                if bx<=rx<bx+bar.get_allocated_width() and by<=ry<by+bar.get_allocated_height():
+                    # The native editable ComboBox consumes this first menu
+                    # click. The next physical click opens the menu normally.
+                    return self.finish(None)
+            ow,oh=self.owner.get_size()
+            inside=0<=rx<ow and 0<=ry<oh
+            return dismiss_and_replay(event,lambda:self.finish(None,restore=inside))
         if event.button!=1:return self.finish(None)
         if self.list.gutter and x>=self.list.width-1-self.list.gutter:
             bar=self.list.bar;yy=y-1;top=bar.thumb_top(self.list.scroll)
