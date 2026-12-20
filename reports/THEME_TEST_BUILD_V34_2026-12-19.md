@@ -1,0 +1,7 @@
+# V34 Themes Visuals selection delivery
+
+Live releasebd45e447e1b5a635 changes only apps/theme_previews.py relative to V33:Visuals selection uses the independently measured fixed black frame and omits the Sounds page's yellow stripe pattern. Source198 files,manifest8479dd6427308c89177d52f971ed329fb43bc174fc953ba169350821c1306b1c. Assets3047 remain unchanged,manifest41e24cfedea019df6268a5846ff19ce48fba764d40d2452ec535f7258162f575; full schema2 inherited bundle validation passes.
+
+39 relevant unit tests pass;final tests reject the previous V33 frame. Actual UID1001 guest checks pass216 row/input cases across two viewports with13 color presets and a native contrast vector. Six stock focus states plus two contrast states per viewport produce sixteen exact296×130 native-region comparisons. Larger viewport evidence is fixed-raster compatibility only. The actual normal desktop USB/Run route and list region also pass. Scoped counts and preserved failed assumptions/probes are in THEME_VISUALS_FOCUS_2026-12-19.md.
+
+Readback identifies shellPID269962,UID1001,correct source/assets and31 unchanged settings entries. Before checkpointtheme-v34-before-20261219 andworkingtheme-v34-visible-20261219 are verified,running. Delivery archivee49c30c769098b259ed1813aa1c804eea029bb0f9062fc30a06f5f91ca16aa7b is preserved privately. This fixes a focused-list visual;it does not complete Themes. Static-label color roles,current filenames and other applet/body/native-mode gates remain open. No missing RTM/retailSP1/OSR1 acceptance is inherited.

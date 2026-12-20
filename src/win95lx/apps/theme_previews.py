@@ -629,8 +629,10 @@ class ThemePreviews(Gtk.Window):
             if selected:
                 p.fill(26,y,body,16,'Hilight')
                 if self.focus=='list':
-                    outline(p,(26,y,body,16),'WindowText')
-                    if self.tab:
+                    # Native Plus Visuals uses a solid black frame, including
+                    # when competing black system-color roles are changed.
+                    outline(p,(26,y,body,16),(0,0,0) if self.tab==2 else 'WindowText')
+                    if self.tab==1:
                         for x in range(26,26+body,2):
                             p.fill(x,y,1,1,(255,255,0));p.fill(x+1,y+15,1,1,(255,255,0))
                         for offset in range(2,16,2):
