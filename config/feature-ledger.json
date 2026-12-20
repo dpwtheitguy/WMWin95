@@ -660,12 +660,16 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Source33 numeric ComboLBox/caret honors owned versus menu grabs, frozen menu phases and native first-click menubar dismissal. Theme damage/performance changes retained; family control remains limited. WordPad now opts into shared variable CaptionMetrics for GTK caption/button geometry and pointer targets;source-sized icon and one missing glyph remain unqualified.",
-      "validation": "66 affected units pass;84 full-window caret/custom-key comparisons exact:42 matched-native800 and42 fixed-region Linux1280. In addition18 menu-field comparisons and3 matched800 first-dismissal full windows pass with zero masks/differences. Actual non-admin pointer/keys,three inherited cursor schemes including all4 tested animated frames pass. Whole menu/app/all-theme parity remains incomplete. Current binary-qualified source revalidation:one Dangerous applied full window exact;13 preset controller-driven text/selection retention flows pass at each of800/1280,52captures. Full native all-preset acceptance remains missing. Independent Plus13preset existing/fresh sequence now exposes44/52 failing fullwindow checks;8 exact,all requested colors/fonts/metrics agree. No full-preset visual acceptance. Caption candidate:55 units,24 existing native primitive regions and2 actual Close-edge input runs pass;old source fails same pointer test. Full52-window mismatch total drops1233180\u2192714296;44 gates still fail and Sports existing worsens.",
-      "delivery": "Source33 Git checkpoint;visible V38 and user work preserved,no promotion or functional-level switch.",
-      "next_action": "Qualify alphabet-cell menu padding against complete bands and profile fonts;measure icon18/20 stretch and Travel16x15 glyph;isolate Sports/existing brush lifetime. Keep promotion held and continue remaining applets/functional levels.",
+      "implementation": "WordPad uses shared variable CaptionMetrics and measured font-cell menu margins/ascent underlines;GTK mnemonic ownership remains native. Existing numeric ComboLBox/caret/grab fixes retained. Scaled icons,some glyph sizes,popup command/artwork and remaining functionality are incomplete.",
+      "validation": "59 targeted tests;90 prior typography regions and13 fresh Plus menu bands/78item rectangles exact.312 guest GTK rectangles,26 real menu input flows and2 Close-edge checks pass at800/1280. Fullwindow16/52 exact,36fail;actual bands38/52 exact,14existing failures. Seven live samples match fallback quantization;raw conversion/coverage cause not yet traced.",
+      "delivery": "menu1 frozen215-file candidate tested on isolated Clock QA owned displays;regular V38/user work unchanged. Promotion held by live/fullwindow failures.",
+      "next_action": "Trace existing-window raw color counts and palette-role coverage;add bounded painter-order qualification without blanket exemptions. Then scaled caption icons,Travel glyph,popup commands/accelerators,remaining app functionality and physical/profile gates.",
       "source_files": [
-        "src/win95lx/apps/wordpad.py"
+        "src/win95lx/apps/wordpad.py",
+        "src/win95lx/control_panel/menu_typography.py",
+        "src/win95lx/shell/widgets.py",
+        "src/win95lx/shell/accessories.py",
+        "src/win95lx/shell/window_caption.py"
       ],
       "source_sha256": "0782f2d036abedcaf73ddd336801b4bebb6986d3f6569ff8b41f8c111dbc3491",
       "evidence": [
@@ -711,7 +715,8 @@
         "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json",
         "reports/WORDPAD_PRESET_REVALIDATION_2026-12-20.md",
         "reports/WORDPAD_NATIVE_PRESET_GAPS_2026-12-20.md",
-        "reports/WORDPAD_CAPTION_METRICS_2026-12-20.md"
+        "reports/WORDPAD_CAPTION_METRICS_2026-12-20.md",
+        "reports/WORDPAD_MENU_METRICS_2026-12-20.md"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",

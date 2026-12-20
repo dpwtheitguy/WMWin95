@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 import cairo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from win95lx.control_panel.menu_typography import heading_geometry, draw_heading, draw_band_edge
+from win95lx.control_panel.menu_typography import heading_geometry, heading_padding,ALPHABET,draw_heading, draw_band_edge
 from win95lx.control_panel.status_bar import draw_wordpad_status
 from win95lx.control_panel.wordpad_colors import draw_editor_bottom
 from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS
@@ -20,7 +20,7 @@ from win95lx.shell.window_caption import draw_frame_edges
 class Font:
     height = 13
     def width(self, text):
-        return {'File': 16, 'Edit': 18, 'Format': 32}.get(text, len(text) * 4)
+        return {'File': 16, 'Edit': 18, 'Format': 32,ALPHABET:323}.get(text, len(text) * 4)
     def glyph(self, char):
         return 4, ((0, 0),)
 
@@ -45,8 +45,31 @@ class WordPadChrome(unittest.TestCase):
         self.assertEqual(heading_geometry(Font(), '_File', 18), ('File', 0, 28, 2))
         self.assertEqual(heading_geometry(Font(), '_Edit', 18), ('Edit', 0, 30, 2))
         self.assertEqual(heading_geometry(Font(), 'F_ormat', 18), ('Format', 1, 44, 2))
-        font = NS(height=14, width=lambda text: 17)
+        font = NS(height=14, width=lambda text:322 if text==ALPHABET else 17)
         self.assertEqual(heading_geometry(font, '_Edit', 18), ('Edit', 0, 29, 1))
+    def test_wider_menu_font_changes_both_margin_and_item_width(self):
+        font=NS(height=15,width=lambda text:409 if text==ALPHABET else 22)
+        self.assertEqual(heading_padding(font),8)
+        self.assertEqual(heading_geometry(font,'_File',18),('File',0,38,1))
+    def test_prepared_padding_avoids_alphabet_measurement_during_paint(self):
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,40,20)
+        painter=Painter(cairo.Context(image),Font())
+        with patch.object(painter.font,'width',side_effect=lambda text:(_ for _ in()).throw(AssertionError('warm alphabet measurement'))if text==ALPHABET else 16),patch.object(painter,'menu_text'):
+            draw_heading(painter,'_File',28,18,padding=6)
+    def test_native_menu_underline_follows_font_ascent(self):
+        font=NS(height=15,ascent=12,width=lambda text:373 if text==ALPHABET else {'File':19,'F':7}.get(text,0))
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,40,20)
+        painter=Painter(cairo.Context(image),Font())
+        with patch.object(appearance,'font',return_value=font),patch.object(painter,'text'),patch.object(painter,'fill')as fill:
+            draw_heading(painter,'_File',33,18)
+            self.assertEqual(fill.call_args.args,(7,14,7,1,'MenuText'))
+    def test_other_menu_text_consumers_retain_legacy_baseline_until_migrated(self):
+        font=NS(height=17,ascent=13,width=lambda text:6*len(text))
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,40,20)
+        painter=Painter(cairo.Context(image),Font())
+        with patch.object(appearance,'font',return_value=font),patch.object(painter,'text'),patch.object(painter,'fill')as fill:
+            painter.menu_text('File',0,0,'MenuText',0)
+            self.assertEqual(fill.call_args.args,(0,12,6,1,'MenuText'))
     def test_band_does_not_extend_menu_color_into_toolbar_seam(self):
         image=cairo.ImageSurface(cairo.FORMAT_RGB24,40,20)
         painter=Painter(cairo.Context(image),Font())

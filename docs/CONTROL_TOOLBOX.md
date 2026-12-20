@@ -593,3 +593,9 @@ its command/system/drag rectangles. Other accessories retain their existing
 geometry. Native scaled icon planes and Travel16x15 command glyph remain open;
 do not treat the variable layout as complete caption acceptance. See
 reports/WORDPAD_CAPTION_METRICS_2026-12-20.md for current input/pixel failures.
+
+WordPad headings now use measured font-cell margins and ascent-based mnemonic
+underlines. Keep the original GtkAccelLabel/input owner;prepare cell metrics on
+appearance changes. Painter.menu_text accepts an explicit underline_y without
+changing legacy consumers. The fresh13-preset band gate does not accept live
+palette filtering or popup artwork. See WORDPAD_MENU_METRICS_2026-12-20.md.

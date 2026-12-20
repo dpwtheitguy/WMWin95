@@ -96,13 +96,14 @@ class Painter:
             for xx,yy in points:self.cr.rectangle(int(x+xx),int(y+yy),2 if bold else 1,1)
             x+=width+int(bold)
         self.cr.fill()
-    def menu_text(self,label,x,y,color='MenuText',mnemonic=None):
+    def menu_text(self,label,x,y,color='MenuText',mnemonic=None,*,underline_y=None):
         font=appearance.font('menu',self.font)
         self.text(label,x,y,color,role='menu')
         if mnemonic is not None and mnemonic != '':
             index=mnemonic if isinstance(mnemonic,int) else label.casefold().find(mnemonic.casefold())
             if 0<=index<len(label):
-                self.fill(x+font.width(label[:index]),y+min(getattr(font,'height',13)-1,12),font.width(label[index]),1,color)
+                line=min(getattr(font,'height',13)-1,12)if underline_y is None else underline_y
+                self.fill(x+font.width(label[:index]),y+line,font.width(label[index]),1,color)
 
     def bevel(self,x,y,w,h,sunken=False):
         self.fill(x,y,w,h,'ButtonFace')

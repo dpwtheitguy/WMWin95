@@ -832,3 +832,11 @@ Shared CaptionMetrics now drives WordPad caption/button drawing and targets.
 old source fails the same input. Whole-window differences decrease1233180 to
 714296 but44/52 checks still fail and Sports existing worsens;promotion held.
 See [report](WORDPAD_CAPTION_METRICS_2026-12-20.md).
+
+## WordPad menu metrics — 20 December 2026
+
+Font-cell margins and ascent underlines make all13 fresh Plus menu bands exact.
+59 tests,90 prior regions,312 guest rectangles and26 menu input flows pass.
+Fullwindows improve to16/52 exact;14 live menu bands still fail with sampled
+fallback quantization. No deployment or whole-app acceptance. See
+[report](WORDPAD_MENU_METRICS_2026-12-20.md).

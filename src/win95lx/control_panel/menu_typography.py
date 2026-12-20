@@ -5,23 +5,33 @@ its band adds two trailing rows, including the shadow before the toolbar.
 """
 from win95lx.control_panel.theme_appearance import appearance
 
+ALPHABET='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 
-def heading_geometry(font, label, height):
+def heading_padding(font):
+    """Measured USER character-cell margin, not a fixed six-pixel inset."""
+    cell=(font.width(ALPHABET)//26+1)//2
+    if not 1<=cell<=128:raise ValueError('Invalid menu character cell.')
+    return cell
+
+def heading_geometry(font, label, height, *, padding=None):
     if type(height) is not int or height < 1:
         raise ValueError('A realized native menu height is required.')
     text = label.replace('_', '')
     mnemonic = label.index('_') if '_' in label else None
-    return text, mnemonic, font.width(text) + 12, max(0, (height - 1 - font.height) // 2)
+    padding=heading_padding(font)if padding is None else padding
+    return text, mnemonic, font.width(text) + 2*padding, max(0, (height - 1 - font.height) // 2)
 
 
-def draw_heading(p, label, width, height, *, selected=False, enabled=True):
+def draw_heading(p, label, width, height, *, selected=False, enabled=True,padding=None):
     font = appearance.font('menu', p.font)
-    text, mnemonic, _, top = heading_geometry(font, label, height)
+    padding=heading_padding(font)if padding is None else padding
+    text, mnemonic, _, top = heading_geometry(font, label, height,padding=padding)
     p.fill(0, 0, width, height, 'Hilight' if selected else 'Menu')
     ink = 'HilightText' if selected else 'MenuText' if enabled else 'GrayText'
+    underline=getattr(font,'ascent',font.height-2)+1
     if not selected and not enabled:
-        p.menu_text(text, 7, top + 1, 'ButtonHilight', mnemonic)
-    p.menu_text(text, 6, top, ink, mnemonic)
+        p.menu_text(text, padding+1, top + 1, 'ButtonHilight', mnemonic,underline_y=underline)
+    p.menu_text(text, padding, top, ink, mnemonic,underline_y=underline)
 
 
 def draw_band_edge(p,width,height):
@@ -41,6 +51,7 @@ menubar > menuitem {padding:0;min-height:0;min-width:0;border:0;box-shadow:none;
 ''')
     bar.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 10)
     headings = []
+    prepared_padding=[None]
     for item in bar.get_children():
         child = item.get_child()
         label = item.get_label()
@@ -57,15 +68,16 @@ menubar > menuitem {padding:0;min-height:0;min-width:0;border:0;box-shadow:none;
             height = appearance.metric('menu_height')
             selected = bool(widget.get_state_flags() & (Gtk.StateFlags.PRELIGHT | Gtk.StateFlags.SELECTED))
             draw_heading(Painter(cr, fallback), label, widget.get_allocated_width(), height,
-                         selected=selected, enabled=widget.get_sensitive())
+                         selected=selected, enabled=widget.get_sensitive(),padding=prepared_padding[0])
             return False
         item.connect_after('draw', draw)
         headings.append((item, label))
     def update():
         font = appearance.font('menu', fallback)
         height = appearance.metric('menu_height')
+        prepared_padding[0]=heading_padding(font)
         for item, label in headings:
-            _, _, width, _ = heading_geometry(font, label, height)
+            _, _, width, _ = heading_geometry(font, label, height,padding=prepared_padding[0])
             item.set_size_request(width, height)
         bar.set_size_request(-1, height + 2)
         bar.queue_draw()
