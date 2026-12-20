@@ -19,6 +19,20 @@ def alpha(context, x, y):
 
 
 class LiveClip(unittest.TestCase):
+    def test_bounded_clip_hole_tracks_device_origin_and_later_translation(self):
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,30,20);native=cairo.Context(image)
+        native.translate(4,5);context=LiveContext(native,10,8,origin=(4,5))
+        context.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        context.rectangle(0,0,10,8);context.rectangle(2,2,6,4);context.clip()
+        context.set_source_rgb(1,1,1);context.qualify();context.paint()
+        self.assertEqual(alpha(context,0,0),255);self.assertEqual(alpha(context,4,3),0)
+        context.reset_clip();context.translate(1,0);context.set_source_rgb(1,1,1)
+        context.qualify();context.rectangle(3,3,1,1);context.fill()
+        self.assertEqual(alpha(context,4,3),255)
+    def test_region_origin_rejects_noninteger_or_ambiguous_coordinates(self):
+        native=cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24,10,8))
+        for origin in ((True,0),(1.5,0),(0,),[0,0],'00'):
+            with self.assertRaises(ValueError):LiveContext(native,10,8,origin=origin)
     def context(self, inherited=False):
         surface = cairo.ImageSurface(cairo.FORMAT_RGB24, 30, 20)
         native = cairo.Context(surface)

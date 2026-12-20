@@ -599,3 +599,11 @@ underlines. Keep the original GtkAccelLabel/input owner;prepare cell metrics on
 appearance changes. Painter.menu_text accepts an explicit underline_y without
 changing legacy consumers. The fresh13-preset band gate does not accept live
 palette filtering or popup artwork. See WORDPAD_MENU_METRICS_2026-12-20.md.
+
+LiveContext accepts origin=(device_x,device_y) for child-sized semantic masks.
+Use explicit proven Painter operations and register their coverage in the
+accessory per-frame collector. Ordinary drawing revokes eligibility;overlapping
+independent layers need coordinated ordering. Current WordPad menu use is1:1
+integer-device coordinates. Do not infer whole-app coverage from these masks.
+See reports/WORDPAD_LIVE_PALETTE_2026-12-20.md for the RGB-twin regression,cost
+measurements and remaining failures.

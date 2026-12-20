@@ -52,6 +52,20 @@ menubar > menuitem {padding:0;min-height:0;min-width:0;border:0;box-shadow:none;
     bar.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 10)
     headings = []
     prepared_padding=[None]
+    prepared_right=[0]
+    def painter(widget,cr):
+        owner=widget.get_toplevel()
+        register=getattr(owner,'win95_register_qualified_region',None)
+        state=appearance.color_state
+        m=cr.get_matrix()
+        if (state is not None and state.dynamic and callable(register)
+                and(m.xx,m.yx,m.xy,m.yy)==(1,0,0,1)
+                and m.x0==int(m.x0)and m.y0==int(m.y0)):
+            from win95lx.assets.live_regions import LiveContext
+            cr=LiveContext(cr,widget.get_allocated_width(),widget.get_allocated_height(),
+                origin=(int(m.x0),int(m.y0)))
+            register(cr.region)
+        return Painter(cr,fallback)
     for item in bar.get_children():
         child = item.get_child()
         label = item.get_label()
@@ -67,7 +81,7 @@ menubar > menuitem {padding:0;min-height:0;min-width:0;border:0;box-shadow:none;
         def draw(widget, cr, label=label):
             height = appearance.metric('menu_height')
             selected = bool(widget.get_state_flags() & (Gtk.StateFlags.PRELIGHT | Gtk.StateFlags.SELECTED))
-            draw_heading(Painter(cr, fallback), label, widget.get_allocated_width(), height,
+            draw_heading(painter(widget,cr), label, widget.get_allocated_width(), height,
                          selected=selected, enabled=widget.get_sensitive(),padding=prepared_padding[0])
             return False
         item.connect_after('draw', draw)
@@ -76,13 +90,17 @@ menubar > menuitem {padding:0;min-height:0;min-width:0;border:0;box-shadow:none;
         font = appearance.font('menu', fallback)
         height = appearance.metric('menu_height')
         prepared_padding[0]=heading_padding(font)
+        prepared_right[0]=0
         for item, label in headings:
             _, _, width, _ = heading_geometry(font, label, height,padding=prepared_padding[0])
             item.set_size_request(width, height)
+            prepared_right[0]+=width
         bar.set_size_request(-1, height + 2)
         bar.queue_draw()
     def edge(widget, cr):
-        draw_band_edge(Painter(cr,fallback),widget.get_allocated_width(),widget.get_allocated_height())
+        p=painter(widget,cr);width=widget.get_allocated_width();height=widget.get_allocated_height()
+        if prepared_right[0]<width:p.fill(prepared_right[0],0,width-prepared_right[0],height-2,'Menu')
+        draw_band_edge(p,width,height)
         return False
     def close(*_):
         if update in appearance.listeners:

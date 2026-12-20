@@ -840,3 +840,11 @@ Font-cell margins and ascent underlines make all13 fresh Plus menu bands exact.
 Fullwindows improve to16/52 exact;14 live menu bands still fail with sampled
 fallback quantization. No deployment or whole-app acceptance. See
 [report](WORDPAD_MENU_METRICS_2026-12-20.md).
+
+## Live menu palette boundary — 20 December 2026
+
+Traced7 live frames with261–264 colors and added bounded semantic masks. All52
+menu bands now match,removing163944 wrong pixels.77 tests and both guest input
+matrices pass;wholewindows remain16/52 exact. Added measured menubar cost is
+0.174–0.227ms/draw;no zero-cost or full-app claim. See
+[report](WORDPAD_LIVE_PALETTE_2026-12-20.md).

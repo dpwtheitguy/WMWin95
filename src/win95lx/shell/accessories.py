@@ -244,6 +244,8 @@ def build(kind, shell):
     from win95lx.control_panel.display_preferences import install_palette_filter
     from win95lx.control_panel.theme_appearance import appearance
     qualified_caption_regions=[]
+    window.win95_register_qualified_region=qualified_caption_regions.append
+    window.connect('destroy',lambda *_:setattr(window,'win95_register_qualified_region',None))
     install_palette_filter(window,lambda: shell.display_preferences.palette,
         qualified_regions=lambda:tuple(qualified_caption_regions),
         begin_frame=qualified_caption_regions.clear)

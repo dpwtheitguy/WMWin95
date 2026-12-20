@@ -42,3 +42,14 @@ Theme-sensitive popup cursors may inherit the shell's root cursor. Verify actual
 Owner-drawn controls can use unexpected system roles even when their default colors match a standard list. Native Date/Time uses ActiveTitle/TitleText for its selected calendar day and InactiveTitle/InactiveTitleText for the weekday header. Bind such choices to two independent native color vectors and source identity; do not infer a role from default blue,gray or white. Empty-background region passes do not accept glyphs,fringes,clock hands or whole fields.
 
 Preflight long GUI matrices with actual root dimensions/depth,DPI,locale,focus XID and rendering palette preference in the capture record,plus per-state fonts/metrics/colors. Configured defaults alone do not accept a mode. A live clock can move between metadata and capture; background qualification requires an independently clear background region,while clock geometry/timing stays a separate gate.
+
+## Live palette boundary
+
+When an existing window and a fresh one differ in color,trace raw pixels before
+and after final palette conversion,including color count and operation coverage.
+Test a greater-than256-color frame with a qualified role pixel and an ordinary
+picture pixel of identical RGB. Preserve only proven painter operations,using
+bounded masks and explicit device origins;later ordinary paint must revoke
+eligibility. Do not use RGB matching,whole-widget exemptions or disable palette
+conversion. Check final guest pixels as well as isolated renderers,and measure
+added mask memory and draw cost at normal and large control widths.

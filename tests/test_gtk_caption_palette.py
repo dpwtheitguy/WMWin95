@@ -45,6 +45,34 @@ class CaptionPaletteTests(unittest.TestCase):
             for x in range(24):
                 expected=(7,11,19)if 4<=x<16 and 5<=y<11 and(x,y)!=(6,7)else(255,255,255)
                 self.assertEqual(self.pixel(x,y),expected,(x,y))
+    def test_bounded_role_mask_preserves_only_translated_qualified_operations(self):
+        self.window.before(self.window,self.context)
+        self.context.save();self.context.translate(4,5)
+        cr=LiveContext(self.context,12,6,origin=(4,5));self.regions.append(cr.region)
+        p=Painter(cr,None);p.fill(0,0,12,6,'ActiveTitle');p.fill(2,2,1,1,(3,5,13))
+        self.context.restore();self.after()
+        self.assertEqual((cr.region.mask.get_width(),cr.region.mask.get_height()),(12,6))
+        for y in range(16):
+            for x in range(24):
+                expected=(7,11,19)if 4<=x<16 and 5<=y<11 and(x,y)!=(6,7)else(255,255,255)
+                self.assertEqual(self.pixel(x,y),expected,(x,y))
+    def test_many_color_frame_does_not_requantize_role_or_exempt_rgb_twin(self):
+        appearance.color_state.brushes['ActiveTitle']=(191,167,159)
+        appearance.color_state.display['ActiveTitle']=(191,167,159)
+        self.window.before(self.window,self.context)
+        for y in range(16):
+            for x in range(24):
+                index=y*24+x
+                self.context.set_source_rgb((index%256)/255,(index//256)/255,((index*17)%256)/255)
+                self.context.rectangle(x,y,1,1);self.context.fill()
+        self.context.set_source_rgb(191/255,167/255,159/255)
+        self.context.rectangle(20,12,1,1);self.context.fill()
+        self.context.save();self.context.translate(4,5)
+        cr=LiveContext(self.context,12,6,origin=(4,5));self.regions.append(cr.region)
+        Painter(cr,None).fill(0,0,12,6,'ActiveTitle');self.context.restore()
+        self.window.after(self.window,self.context)
+        self.assertEqual(self.pixel(5,6),(191,167,159))
+        self.assertEqual(self.pixel(20,12),(204,153,153))
     def test_next_frame_clears_old_coverage_before_ordinary_paint(self):
         self.window.before(self.window,self.context);self.caption();self.after();self.assertTrue(self.regions)
         self.window.before(self.window,self.context);self.assertFalse(self.regions)

@@ -9,7 +9,10 @@ _OPAQUE = bytes(255)+b'\xff'
 
 
 class LiveRegion:
-    def __init__(self,width,height):
+    def __init__(self,width,height,*,origin=(0,0)):
+        if not isinstance(origin,tuple)or len(origin)!=2 or any(type(n)is not int for n in origin):
+            raise ValueError('A live region needs an integer device origin.')
+        self.x,self.y=origin
         self.mask=cairo.ImageSurface(cairo.FORMAT_A8,width,height)
 
     def restore(self,ctx,original):
@@ -19,14 +22,14 @@ class LiveRegion:
         data[:]=bytes(data).translate(_OPAQUE)
         self.mask.mark_dirty()
         ctx.set_source_surface(original,0,0)
-        ctx.mask_surface(self.mask,0,0)
+        ctx.mask_surface(self.mask,self.x,self.y)
 
 
 class LiveContext:
     """Mirror coverage on an A8 plane using Cairo's paths, transforms and clips."""
-    def __init__(self,ctx,width,height):
+    def __init__(self,ctx,width,height,*,origin=(0,0)):
         self.native=ctx
-        self.region=LiveRegion(width,height)
+        self.region=LiveRegion(width,height,origin=origin)
         self.tags=cairo.Context(self.region.mask)
         self.tags.set_antialias(ctx.get_antialias())
         self.tags.set_fill_rule(ctx.get_fill_rule())
@@ -62,8 +65,12 @@ class LiveContext:
         self.tags.set_fill_rule(rule)
 
     def _path(self):
-        self.tags.set_matrix(self.native.get_matrix())
+        self.tags.set_matrix(self._matrix())
         self.tags.append_path(self.native.copy_path())
+
+    def _matrix(self):
+        m=self.native.get_matrix()
+        return cairo.Matrix(m.xx,m.yx,m.xy,m.yy,m.x0-self.region.x,m.y0-self.region.y)
 
     def clip(self):
         self._path()
@@ -98,7 +105,7 @@ class LiveContext:
         self._tag=True
 
     def _coverage(self):
-        self.tags.set_matrix(self.native.get_matrix())
+        self.tags.set_matrix(self._matrix())
         self.tags.set_operator(cairo.OPERATOR_OVER if self._tag else cairo.OPERATOR_DEST_OUT)
         self.tags.set_source(self.native.get_source())
 
