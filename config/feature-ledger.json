@@ -660,21 +660,27 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Shared application; no speculative per-release UI fork",
-      "validation": "Candidate13 actual UID1001 window: settled Dangerous600x411 exact at800/1280,no masks;stock800 exact.963 art and90 chrome region comparisons pass;525 native API answers. Fresh combo-arrow metrics and all-preset/functional gates remain incomplete.",
+      "validation": "Candidate15 existing and fresh empty Dangerous WordPad each match246600 pixels at800/1280,zero masks.981 native art comparisons and525 API answers pass;33 WordPad unit tests. Actual combo input passes, but open popup styling/focus remains a discovered defect.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Bind native birth-scroll13 combo variant;match fresh global settings/phase;larger caption/icon/menu metrics,all13 presets,popup/input,persistence and scaling. Typed document glyph pixels remain unaccepted.",
+      "next_action": "Replace GTK combo popup with native list geometry,roles,selection and input ownership;all13 complete presets,larger metrics,typed text,persistence and modern scaling remain incomplete.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "bcdfe847806910c4ca35dcbeae0556dad0203769522c25dafcd26ff0a7d3a1ca",
+      "source_sha256": "7c4a24581caa1d4620a4fab73d25847da49b6c93ef441dbf8f3a417fec2b6322",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
         "reports/WORDPAD_CHROME_2026-12-20.md",
         "config/wordpad-typography-reference.json",
         "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
-        "private/wordpad-theme-colors-20261219/official13-800/result.json",
-        "private/wordpad-theme-colors-20261219/official13-1280/result.json"
+        "private/wordpad-theme-colors-20261219/official13-800/report.json",
+        "private/wordpad-theme-colors-20261219/official13-1280/report.json",
+        "reports/WORDPAD_COMBO_METRICS_2026-12-20.md",
+        "private/wordpad-theme-colors-20261219/art-gate4/result.json",
+        "private/wordpad-theme-colors-20261219/official15-existing/report.json",
+        "private/wordpad-theme-colors-20261219/official15-fresh/report.json",
+        "private/wordpad-theme-colors-20261219/official15-1280-existing/report.json",
+        "private/wordpad-theme-colors-20261219/official15-1280-fresh/report.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -692,32 +698,35 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity.",
+          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Independently qualified birth-scroll13 family/size role variants.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
             "reports/WORDPAD_CHROME_2026-12-20.md",
-            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
+            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
+            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity.",
+          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Independently qualified birth-scroll13 family/size role variants.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
             "reports/WORDPAD_CHROME_2026-12-20.md",
-            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
+            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
+            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Candidate13 settled existing empty Dangerous window matches246600 pixels at800/1280;stock800 same window exact. No fresh/all-preset/full-app inheritance.",
+          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Candidate13 settled existing empty Dangerous window matches246600 pixels at800/1280;stock800 same window exact. No fresh/all-preset/full-app inheritance. Independently qualified birth-scroll13 family/size role variants. Candidate15 existing/fresh empty Dangerous whole windows exact at800/1280,full native theme values matched. Open combo popup is visually failed;not full-app/all-theme acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
             "reports/WORDPAD_CHROME_2026-12-20.md",
-            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
+            "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
+            "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
           ]
         }
       }

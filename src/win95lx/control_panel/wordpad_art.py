@@ -149,6 +149,27 @@ class LifetimeFrame:
         return result
 
 
+def control_names(document, scroll_width):
+    """Select measured birth-metric frames once, before window construction.
+
+    Keep unsupported widths on the stock source path; the consumer exposes that
+    qualification gap. Never rebuild unchanged controls for live metric changes.
+    """
+    frames=document['frames']
+    variants={}
+    for name,entry in frames.items():
+        if 'birth_scroll_width' not in entry:continue
+        if entry['birth_scroll_width']!=13 or entry.get('source')not in frames:
+            raise ValueError('Unqualified WordPad metric variant.')
+        variants[entry['source']]=name
+    chosen=[]
+    for name,entry in frames.items():
+        if 'birth_scroll_width' in entry:
+            if scroll_width==13:chosen.append(name)
+        elif scroll_width!=13 or name not in variants:chosen.append(name)
+    return tuple(sorted(chosen))
+
+
 def load(assets, names, originals):
     assets = Path(assets)
     document = json.loads((assets / 'wordpad-color-roles.json').read_bytes())

@@ -266,6 +266,9 @@ def build_window(assets=None):
             self.path = None
             self._art_images={};self._theme_art=None;self._theme_art_index={}
             self._control_font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())if assets else None
+            from win95lx.control_panel.theme_appearance import appearance
+            self._combo_scroll_width=appearance.values['metrics']['scroll_width']
+            self.win95_combo_metrics_qualified=self._combo_scroll_width in (13,16)
             self.load_theme_art()
             from win95lx.control_panel.palette_icon import load_caption_icon
             self._caption_icon=load_caption_icon(assets)
@@ -486,9 +489,9 @@ def build_window(assets=None):
         def load_theme_art(self):
             if not assets or not(assets/'wordpad-color-roles.json').is_file():return
             import json
-            from win95lx.control_panel.wordpad_art import load
-            document=json.loads((assets/'wordpad-color-roles.json').read_bytes());names=tuple(sorted(document['frames']))
-            self._theme_art=load(assets,names,[self.art_image(name)for name in names])
+            from win95lx.control_panel.wordpad_art import load,control_names
+            document=json.loads((assets/'wordpad-color-roles.json').read_bytes());names=control_names(document,self._combo_scroll_width)
+            self._theme_art=load(assets,names,[self.art_image(document['frames'][name].get('source',name))for name in names])
             self._theme_art_index={name:index for index,name in enumerate(names)}
 
         def paint_art(self,p,name,original,x=0,y=0):
@@ -542,6 +545,12 @@ def build_window(assets=None):
             if not path or not path.is_file():
                 return combo
             frame=self.art_image(path.name)
+            art_name=path.name
+            if self._combo_scroll_width==13:
+                variant=path.stem+'-scroll13.png'
+                if variant in self._theme_art_index:art_name=variant
+                else:self.win95_combo_metrics_qualified=False
+            button_width=13 if art_name!=path.name else 16
             font=self._control_font
             overlay=Gtk.Overlay()
             overlay.set_size_request(width,21)
@@ -555,13 +564,13 @@ def build_window(assets=None):
             entry=combo.get_child() if combo.get_has_entry() else None
             def draw(_widget,context):
                 p=Painter(context,font)
-                self.paint_art(p,path.name,frame)
+                self.paint_art(p,art_name,frame)
                 text=get_text()
                 default='10' if name=='size-field' else 'Times New Roman'
                 if text != default or entry and entry.has_focus():
-                    p.fill(3,2,width-22,17,'Window')
+                    p.fill(3,2,width-button_width-6,17,'Window')
                     p.cr.save()
-                    p.cr.rectangle(3,2,width-22,17)
+                    p.cr.rectangle(3,2,width-button_width-6,17)
                     p.cr.clip()
                     p.text(text,3,4,'WindowText')
                     if entry and entry.has_focus():

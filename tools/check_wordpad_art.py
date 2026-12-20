@@ -32,7 +32,7 @@ def run(project_root,assets,manifest,reference,output):
   path=(project_root/name).resolve()
   if not path.is_relative_to(project_root)or sha(path)!=expected:raise ValueError('Native WordPad pin changed: '+name)
  bundle=validate_bundle(assets,json.loads(Path(manifest).read_bytes()))
- names=tuple(sorted(spec['items']));originals=[cairo.ImageSurface.create_from_png(str(assets/name))for name in names]
+ names=tuple(sorted(spec['items']));originals=[cairo.ImageSurface.create_from_png(str(assets/spec['items'][name].get('source',name)))for name in names]
  def model():return load(assets,names,originals)
  output.mkdir(parents=True,exist_ok=False);rows=[]
  for profile in('classic','ie4','plus'):

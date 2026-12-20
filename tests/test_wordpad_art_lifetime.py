@@ -107,3 +107,15 @@ class WordPadLifetime(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WordPadMetricSelection(unittest.TestCase):
+    def test_only_birth_variant_is_prepared_and_original_source_is_reused(self):
+        from win95lx.control_panel.wordpad_art import control_names
+        frames={'field.png':{},'other.png':{},'field13.png':dict(source='field.png',birth_scroll_width=13)}
+        document=dict(frames=frames)
+        self.assertEqual(control_names(document,16),('field.png','other.png'))
+        self.assertEqual(control_names(document,13),('field13.png','other.png'))
+        self.assertEqual(control_names(document,21),('field.png','other.png'))
+        frames['field13.png']['birth_scroll_width']=14
+        with self.assertRaisesRegex(ValueError,'metric variant'):control_names(document,13)

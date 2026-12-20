@@ -144,7 +144,10 @@ def stage(output,*,project_root=ROOT,reference=None):
  originals={};planes={};evidence={};pending={};records=[]
  for asset,item in spec['items'].items():
   if Path(asset).name!=asset or not asset.endswith('.png'):raise ValueError('Invalid WordPad asset name.')
-  file=checked(output,asset,item['source_sha256']);w,h,pixels=read(file)
+  if item.get('birth_scroll_width')not in (None,13):raise ValueError('Unqualified WordPad metric variant.')
+  source=item.get('source',asset)
+  if Path(source).name!=source:raise ValueError('Invalid WordPad source name.')
+  file=checked(output,source,item['source_sha256']);w,h,pixels=read(file)
   if [w,h]!=item['size']:raise ValueError('WordPad source dimensions changed.')
   originals[asset]=(w,h,pixels)
  @lru_cache(maxsize=3)
@@ -159,6 +162,10 @@ def stage(output,*,project_root=ROOT,reference=None):
    if meta['screen']!=[800,600]or (width,height)!=(800,600)or meta['window']!=[80,65,600,411]or meta['bpp']!=8 or meta['dpi']!=96 or meta['lcid']!=1033 or meta['os']!=[4,0,1111]:raise ValueError('Mismatched native WordPad conditions.')
    colors=[tuple(native_256_component((value>>shift)&255)for shift in (0,8,16))+(255,)for value in meta['colors']]
    if len(colors)!=25:raise ValueError('Incomplete native color vector.')
+   if any(spec['items'][asset].get('birth_scroll_width')==13 for asset,_,_ in members):
+    import struct
+    ncm=bytes.fromhex(meta['ncm_hex'])
+    if len(ncm)!=340 or struct.unpack_from('<2i',ncm,8)!=(13,13):raise ValueError('Mismatched native WordPad birth scroll metrics.')
    states.append((width,pixels,colors))
   pairs={(a,b):i for i,(a,b)in enumerate(zip(states[1][2],states[2][2]))}
   if len(pairs)!=25 or any(a==b for a,b in zip(states[1][2],states[2][2])):raise ValueError('Ambiguous WordPad color vectors.')
@@ -166,12 +173,13 @@ def stage(output,*,project_root=ROOT,reference=None):
    w,h,original=originals[asset];x,y=entry['origin']
    if x<80 or y<65 or x+w>680 or y+h>476:raise ValueError('WordPad control escaped original window.')
    crops=[[pixel for yy in range(y,y+h)for pixel in pixels[yy*width+x:yy*width+x+w]]for width,pixels,colors in states]
-   if crops[0]!=original:raise ValueError('WordPad control is not the exact staged source: '+asset)
+   variant=spec['items'][asset].get('birth_scroll_width')==13
+   if not variant and crops[0]!=original:raise ValueError('WordPad control is not the exact staged source: '+asset)
    cells=bytearray()
-   for source,a,b in zip(original,crops[1],crops[2]):
+   for source,stock,a,b in zip(original,crops[0],crops[1],crops[2]):
     code=pairs.get((a,b),254)
-    if code<25 and source!=states[0][2][code]:code=254
-    if code==254 and(a!=source or b!=source):raise ValueError('Unclassified changed WordPad control pixel: '+asset)
+    if code<25 and stock!=states[0][2][code]:code=254
+    if code==254 and(stock!=source or a!=source or b!=source):raise ValueError('Unclassified changed WordPad control pixel: '+asset)
     cells.append(code)
    if not set(spec['items'][asset]['required_roles'])<=set(cells):raise ValueError('Missing required WordPad control role.')
    if asset in planes and planes[asset]!=cells:raise ValueError('Native profile role planes disagree: '+asset)
@@ -183,6 +191,8 @@ def stage(output,*,project_root=ROOT,reference=None):
   if set(item['profiles'])!={'classic','ie4','plus'}or len(evidence.get(asset,()))!=3:raise ValueError('Missing independent WordPad profile evidence.')
   cells=planes[asset];name=asset.removesuffix('.png')+'.roles.zlib';packed=zlib.compress(bytes(cells));pending[name]=packed
   frames[asset]=dict(source_sha256=item['source_sha256'],size=item['size'],roles=name,roles_sha256=hashlib.sha256(packed).hexdigest(),required_roles=item['required_roles'],role_counts=dict(Counter(cells)),native_profiles=evidence[asset])
+  if item.get('source'):frames[asset]['source']=item['source']
+  if item.get('birth_scroll_width'):frames[asset]['birth_scroll_width']=item['birth_scroll_width']
   records.append(dict(output=name,source=str(reference),source_sha256=digest(reference),type='INDEPENDENT_NATIVE_WORDPAD_COORDINATE_ROLES',native_profiles=evidence[asset]))
   if asset in lifetimes:
    lifetime=dict(operation='birth-device-indices-xor-birth-buttontext')

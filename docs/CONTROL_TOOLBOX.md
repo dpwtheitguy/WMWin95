@@ -475,3 +475,5 @@ WordPad chrome typography: reuse `window_caption.draw_text` and opt-in restored 
 
 
 Prepared fringes use immutable `RenderedSprite` extras published with `RenderedFrame`; never read mutable renderer extras during paint. Bound each blit even for Cairo SOURCE contexts. `palette_icon.PaletteIcon` is source/size/profile-qualified for the measured16px WordPad icon; retain birth device indices,not cached RGB. Native art gate `tools/check_wordpad_art.py` checks source/catalogue identity and original pixel/API evidence. Actual caret buffer/root coordinates and natural blink phase are separate input/visual requirements. See WORDPAD_DDB_LIFETIME_2026-12-20.md;whole app/all-theme acceptance remains incomplete.
+
+WordPad combo artwork uses measured birth scrollbar metrics:16px existing versus13px fresh. `wordpad_art.control_names` selects a source-bound role variant before construction;do not scale arrows or resize existing controls on a live metric update. Source aliases retain exact original PNG identity. Open popup styling/owner focus is separately unaccepted;see the WordPad combo metrics report.

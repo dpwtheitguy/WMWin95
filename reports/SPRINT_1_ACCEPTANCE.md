@@ -646,3 +646,7 @@ Final WordPad chrome candidate10 independently repeats normal nonadmin menu/edit
 
 
 WordPad candidate13: first exact full empty settled Dangerous window at800/1280,246600 pixels per state,no masks;stock800 also exact. Fixed birth-palette icon conversion,9px marker fringe,ButtonLight editor edge and2px caret offset.963 art-region and90 chrome comparisons pass;525 native API answers separate. Fresh combo arrows still134 pixels different plus phase/global-setting qualifications;all themes/metrics/app behavior unaccepted. See WORDPAD_DDB_LIFETIME_2026-12-20.md.
+
+### 20 December: WordPad birth combo metrics
+
+Candidate15 existing and fresh Dangerous empty WordPad windows each match246600 pixels with zero differences/masks at800 and1280. Native art gate981/1061622 pixels exact;33 WordPad unit tests pass. Open popup discovery still fails native styling/caption focus;WordPad/Themes incomplete. Full packaging,input,performance,reference conditions and remaining work: [WORDPAD_COMBO_METRICS_2026-12-20.md](WORDPAD_COMBO_METRICS_2026-12-20.md). VisibleV38 unchanged.

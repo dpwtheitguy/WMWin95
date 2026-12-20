@@ -643,10 +643,11 @@
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
         "reports/WORDPAD_CHROME_2026-12-20.md",
         "config/wordpad-typography-reference.json",
-        "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md"
+        "reports/WORDPAD_DDB_LIFETIME_2026-12-20.md",
+        "reports/WORDPAD_COMBO_METRICS_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "Recorded empty settled Dangerous window exact at800/1280 andstock800 exact;fresh combo metrics,all presets,larger captions/icons,truecolor/lifecycle,typed text,popups,persistence and scaling remain unaccepted. VisibleV38 unchanged."
+      "remaining": "Candidate15 existing/fresh empty Dangerous windows exact at800/1280. Open size-popup remains GTK-looking,owner caption inactive;family-font functionality limited. All13 presets,larger metrics,truecolor,typed text,persistence and scaling still incomplete. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",

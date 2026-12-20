@@ -85,6 +85,37 @@ class WordPadStageGuards(unittest.TestCase):
         data = json.loads((self.output / 'wordpad-color-roles.json').read_text())
         self.assertEqual(len(data['frames']['control.png']['native_profiles']), 3)
 
+    def test_metric_variant_binds_original_source_and_requires_native_metrics(self):
+        import struct
+        entry = self.spec['items'].pop('control.png')
+        entry.update(source='control.png', birth_scroll_width=13)
+        self.spec['items']['control-scroll13.png'] = entry
+        for states in self.spec['references'].values():
+            for row in states.values():
+                path = self.root / row['metadata']
+                data = json.loads(path.read_text())
+                ncm = bytearray(340)
+                struct.pack_into('<2i', ncm, 8, 13, 13)
+                data['ncm_hex'] = ncm.hex()
+                path.write_text(json.dumps(data))
+                row['metadata_sha256'] = sha(path)
+        self.run_stage()
+        data = json.loads((self.output / 'wordpad-color-roles.json').read_text())
+        self.assertEqual(data['frames']['control-scroll13.png']['source'], 'control.png')
+        self.assertFalse((self.output / 'control-scroll13.png').exists())
+        row = self.spec['references']['ie4']['first']
+        path = self.root / row['metadata']
+        data = json.loads(path.read_text())
+        ncm = bytearray.fromhex(data['ncm_hex'])
+        struct.pack_into('<i', ncm, 8, 16)
+        data['ncm_hex'] = ncm.hex()
+        path.write_text(json.dumps(data))
+        row['metadata_sha256'] = sha(path)
+        before = (self.output / 'wordpad-color-roles.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'birth scroll metrics'):
+            self.run_stage()
+        self.assertEqual((self.output / 'wordpad-color-roles.json').read_bytes(), before)
+
     def test_changed_source_cannot_reuse_old_roles(self):
         self.run_stage()
         catalog = (self.output / 'wordpad-color-roles.json').read_bytes()
