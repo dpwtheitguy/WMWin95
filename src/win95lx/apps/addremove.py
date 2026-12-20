@@ -61,11 +61,22 @@ def programme_removable(backend):
  return bool(getattr(backend,'package_client',None) or getattr(backend,'programmes_writable',False))
 
 class ComponentList:
+ def _appearance_changed(self):
+  from win95lx.control_panel.list_focus import prepare
+  from win95lx.control_panel.theme_appearance import appearance
+  candidate=prepare(appearance.color_state,dotted=getattr(self.shell,'control_panel_profile','ie4')=='plus')
+  super()._appearance_changed()
+  self._list_focus=candidate
  def draw_list(self,p,rect,rows,selection,scroll,*,components=False):
   x,y,w,h=rect;visible=max(1,(h-4)//(18 if components else 13));row_height=18 if components else 13
   maximum=max(0,len(rows)-visible);scroll=max(0,min(scroll,maximum));self.list_max=maximum;self.list_visible=visible
   gutter=16 if maximum else 0;client=(x+2,y+2,w-4-gutter,h-4)
   p.fill(x+2,y+2,w-4,h-4,'Window');p.cr.save();p.cr.rectangle(*client);p.cr.clip()
+  if not rows and not components:
+   self.hit(client,('select',-1))
+   prepared=getattr(self,'_list_focus',None)
+   if prepared is not None and self.focus_action==('select',-1)and self.caption_active:
+    prepared.draw(p,'',0,0,(x+2,y+2,w-4,row_height),(x+2,y+2),empty=True)
   for offset,row in enumerate(rows[scroll:scroll+visible+1]):
    ident,label,state,enabled,reason=row;yy=y+2+offset*row_height;selected=scroll+offset==selection
    if selected:p.fill(x+2,yy,w-4-gutter,row_height,'Hilight')
@@ -82,15 +93,10 @@ class ComponentList:
     elif clipped_height and reason:self.disabled.append(((x+2,yy,16,clipped_height),reason))
    p.text(label,tx,yy+(2 if components else 0),color)
    if not components and selected and self.focus_action and self.focus_action[0]=='select' and self.caption_active:
-    # Measured APPWIZ ListBox focus XOR in the 8-bit OSR2.5 profiles.
-    # Keep this scoped; it is not a new global focus-ring default.
-    focus=(255,255,0)
-    p.fill(x+2,yy,w-4-gutter,1,focus);p.fill(x+2,yy+row_height-1,w-4-gutter,1,focus)
-    p.fill(x+2,yy,1,row_height,focus);p.fill(x+w-3-gutter,yy,1,row_height,focus)
-    # Native XOR turns white glyph pixels on the focus outline black.
-    p.cr.save();p.cr.rectangle(x+2,yy,w-4-gutter,1);p.cr.rectangle(x+2,yy+row_height-1,w-4-gutter,1)
-    p.cr.rectangle(x+2,yy,1,row_height);p.cr.rectangle(x+w-3-gutter,yy,1,row_height);p.cr.clip()
-    p.text(label,tx,yy,BLACK);p.cr.restore()
+    prepared=getattr(self,'_list_focus',None)
+    if prepared is not None:
+     prepared.draw(p,label,tx,yy,(x+2,yy,w-4-gutter,row_height),(x+2,y+2))
+    else:self.legacy_list_focus(p,label,tx,yy,x,y,w,gutter,row_height)
    clipped_height=max(0,min(row_height,y+h-2-yy))
    if clipped_height:self.hit((x+18 if components else x+2,yy,w-20-gutter if components else w-4-gutter,clipped_height),('select',scroll+offset))
   p.cr.restore()
@@ -103,6 +109,16 @@ class ComponentList:
    if top+thumb<bar.height-16:self.hit((bx,by+top+thumb,16,bar.height-16-top-thumb),('scroll',visible))
    self.scroll_geometry=(by,bar)
   return scroll
+ def legacy_list_focus(self,p,label,tx,yy,x,y,w,gutter,row_height):
+    # Retain the prior unqualified fallback for other palette modes; native
+    # truecolor/middle-index operation evidence is still required.
+    focus=(255,255,0)
+    p.fill(x+2,yy,w-4-gutter,1,focus);p.fill(x+2,yy+row_height-1,w-4-gutter,1,focus)
+    p.fill(x+2,yy,1,row_height,focus);p.fill(x+w-3-gutter,yy,1,row_height,focus)
+    # Native XOR turns white glyph pixels on the focus outline black.
+    p.cr.save();p.cr.rectangle(x+2,yy,w-4-gutter,1);p.cr.rectangle(x+2,yy+row_height-1,w-4-gutter,1)
+    p.cr.rectangle(x+2,yy,1,row_height);p.cr.rectangle(x+w-3-gutter,yy,1,row_height);p.cr.clip()
+    p.text(label,tx,yy,BLACK);p.cr.restore()
  def press(self,area,event):
   if event.button==1:
    for rect,action in reversed(self.hits):

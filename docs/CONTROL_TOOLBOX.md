@@ -460,3 +460,9 @@ settings → Save As. Validate those routes independently,including actual effec
 Cancel/Apply and restart persistence. Dedicated desktop-icon customization needs
 its own native Plus/profile inventory;the preview and icon provider do not prove
 that UI exists or is complete. See THEME_CURRENT_RESOURCES_2026-12-19.md.
+
+### Prepared property-sheet colors and program-list focus
+
+`control_panel/property_frames.py` loads only explicitly registered, hash-bound frames from `property-sheet-roles.json`. `PropertySheet` prepares complete surface sets during appearance changes, publishes only successful groups and releases them on destruction; painting never decodes/rebuilds these assets. Unknown consumers retain their captured frames and remain unqualified, rather than receiving an RGB-based tint. `tools/stage_property_sheet_roles.py` requires independently pinned native coordinate/color vectors. Native owner-drawn11px Windows Setup checkboxes are a verified fixed-art exception.
+
+`control_panel/list_focus.py` models the measured APPWIZ ListBox device-index XOR operation. Prepared classic/IE4 and Plus reference configurations use different solid/dotted brushes; preserve that distinction without treating it as a general Plus-installation effect. Patterns use Window/WindowText DC colors and invert the actual row background and text indices. They are prepared outside painting and reused. Unsupported middle-palette indices or other modes return no qualified renderer; the legacy fallback must not be called accepted. Dangerous Creatures is a current example. See reports/PROPERTY_SHEET_THEME_COLORS_2026-12-19.md for independent native rows, real guest click/keyboard checks, rejected probes and remaining gates.

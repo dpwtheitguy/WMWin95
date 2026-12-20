@@ -627,3 +627,7 @@ Shared theming priority broadened per user:AddRemove,DateTime,allCPL bodies and 
 ## 19 December: shared property-sheet theme candidate
 
 See PROPERTY_SHEET_THEME_COLORS_2026-12-19.md. Latest isolated Add/Remove rendering passes72 native-region comparisons across800/1280 and three OSR2.5 configurations;304,560 pixels,0 differences.15 new contracts/producer tests pass. No whole-applet or release acceptance; visible V38 unchanged. Remaining all-preset, focus, input, font/metric and performance gates are explicit in that report.
+
+Shared property-sheet follow-up: reproducible reconciled3065-file assets pass;42 all-preset live/fresh/reopened consumer cases per800/1280 pass,420 captures. Controlled Apply/paint workload timings and native focused-list discrepancy are recorded in PROPERTY_SHEET_THEME_COLORS_2026-12-19.md; no whole-applet or performance completion.
+
+Final source200 shared-sheet/focus candidate:18 exact native row/input comparisons pass70,980 pixels, including empty classic focus, alongside72 exact body/intro comparisons304,560 pixels.10 new focus units pass; all13-preset propagation reruns pass. Dangerous Creatures middle-palette focus and full-applet gates remain incomplete; no VM promotion. Evidence and timings: PROPERTY_SHEET_THEME_COLORS_2026-12-19.md.
