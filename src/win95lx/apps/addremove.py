@@ -65,17 +65,17 @@ class ComponentList:
   x,y,w,h=rect;visible=max(1,(h-4)//(18 if components else 13));row_height=18 if components else 13
   maximum=max(0,len(rows)-visible);scroll=max(0,min(scroll,maximum));self.list_max=maximum;self.list_visible=visible
   gutter=16 if maximum else 0;client=(x+2,y+2,w-4-gutter,h-4)
-  p.fill(x+2,y+2,w-4,h-4,LIGHT);p.cr.save();p.cr.rectangle(*client);p.cr.clip()
+  p.fill(x+2,y+2,w-4,h-4,'Window');p.cr.save();p.cr.rectangle(*client);p.cr.clip()
   for offset,row in enumerate(rows[scroll:scroll+visible+1]):
    ident,label,state,enabled,reason=row;yy=y+2+offset*row_height;selected=scroll+offset==selection
-   if selected:p.fill(x+2,yy,w-4-gutter,row_height,NAVY)
-   color=LIGHT if selected else BLACK
+   if selected:p.fill(x+2,yy,w-4-gutter,row_height,'Hilight')
+   color='HilightText' if selected else 'WindowText'
    tx=x+3 if components else x+4
    clipped_height=max(0,min(row_height,y+h-2-yy))
    if components:
     tx=x+36;key='partial' if state=='partial' else 'checked' if state is True else 'unchecked'
     p.image(self.checks[key],x+4,yy+3)
-    if not enabled and state is None:p.fill(x+5,yy+4,9,9,FACE)
+    if not enabled and state is None:p.fill(x+5,yy+4,9,9,'ButtonFace')
     icon=self.shell.small_images.get(4)
     if icon:p.image(icon,x+18,yy+1)
     if clipped_height and enabled:self.hit((x+2,yy,16,clipped_height),('toggle',ident))
@@ -124,8 +124,8 @@ class ComponentList:
     action=('select',self.selection)
    if action not in order:order.append(action)
   return order
- def text_block(self,p,text,rect,color=BLACK):
-  x,y,w,h=rect;p.fill(x,y,w,h,FACE);p.cr.save();p.cr.rectangle(x,y,w,h);p.cr.clip()
+ def text_block(self,p,text,rect,color='WindowText'):
+  x,y,w,h=rect;p.fill(x,y,w,h,'ButtonFace');p.cr.save();p.cr.rectangle(x,y,w,h);p.cr.clip()
   for n,line in enumerate(wrapped(text,p.font,w)):p.text(line,x,y+n*13,color)
   p.cr.restore()
  def load_art(self):

@@ -617,3 +617,6 @@ V38 revalidation completed:30distinct eight-provider customization workflows pas
 
 
 Imported cursor defect documented:override ANI takes static GdkPixbuf/CUR-header path;28of39original Plus files fail host loading,all39decode through existing decoder. New preparation-only timeline has11unit passes and nonadmin guest microbenchmark with zero warm reads/decodes;not wired/released. Independent original API403/428steps exact,25held(size/last-frame);reference restored exactly. Runtime transport/timer/CPU and whole-native preview gates remain open. See IMPORTED_CURSOR_TIMELINE_2026-12-19.md.
+
+
+User AddRemove theme report:fixed captured body and explicit live list/text colors found. Candidate semantic list/text correction passes4regressions(prior V38fails3),all31AddRemove and6audit units. Native OSR2.5three-profile color captures completed;manual review rejects stale earlyframes and role analysis holds ambiguousActiveTitle/ButtonLight pairs. No recolored artwork staged or release activated. Native normalization/source identity,checkbox/focus/all-theme/live guest/performance gates remain. See ADDREMOVE_THEME_INHERITANCE_2026-12-19.md.

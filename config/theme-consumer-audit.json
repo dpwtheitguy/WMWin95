@@ -72,9 +72,9 @@
         "AddRemoveWindow",
         "ComponentDetails"
       ],
-      "explicitly_requested": false,
+      "explicitly_requested": true,
       "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
-      "status": "not_tested",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -86,7 +86,9 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/ADDREMOVE_THEME_INHERITANCE_2026-12-19.md"
+      ]
     },
     {
       "id": "calculator",

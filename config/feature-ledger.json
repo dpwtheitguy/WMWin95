@@ -23,7 +23,7 @@
       "implementation": "partial: native missing Desktop, absent/empty/partial Cursors and partial known AppEvents behaviors implemented; whole Themes applet incomplete",
       "validation": "UID1001 guest800 and durable1280 each pass30 distinct8provider workflows/30 unique payloads; larger tested-child exit0 recorded durably. LiveQMP Save/relogin/reopen/DeleteNoYes;12 userprefs unchanged. Original outer143 attempt preserved as held, cause unresolved. V24 actual guest missing-Cursors/missing-AppEvents Apply and real failure rollback/retry pass; malformed chooser recovery passes. Four native compatibility goals were expected failures at V24 and are corrected in V26. V26 pinned b8177f4e7f76d100:225 theme units pass; six actual guest partial-import scenarios at each800/1280 pass, including supplied files and contrasting wallpaper/pattern, rollback/retry. No whole-profile inheritance. Actual V26 primary audio transport4 cases pass independently; GUI playback acceptance remains pending. Eleven sound-preview GUI flows at each800/1280 pass on unchanged V26; direct owner teardown is distinguished from real XTest input. Close Space-release candidate:7 full nonadmin guest input flows per800/1280 pass, including10 repeated Space-down events and real window focus cancellation;36 screenshots. Native75x23 pressed button still differs80 focus-raster pixels, so promotion held. Subsequent scoped dotted-focus correction:8 exact75x23 stock-gray button comparisons pass0 pixels against native800 Plus reference (4 states in each Linux800/1280);7 full guest workflows per size pass with12 repeat keydowns/52 captures.245 selected Themes units pass. Native1280/other profiles/full-window/device gates not inherited. Final V27 supersedes ancestor Close QA: exact active V26 baseline plus only theme_previews.py;7 actual guest workflows at800/720/1280x1024 pass,78 captures.12 stock Close comparisons exact (8 matched native resolutions,4 fixed-control720 comparisons);visible QMP held-key/pointer/focus and3 button states exact. Native profiles/modes/CPL version audited; unsupported native720 not fabricated. V38 actual nonadmin800x600 rerun:30distinct8provider workflows/30unique payloads,30captures,durable child0,complete inventory/provenance passes and31real settings unchanged.1280rerun active,not accepted;old source acceptance not inherited. V38 1280successor terminal child0:30distinct scenarios/30payloads verified;same scenario set as800. Six partial imports per800/1280 pass real Cancel/effect/controlled-write rollback/retry/reopen;53import units pass. Complete export/source/art/provenance/31settings readback verified.",
       "delivery": "Visible V38 72f13a0751dbfdfa:shared FileDialog AltF4 Cancel;5native cancellations,8isolated edited-field cases,12normal-route inter-resolution full windows pass;31preferences unchanged,198source/3055assets exact,provenance and before/visible snapshots verified. Whole Themes remains incomplete.",
-      "next_action": "Close imported ANI override loader defect using prepared timeline;first resolve native34px/last-frame evidence,then actual GTK/XFixes/timer/CPU/latency and preview/input rollback gates. All-app theme propagation,DPI/hardware and optional Plus lifecycle remain open.",
+      "next_action": "Prioritize reported AddRemove full theme inheritance gate(ADDREMOVE-THEME-COLORS),then imported ANI loader/native size/timer/performance gates;other app propagation,DPI/hardware and optional Plus lifecycle remain open.",
       "source_files": [
         "src/win95lx/control_panel/theme_store.py",
         "src/win95lx/control_panel/theme_import.py",
@@ -1795,6 +1795,96 @@
             "private/display-role-setup-20261219/source-pipeline.json",
             "private/display-role-setup-20261219/candidate/increment.json"
           ]
+        }
+      }
+    },
+    {
+      "id": "ADDREMOVE-THEME-COLORS",
+      "title": "Add/Remove Programs full theme inheritance",
+      "owner": "root",
+      "implementation": "candidate_partial",
+      "validation": "Four contrasting-role unit checks;prior exact V38source fails3,new helper passes4. All31AddRemove units and6theme-audit units pass. Native color captures preserved across prepared OSR2.5classic/IE4/Plus;role ambiguity holds staging,not candidate acceptance.",
+      "delivery": "Not delivered. Visible V38body/check artwork remains stock-gray;live list/text candidate only in development checkout.",
+      "next_action": "Disambiguate native role vectors,stage cached body/check planes with exact source identities;then all13themes/custom contrast,live/reopen/keyboard/pointer/ApplyCancel and warm repaint latency tests before release.",
+      "source_files": [
+        "src/win95lx/apps/addremove.py",
+        "src/win95lx/apps/property_sheet.py",
+        "tests/test_addremove_theme_roles.py"
+      ],
+      "evidence": [
+        "reports/ADDREMOVE_THEME_INHERITANCE_2026-12-19.md"
+      ],
+      "blockers": [],
+      "variants": {
+        "rtm-classic": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr1-classic": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr2-classic": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr2_1-classic": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr2_5-classic": {
+          "status": "not_tested",
+          "scope": "No accepted themed AddRemove candidate for this exact profile;native capture/role analysis pending.",
+          "evidence": []
+        },
+        "osr2_5-ie4": {
+          "status": "not_tested",
+          "scope": "No accepted themed AddRemove candidate for this exact profile;native capture/role analysis pending.",
+          "evidence": []
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "not_tested",
+          "scope": "No accepted themed AddRemove candidate for this exact profile;native capture/role analysis pending.",
+          "evidence": []
+        },
+        "rtm-classic-plus95": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr1-classic-plus95": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr2-classic-plus95": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr2_1-classic-plus95": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "osr2_5-classic-plus95": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "retail_sp1-classic": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
+        },
+        "retail_sp1-classic-plus95": {
+          "status": "not_tested",
+          "scope": "Release/component reference unavailable;no inheritance.",
+          "evidence": []
         }
       }
     }
