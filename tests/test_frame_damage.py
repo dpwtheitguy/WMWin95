@@ -27,10 +27,27 @@ class FrameDamage(unittest.TestCase):
     def test_factory_checks_damage_before_allocating_dynamic_coverage(self):
         source=Path(__file__).resolve().parents[1]/'src/win95lx/shell/accessories.py'
         node=next(n for n in ast.walk(ast.parse(source.read_text()))if isinstance(n,ast.FunctionDef)and n.name=='native_role_edges')
-        regions=[];scope=dict(appearance=NS(color_state=NS(dynamic=True)),qualified_caption_regions=regions)
+        regions=[];scope=dict(appearance=NS(color_state=NS(dynamic=True)),qualified_caption_regions=regions,window=NS())
         exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(source),'exec'),scope)
         image=cairo.ImageSurface(cairo.FORMAT_RGB24,600,411);cr=cairo.Context(image)
         cr.rectangle(256,77,50,22);cr.clip()
         with patch('win95lx.assets.live_regions.LiveContext',side_effect=AssertionError('interior frame allocation')):
             self.assertFalse(scope['native_role_edges'](NS(get_allocated_width=lambda:600,get_allocated_height=lambda:411),cr))
         self.assertEqual(regions,[])
+
+    def test_caption_gap_damage_uses_only_a_strip_and_caret_damage_skips_it(self):
+        from win95lx.control_panel.theme_appearance import appearance
+        source=Path(__file__).resolve().parents[1]/'src/win95lx/shell/accessories.py'
+        node=next(n for n in ast.walk(ast.parse(source.read_text()))if isinstance(n,ast.FunctionDef)and n.name=='native_role_edges')
+        regions=[];window=NS(win95_caption_spacer_role=True,win95_register_qualified_region=regions.append)
+        caption=NS(translate_coordinates=lambda widget,x,y:(4,4),get_allocated_height=lambda:20,get_allocated_width=lambda:592)
+        scope=dict(appearance=appearance,qualified_caption_regions=regions,window=window,caption=caption,frame_spacing=1,shell=NS(font=None))
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(source),'exec'),scope)
+        widget=NS(get_allocated_width=lambda:600,get_allocated_height=lambda:411,get_toplevel=lambda:window)
+        state=NS(dynamic=True,brushes={'ButtonFace':(7,11,19)},display={'ButtonFace':(7,11,19)},unqualified=frozenset())
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,600,411);cr=cairo.Context(image)
+        with patch.object(appearance,'color_state',state):
+            cr.rectangle(8,24,580,1);cr.clip();scope['native_role_edges'](widget,cr)
+            self.assertEqual([(r.x,r.y,r.mask.get_width(),r.mask.get_height())for r in regions],[(4,24,592,1)])
+            regions.clear();cr.reset_clip();cr.rectangle(256,77,50,22);cr.clip()
+            scope['native_role_edges'](widget,cr);self.assertEqual(regions,[])

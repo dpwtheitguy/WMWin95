@@ -660,10 +660,10 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Shared bounded widget_painter now covers WordPad toolbar buttons/fields/status/prepared ruler. Known toolbar background roles exclude child allocations;ordinary child art is not exempted. Menu/caption fixes retained. Editor/frame,icons,residual toolbar/popup and app functionality remain incomplete.",
-      "validation": "81 targeted tests pass. Both13-preset owned guest matrices/312menu rectangles/26input flows/2Close-edge checks pass.52fullwindow checks:16exact,36fail,36088differences versus526790 before;none worsened.52menu/ruler-art/status bands exact;36/52toolbar bands exact. Four-strip draw CPU0.541\u21921.222ms normal,0.597\u21921.328ms offscreen large-width probe;not zero-cost or4K/input-latency acceptance.",
-      "delivery": "controls2 frozen215-file WordPad source validated on owned Clock QA displays;not combined diagnostic/core package acceptance. Regular V38/native states unchanged;whole-app promotion held.",
-      "next_action": "Finish bounded editor/frame roles and residual toolbar-art differences;icons18/20,Travel glyph,popup/app functions;repeat profile/physical/package/performance gates before promotion.",
+      "implementation": "Bounded local strip coverage for prepared editor-top/fringe,sides,bottom and WordPad-only caption gap. Sports distinguishes inner ButtonLight at measured row5. Existing menu/toolbar/status/ruler and variable-caption fixes retained;remaining artwork/icons/functions incomplete.",
+      "validation": "110 targeted units pass(85appearance+25diagnostic/asset/audit),90prior native primitives exact. Final13preset guest matrices/312menu rectangles/26input flows/2Close edges pass.52fullwindows:16exact,36fail,9068differences;canonical maps prove27020fixed and0newwrong vs controls2. Gap/menu/ruler-art/status52exact;editor38/52,toolbar36/52. Editor CPU0.039\u21920.094ms normal/2.027\u21922.256ms offscreen-large;not end-to-end performance acceptance.",
+      "delivery": "edge3 frozen218-file combined source matches217 current tracked runtime byte identities plus qualifiedABI1 library. Complete3110-file augmented assets verified by owned guest inventories. Source-bound QA only;visibleV38/native states unchanged;whole-app promotion held.",
+      "next_action": "Finish18/20caption icons,Travel glyph/text,15px marker/fringe cases,Sports disabled toolbar art,remaining menus/app functions and profile/physical/package/performance gates. Preserve exact bands and ordinary-image exclusions.",
       "source_files": [
         "src/win95lx/apps/wordpad.py",
         "src/win95lx/control_panel/menu_typography.py",
@@ -673,7 +673,7 @@
         "src/win95lx/assets/live_regions.py",
         "src/win95lx/control_panel/wordpad_colors.py"
       ],
-      "source_sha256": "4212f744f2b0da52e3344110b3f24466623acf07851bbd5a646cb6b81937cd47",
+      "source_sha256": "a3baf4d8cceb371df02685d6f6330a466eb6d117b5297d296f6031375e7237aa",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -723,7 +723,12 @@
         "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
         "private/wordpad-current-20261220/controls2-comparison/summary.json",
         "private/wordpad-current-20261220/controls2-canonical-band-proof.json",
-        "private/wordpad-current-20261220/controls-units2/receipt.json"
+        "private/wordpad-current-20261220/controls-units2/receipt.json",
+        "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md",
+        "private/wordpad-current-20261220/edge3-comparison/summary.json",
+        "private/wordpad-current-20261220/edge3-canonical-band-proof.json",
+        "private/wordpad-current-20261220/edge-units3/receipt.json",
+        "private/wordpad-current-20261220/edge3-prior-primitives/result.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -785,7 +790,7 @@
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "controls2:13presets Colors+Fonts+Metrics existing/fresh,52fullwindows16exact/36fail/36088differences.52menu,ruler23px-art,status17px-HWND bands exact;36toolbar60px bands exact.26menu-input flows/2Close edges pass. Native800x600/8bpp/96dpi vs Linux800/1280 fixed600x411window/24bit+logical256. Not full WordPad,popup/profile/physical/indexed hardware or packaged release acceptance.",
+          "scope": "edge3:13presets Colors+Fonts+Metrics existing/fresh;52fullwindows16exact/36fail/9068differences. Canonical maps0newwrong/27020fixed vscontrols2.52gap/menu/ruler23px-art/status17px-HWND bands exact;38editor bands and36toolbar bands exact.26menu flows/2Close edges pass. Native800x600/8bpp/96dpi vs Linux800/1280 fixed600x411window/24bit+logical256. Not full WordPad/popup/profile/physical or release acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
@@ -806,7 +811,12 @@
             "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
             "private/wordpad-current-20261220/controls2-comparison/summary.json",
             "private/wordpad-current-20261220/controls2-canonical-band-proof.json",
-            "private/wordpad-current-20261220/controls-units2/receipt.json"
+            "private/wordpad-current-20261220/controls-units2/receipt.json",
+            "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md",
+            "private/wordpad-current-20261220/edge3-comparison/summary.json",
+            "private/wordpad-current-20261220/edge3-canonical-band-proof.json",
+            "private/wordpad-current-20261220/edge-units3/receipt.json",
+            "private/wordpad-current-20261220/edge3-prior-primitives/result.json"
           ]
         }
       }
@@ -2337,9 +2347,9 @@
       "title": "Windows95-era Winver and Office95 System Information Run commands",
       "owner": "root",
       "implementation": "Integrated winver/msinfo32 bare and .exe aliases with case-insensitive resolver. Native small Winver layout/original private icon; factual Win95LX identity. Read-only Linux system/display/process/module/optional printing inventory, Find/Copy/Refresh/Save/Print.",
-      "validation": "Agent v10 source:36 distinct guest scenarios repeated at800/1280,30 exact named Winver native region comparisons across three prepared OSR2.5 configurations;134 captures reviewed. Combined source targeted units pass; no combined-source guest/package acceptance inherited.",
+      "validation": "Agent v10 source:36distinct scenarios repeated800/1280,30named Winver regions exact. Combined edge1(218members) actual nonadmin GUI rerun:36scenarios per800/1280 and30native Winver regions exact;package/visible delivery and complete Office95 visuals still unaccepted. Current targeted diagnostic/asset/audit units25pass;edge2/3 only change WordPad side painter,not new diagnostic GUI evidence.",
       "delivery": "Integrated into codex/theme-audio-gui; not packaged or deployed to visible user VM.",
-      "next_action": "Validate combined core package/upgrade and Run in isolated guest; Office95 reference inventory, classic Print UI, indexed palette/theme integration and remaining native/physical input gates.",
+      "next_action": "Validate actual core package/upgrade and Run in isolated guest;obtain Office95 inventory,replace GTK Print UI,complete indexed/palette/native/physical gates. Combined edge1 source GUI gate passed;do not label packaged delivery.",
       "source_files": [
         "src/win95lx/apps/winver.py",
         "src/win95lx/apps/system_information.py",
@@ -2351,7 +2361,11 @@
       "evidence": [
         "reports/SYSTEM_INFORMATION_2026-12-20.md",
         "private/system-information-qa-20261220/final-summary.json",
-        "private/system-information-qa-20261220/root-integration1/receipt.json"
+        "private/system-information-qa-20261220/root-integration1/receipt.json",
+        "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md",
+        "private/wordpad-current-20261220/system-info-edge1-evidence",
+        "private/wordpad-current-20261220/system-info-edge1-stock-800/report.json",
+        "private/wordpad-current-20261220/system-info-edge1-stock-1280/report.json"
       ],
       "blockers": [
         "Exact authorized Office95 MSInfo32 reference executable is unavailable; functionality is implemented but historical pixel parity remains not_tested."

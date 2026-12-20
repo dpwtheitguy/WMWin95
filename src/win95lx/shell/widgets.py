@@ -67,7 +67,7 @@ def menu_frame(p,x,y,width,height):
     p.fill(x+3,y+3,width-6,height-6,'Menu')
 
 
-def widget_painter(widget,cr,font,*,indexed_art=False):
+def widget_painter(widget,cr,font,*,indexed_art=False,bounds=None):
     """Collect only known paint operations in a bounded child-device plane.
 
     Prepared indexed art can retain device colors after returning to the stock
@@ -81,10 +81,19 @@ def widget_painter(widget,cr,font,*,indexed_art=False):
     state=appearance.color_state
     m=cr.get_matrix()
     width,height=widget.get_allocated_width(),widget.get_allocated_height()
+    bx=by=0
+    if bounds is not None:
+        if (not isinstance(bounds,tuple)or len(bounds)!=4
+                or any(type(v)is not int for v in bounds)):
+            raise ValueError('A child paint region needs integer local bounds.')
+        bx,by,bw,bh=bounds
+        if min(bx,by)<0 or min(bw,bh)<1 or bx+bw>width or by+bh>height:
+            raise ValueError('Child paint region exceeds its widget.')
+        width,height=bw,bh
     if (state is not None and(state.dynamic or indexed_art)and callable(register)
             and width>0 and height>0 and(m.xx,m.yx,m.xy,m.yy)==(1,0,0,1)
             and m.x0==int(m.x0)and m.y0==int(m.y0)):
-        cr=LiveContext(cr,width,height,origin=(int(m.x0),int(m.y0)))
+        cr=LiveContext(cr,width,height,origin=(int(m.x0)+bx,int(m.y0)+by))
         register(cr.region)
     return Painter(cr,font)
 

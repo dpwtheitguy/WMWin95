@@ -618,3 +618,13 @@ excluding every disjoint child allocation from the parent's independent plane.
 Do not paint a parent mask through child artwork or reuse it over later ordinary
 overlays. Other transforms/owners retain the existing unqualified path. See
 WORDPAD_TOOLBAR_PALETTE_2026-12-20.md for exact scope and measured added cost.
+
+For narrow edges, `widget_painter(...,bounds=(x,y,w,h))` uses local integer
+bounds for the eligibility mask and translates its device origin. It does not
+change the native Cairo clip. Keep actual paint operations within their measured
+ownership;never use a large mask to protect a thin border. WordPad's editor top
+art includes a prepared fringe below its two image rows; preserve that qualified
+extent. Its inner right edge changes from Face to ButtonLight at editor row5,
+distinguished by the native Sports theme. The caption/menu spacer is an opt-in
+Face operation;interior caret damage skips its mask. See
+WORDPAD_EDITOR_PALETTE_2026-12-20.md for per-band evidence and remaining gaps.

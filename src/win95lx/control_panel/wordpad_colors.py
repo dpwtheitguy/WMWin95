@@ -45,6 +45,16 @@ def draw_editor_bottom(p,width,y):
  p.fill(width-1,y,1,1,'ButtonHilight')
 
 
+def draw_editor_side(p,width,y,height,*,right=False):
+ """The two CSS owners meet at the measured outer editor edge columns."""
+ if right:
+  p.fill(width-2,y,1,height,'ButtonFace')
+  inner_top=max(y,5)
+  if y+height>inner_top:p.fill(width-2,inner_top,1,y+height-inner_top,'ButtonLight')
+  p.fill(width-1,y,1,height,'ButtonHilight')
+ else:p.fill(0,y,1,height,'ButtonShadow')
+
+
 def draw_toolbar_background(p,width,height,children):
  """Paint the known band roles, excluding every child-owned rectangle.
 

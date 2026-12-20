@@ -123,6 +123,40 @@ class CaptionPaletteTests(unittest.TestCase):
         self.assertEqual(self.pixel(5,7),colors['ButtonFace'])
         self.assertEqual(self.pixel(8,7),(255,255,255))
 
+    def test_local_strip_bounds_use_device_translation_without_qualifying_body(self):
+        self.window.win95_register_qualified_region=self.regions.append
+        self.window.before(self.window,self.context)
+        self.context.save();self.context.translate(4,5)
+        p=widget_painter(self.child(),self.context,None,bounds=(1,4,10,1))
+        p.fill(0,0,12,6,'ActiveTitle')
+        self.context.restore();self.after()
+        region=self.regions[0]
+        self.assertEqual((region.x,region.y,region.mask.get_width(),region.mask.get_height()),(5,9,10,1))
+        self.assertEqual(self.pixel(5,9),(7,11,19))
+        self.assertEqual(self.pixel(4,9),(255,255,255))
+        self.assertEqual(self.pixel(5,8),(255,255,255))
+
+    def test_strip_bounds_reject_overflow_and_ambiguous_coordinates(self):
+        for bounds in ((-1,0,1,1),(0,0,13,1),(0,5,1,2),(0,0,0,1),(True,0,1,1),[0,0,1,1]):
+            with self.subTest(bounds=bounds),self.assertRaises(ValueError):
+                widget_painter(self.child(),self.context,None,bounds=bounds)
+
+    def test_editor_inner_edge_distinguishes_face_from_light(self):
+        from win95lx.control_panel.wordpad_colors import draw_editor_side
+        colors={'ButtonFace':(7,11,19),'ButtonLight':(23,29,31),'ButtonHilight':(37,41,43)}
+        appearance.color_state.brushes.update(colors);appearance.color_state.display.update(colors)
+        self.window.win95_register_qualified_region=self.regions.append
+        self.window.before(self.window,self.context)
+        self.context.save();self.context.translate(4,5)
+        p=widget_painter(self.child(),self.context,None,bounds=(10,2,2,4))
+        draw_editor_side(p,12,2,4,right=True)
+        self.context.restore();self.after()
+        self.assertEqual(self.pixel(14,7),colors['ButtonFace'])
+        self.assertEqual(self.pixel(14,8),colors['ButtonFace'])
+        self.assertEqual(self.pixel(14,10),colors['ButtonLight'])
+        self.assertEqual(self.pixel(15,8),colors['ButtonHilight'])
+        self.assertEqual(self.pixel(13,8),(255,255,255))
+
     def test_unsupported_transforms_and_missing_owner_do_not_claim_coverage(self):
         self.window.win95_register_qualified_region=self.regions.append
         for matrix in (cairo.Matrix(xx=1.25,yy=1.25),cairo.Matrix(x0=.5,y0=0)):

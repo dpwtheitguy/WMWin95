@@ -655,10 +655,11 @@
         "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
         "config/entry-caret-reference.json",
         "reports/WORDPAD_MENU_FOCUS_2026-12-20.md",
-        "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md"
+        "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
+        "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "controls2:menus/ruler23px-art/status17px HWND have52 exact row-band comparisons;36/52 toolbar bands exact. Fullwindow16/52exact;36088differences remain. Editor/frame,caption18/20icons,Travel glyph,residual toolbar art,popup/app commands,other profiles,physical/DPI and release gates incomplete. VisibleV38 unchanged."
+      "remaining": "edge3:52exact gap/menu/ruler23px-art/status17px HWND bands;38/52editor and36/52toolbar bands exact. Fullwindow16/52exact;9068differences remain.18/20caption icons,Travel glyph,text/marker/fringes,disabled toolbar art,popup/app functions,other profiles,physical/DPI and package gates incomplete. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",

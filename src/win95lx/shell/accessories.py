@@ -290,12 +290,22 @@ def build(kind, shell):
     if getattr(window,'win95_role_frame',False):
         def native_role_edges(widget,cr):
             from win95lx.shell.window_caption import draw_frame_edges,frame_damage_visible
+            from win95lx.shell.widgets import widget_painter
             width,height=widget.get_allocated_width(),widget.get_allocated_height()
-            if not frame_damage_visible(cr,width,height):return False
-            if appearance.color_state is not None and appearance.color_state.dynamic:
-                from win95lx.assets.live_regions import LiveContext
-                cr=LiveContext(cr,width,height);qualified_caption_regions.append(cr.region)
-            draw_frame_edges(Painter(cr,shell.font),width,height,active=visual_active(window))
+            if frame_damage_visible(cr,width,height):
+                frame_cr=cr
+                if appearance.color_state is not None and appearance.color_state.dynamic:
+                    from win95lx.assets.live_regions import LiveContext
+                    frame_cr=LiveContext(cr,width,height);qualified_caption_regions.append(frame_cr.region)
+                draw_frame_edges(Painter(frame_cr,shell.font),width,height,active=visual_active(window))
+            if getattr(window,'win95_caption_spacer_role',False)and frame_spacing:
+                xy=caption.translate_coordinates(widget,0,0)
+                if xy is not None:
+                    bounds=(xy[0],xy[1]+caption.get_allocated_height(),caption.get_allocated_width(),frame_spacing)
+                    x1,y1,x2,y2=cr.clip_extents();bx,by,bw,bh=bounds
+                    if x1<bx+bw and x2>bx and y1<by+bh and y2>by:
+                        p=widget_painter(widget,cr,shell.font,bounds=bounds)
+                        p.fill(*bounds,'ButtonFace')
             return False
         frame.connect_after('draw',native_role_edges)
     elif getattr(window, 'win95_native_frame', False):

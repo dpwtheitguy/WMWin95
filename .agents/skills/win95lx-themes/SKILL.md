@@ -60,3 +60,9 @@ otherwise a parent tag can incorrectly protect ordinary child image pixels.
 Test that hole with an identical-RGB ordinary image. Prepared indexed artwork
 may retain birth device colors after the logical theme returns to stock,so
 qualify its registered operation masks separately from the dynamic-theme flag.
+
+Thin edges and legitimate blank caption/menu rows still own theme roles. Bound
+their coverage to strips,include prepared image fringes,and test partial damage
+without allocating a document-sized plane. Compare themes where Face and
+ButtonLight differ (Sports is one prepared case);stock-gray equality cannot
+establish that those roles are interchangeable.

@@ -257,6 +257,7 @@ def build_window(assets=None):
             self.win95_caption_metrics_role=True
             self.win95_role_frame=True
             self.win95_frame_spacing=1
+            self.win95_caption_spacer_role=True
             provider = Gtk.CssProvider()
             provider.load_from_data(CSS+SCROLLBAR_STYLE)
             Gtk.StyleContext.add_provider_for_screen(
@@ -416,10 +417,24 @@ def build_window(assets=None):
             edge_path=assets/'wordpad-native-editor-top.png' if assets else None
             edge=self.art_image(edge_path.name)if edge_path and edge_path.is_file()else None
             def editor_edge(widget,context):
-                from win95lx.control_panel.wordpad_colors import draw_editor_bottom
-                p=Painter(context,self._control_font)
-                if edge is not None:self.paint_art(p,edge_path.name,edge)
-                draw_editor_bottom(p,widget.get_allocated_width(),widget.get_allocated_height()-1)
+                from win95lx.control_panel.wordpad_colors import draw_editor_bottom,draw_editor_side
+                width,height=widget.get_allocated_width(),widget.get_allocated_height()
+                if edge is not None:
+                    extent=edge.get_height()
+                    index=self._theme_art_index.get(edge_path.name)
+                    if index is not None:
+                        frame=self._theme_art.current[index]
+                        extent=max(extent,*(sprite.y+sprite.surface.get_height()for sprite in frame.extras))if frame.extras else extent
+                    p=widget_painter(widget,context,self._control_font,indexed_art=True,
+                        bounds=(0,0,width,min(height,extent)))
+                    self.paint_art(p,edge_path.name,edge)
+                top=min(height-1,edge.get_height()if edge is not None else 0)
+                if height-1>top and width>=3:
+                    for x,w,right in ((0,1,False),(width-2,2,True)):
+                        p=widget_painter(widget,context,self._control_font,bounds=(x,top,w,height-1-top))
+                        draw_editor_side(p,width,top,height-1-top,right=right)
+                p=widget_painter(widget,context,self._control_font,bounds=(0,height-1,width,1))
+                draw_editor_bottom(p,width,height-1)
                 return False
             editor_frame.connect_after('draw',editor_edge)
             box.pack_start(editor_frame,True,True,0)

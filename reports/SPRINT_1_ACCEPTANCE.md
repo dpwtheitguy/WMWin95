@@ -867,3 +867,14 @@ differences:526790→36088 across52 canonical wholewindow checks.16remain exact;
 status bands exact52/52;toolbar36/52. Added four-strip CPU0.680–0.731ms;no
 zero-cost claim. VisibleV38 unchanged;whole-app/release held. See
 [report](WORDPAD_TOOLBAR_PALETTE_2026-12-20.md).
+
+## WordPad editor/frame palette — 20 December 2026
+
+Narrow strips and measured inner ButtonLight remove27020 wrong pixels,with
+0newwrong pixels across52canonical comparisons:36088→9068.16wholewindows
+remain exact;36still fail.110targeted units,90prior native primitives and both
+guest/menu-input matrices pass. Gap/menu/ruler-art/status52/52 exact;editor38/52,
+toolbar36/52. Editor added observed CPU0.055/0.228ms normal/large-width probe;
+not latency or4K-mode acceptance. Combined edge1 diagnostic commands pass36
+scenarios per size and30native Winver regions. No visible deployment;see
+[report](WORDPAD_EDITOR_PALETTE_2026-12-20.md).
