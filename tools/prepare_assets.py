@@ -18,6 +18,16 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools')]
 SEEDS=('webview-strings.json','webview-verdana-regular.json','webview-verdana-bold.json')
 
+def source_upstream(name,declaration,output):
+    # These declarations contain exact source paths, including seed bitmaps
+    # which were not necessarily produced by an earlier stage in this run.
+    # Other legacy declarations still contain descriptive prose.
+    if name not in ('stage_display_roles','stage_explorer_roles','stage_property_sheet_roles','stage_wordpad_roles'):return []
+    names=declaration.get('upstream_outputs',[])
+    if any(not isinstance(p,str)or Path(p).is_absolute()or '..'in Path(p).parts for p in names):
+        raise ValueError('Invalid native role source path.')
+    return [output/p for p in names]
+
 
 def code_dependencies(module):
     pending=[module];seen=set();paths=set()
@@ -144,6 +154,7 @@ def main():
     records=[];upstream=set();report=[];started=time.perf_counter()
     jobs.append(('stage_addremove_assets','stage'))
     jobs.append(('stage_property_sheet_roles','stage'))
+    jobs.append(('stage_wordpad_roles','stage'))
     jobs.append(('stage_setup_icon','stage'))
     jobs.append(('stage_taskbar_assets','stage'))
     jobs.append(('stage_start_customization_assets','stage'))
@@ -151,8 +162,7 @@ def main():
     jobs.append(('stage_calculator_assets','stage'))
     for name,entry in jobs:
         if name not in dependencies:raise ValueError('Missing stage dependency declaration: '+name)
-        if name in('stage_display_roles','stage_explorer_roles'):
-            upstream.update(output/p for p in dependencies[name]['upstream_outputs'])
+        upstream.update(source_upstream(name,dependencies[name],output))
         roots=[ROOT/p for p in dependencies[name]['private_inputs']]
         module=name if name!='theme_descriptions'else 'prepare_assets'
         code=stage_code_dependencies(module,dependencies[name])+[Path(__file__).resolve(),ROOT/'config/asset-stage-dependencies.json']

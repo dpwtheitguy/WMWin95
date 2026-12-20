@@ -234,12 +234,13 @@ def build_window(assets=None):
     import gi
     gi.require_version('Gdk', '3.0')
     gi.require_version('Gtk', '3.0')
+    gi.require_version('PangoCairo', '1.0')
     try:
         gi.require_foreign('cairo')
         ruler_available = True
     except ImportError:
         ruler_available = False
-    from gi.repository import Gdk, Gtk, Pango
+    from gi.repository import Gdk, Gtk, Pango, PangoCairo
     import cairo
     from win95lx.assets.bitmap import BitmapFont
     from win95lx.shell.widgets import Painter, FACE
@@ -260,6 +261,9 @@ def build_window(assets=None):
             self.accelerators = Gtk.AccelGroup()
             self.add_accel_group(self.accelerators)
             self.path = None
+            self._art_images={};self._theme_art=None;self._theme_art_index={}
+            self._control_font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())if assets else None
+            self.load_theme_art()
             self.external_rtf = None
             self.style_tags = {}
             self.tag_styles = {}
@@ -380,6 +384,8 @@ def build_window(assets=None):
 
             ruler = Gtk.DrawingArea() if ruler_available else Gtk.Box()
             self.ruler = ruler
+            ruler_path=assets/'wordpad-native-ruler.png'if assets else None
+            self.ruler_image=self.art_image(ruler_path.name)if ruler_path and ruler_path.is_file()else None
             ruler.set_size_request(-1, 23)
             if ruler_available:
                 ruler.connect('draw', self.draw_ruler)
@@ -396,11 +402,11 @@ def build_window(assets=None):
             editor_frame.add(viewport)
             edge_path=assets/'wordpad-native-editor-top.png' if assets else None
             if edge_path and edge_path.is_file():
-                edge=cairo.ImageSurface.create_from_png(str(edge_path))
+                edge=self.art_image(edge_path.name)
                 def editor_edge(widget,context):
-                    context.set_source_surface(edge,0,0)
+                    context.save()
                     context.rectangle(0,0,min(widget.get_allocated_width(),edge.get_width()),2)
-                    context.fill()
+                    context.clip();self.paint_art(Painter(context,self._control_font),edge_path.name,edge);context.restore()
                     return False
                 editor_frame.connect_after('draw',editor_edge)
             box.pack_start(editor_frame,True,True,0)
@@ -417,6 +423,55 @@ def build_window(assets=None):
             self.buffer.connect('mark-set',lambda *_:self.update_command_states())
             self.buffer.connect('changed',lambda *_:self.update_command_states())
             self.update_command_states()
+            self.install_theme_colors()
+
+        def install_theme_colors(self):
+            from win95lx.control_panel.theme_appearance import appearance
+            from win95lx.control_panel.wordpad_colors import css
+            provider=Gtk.CssProvider();screen=self.get_screen()
+            Gtk.StyleContext.add_provider_for_screen(screen,provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION+5)
+            context=self.view.get_pango_context()
+            original=PangoCairo.context_get_font_options(context)
+            original=original.copy()if original is not None else None
+            mode=None;previous=None
+            def changed():
+                nonlocal mode,previous
+                if self._theme_art is not None:
+                    self._theme_art.prepare(appearance.values['colors'],appearance.color_state)
+                    name='wordpad-native-ruler.png'
+                    if name in self._theme_art_index:self.ruler_image=self._theme_art.current[self._theme_art_index[name]].surface
+                data=css(appearance)
+                if data!=previous:provider.load_from_data(data);previous=data
+                indexed=appearance.color_state is not None
+                if indexed!=mode:
+                    options=cairo.FontOptions();options.set_antialias(cairo.ANTIALIAS_NONE)
+                    PangoCairo.context_set_font_options(context,options if indexed else original)
+                    mode=indexed
+                self.queue_draw()
+            def closed(*_):
+                if changed in appearance.listeners:appearance.listeners.remove(changed)
+                Gtk.StyleContext.remove_provider_for_screen(screen,provider)
+                if self._theme_art is not None:self._theme_art.close()
+                self._art_images.clear();self.ruler_image=None
+            appearance.listeners.append(changed);self.connect('destroy',closed);changed()
+
+        def art_image(self,name):
+            if Path(name).name!=name:raise ValueError('Invalid WordPad artwork name.')
+            if name not in self._art_images:self._art_images[name]=cairo.ImageSurface.create_from_png(str(assets/name))
+            return self._art_images[name]
+
+        def load_theme_art(self):
+            if not assets or not(assets/'wordpad-color-roles.json').is_file():return
+            import json
+            from win95lx.control_panel.property_frames import load
+            document=json.loads((assets/'wordpad-color-roles.json').read_bytes());names=tuple(sorted(document['frames']))
+            self._theme_art=load(assets,names,[self.art_image(name)for name in names],catalogue='wordpad-color-roles.json')
+            self._theme_art_index={name:index for index,name in enumerate(names)}
+
+        def paint_art(self,p,name,original,x=0,y=0):
+            index=self._theme_art_index.get(name)
+            if index is None:p.image(original,x,y)
+            else:self._theme_art.draw(p,index,x,y)
 
         def update_command_states(self):
             selected = self.buffer.get_has_selection()
@@ -451,7 +506,7 @@ def build_window(assets=None):
         def style_toolbar_band(self,toolbar,raised_width,top_extent=None,bottom_extent=None):
             if not assets:
                 return
-            font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())
+            font=self._control_font
             def draw(widget,context):
                 p=Painter(context,font)
                 p.toolbar_band_edges(widget.get_allocated_width(),widget.get_allocated_height(),
@@ -463,8 +518,8 @@ def build_window(assets=None):
             path=assets/f'wordpad-native-{name}.png' if assets else None
             if not path or not path.is_file():
                 return combo
-            frame=cairo.ImageSurface.create_from_png(str(path))
-            font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())
+            frame=self.art_image(path.name)
+            font=self._control_font
             overlay=Gtk.Overlay()
             overlay.set_size_request(width,21)
             area=Gtk.DrawingArea()
@@ -477,25 +532,27 @@ def build_window(assets=None):
             entry=combo.get_child() if combo.get_has_entry() else None
             def draw(_widget,context):
                 p=Painter(context,font)
-                p.image(frame,0,0)
+                self.paint_art(p,path.name,frame)
                 text=get_text()
                 default='10' if name=='size-field' else 'Times New Roman'
                 if text != default or entry and entry.has_focus():
-                    p.fill(3,2,width-22,17,(255,255,255))
+                    p.fill(3,2,width-22,17,'Window')
                     p.cr.save()
                     p.cr.rectangle(3,2,width-22,17)
                     p.cr.clip()
-                    p.text(text,3,4)
+                    p.text(text,3,4,'WindowText')
                     if entry and entry.has_focus():
                         selection=entry.get_selection_bounds()
                         if selection:
                             start,end=selection
                             left=3+font.width(text[:start])
-                            p.fill(left,3,font.width(text[start:end]),15,(0,0,128))
-                            p.text(text[start:end],left,4,(255,255,255))
+                            p.fill(left,3,font.width(text[start:end]),15,'Hilight')
+                            p.text(text[start:end],left,4,'HilightText')
                         else:
                             left=3+font.width(text[:entry.get_position()])
-                            p.fill(left,3,1,15,(0,0,0))
+                            from win95lx.control_panel.wordpad_colors import caret_color
+                            from win95lx.control_panel.theme_appearance import appearance
+                            p.fill(left,3,1,15,caret_color(appearance))
                     p.cr.restore()
                 return False
             area.connect('draw',draw)
@@ -512,12 +569,12 @@ def build_window(assets=None):
             button.get_style_context().add_class('wordpad-command')
             image_path = assets/f'wordpad-toolbar-{icon}.png' if assets else None
             if image_path and image_path.is_file():
-                sprite = cairo.ImageSurface.create_from_png(str(image_path))
-                font = BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes())
+                sprite = self.art_image(image_path.name)
+                font = self._control_font
                 disabled_path = assets/f'wordpad-native-disabled-{icon}.png'
-                disabled = cairo.ImageSurface.create_from_png(str(disabled_path)) if disabled_path.is_file() else None
+                disabled = self.art_image(disabled_path.name) if disabled_path.is_file() else None
                 active_path = assets/'wordpad-native-left-active.png'
-                left_active = cairo.ImageSurface.create_from_png(str(active_path)) if icon=='left' and active_path.is_file() else None
+                left_active = self.art_image(active_path.name) if icon=='left' and active_path.is_file() else None
                 area = Gtk.DrawingArea()
                 area.set_size_request(23,22)
                 button.add(area)
@@ -525,12 +582,12 @@ def build_window(assets=None):
                     p=Painter(context,font)
                     pressed = bool(button.get_state_flags() & (Gtk.StateFlags.ACTIVE|Gtk.StateFlags.CHECKED))
                     if left_active:
-                        p.image(left_active,0,0)
+                        self.paint_art(p,active_path.name,left_active)
                     elif not button.get_sensitive() and disabled:
-                        p.image(disabled,0,0)
+                        self.paint_art(p,disabled_path.name,disabled)
                     else:
                         p.bevel(0,0,23,22,pressed)
-                        p.image(sprite,3+int(pressed),3+int(pressed))
+                        self.paint_art(p,image_path.name,sprite,3+int(pressed),3+int(pressed))
                     return False
                 area.connect('draw',draw)
                 button.connect('notify::sensitive',lambda *_:area.queue_draw())
@@ -542,9 +599,8 @@ def build_window(assets=None):
             return button
 
         def draw_ruler(self, widget, cr):
-            native = assets/'wordpad-native-ruler.png' if assets else None
-            if native and native.is_file():
-                image = cairo.ImageSurface.create_from_png(str(native))
+            image=self.ruler_image
+            if image is not None:
                 width = widget.get_allocated_width()
                 cr.save()
                 cr.rectangle(0,0,width,23)

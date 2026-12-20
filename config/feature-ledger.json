@@ -660,15 +660,16 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Shared application; no speculative per-release UI fork",
-      "validation": "Static original binary/code/resource inventory only; cross-generation live UI comparison pending",
+      "validation": "Native WordPad4.0.950.0 and RichEd32 4.0.834.839 identified in all three OSR2.5 references;261 prepared-art comparisons pass, fresh gate fails1566 pixels; whole-window candidate7490 different pixels.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Compare installed application/dependency versions and native UI states; add overrides only for demonstrated differences",
+      "next_action": "Resolve cached birth-color semantics and font/border discrepancies before all-preset/scaling/input acceptance; no release inheritance.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
       "source_sha256": "12abe8d20027bb3c804865b2701d0b16c7d8df98126ceb8cca5e754cf4427656",
       "evidence": [
-        "config/accessory-version-evidence.json"
+        "config/accessory-version-evidence.json",
+        "reports/WORDPAD_THEME_COLORS_2026-12-20.md"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",

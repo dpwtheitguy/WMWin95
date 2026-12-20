@@ -49,6 +49,15 @@ class PropertyFrames(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Incomplete'):load(self.root,['frame.png','other.png'],[self.surface,self.surface])
  def test_palette_identical_refresh_reuses_cached_surface(self):
   value=self.loaded();value.prepare(self.palette);old=value.current[0].surface;value.prepare(dict(self.palette));self.assertIs(old,value.current[0].surface)
+ def test_control_roles_are_explicit_and_default_caption_guard_stays_strict(self):
+  packed=zlib.compress(bytes((15,15,15,254,8,5)));(self.root/'roles.zlib').write_bytes(packed);self.entry['roles_sha256']=self.sha('roles.zlib');self.write()
+  with self.assertRaisesRegex(ValueError,'color roles'):self.loaded()
+  self.entry['required_roles']=[15];self.write();self.loaded().prepare(self.palette)
+  for invalid in ([],[False],[25]):
+   self.entry['required_roles']=invalid;self.write()
+   with self.assertRaisesRegex(ValueError,'color roles'):self.loaded()
+ def test_named_catalogue_stays_inside_bundle(self):
+  with self.assertRaisesRegex(ValueError,'catalogue'):load(self.root,['frame.png'],[self.surface],catalogue='../outside.json')
 
 class PropertyFrameGroups(unittest.TestCase):
  setUp=PropertyFrames.setUp

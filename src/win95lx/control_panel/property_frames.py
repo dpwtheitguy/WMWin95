@@ -46,10 +46,12 @@ class PreparedFrames:
         painter.image(frame.surface,x,y)
 
 
-def load(assets, names, originals):
+def load(assets, names, originals, *, catalogue='property-sheet-roles.json'):
     """Load only explicitly registered, exact-source frames; never infer roles."""
     assets=Path(assets)
-    catalogue=assets/'property-sheet-roles.json'
+    if not isinstance(catalogue,str)or Path(catalogue).name!=catalogue or catalogue in ('','.','..'):
+        raise ValueError('Invalid control role catalogue name.')
+    catalogue=assets/catalogue
     if not catalogue.is_file():return None
     document=json.loads(catalogue.read_bytes())
     if document.get('schema')!=1 or not isinstance(document.get('frames'),dict):
@@ -80,7 +82,7 @@ def load(assets, names, originals):
         decoder=zlib.decompressobj();cells=decoder.decompress(packed,width*height+1)
         if len(cells)!=width*height or not decoder.eof or decoder.unused_data:
             raise ValueError('Invalid property-sheet role data.')
-        renderers.append(RoleFrame(original,(width,height),cells))
+        renderers.append(RoleFrame(original,(width,height),cells,required_roles=entry.get('required_roles',(2,9))))
     return PreparedFrames(renderers)
 
 

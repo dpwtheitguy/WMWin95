@@ -18,12 +18,16 @@ FIXED = 254
 class RoleFrame:
     """Prepare A8 coverage once and cache the last palette's complete frame."""
 
-    def __init__(self, original, size, cells):
+    def __init__(self, original, size, cells, *, required_roles=(2,9)):
         self.size = size
         w, h = size
         codes = set(cells) - {FIXED}
+        try:required=set(required_roles)
+        except TypeError:raise ValueError('Invalid dialog color roles.')from None
         if ((original.get_width(), original.get_height()) != size or len(cells) != w * h
-                or not codes.issubset(range(len(SYSTEM_COLORS))) or not {2, 9} <= codes):
+                or not required or any(type(code)is not int for code in required)
+                or not required.issubset(range(len(SYSTEM_COLORS)))
+                or not codes.issubset(range(len(SYSTEM_COLORS))) or not required <= codes):
             raise ValueError('Invalid dialog color roles.')
         stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8, w)
         padding = bytes([FIXED]) * (stride - w)

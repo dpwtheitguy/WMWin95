@@ -631,3 +631,6 @@ See PROPERTY_SHEET_THEME_COLORS_2026-12-19.md. Latest isolated Add/Remove render
 Shared property-sheet follow-up: reproducible reconciled3065-file assets pass;42 all-preset live/fresh/reopened consumer cases per800/1280 pass,420 captures. Controlled Apply/paint workload timings and native focused-list discrepancy are recorded in PROPERTY_SHEET_THEME_COLORS_2026-12-19.md; no whole-applet or performance completion.
 
 Final source200 shared-sheet/focus candidate:18 exact native row/input comparisons pass70,980 pixels, including empty classic focus, alongside72 exact body/intro comparisons304,560 pixels.10 new focus units pass; all13-preset propagation reruns pass. Dangerous Creatures middle-palette focus and full-applet gates remain incomplete; no VM promotion. Evidence and timings: PROPERTY_SHEET_THEME_COLORS_2026-12-19.md.
+
+
+20 December WordPad checkpoint: native role staging and ordinary guest candidate reduce settled whole-window mismatch to7490 pixels;261 prepared-art comparisons pass259110 pixels. Fresh-window discovery still fails1566 pixels and holds publication.26 targeted tests pass; warm ruler callback median49.83µs→2.70µs. No full applet/theme/scaling acceptance; visibleV38 unchanged. See WORDPAD_THEME_COLORS_2026-12-20.md.
