@@ -438,3 +438,20 @@ See reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md for the measured case
 including the initial solid and later dotted states of the same Plus reference.
 A rejected constructed display-mode request is not proof of missing hardware;
 first enumerate native DEVMODE records and record the exact return code.
+
+## Capture context and first-paint readiness
+
+Use dev/gui_capture_context.py outside painting to collect GDK origin/bounds,
+GTK position,actual X11 focus,root depth,DPI/scale,locale,system-role requests and
+display preferences. Bind the PNG digest and source/asset/helper identities.
+This records conditions;it does not prove first paint,actual font resolution or
+native equivalence. Resolve per-control font/art identities separately.
+
+A newly visible/mapped modal may still show underlying root pixels. Wait for a
+confirmed draw and settled frame before root readback;then assert its actual
+GDK bounds and focus. Do not dismiss it immediately upon first visibility. Keep
+premature images invalid and recapture. Run52/54 of the Date/Time transaction
+report documents the failing/fixed example. Preflight the context schema and a
+small painted state before a long matrix. Put new peer-consumer checks first;
+checkpoint detailed partial results so a later fixture failure does not erase
+finished evidence. GTK grab_focus alone is not X11 input focus.

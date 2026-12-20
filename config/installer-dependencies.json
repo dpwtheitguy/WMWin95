@@ -348,7 +348,8 @@
       "checks": [
         "make check-focus with a prepared Python/GTK runtime",
         "make check-focus-extended for larger and125% input cases",
-        "Timeout case fails and stops owned process group; no VM reset"
+        "Timeout case fails and stops owned process group; no VM reset",
+        "dev/gui_capture_context.py uses existing GTK3/GDK X11/libX11 and standard-library ctypes;collect outside painting,bind PNG/source/asset identities,and wait for a confirmed first draw before modal captures. No additional runtime dependency."
       ],
       "installation": "Development setup only. Native visual inputs remain private; package presence does not accept focus behavior."
     },
@@ -463,7 +464,8 @@
         "Install existing scoped dev/guest_install_control_panel.sh policy and generated fixed-offset TZif files during guest setup;do not apply host policies.",
         "Subject must be win95,local and active;verify actual no-prompt writes and rollback,not package presence.",
         "Independent clock QA clone observed systemd/systemd-timesyncd255.4-1ubuntu8.18,tzdata2026e-0ubuntu0.24.04.1,polkitd124-2ubuntu1.24.04.4. No package installation/resolver transaction was run;versions43.log records existing packages.",
-        "Full clean-image policy provisioning and date-session parity remain incomplete;see reports/DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md."
+        "Full clean-image policy provisioning and date-session parity remain incomplete;see reports/DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md.",
+        "Date previews require the existing active-session clock policy before Apply;date-only Cancel restores opening synchronization policy,while applied manual time/zone retain manual-clock behavior. Actual cases and remaining provider-absence gaps:reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md. No new package,service,architecture or private asset for this increment."
       ]
     }
   },

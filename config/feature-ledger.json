@@ -2002,10 +2002,10 @@
       "id": "THEME-DATETIME",
       "title": "Date/Time system-theme inheritance",
       "owner": "root",
-      "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete. Candidate daylight availability/Tab/input guard and measured disabled checkbox now integrated;enabled focus remains held. Enabled checked/unchecked base now repaints all theme roles;Alt+D follows availability. Alt+D now resolves live tab/zone capability before paint;Date group focuses month.",
-      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals. Native daylight inventory:156 actual zone states across3 prepared profiles;26 enabled/26 disabled per profile,checked retained;original registry TZI availability agrees in all156 states. Discovery only;runtime gap remains. Daylight checkpoint:72 native additional states;54 unfocused prepared controls exact/313632pixels;36 guest disabled controls exact/209088pixels across800/1280;12 actual XTest scenarios pass;93 targeted units pass,10new. Full applet/Apply/hardware not accepted. Latest96 targeted tests and12 owned XTest scenarios pass.72 full unfocused guest controls exact/418176pixels;checked64-pixel stock patch corrected.12 focused diagnostics still fail only on native border;no masking or full acceptance. Latest100 targeted tests pass.27 native states plus30 fixed held-paint XTest cases at800/1280;paired15-case old baseline reproduces incorrect behavior. Input scope only;no inherited new visual acceptance. Latest110 targeted tests pass;66 full guest labels/313170pixels exact. Six clock-transaction diagnostics fail1392pixels;controlled backend only. See reports/DATETIME_APPLIED_ZONE_LABEL_2026-12-20.md. Latest119 targeted tests pass;33 native transition states and6 actual active-session zone-effect cases/24 screenshots. No new exact full-window pixel acceptance;see DATETIME-TIMEZONE-CLOCK-EFFECTS.",
+      "implementation": "Source-bound static frame/header roles;native52-zone availability/full names;owned read-only lists;live Alt+D guards;shared unfocused checkbox base;actual independent calendar/time/zone transaction domains. Focused/pressed,year and calendar/clock artwork remain incomplete.",
+      "validation": "Latest147 targeted tests pass. Existing source-bound static/header and unfocused checkbox evidence remains scoped to its reports;focused checkbox and closed ComboBox failures remain held. New81 native transaction states/33 fresh sheets/9 exact restores;69 active-session scenarios and78 live preset retention checks at800/1280.84 full footer fields exact/398580pixels. Run54 separately proves24 painted modal/input states;run52 premature modal images are invalid. No whole-window,all-native-theme/font,year/clock artwork or physical acceptance.",
       "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
-      "next_action": "Implement native global date preview and date-session Cancel rollback independently of persistent zone settings;actual failure recovery and complete visuals remain required.",
+      "next_action": "Measure year typing/paste/spinner and clock/calendar geometry across prepared profiles. Complete remaining focus,clock boundaries,provider absence/full Help/physical gates.",
       "source_files": [
         "src/win95lx/apps/datetime.py",
         "tools/stage_property_sheet_roles.py",
@@ -2014,7 +2014,7 @@
         "src/win95lx/control_panel/datetime_settings.py",
         "tools/stage_control_panel_assets.py"
       ],
-      "source_sha256": "26be8a780d86c821d973bab688d96af794083bacaa50f2d029583b3960460d7a",
+      "source_sha256": "a972fcaa3558fec79433c9a1b1e530f7f2ef508868ea925601eb6ff2d405702a",
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "config/datetime-color-reference.json",
@@ -2033,7 +2033,8 @@
         "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md",
         "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
         "reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md",
-        "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
+        "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md",
+        "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
       ],
       "blockers": [],
       "acceptance_dimensions": [
@@ -2091,7 +2092,8 @@
             "reports/DATETIME_LIVE_MNEMONIC_ROUTING_2026-12-20.md"
           ]
         }
-      }
+      },
+      "source_sha256_scope": "apps/datetime.py only;complete frozen source inventory linked in current report."
     },
     {
       "id": "DATETIME-READONLY-CHOICES",
@@ -2148,7 +2150,7 @@
       "implementation": "Native52-zone availability,retained preference,disabled guards/Help,shared themed base and Alt+D. Focused/pressed states remain incomplete. Alt+D now resolves live tab/zone capability before paint;Date group focuses month.",
       "validation": "Latest96 targeted tests;15 native mnemonic states;12 latest owned XTest scenarios;72 full unfocused guest controls exact/418176pixels.12 full focused comparisons fail only at borders. No actual privileged Apply/persistence/hardware acceptance. Latest100 targeted tests pass.27 native states plus30 fixed held-paint XTest cases at800/1280;paired15-case old baseline reproduces incorrect behavior. Input scope only;no inherited new visual acceptance.",
       "delivery": "Validated source candidate only;visible V38 untouched.",
-      "next_action": "Measure applied versus pending zone label/clock preview (native24 Static723 remains Pacific after pending India);qualify full names,calendar/clock/year bounds and actual effects/rollback/persistence. Continue held focused-pattern,pressed and all-preset/font/scaling gates.",
+      "next_action": "Core date/time transaction and full zone-label work is documented in DATETIME-DATE-TIME-TRANSACTION. Complete focused/pressed controls,other zone/DST/provider/boundary cases and full physical/visual parity;do not inherit new acceptance for unchanged failed controls.",
       "evidence": [
         "reports/DATETIME_DAYLIGHT_MNEMONIC_AND_CHECKED_THEME_2026-12-20.md",
         "reports/NATIVE_FOCUS_PATTERN_REALIZATION_2026-12-20.md",
@@ -2189,7 +2191,7 @@
       "implementation": "Preserve local wall clock across zone Apply;validate civil-time gap before writes;verify readback;bounded retry of timedated previous-job rejection in apply and rollback.",
       "validation": "119 targeted units;paired old baseline4 expected failures;33 native states with3 exact restores. Actual active non-admin KVM6 profile/size cases and24 screenshots;source213/full assets verified. No new exact pixel or full date-session acceptance.",
       "delivery": "Candidate source and separate visible clock QA clone22297 with verified working checkpoint. V38 unchanged.",
-      "next_action": "Implement native global date preview and date-session Cancel rollback independently of persistent zone settings;actual failure recovery and complete visuals remain required.",
+      "next_action": "Core date/time transaction and full zone-label work is documented in DATETIME-DATE-TIME-TRANSACTION. Complete focused/pressed controls,other zone/DST/provider/boundary cases and full physical/visual parity;do not inherit new acceptance for unchanged failed controls.",
       "evidence": [
         "reports/DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md"
       ],
@@ -2217,6 +2219,68 @@
         }
       },
       "source_sha256": "718f772cc5d6dc73c63b8d38dc656cdc4c578ece213ff9a77fc78c55b75abc6d"
+    },
+    {
+      "id": "DATETIME-DATE-TIME-TRANSACTION",
+      "title": "Date/Time calendar preview and independent time/zone commit",
+      "owner": "root",
+      "implementation": "Immediate calendar preview;live ticking vs frozen pending time;Apply retains date rollback origin;Cancel restores date while preserving applied time/zone;OK commits;failure retry and popup teardown guards.",
+      "validation": "147 targeted tests.81 original states/33 fresh sheets/9 exact restores.69 active-session scenarios and78 preset retention checks at800/1280.84 full label fields/398580pixels exact.24 separately painted modal checks include6 F1 checks. No whole applet/all-theme pixel/physical input acceptance.",
+      "delivery": "Validated source candidate and independent visible clock QA guest22297;V38 untouched.",
+      "next_action": "Measure year typing/paste/spinner and clock/calendar geometry across prepared profiles. Complete remaining focus,clock boundaries,provider absence/full Help/physical gates.",
+      "evidence": [
+        "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Independent27 native transaction states and22 actual Date/Time profile/size scenarios;26 preset retention checks;28 full label regions exact per profile. Error captures require run54 first-paint evidence;no complete applet or whole-window pixel acceptance.",
+          "evidence": [
+            "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+          ]
+        },
+        "osr2_5-ie4": {
+          "status": "partial_evidence",
+          "scope": "Independent27 native transaction states and22 actual Date/Time profile/size scenarios;26 preset retention checks;28 full label regions exact per profile. Error captures require run54 first-paint evidence;no complete applet or whole-window pixel acceptance.",
+          "evidence": [
+            "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+          ]
+        },
+        "osr2_5-ie4-plus95": {
+          "status": "partial_evidence",
+          "scope": "Independent27 native transaction states and22 actual Date/Time profile/size scenarios;26 preset retention checks;28 full label regions exact per profile. Error captures require run54 first-paint evidence;no complete applet or whole-window pixel acceptance.",
+          "evidence": [
+            "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+          ]
+        }
+      },
+      "source_files": [
+        "src/win95lx/apps/datetime.py",
+        "src/win95lx/control_panel/datetime_settings.py",
+        "src/win95lx/apps/combo_popup.py",
+        "dev/gui_capture_context.py"
+      ]
+    },
+    {
+      "id": "DATETIME-CALENDAR-YEAR-INPUT",
+      "title": "Date/Time year input,spinner and calendar bounds",
+      "owner": "root",
+      "implementation": "Legacy year entry/spinner behavior remains unqualified;broader frontend range is not native spinner parity.",
+      "validation": "Classic-only5-state discovery:typing2000 retained1997;calendar Right changed day and Cancel restored it. This does not establish general read-only semantics.",
+      "delivery": "Evidence only;no new year feature acceptance.",
+      "next_action": "Trace selection/text/paste and actual spinner transitions in classic,IE4 and Plus;correct native range/boundaries before claiming parity.",
+      "evidence": [
+        "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+      ],
+      "variants": {
+        "osr2_5-classic": {
+          "status": "partial_evidence",
+          "scope": "Native classic-only discovery;no implementation/year input acceptance. Other profiles remain not_tested.",
+          "evidence": [
+            "reports/DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md"
+          ]
+        }
+      }
     }
   ],
   "dimensions": {

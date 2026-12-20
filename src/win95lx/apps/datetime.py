@@ -1,5 +1,5 @@
 """Native Date/Time sheet, calendar, clock, civil-time editing and DST policy."""
-import calendar,math,time
+import calendar,math,time,subprocess
 from datetime import datetime,timedelta
 from dataclasses import replace
 from pathlib import Path
@@ -30,20 +30,35 @@ class DateTimeWindow(PropertySheet):
             label='(GMT'+('+' if offset>=0 else '-')+f'{abs(offset)//60:02}:{abs(offset)%60:02}) '+prefs.zone.rsplit('/',1)[-1].replace('_',' ')
             self.zones+=((label,prefs.zone,offset),)
         self.segment=0;self.digits='';self.digit_time=0;self.timer=GLib.timeout_add_seconds(1,self.tick);self.connect('destroy',self.cleanup)
+        self.connect('delete-event',self.close_requested)
         self.focus_action=('month',)
+    def close_requested(self,*_):self.action(('cancel',));return True
+    def error(self,error):
+        popup=getattr(self,'win95_combo_popup',None)
+        if popup is not None and not popup.finished:popup.finish(None)
+        return super().error(error)
+    def help(self):
+        from gi.repository import Gtk
+        from win95lx.apps.dialogs import message_box
+        message_box(self,self.title,'Date changes are previewed immediately. Choose OK to keep them.\n\nApply keeps changes to the time and time zone. Cancel restores the date shown when this window was opened and discards time or zone changes that have not been applied.',Gtk.MessageType.INFO)
     def cleanup(self,*_):
         if self.timer:GLib.source_remove(self.timer);self.timer=None
     def caption_focus(self,active):
         from win95lx.shell.window_activation import visual_active
         return super().caption_focus(bool(active or visual_active(self)))
     def tick(self):self.area.queue_draw();return True
-    def value(self):return self.controller.edited or datetime.fromtimestamp(self.clock(),self.controller.applied.tzinfo).replace(tzinfo=None,microsecond=0)
+    def value(self):
+        if getattr(self.controller,'time_pending',False):return self.controller.edited
+        return datetime.fromtimestamp(self.clock(),self.controller.applied.tzinfo).replace(tzinfo=None,microsecond=0)
     def edit(self,**values):
         current=self.value();year=values.get('year',current.year);month=values.get('month',current.month)
         if not 1601<=year<=9999:self.error('Enter a year from 1601 through 9999.');return
         day=min(values.get('day',current.day),calendar.monthrange(year,month)[1])
-        try:self.controller.edited=current.replace(**{**values,'day':day})
-        except ValueError as error:self.error(error)
+        try:
+            value=current.replace(**{**values,'day':day})
+            if any(name in values for name in ('year','month','day')):self.controller.preview_date(value)
+            else:self.controller.edit_time(value)
+        except (OSError,ValueError,RuntimeError,GLib.Error,subprocess.SubprocessError) as error:self.error(error)
         self.area.queue_draw()
     def draw_content(self,p):
         value=self.value();prefs=self.controller.pending
@@ -109,7 +124,7 @@ class DateTimeWindow(PropertySheet):
     def step_time(self,amount):
         current=self.value();delta=(timedelta(hours=amount),timedelta(minutes=amount),timedelta(seconds=amount),timedelta(hours=12*amount))[self.segment]
         updated=current+delta
-        if 1601<=updated.year<=9999:self.controller.edited=updated
+        if 1601<=updated.year<=9999:self.controller.edit_time(updated)
         self.area.queue_draw()
     def press(self,area,event):
         if event.button==1:
@@ -139,6 +154,10 @@ class DateTimeWindow(PropertySheet):
         elif kind=='time':
             if len(action)>1:self.segment=action[1]
         elif kind=='year':pass
+        elif kind in ('cancel','ok'):
+            try:self.controller.cancel() if kind=='cancel' else self.controller.commit()
+            except (OSError,ValueError,RuntimeError,GLib.Error,subprocess.SubprocessError) as error:self.error(error);return
+            self.destroy();return
         elif kind=='apply':
             before=self.controller.apply_revision
             result=super().action(action)
@@ -185,7 +204,9 @@ class DateTimeWindow(PropertySheet):
                 elif kind=='time':self.step_time(delta)
                 elif kind=='zone':
                     index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==self.controller.pending.zone);self.select_zone(max(0,min(len(self.zones)-1,index+(-1 if name in ('Up','Left') else 1))))
-                else:self.controller.edited=value+timedelta(days=delta if name in ('Left','Right') else -7 if name=='Up' else 7)
+                else:
+                    updated=value+timedelta(days=delta if name in ('Left','Right') else -7 if name=='Up' else 7)
+                    self.edit(year=updated.year,month=updated.month,day=updated.day)
                 self.area.queue_draw();return True
             if text_input and name and name.isdigit() and kind in ('year','time'):
                 now=GLib.get_monotonic_time();self.digits=(self.digits if now-self.digit_time<1500000 else '')+name;self.digit_time=now

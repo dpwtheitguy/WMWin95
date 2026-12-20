@@ -250,26 +250,67 @@ class TimedateBackend:
             local=datetime.fromtimestamp(instant+time.monotonic()-elapsed,_restore_tzinfo(zone))
             self._write('set-time',local.strftime('%Y-%m-%d %H:%M:%S'))
         self._write('set-ntp','true' if ntp else 'false')
+    def restore_date(self,opening,prefs,*,restore_ntp):
+        """Cancel the calendar preview without undoing applied time or zone."""
+        before=self.snapshot()
+        external_zone=before[0]!=prefs.system_zone
+        if external_zone:prefs=DateTimePreferences(before[0]).validate()
+        original=datetime.fromtimestamp(opening[2],_restore_tzinfo(opening[0]))
+        current=datetime.fromtimestamp(before[2],prefs.tzinfo).replace(tzinfo=None)
+        self.apply(prefs,current.replace(year=original.year,month=original.month,day=original.day))
+        ntp=before[1] if external_zone else opening[1] if restore_ntp else None
+        if ntp is not None:self._write('set-ntp','true' if ntp else 'false')
 
 class DateTimeController:
     def __init__(self,path,backend):
         self.path,self.backend=path,backend;self.applied=backend.preferences();self.pending=self.applied;self.edited=None;self.apply_revision=0
+        self.opening=backend.snapshot();self.date_previewed=False;self.time_pending=False;self.manual_committed=False
         if path.exists():
             try:
                 saved=DateTimePreferences(**json.loads(path.read_text())).validate()
                 if saved.system_zone==self.applied.system_zone:self.applied=self.pending=saved
             except (OSError,ValueError,TypeError):pass
-    def cancel(self):self.pending=self.applied;self.edited=None
-    def apply(self):
-        from win95lx.control_panel.preferences import save_preferences
-        self.pending.validate()
-        if self.edited is not None:wall_timestamp(self.edited,self.pending)
+    def preview_date(self,value):
+        if not isinstance(value,datetime) or value.tzinfo is not None:raise ValueError('Enter a local date and time.')
         before=self.backend.snapshot()
-        try:self.backend.apply(self.pending,self.edited);save_preferences(self.pending,self.path)
+        # A pending time field must not leak into the global calendar preview.
+        current=datetime.fromtimestamp(before[2],self.applied.tzinfo).replace(tzinfo=None)
+        preview=current.replace(year=value.year,month=value.month,day=value.day)
+        wall_timestamp(preview,self.applied)
+        try:self.backend.apply(self.applied,preview)
         except Exception as error:
             try:self.backend.restore(before)
             except Exception as rollback_error:raise error from rollback_error
             raise
-        self.applied=self.pending;self.edited=None
+        self.edited=value;self.date_previewed=True
+    def edit_time(self,value):
+        if not isinstance(value,datetime) or value.tzinfo is not None:raise ValueError('Enter a local date and time.')
+        self.edited=value;self.time_pending=True
+    def cancel(self):
+        if self.date_previewed:
+            before=self.backend.snapshot()
+            try:self.backend.restore_date(self.opening,self.applied,restore_ntp=not self.manual_committed)
+            except Exception as error:
+                try:self.backend.restore(before)
+                except Exception as rollback_error:raise error from rollback_error
+                raise
+        self.pending=self.applied;self.edited=None;self.time_pending=False;self.date_previewed=False
+    def commit(self):
+        self.apply();self.date_previewed=False
+    def apply(self):
+        from win95lx.control_panel.preferences import save_preferences
+        self.pending.validate()
+        before=self.backend.snapshot()
+        edited=self.edited
+        if edited is not None and self.date_previewed and not self.time_pending:
+            edited=datetime.fromtimestamp(before[2],self.applied.tzinfo).replace(tzinfo=None)
+        if edited is not None:wall_timestamp(edited,self.pending)
+        manual=self.pending!=self.applied or self.time_pending or (edited is not None and not self.date_previewed)
+        try:self.backend.apply(self.pending,edited);save_preferences(self.pending,self.path)
+        except Exception as error:
+            try:self.backend.restore(before)
+            except Exception as rollback_error:raise error from rollback_error
+            raise
+        self.applied=self.pending;self.edited=None;self.time_pending=False;self.manual_committed|=manual
         time.tzset()
         self.apply_revision+=1

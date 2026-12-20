@@ -37,6 +37,7 @@ class ZoneTextTests(unittest.TestCase):
         w=NS(controller=NS(applied=DateTimePreferences(),pending=DateTimePreferences('Asia/Kolkata'),edited=None),clock=lambda:WINTER)
         self.assertEqual(DateTimeWindow.value(w),datetime(1997,11,21,11,30))
         w.controller.edited=datetime(1997,7,21,12)
+        w.controller.time_pending=True
         w.clock=Mock(side_effect=AssertionError('explicit edit should not sample clock'))
         self.assertEqual(DateTimeWindow.value(w),w.controller.edited)
     def test_saved_zone_cannot_override_a_different_observed_system_zone(self):

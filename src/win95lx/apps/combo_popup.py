@@ -113,9 +113,12 @@ class ComboPopup(Gtk.Window):
     def keyboard_selection(self):
         # Unlike pointer hover, native keyboard navigation changes the field
         # immediately. Escape closes the list without undoing that change.
+        if self.finished:return
         self.updating=True
         try:self.combo.set_active(self.list.model.value)
         finally:self.updating=False
+        # A callback can dismiss the list to show an error or destroy its owner.
+        if self.finished:return
         self.committed_index=self.combo.get_active()
         if self.entry is not None:
             self.committed_text=self.entry.get_text()

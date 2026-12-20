@@ -760,3 +760,14 @@ profile/resolution cases;24 full screenshots retained. A real timedated busy
 race was reproduced and corrected.119 targeted tests pass. Date preview/rollback
 and full native pixels remain incomplete;V38 unchanged. See
 [report](DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.md).
+
+## Date/Time date/time transaction domains — 20 December 2026
+
+Calendar preview now ticks and Cancel restores its opening date while retaining
+applied time/zone;OK commits.147 targeted tests pass.81 native states/33 fresh
+sheets are sealed per prepared profile.69 active-session scenarios and78 preset
+retention checks pass at800/1280;84 full label fields/398580pixels are exact.
+A callback teardown guard prevents dead popup model access. Corrected modal
+capture timing has24 painted frames;older premature images remain invalid.
+Year behavior,teal clock artwork,focused controls and full applet remain
+incomplete. See [report](DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20.md).

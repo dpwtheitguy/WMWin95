@@ -558,3 +558,17 @@ NTP service job completes. Retry only that explicit pre-write busy rejection,
 bounded by time and attempts;permission and other failures must remain visible.
 Use the same writer during rollback. Date-session preview/Cancel-after-Apply is
 separate unfinished behavior. See DATETIME_TIMEZONE_CLOCK_EFFECTS_2026-12-20.
+
+## Date/Time transaction domains and reentrant lists
+
+Use DateTimeController.preview_date for calendar previews and edit_time for
+pending frozen time fields. Apply must not reset the opening date snapshot;
+commit is distinct from Apply. Cancel restores calendar date while preserving
+applied time/zone. Failed Cancel must keep the sheet open and retryable. Original
+workflow evidence is in DATETIME_DATE_TIME_TRANSACTIONS_2026-12-20;year and full
+clock/keyboard parity are still unfinished.
+
+A ComboPopup selection callback can close its list or destroy its owner to show
+an error. Check finished after the callback before touching combo/entry objects.
+Dismiss the owned list before presenting the error. Exercise both the failing
+callback path and a live editable WordPad list with actual X11 focus.
