@@ -160,6 +160,7 @@ def main():
     jobs.append(('stage_start_customization_assets','stage'))
     jobs.append(('stage_minesweeper_assets','stage'))
     jobs.append(('stage_calculator_assets','stage'))
+    jobs.append(('stage_winver_assets','stage'))
     for name,entry in jobs:
         if name not in dependencies:raise ValueError('Missing stage dependency declaration: '+name)
         upstream.update(source_upstream(name,dependencies[name],output))

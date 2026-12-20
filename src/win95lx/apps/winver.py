@@ -1,9 +1,10 @@
 """The small Win95 WINVER dialog, with honest Win95LX identity.
 
 Native OSR2.5 controls were measured separately in Classic, IE4 and Plus.
-Original Windows branding is deliberately not represented as this OS's identity.
+The original period icon is retained; text identifies the actual Win95LX system.
 """
 from importlib.metadata import PackageNotFoundError, version
+import cairo
 from win95lx.apps.property_sheet import PropertySheet
 from win95lx.control_panel.theme_appearance import appearance
 from win95lx.shell.command_button import draw_command_button, metrics
@@ -25,6 +26,9 @@ class WinverWindow(PropertySheet):
 
     def __init__(self, shell):
         self.identity = build_identity()
+        self.icon = cairo.ImageSurface.create_from_png(str(shell.assets / 'winver-icon-32.png'))
+        if (self.icon.get_width(), self.icon.get_height()) != (32, 32):
+            raise ValueError('The prepared Winver icon must be32x32 pixels')
         super().__init__(shell)
         self.focus_action = ('ok',)
 
@@ -33,15 +37,14 @@ class WinverWindow(PropertySheet):
 
     @property
     def content_labels(self):
-        return (self.identity, 'Windows 95-style desktop', 'Running on Linux',
-                'Win95LX Compatibility Edition')
+        return (self.identity, 'Win95LX Compatibility Edition for Linux')
 
     @property
     def physical_size(self):
         font = appearance.font('message', self.shell.font)
         extra = max(0, font.height - 13)
         return (max(self.size[0], max(font.width(label) for label in self.content_labels) + 16),
-                self.size[1] + self.body_offset + extra * 4)
+                self.size[1] + self.body_offset + extra * 2)
 
     def _appearance_event(self, handler, area, event):
         return handler(area, event)
@@ -67,14 +70,19 @@ class WinverWindow(PropertySheet):
         p.caption_button('close', *close[:2])
         self.hit((3, 3, width - 27, 17 + delta), ('caption',))
         self.hit(close, ('cancel',))
-        # The content replaces Microsoft's Windows/copyright claims with this
-        # implementation's own identity; fixed OEM/product IDs are never shown.
+        # Preserve both native static fields and the actual period32px icon.
+        # Adapt the two text fields to factual Win95LX identity rather than
+        # claiming Microsoft's operating-system ownership or license details.
         message_font = appearance.font('message', self.shell.font)
         extra = max(0, message_font.height - 13)
-        for index, (label, y) in enumerate(zip(self.content_labels, (30, 62, 78, 98))):
+        self.body_fields = ((3, 30 + delta, width - 6, 16 + extra),
+                            (3, 98 + delta + extra, width - 6, 16 + extra))
+        for index, (label, y) in enumerate(zip(self.content_labels, (30, 98))):
             y += delta + index * extra
             x = max(6, (width - message_font.width(label)) // 2)
             p.text(label, x, y, 'ButtonText', role='message')
+        self.icon_rect = (141 + (width - 306) // 2, 56 + delta + extra, 32, 32)
+        p.image(self.icon, *self.icon_rect[:2])
         rect = ((width - 48) // 2, height - 37, 48, 26)
         self.hit(rect, ('ok',), command=True)
         focused = self.caption_active and self.focus_action == ('ok',)

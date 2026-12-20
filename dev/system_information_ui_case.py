@@ -78,11 +78,15 @@ def run(a):
         root = Gdk.get_default_root_window()
         pix = Gdk.pixbuf_get_from_window(root, 0, 0, root.get_width(), root.get_height())
         pix.savev(str(a.output / (name + '.png')), 'png', [], [])
-        (a.output / (name + '.json')).write_text(json.dumps(dict(
+        context = dict(
             title=window.get_title(), bounds=[*window.get_position(), *window.get_size()],
             active=window.is_active(), colors=appearance.values['colors'],
             fonts=appearance.values['fonts'], metrics=appearance.values['metrics'],
-            resolution=[root.get_width(), root.get_height()], depth=root.get_visual().get_depth()), indent=2) + '\n')
+            resolution=[root.get_width(), root.get_height()], depth=root.get_visual().get_depth())
+        if hasattr(window, 'icon_rect'):
+            context.update(icon_rect=window.icon_rect, body_fields=window.body_fields,
+                           content_labels=window.content_labels)
+        (a.output / (name + '.json')).write_text(json.dumps(context, indent=2) + '\n')
 
     shell = Shell(a.assets); shell.disconnect_by_func(Gtk.main_quit)
     shell.show_all(); shell.present(); pump(.2)
@@ -104,6 +108,8 @@ def run(a):
         for command in ('winver', 'winver.exe', 'WiNvEr', 'WINVER.EXE'):
             window = launch(command, 'winver')
             assert 'Win95LX' in window.identity
+            assert window.icon_rect == (141,56,32,32)
+            assert window.body_fields == ((3,30,300,16),(3,98,300,16))
             capture('run-' + command, window)
             xdo('key', 'Tab'); assert window.focus_action == ('ok',)
             xdo('key', 'Return')

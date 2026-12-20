@@ -864,7 +864,7 @@
       ],
       "evidence": [
         "reports/SYSTEM_INFORMATION_2026-12-20.md",
-        "private/system-information-qa-20261220/v9-evidence/",
+        "private/system-information-qa-20261220/v10-evidence/",
         "private/system-information-native-20261220/sealed/"
       ]
     },
@@ -889,7 +889,7 @@
       ],
       "evidence": [
         "reports/SYSTEM_INFORMATION_2026-12-20.md",
-        "private/system-information-qa-20261220/v9-evidence/"
+        "private/system-information-qa-20261220/v10-evidence/"
       ]
     }
   ],

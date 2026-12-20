@@ -1361,6 +1361,23 @@
         "Exact source/control identity and two independent color vectors per prepared classic/IE4/Plus profile; reject profile disagreements and every unclassified changed pixel.",
         "All assets prepared outside painting; atomic file replacement preserves seed/cache hardlinks. No whole-app or unrecorded-profile acceptance."
       ]
+    },
+    "stage_winver_assets": {
+      "private_inputs": [
+        "private/cabsets/windows95/winver.exe"
+      ],
+      "upstream_outputs": [],
+      "conservative_code_closure": [
+        "tools/stage_winver_assets.py",
+        "tools/resources.py",
+        "tools/pixels.py",
+        "src/win95lx/assets/bitmap.py",
+        "src/win95lx/apps/winver.py"
+      ],
+      "notes": [
+        "Pinned NE source/GROUP_ICON WINVER/ICON2 identity;32px unscaled period art; retain raw AND/XOR and reject non-black transparent XOR before alpha conversion.",
+        "Setup only; native body/icon regions and actual guest Run are separate acceptance gates."
+      ]
     }
   },
   "notes": [

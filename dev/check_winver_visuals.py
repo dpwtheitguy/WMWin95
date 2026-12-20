@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check named stock WINVER regions against three independent native captures.
 
-This gate does not accept the deliberately different product identity/body,
+This gate does not accept the adapted identity text strings or whole window,
 Office95 System Information, pressed states, or other themes/releases.
 """
 import argparse
@@ -24,6 +24,8 @@ def check(reference_root, actual, metadata, output):
         raise ValueError('Expected independently observed active306x155 stock Winver window')
     if meta['colors']['ButtonFace'] != [192, 192, 192] or meta['colors']['ActiveTitle'] != [0, 0, 128]:
         raise ValueError('This gate accepts only the recorded stock color state')
+    if meta.get('icon_rect') != [141,56,32,32] or meta.get('body_fields') != [[3,30,300,16],[3,98,300,16]]:
+        raise ValueError('Winver icon and adapted text fields must retain their independently measured native bounds')
     actual_image = read(actual); actual_digest = hashlib.sha256(actual.read_bytes()).hexdigest()
     results = []
     for profile in config['profiles']:

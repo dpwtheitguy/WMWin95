@@ -482,11 +482,12 @@
       "optional_services": [
         "CUPS scheduler for configured printer inventory and GTK print backend; no service or package installation on app launch"
       ],
-      "private_asset_inputs": "No new original assets. Existing core bitmap/dialog font/caption assets remain setup inputs. Original Winver reference captures stay private and are not runtime artwork.",
+      "private_asset_inputs": "Authorized local private/cabsets/windows95/winver.exe, SHA256180b6d9f52a8142e9365e239e5903f436516fc367a85dbc54a1ba9666821941a. Setup stage_winver_assets extracts NE GROUP_ICON WINVER / ICON2 at32px without resampling, retaining original DIB planes and provenance. Existing core caption/font/dialog assets remain required. Original files and derived art stay private.",
       "checks": [
         "Start > Run winver/winver.exe/msinfo32/msinfo32.exe including uppercase forms",
         "Actual guest Linux inventory, asynchronous refresh, shutdown/cancellation, missing optional printing inventory, report save/overwrite/failure, copy and GTK print-to-file",
-        "Exact Office95 native window pixels and all-theme acceptance remain incomplete until separate evidence is delivered."
+        "Exact Office95 native window pixels and all-theme acceptance remain incomplete until separate evidence is delivered.",
+        "Setup must prepare winver-icon-32.png before launch; compare native141,56,32,32 icon/body fields and all13 themed existing/fresh windows. No asset extraction or package installation from the Run handler."
       ]
     }
   },

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Independently captured OSR2.5 WINVER.EXE stock regions; no RTM/retailSP1/OSR1 inference.",
+  "scope": "Independently captured OSR2.5 WINVER.EXE stock regions, including original period icon/body whitespace. Adapted identity text fields have separately measured native geometry; no whole-window or release inheritance.",
   "regions": {
     "caption": [
       3,
@@ -19,6 +19,18 @@
       0,
       3,
       155
+    ],
+    "period-icon": [
+      141,
+      56,
+      32,
+      32
+    ],
+    "body-icon-and-whitespace": [
+      3,
+      46,
+      300,
+      52
     ]
   },
   "profiles": [
