@@ -349,7 +349,8 @@ class FileDialog(Gtk.Dialog):
         self.popup_choices(button, [(label, index) for index,(label,_,_) in enumerate(self.filters)], select)
 
     def handle_key(self, _dialog, event):
-        if event.keyval == Gdk.KEY_Escape:
+        if event.keyval == Gdk.KEY_Escape or (
+                event.keyval == Gdk.KEY_F4 and event.state & Gdk.ModifierType.MOD1_MASK):
             self.response(Gtk.ResponseType.CANCEL)
         elif event.keyval == Gdk.KEY_BackSpace and self.view.has_focus():
             self.change_folder(self.folder.parent)

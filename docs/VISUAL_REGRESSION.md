@@ -417,3 +417,7 @@ pointer opening Start,then compares fixed menu pixels to the implementation's
 applet windows,DPI/fractional zoom or physical monitors. Worktree runs can pass
 --project-root pointing at the actual private VM workspace. All guest-side
 maintenance Python imports must disable bytecode to preserve frozen releases.
+
+## Modal-opening input ownership
+
+An in-process test must release the opening key chord before pumping GTK into a modal run loop, unless held-input behavior is the explicit test. Queue key releases before dispatch, query actual X11 modifier state, and assert typed entry text before testing cancellation. Otherwise nested modal loops can leave Alt/Control held and produce false focus or typing failures. Preserve rejected actor evidence separately. See reports/THEME_DIALOG_CLOSE_2026-12-19.md.
