@@ -563,29 +563,34 @@ def build_window(assets=None):
             combo.set_size_request(width,21)
             overlay.add_overlay(combo)
             entry=combo.get_child() if combo.get_has_entry() else None
+            if name=='size-field':
+                from win95lx.apps.combo_popup import install
+                install(self,combo,font,width,button_width,return_focus=self.view)
             def draw(_widget,context):
                 p=Painter(context,font)
                 self.paint_art(p,art_name,frame)
                 text=get_text()
                 default='10' if name=='size-field' else 'Times New Roman'
-                if text != default or entry and entry.has_focus():
+                popup=getattr(self,'win95_combo_popup',None)
+                entry_active=entry is not None and(entry.has_focus()or popup is not None and popup.combo is combo and not popup.finished)
+                if text != default or entry_active:
                     p.fill(3,2,width-button_width-6,17,'Window')
                     p.cr.save()
                     p.cr.rectangle(3,2,width-button_width-6,17)
                     p.cr.clip()
-                    p.text(text,3,4,'WindowText')
-                    if entry and entry.has_focus():
+                    p.text(text,3,3,'WindowText')
+                    if entry_active:
                         selection=entry.get_selection_bounds()
                         if selection:
                             start,end=selection
                             left=3+font.width(text[:start])
-                            p.fill(left,3,font.width(text[start:end]),15,'Hilight')
-                            p.text(text[start:end],left,4,'HilightText')
+                            p.fill(left,3,font.width(text[start:end]),font.height,'Hilight')
+                            p.text(text[start:end],left,3,'HilightText')
                         else:
                             left=3+font.width(text[:entry.get_position()])
                             from win95lx.control_panel.wordpad_colors import caret_color
                             from win95lx.control_panel.theme_appearance import appearance
-                            p.fill(left,3,1,15,caret_color(appearance))
+                            p.fill(left,3,1,font.height,caret_color(appearance))
                     p.cr.restore()
                 return False
             area.connect('draw',draw)
@@ -810,6 +815,10 @@ def build_window(assets=None):
             if 2 <= half_points <= 326 and half_points != self.pending_style.half_points:
                 self.change_format(half_points=half_points)
             elif not 2 <= half_points <= 326:
+                self.sync_formatting()
+            else:
+                # Editing an unchanged standard size clears GTK's active row.
+                # Restore it so reopening the list selects the displayed size.
                 self.sync_formatting()
             return False
 

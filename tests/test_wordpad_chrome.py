@@ -169,3 +169,14 @@ class WordPadEditFocus(unittest.TestCase):
         owner.get_focus=lambda:object()
         namespace['select_all'](owner)
         buffer.select_range.assert_called_once_with(buffer.get_end_iter(),buffer.get_start_iter())
+
+class WordPadUnchangedSizeEntry(unittest.TestCase):
+    def test_retyping_current_size_restores_row_without_formatting_document(self):
+        from unittest.mock import Mock
+        source=Path(__file__).resolve().parents[1]/'src/win95lx/apps/wordpad.py'
+        node=next(n for n in ast.walk(ast.parse(source.read_text()))if isinstance(n,ast.FunctionDef)and n.name=='size_entered')
+        namespace={};exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(source),'exec'),namespace)
+        owner=NS(syncing=False,pending_style=NS(half_points=20),sync_formatting=Mock(),change_format=Mock())
+        self.assertFalse(namespace['size_entered'](owner,NS(get_text=lambda:'10')))
+        owner.sync_formatting.assert_called_once_with()
+        owner.change_format.assert_not_called()

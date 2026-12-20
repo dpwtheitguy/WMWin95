@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-19",
+  "updated_local_date": "2026-12-20",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -659,14 +659,14 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Shared application; no speculative per-release UI fork",
-      "validation": "Source17 existing/fresh empty Dangerous windows each exact246600 pixels at800/1280,no masks.36 WordPad tests pass. Native16-size inventory and Ctrl+A Entry behavior verified;actual custom18.5/reset10 tests pass. Open popup colors/spacing/owner activation still failed.",
+      "implementation": "Native-drawn size ComboLBox integrates shared selection/scrollbar primitives,owner focus and live palette conversion;family combo remains GTK.",
+      "validation": "Candidate24 owned input passes800/1280 and palette0\u20133. Renderer24/24 exact205200 pixels. Full-window22/24 exact;two classic-hover13-pixel caret-phase discrepancies remain failed.37 WordPad unit tests plus21 combo/palette/audit tests;not whole-app acceptance.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Replace GTK combo popup with native list geometry,roles,selection and input ownership;all13 complete presets,larger metrics,typed text,persistence and modern scaling remain incomplete.",
+      "next_action": "Resolve caret-phase exact gates and native custom-size opening;qualify repeat/autoscroll,clipboard,all13 presets,larger metrics,persistence and physical scaling before promotion.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "45b67151213c92ea6c1c48b440903d27c0ff1a21db2fa5a712192512623d981d",
+      "source_sha256": "ff10340c2bb37c99110ccfc928f25e4fc1808dcbeca2b3b582cbaed8d48db8eb",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -685,7 +685,11 @@
         "private/wordpad-theme-colors-20261219/official17-fresh/report.json",
         "private/wordpad-theme-colors-20261219/official17-1280-existing/report.json",
         "private/wordpad-theme-colors-20261219/official17-1280-fresh/report.json",
-        "private/wordpad-theme-colors-20261219/combo-native-vectors-analysis1.json"
+        "private/wordpad-theme-colors-20261219/combo-native-vectors-analysis1.json",
+        "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
+        "config/combo-list-reference.json",
+        "private/wordpad-theme-colors-20261219/official24-summary.json",
+        "private/wordpad-theme-colors-20261219/official24-large-summary.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",

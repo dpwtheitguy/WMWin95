@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Planning index for33 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
+  "scope": "Planning index for34 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
   "profiles": [
     "osr2_5-classic",
     "osr2_5-ie4",
@@ -785,6 +785,28 @@
         "dialogs"
       ],
       "evidence": []
+    },
+    {
+      "id": "combo_popup",
+      "source": "src/win95lx/apps/combo_popup.py",
+      "windows": [
+        "ComboPopup"
+      ],
+      "explicitly_requested": true,
+      "reference": "Independent classic/IE4/Plus OSR2.5 ComboLBox captures,13/16 metrics and contrasting colors.",
+      "status": "partial_evidence",
+      "required_regions": [
+        "body",
+        "text-and-fonts",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": [
+        "config/combo-list-reference.json",
+        "reports/WORDPAD_COMBO_POPUP_2026-12-20.md"
+      ],
+      "remaining": "Candidate24 owned guest input passes800/1280 and four palette modes. Full-window22/24 exact;two classic-hover caret-phase differences hold exact acceptance. Custom-size opening,repeat/autoscroll,physical scaling and other consumers incomplete."
     }
   ],
   "additional_shell_consumers": [

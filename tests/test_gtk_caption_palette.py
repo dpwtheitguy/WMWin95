@@ -55,6 +55,16 @@ class CaptionPaletteTests(unittest.TestCase):
         self.window.before(self.window,self.context);self.caption();self.assertTrue(self.regions);self.after()
         self.assertEqual(self.pixel(5,6),(255,255,255))
 
+    def test_owned_child_uses_the_live_parent_palette_provider(self):
+        child=Window()
+        install_palette_filter(child,self.window.win95_palette_preferences)
+        for palette,expected in ((0,(128,128,128)),(3,(112,112,112))):
+            self.palette=palette
+            child.before(child,self.context)
+            self.context.set_source_rgb(112/255,112/255,112/255);self.context.paint()
+            child.after(child,self.context)
+            self.assertEqual(self.pixel(5,6),expected)
+
     def test_truecolor_frame_clears_regions_without_quantizing(self):
         self.window.before(self.window,self.context);self.caption();self.after();self.palette=3
         self.window.before(self.window,self.context);self.assertFalse(self.regions)

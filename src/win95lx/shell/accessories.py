@@ -8,6 +8,7 @@ from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, GObject
 from win95lx.shell.menu_layout import NOTEPAD_FILE_WIDTH, NOTEPAD_HELP_WIDTH, POPUP_GUTTER
 from win95lx.shell.system_menu import ARROWS, COMMANDS, MENU_WIDTH, WindowOperation, options
 from win95lx.shell.widgets import FACE, LIGHT, NAVY, SHADOW, Painter
+from win95lx.shell.window_activation import visual_active
 
 # Window bounds from the original 800×600 accessory captures.
 REFERENCE_BOUNDS = {
@@ -285,7 +286,7 @@ def build(kind, shell):
             if appearance.color_state is not None and appearance.color_state.dynamic:
                 from win95lx.assets.live_regions import LiveContext
                 cr=LiveContext(cr,width,height);qualified_caption_regions.append(cr.region)
-            draw_frame_edges(Painter(cr,shell.font),width,height,active=window.is_active())
+            draw_frame_edges(Painter(cr,shell.font),width,height,active=visual_active(window))
             return False
         frame.connect_after('draw',native_role_edges)
     elif getattr(window, 'win95_native_frame', False):
@@ -412,7 +413,7 @@ def build(kind, shell):
             context=LiveContext(context,window.get_allocated_width(),window.get_allocated_height())
             qualified_caption_regions.append(context.region)
         painter = Painter(context, shell.font)
-        painter.fill(0, 0, width, 18, 'ActiveTitle' if window.is_active() else 'InactiveTitle')
+        painter.fill(0, 0, width, 18, 'ActiveTitle' if visual_active(window) else 'InactiveTitle')
         icon = shell.small_images.get(kind)
         prepared_icon=getattr(window,'win95_caption_art',None)
         if prepared_icon is not None:
@@ -428,10 +429,10 @@ def build(kind, shell):
         context.clip()
         if getattr(window,'win95_caption_font_role',False):
             from win95lx.shell.window_caption import draw_text
-            draw_text(painter,window.get_title()or'',(title_x,0,max(0,width-54-title_x),18),active=window.is_active())
+            draw_text(painter,window.get_title()or'',(title_x,0,max(0,width-54-title_x),18),active=visual_active(window))
         else:
             painter.text(window.get_title() or '', title_x, 2,
-                         'TitleText' if window.is_active() else 'InactiveTitleText', bold=True)
+                         'TitleText' if visual_active(window) else 'InactiveTitleText', bold=True)
         context.restore()
         painter.caption_button('minimize', width - 52, 2)
         painter.caption_button('restore' if restored_bounds else 'maximize', width - 36, 2)

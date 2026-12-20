@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "scope": "OSR2.5 prepared standard ComboLBox numeric list,stock and independent colors at13/16px scrollbar birth metrics;Dangerous live/fresh. No RTM/OSR1,scroll/input/full-app acceptance.",
+  "font": {
+    "file": "ms-sans-serif-8.fnt",
+    "sha256": "b025245ebc5dca6592eaa09883fc96ad42ea8235221dbc585880f39b2487ef1a"
+  },
+  "choices": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28",
+    "36",
+    "48",
+    "72"
+  ],
+  "rect": [
+    336,
+    163,
+    50,
+    171
+  ],
+  "selected": 2,
+  "visible_rows": 13,
+  "profiles": {
+    "classic": [
+      {
+        "state": "13-sopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/state-sopen.png",
+        "image_sha256": "50643d80389e852e2b9073d5b56b750a6c6b83ed70bfea0715b0db226c3bd7ae",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/sopen.json",
+        "metadata_sha256": "921eb026a2b8d8b5f36b04e6dd6357e2154c0beedb12be968fa5d2fe1bb1616a"
+      },
+      {
+        "state": "13-c1open",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/state-c1open.png",
+        "image_sha256": "12a428da76a8b69195372b3594a09ab23fdeb3ed5bdd5718896836276e15aabe",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/c1open.json",
+        "metadata_sha256": "d1c5e427c074bd02a96a6d786ac5e01fbc4e69a94206a1188210e92c381bcc23"
+      },
+      {
+        "state": "13-c2open",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/state-c2open.png",
+        "image_sha256": "87f2f48ebfe24efa6cc5a9e3e2b366f3b74e2720c7efda052f7e99b5659b3398",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/c2open.json",
+        "metadata_sha256": "cebe3907f1aeb414b3de399147ef504a86d755d631aba9910687af4d69223b23"
+      },
+      {
+        "state": "16-sopen",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/state-sopen.png",
+        "image_sha256": "892773984da11e210b1dd4a75cf5e524a0c01009f757b360c38aef71dbc6c942",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/sopen.json",
+        "metadata_sha256": "40e868eb4c0317cd3a834b6f289208eae00c71a1997018698ae85dc5702075a6"
+      },
+      {
+        "state": "16-c1open",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/state-c1open.png",
+        "image_sha256": "916d6aa1c51c5b55a9da415e13a354216b24427f018f9375b621019c275a9611",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/c1open.json",
+        "metadata_sha256": "7f336af7619337528392f177bd7e616a6deac6cadfa2073958e1fad52e8d6e02"
+      },
+      {
+        "state": "16-c2open",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/state-c2open.png",
+        "image_sha256": "6e84f3e3b7afa6b380915e3a462a5ba42a9ba2f8343f3c672123ceb469eeb159",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/c2open.json",
+        "metadata_sha256": "9baa3602f211162ea1d1fa378285cfc0c9fba7f661a4e73ebb07fe6c748f184e"
+      },
+      {
+        "state": "dangerous-lopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/state-lopen.png",
+        "image_sha256": "8c4e34a872726b07982ebd3c116e8c2826b64955b0a5027e7b7a347fb71a78a3",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/lopen.json",
+        "metadata_sha256": "b445635849896d5eee89f1b400ddb9b594ffa9af03f0d0f13d50573e0fb29d48"
+      },
+      {
+        "state": "dangerous-fopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/state-fopen.png",
+        "image_sha256": "d4e2d9d2925275345f3d1370e6f5806e1adfacab2c0615be319a8097704cbaff",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/fopen.json",
+        "metadata_sha256": "f413fdc31e179c63a15e435ebd765f34433f283fff2885fa64831444f7517be5"
+      }
+    ],
+    "ie4": [
+      {
+        "state": "13-sopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/state-sopen.png",
+        "image_sha256": "bee130eb723322ffca2f01a269e9585d0b505959101f536de5015466bfad0799",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/sopen.json",
+        "metadata_sha256": "e2537e1f3dba8f265366d7f26aec3da999eb400d433067ff9ba725c4d3bfc275"
+      },
+      {
+        "state": "13-c1open",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/state-c1open.png",
+        "image_sha256": "36883ac3153dd364a1c6c54dd9f108aca02c9864e02fe4e75d874967ad18b3e5",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/c1open.json",
+        "metadata_sha256": "d20688f75e7d43e54273b585d148a5290458eb742f44406e7e7dd17133627658"
+      },
+      {
+        "state": "13-c2open",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/state-c2open.png",
+        "image_sha256": "c6e171ba4c8eb8f651114a0ed184f6189b90bfced8cead7d2a1df119f7943051",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/c2open.json",
+        "metadata_sha256": "863da0972a3ecbbd7cfa3d17bbff5502eb6eae99f19d8c7bfdfa76dc015069a7"
+      },
+      {
+        "state": "16-sopen",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/state-sopen.png",
+        "image_sha256": "48fc766007ab3f956dcf9d03ea89a73f781ad1e40dd939455fbf8ea35d08ccc1",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/sopen.json",
+        "metadata_sha256": "e6c6be4d31a027e013215f576f234c0d92c182b3e0fcd96181022c000324355d"
+      },
+      {
+        "state": "16-c1open",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/state-c1open.png",
+        "image_sha256": "582c692d6bdc7c426fb75e19699199094fc994b32d72eb88d9dacbd69e0ebda0",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/c1open.json",
+        "metadata_sha256": "23540a06b0ef27cebe76d1672927599d0662675581f36b7bd9149e92f415208f"
+      },
+      {
+        "state": "16-c2open",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/state-c2open.png",
+        "image_sha256": "ebab0d6701d46ac5965c1fe14c77b2ac6eed5132c499690e6ad3a54d3b04b934",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/c2open.json",
+        "metadata_sha256": "f8c0ed7164af17775c8872caac86045486560973c48f8c1b37b08c642220a72b"
+      },
+      {
+        "state": "dangerous-lopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/state-lopen.png",
+        "image_sha256": "84a82ac90b0e78a3cff81f8603461a236b2cba3fa79ccd8c0527718d3c5a78e0",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/lopen.json",
+        "metadata_sha256": "ec23e4c4fd9f381f71222372ec0b643c168b662e739f23bb0556018420a44eb0"
+      },
+      {
+        "state": "dangerous-fopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/state-fopen.png",
+        "image_sha256": "c603374bde19a455a81edd4167a1309dd29ce9c9c87a711cf6bafbafaf06691c",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/fopen.json",
+        "metadata_sha256": "ae17a77ce8f13a8c83213060a6653b2300416d74103f7e897e816a4e3948446f"
+      }
+    ],
+    "plus": [
+      {
+        "state": "13-sopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/state-sopen.png",
+        "image_sha256": "2c1d75e19d4c19dd6a7169e00fd3879c934cece0fa3c3d0d469c759f81c396b3",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/sopen.json",
+        "metadata_sha256": "2416acc12ba8570f7e86431b24c5f4795b05a0fd7191b17993c6f6bd6d6a38db"
+      },
+      {
+        "state": "13-c1open",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/state-c1open.png",
+        "image_sha256": "a013326ce9c20cdef191ccda09c4b152d528b0d08f12008e746ccfb6fc039068",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/c1open.json",
+        "metadata_sha256": "23b8d74e6b1f6d2191f6f8bacd8fc2c60744ae77924c3ec013b6db1f716eeaae"
+      },
+      {
+        "state": "13-c2open",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/state-c2open.png",
+        "image_sha256": "b103e8e85f4c57f5c4c86f250d85eed7385325b473c2437a9051a180116d3832",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/c2open.json",
+        "metadata_sha256": "894232ef5bfbd6ebc7cc4ffb209885cd308f1a01fbbadb021b3b1c2d8a5d5e84"
+      },
+      {
+        "state": "16-sopen",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/state-sopen.png",
+        "image_sha256": "aabddcaa0aa8715081e7e68d8da5a1e2d28513b526c89a5083ce40e97fd24f5a",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/sopen.json",
+        "metadata_sha256": "ff2e3566fc4c3d29921dcf8eaf1a91341a97c955f0abe5d485ffff8bdc865a7f"
+      },
+      {
+        "state": "16-c1open",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/state-c1open.png",
+        "image_sha256": "ff752550720c9696988584833e74b20dd07758e4321e38da37929eb95d32f3b0",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/c1open.json",
+        "metadata_sha256": "045cbfaf8cd6de07d1e08f11678b32c88a27b8938c6066c5199e6a7ca022b5e8"
+      },
+      {
+        "state": "16-c2open",
+        "scrollbar_width": 16,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/state-c2open.png",
+        "image_sha256": "21b0fb8b574339111ff1d3edd31c56ce31cd049e355c7f87c4cb03364eea8d1b",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/c2open.json",
+        "metadata_sha256": "66d45e17c34bbde13f12ff691ce69bd15d285915d884656a88d848834358a4e3"
+      },
+      {
+        "state": "dangerous-lopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/state-lopen.png",
+        "image_sha256": "88ee2caf5dce485eeee770e2927bce135e53ad9712a8e27b5b6520680908c098",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/lopen.json",
+        "metadata_sha256": "c2544552b77211bab26e8c4ce2ce345e78e28b555f10ed5a4f5ea2c06f73d240"
+      },
+      {
+        "state": "dangerous-fopen",
+        "scrollbar_width": 13,
+        "image": "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/state-fopen.png",
+        "image_sha256": "7be25649aee1c86335b2b8531ccefe73bf717d60557c0ef1b0409bd1aaa9a01b",
+        "metadata": "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/fopen.json",
+        "metadata_sha256": "e1724d223122fb858022c8151b9feab153565a40bcaf1077c2bf2fb5906e7769"
+      }
+    ]
+  },
+  "pins": {
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/probe.c": "7eb7db7206bb4b76f40a1eeda28a228a66b6ea04ca3880d5301c2d28ba339cc7",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/build-receipt.json": "85ef44cd688a904254369ff6675f00de291863ef215b8e619be71bce13c48f53",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/receipt.json": "c3a28ea4159036bc657b241b25fccf53beb4114591264ad27f9f8beb103c185d",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/classic-vector2/restore-diff.json": "f939cbfd707cffa2b64a05177a4c20a133b27701aac1f220d37b2df080e2b7e7",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/probe.c": "8f87a2fd7aaabff1df8064d2a15ec25232a649df1ba8f1cd93495b37aa883707",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/build-receipt.json": "498c118feb2509ba760d18a1f8b671a9e53e3539cbb5b79b077e7d781f720322",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/receipt.json": "e6ef00ee1316ec418d7257bb8e32ee02565462e366e14dac3c2a0b05c06b556f",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/classic-vector1/restore-diff.json": "29bc88e4aa7acd5e5f6dd0cd74045c89a0ed36cec2c595ee6c57b2e461cccfaa",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/probe.c": "a4df107b61b346d7596c0520fe11213496f65f15243778b67d01b6068c5c4289",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/build-receipt.json": "960afad47724403d59be90bde5c8ef3f68cf424ed0c8272e411b024e6e6737bf",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/receipt.json": "e77ba254709ccb1f75b13042ae00512e5d7cd1d5240999aeecfc1d69a57dc60e",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/classic-popup1/restore-diff.json": "4a90779439b0fa9305124b5f6c772d91d9c65dc4488a75089f6a554c435c2f60",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/probe.c": "7eb7db7206bb4b76f40a1eeda28a228a66b6ea04ca3880d5301c2d28ba339cc7",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/build-receipt.json": "85ef44cd688a904254369ff6675f00de291863ef215b8e619be71bce13c48f53",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/receipt.json": "2b9f36f9aa7d61d9fcb6645423a3a0b78debbfe4ec8bb07d59938dd253a5a588",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/ie4-vector2/restore-diff.json": "d452666fcaf9232416f84bb6b82ab01217a8387e1834ae21e509b41181996e6b",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/probe.c": "8f87a2fd7aaabff1df8064d2a15ec25232a649df1ba8f1cd93495b37aa883707",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/build-receipt.json": "498c118feb2509ba760d18a1f8b671a9e53e3539cbb5b79b077e7d781f720322",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/receipt.json": "b27c72267c7f216ee09a4d95eeee4bb643757398317c3eb01196dc7ab88e8779",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/ie4-vector1/restore-diff.json": "0b74a2ca02549a352cdb1d8dd58fca15f146b049098065281dad412d17d61c2f",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/probe.c": "a4df107b61b346d7596c0520fe11213496f65f15243778b67d01b6068c5c4289",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/build-receipt.json": "960afad47724403d59be90bde5c8ef3f68cf424ed0c8272e411b024e6e6737bf",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/receipt.json": "1e94acfeb4d8670b97e3ebffa765c3bbc875808891b29cf2c2516cddbbd41741",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/ie4-popup1/restore-diff.json": "f07eefac521c661681ccc5c013ab7e0fcb22bbcd854994ac9ae9d7cf6c51bffd",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/probe.c": "7eb7db7206bb4b76f40a1eeda28a228a66b6ea04ca3880d5301c2d28ba339cc7",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/build-receipt.json": "85ef44cd688a904254369ff6675f00de291863ef215b8e619be71bce13c48f53",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/receipt.json": "fca8e1cb3aed0de9b271ef36c9f7880aa27591f0b616da20947a94ef80e11ae5",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors1/plus-vector2/restore-diff.json": "a9f52537ee5eb0fdfb54fab4dd5012491ad11fe073c3d07a72e0b26de88a5a5c",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/probe.c": "8f87a2fd7aaabff1df8064d2a15ec25232a649df1ba8f1cd93495b37aa883707",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/build-receipt.json": "498c118feb2509ba760d18a1f8b671a9e53e3539cbb5b79b077e7d781f720322",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/receipt.json": "d52454102591c0f1c135f0a3bb632d3fe4086698df6d94052270b98b24d50bb1",
+    "private/wordpad-theme-colors-20261219/native-combo-vectors16/plus-vector1/restore-diff.json": "2faab4479cfb7ff7a7830f97bc59674ed0872ad1fa54a3b09b0d94ac75181c95",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/probe.c": "a4df107b61b346d7596c0520fe11213496f65f15243778b67d01b6068c5c4289",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/build-receipt.json": "960afad47724403d59be90bde5c8ef3f68cf424ed0c8272e411b024e6e6737bf",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/receipt.json": "750c3d2c12bba99b68f1380f7fb001424fbbe58d4cddae0165fb91bd7960601f",
+    "private/wordpad-theme-colors-20261219/native-combo-popup1/plus-popup1/restore-diff.json": "38260ce881c82567b9b0e9747c824f0ee534e57efe485ad304b734dafa7e40d8"
+  }
+}

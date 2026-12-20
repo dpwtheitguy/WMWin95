@@ -652,3 +652,7 @@ WordPad candidate13: first exact full empty settled Dangerous window at800/1280,
 Candidate15 existing and fresh Dangerous empty WordPad windows each match246600 pixels with zero differences/masks at800 and1280. Native art gate981/1061622 pixels exact;33 WordPad unit tests pass. Open popup discovery still fails native styling/caption focus;WordPad/Themes incomplete. Full packaging,input,performance,reference conditions and remaining work: [WORDPAD_COMBO_METRICS_2026-12-20.md](WORDPAD_COMBO_METRICS_2026-12-20.md). VisibleV38 unchanged.
 
 WordPad follow-up: source17 fixes missing22/26 sizes,current-row selection and Ctrl+A stealing focus from the size Entry. Native16-size inventory across classic/IE4/Plus and original custom18.5 input verified;36 tests plus actual800/1280 input pass. Empty-window comparisons remain exact. Open-popup theming/owner activation remains failed;see the same combo report.
+
+### 20 December: WordPad numeric popup
+
+Candidate24 owned guest input passes at800/1280, including palette0–3 propagation and actual selected font-size effect. Native renderer gate24/24 exact205200 pixels. Full-window matrix22/24 exact; remaining two13-pixel classic-hover caret-phase differences hold exact acceptance. No visibleVM promotion, applet completion or RTM/OSR1 inheritance. See [WORDPAD_COMBO_POPUP_2026-12-20.md](WORDPAD_COMBO_POPUP_2026-12-20.md) for frozen inventories, defects, performance tails and remaining work.

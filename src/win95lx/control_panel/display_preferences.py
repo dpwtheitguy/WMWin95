@@ -109,6 +109,8 @@ def color_256(value):
 def install_palette_filter(widget, preferences, *, qualified_regions=None, begin_frame=None):
     """Quantize GTK accessory/dialog contents after children have rendered."""
     import cairo
+    # Owned popup windows share the live provider, not a copied palette value.
+    widget.win95_palette_preferences=preferences
     state = []
 
     def before(_widget, context):
