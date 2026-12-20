@@ -717,3 +717,11 @@ config/datetime-readonly-popup-reference.json.
 ## Date/Time daylight inventory — 20 December 2026
 
 Reference discovery:156 actual zone states across classic/IE4/Plus;26 enabled and26 disabled per profile,check retained. Original TZI join has0 mismatches. All3 snapshots restored exactly/media unchanged/running. Runtime availability remains incomplete. See [inventory](DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md).
+
+## Date/Time daylight candidate — 20 December 2026
+
+Disabled availability now follows the independent52-zone catalog while retaining
+preference.54 prepared unfocused control states and36 actual guest disabled crops
+are exact;12 owned XTest scenarios and93 targeted tests pass. Focused border
+candidate still fails18 states and is held. No whole-applet/actual time-setting
+acceptance or visible V38 release. See [evidence report](DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md).

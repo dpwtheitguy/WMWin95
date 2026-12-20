@@ -5,7 +5,7 @@ from dataclasses import replace
 from pathlib import Path
 from gi.repository import Gdk,GLib
 from win95lx.apps.property_sheet import PropertySheet
-from win95lx.control_panel.datetime_settings import DateTimeController,TimedateBackend,ZONES,native_zone_catalog
+from win95lx.control_panel.datetime_settings import DateTimeController,TimedateBackend,ZONES,native_zone_catalog,native_daylight_catalog
 from win95lx.shell.widgets import SHADOW,TEAL
 
 class DateTimeWindow(PropertySheet):
@@ -23,6 +23,7 @@ class DateTimeWindow(PropertySheet):
     def __init__(self,shell,backend=None):
         super().__init__(shell);self.controller=DateTimeController(Path.home()/'.config/win95lx/datetime.json',backend or TimedateBackend())
         self.zones=native_zone_catalog(self.assets)
+        self.daylight_catalog=native_daylight_catalog(self.assets)
         if self.controller.pending.zone not in {zone for label,zone,offset in self.zones}:
             prefs=self.controller.pending;offset=prefs.offset
             label='(GMT'+('+' if offset>=0 else '-')+f'{abs(offset)//60:02}:{abs(offset)%60:02}) '+prefs.zone.rsplit('/',1)[-1].replace('_',' ')
@@ -91,8 +92,16 @@ class DateTimeWindow(PropertySheet):
             else:
                 p.fill(25,62,338,13,'Hilight' if self.focus_action==('zone',) else 'Window')
                 p.cr.save();p.cr.rectangle(25,62,338,13);p.cr.clip();p.text(self.zones[index][0],25,62,'HilightText' if self.focus_action==('zone',) else 'WindowText');p.cr.restore()
-            self.hit((21,58,362,21),('zone',));self.hit((21,278,360,16),('daylight',))
-            if not prefs.daylight:p.fill(24,281,8,8,'Window')
+            self.hit((21,58,362,21),('zone',))
+            rect=(21,277,363,16)
+            if self.daylight_enabled():
+                self.hit(rect,('daylight',))
+                if not prefs.daylight:p.fill(24,281,8,8,'Window')
+            else:
+                from win95lx.control_panel.check_box import draw_unfocused_check_box
+                draw_unfocused_check_box(p,'Automatically adjust clock for &daylight saving changes',rect,
+                                         checked=prefs.daylight,enabled=False)
+                self.disabled.append((rect,'The selected time zone has no daylight-saving changes in the original Windows time-zone catalog. Your automatic-adjustment preference is retained.'))
     def step_time(self,amount):
         current=self.value();delta=(timedelta(hours=amount),timedelta(minutes=amount),timedelta(seconds=amount),timedelta(hours=12*amount))[self.segment]
         updated=current+delta
@@ -117,7 +126,9 @@ class DateTimeWindow(PropertySheet):
             else:
                 index=next(index for index,(_,zone,_) in enumerate(self.zones) if zone==self.controller.pending.zone)
                 PropertyChoicePopup(self,(21,58,362,21),tuple(label for label,zone,offset in self.zones),index,self.select_zone,max_rows=15)
-        elif kind=='daylight':self.controller.pending=replace(self.controller.pending,daylight=not self.controller.pending.daylight)
+        elif kind=='daylight':
+            if not self.daylight_enabled():return
+            self.controller.pending=replace(self.controller.pending,daylight=not self.controller.pending.daylight)
         elif kind=='year-step':self.edit(year=self.value().year+action[1])
         elif kind=='day':self.edit(day=action[1])
         elif kind=='time-step':self.step_time(action[1])
@@ -126,9 +137,13 @@ class DateTimeWindow(PropertySheet):
         elif kind=='year':pass
         else:return super().action(action)
         self.area.queue_draw()
+    def daylight_enabled(self):
+        # A preexisting non-native Linux zone keeps its prior behavior. Only
+        # source-bound native entries receive the measured historical rule.
+        return self.daylight_catalog.get(self.controller.pending.zone,True)
     def select_zone(self,index):self.controller.pending=replace(self.controller.pending,zone=self.zones[index][1]);self.area.queue_draw()
     def focus_order(self):
-        order=[('month',),('year',),('day',self.value().day),('time',self.segment)] if self.tab==0 else [('zone',),('daylight',)]
+        order=[('month',),('year',),('day',self.value().day),('time',self.segment)] if self.tab==0 else [('zone',)]+([('daylight',)]if self.daylight_enabled()else[])
         order+=[('ok',),('cancel',)]
         if self.controller.pending!=self.controller.applied or self.controller.edited is not None:order+=[('apply',)]
         return order

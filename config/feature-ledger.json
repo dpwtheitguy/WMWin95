@@ -2001,16 +2001,19 @@
       "id": "THEME-DATETIME",
       "title": "Date/Time system-theme inheritance",
       "owner": "root",
-      "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete.",
-      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals. Native daylight inventory:156 actual zone states across3 prepared profiles;26 enabled/26 disabled per profile,checked retained;original registry TZI availability agrees in all156 states. Discovery only;runtime gap remains.",
+      "implementation": "Partial:dynamic colors,source-bound static frame/header roles and owned read-only popup with expanded plain-field rendering. Closed focus/inactive fields and calendar/clock/full applet remain incomplete. Candidate daylight availability/Tab/input guard and measured disabled checkbox now integrated;enabled focus remains held.",
+      "validation": "108 targeted units pass,6new setup/cache guards.18 prepared static cases/2079540pixels exact outside explicit dynamic/quarantined controls;9 full prepared headers/25272pixels exact. Guest complete headers12/12 exact/33696pixels at800/1280;old0/12/33696differences.78 live-preset cases preserve pending state and actual XTest edit/tab/daylight/Cancel pass. Fullwindow0/12 exact with pending-state/clock/control differences retained. ClosedCombo69/72/1059pixels remains held. No whole applet/all-native-theme/hardware acceptance. Latest readonly popup checkpoint:36full popups,36expanded fields and36active captions exact at800/1280;78live open-popup preset cases and actual held/key/peer/teardown pass. See DATETIME-READONLY-CHOICES;do not sum overlapping unit/pixel totals. Native daylight inventory:156 actual zone states across3 prepared profiles;26 enabled/26 disabled per profile,checked retained;original registry TZI availability agrees in all156 states. Discovery only;runtime gap remains. Daylight checkpoint:72 native additional states;54 unfocused prepared controls exact/313632pixels;36 guest disabled controls exact/209088pixels across800/1280;12 actual XTest scenarios pass;93 targeted units pass,10new. Full applet/Apply/hardware not accepted.",
       "delivery": "Candidate source only;user VM V38 and unsaved work preserved;static-frame gate holds promotion.",
-      "next_action": "Implement per-zone daylight availability using measured26/26 native catalog after disabled/unchecked artwork and input qualification;preserve checked preference. Verify fresh native dialog/actual preview values;qualify closed focus/inactive fields and palette history,per-zone daylight availability/Tab order,calendar/clock/full zone labels. Then actual effects/persistence/errors,full-window/all-theme/native resolutions/physical scaling.",
+      "next_action": "Resolve checkbox focused brush/history,mnemonics/pressed and all-preset/font/scaling gates;then continue closed-combo/calendar/clock/full-zone-name/backend-effects/full-window parity.",
       "source_files": [
         "src/win95lx/apps/datetime.py",
         "tools/stage_property_sheet_roles.py",
-        "config/property-sheet-role-reference.json"
+        "config/property-sheet-role-reference.json",
+        "src/win95lx/control_panel/check_box.py",
+        "src/win95lx/control_panel/datetime_settings.py",
+        "tools/stage_control_panel_assets.py"
       ],
-      "source_sha256": "d0ce659c7778db91f75955e669c563e46dfbc7435249ab994a1021e627414c4d",
+      "source_sha256": "e54a9a9da2861022d0b3d2963155e8a7d3bd61a42c09615413b7f0e8fd9974c4",
       "evidence": [
         "reports/DATETIME_THEME_COLORS_2026-12-20.md",
         "config/datetime-color-reference.json",
@@ -2025,7 +2028,8 @@
         "private/datetime-theme-20261220/frame-assets2-receipt.json",
         "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
         "config/datetime-readonly-popup-reference.json",
-        "reports/DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md"
+        "reports/DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md",
+        "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md"
       ],
       "blockers": [],
       "acceptance_dimensions": [
@@ -2040,38 +2044,41 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial.",
+          "scope": "Independent osr2_5-classic OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
             "config/datetime-combo-reference.json",
             "config/datetime-static-frame-validation.json",
-            "config/datetime-readonly-popup-reference.json"
+            "config/datetime-readonly-popup-reference.json",
+            "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial.",
+          "scope": "Independent osr2_5-ie4 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
             "config/datetime-combo-reference.json",
             "config/datetime-static-frame-validation.json",
-            "config/datetime-readonly-popup-reference.json"
+            "config/datetime-readonly-popup-reference.json",
+            "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial.",
+          "scope": "Independent osr2_5-ie4-plus95 OSR2.5 TIMEDATE4.0.0.950 native static roles now integrated;6 prepared tab/color cases and3 complete prepared headers exact. Four complete guest headers across2sizes exact;26live-preset cases retain pending state. Legacy combo/clock and fullwindow/effects/persistence/fonts/hardware remain unaccepted. Larger guest uses fixed-control native800 reference. Expanded plain fields and readonly popup now have separate exact/actual-input evidence;closed fields and parent applet remain partial. Daylight availability/retention/input guard and disabled control have independent native/guest evidence;enabled focus,actual Apply and whole applet remain incomplete.",
           "evidence": [
             "reports/DATETIME_THEME_COLORS_2026-12-20.md",
             "config/datetime-color-reference.json",
             "private/datetime-theme-20261220/region-gate3/result.json",
             "config/datetime-combo-reference.json",
             "config/datetime-static-frame-validation.json",
-            "config/datetime-readonly-popup-reference.json"
+            "config/datetime-readonly-popup-reference.json",
+            "reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md"
           ]
         }
       }

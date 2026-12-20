@@ -1662,11 +1662,13 @@
         "private/datetime-theme-20261220/exports1.json",
         "config/datetime-static-frame-validation.json",
         "reports/DATETIME_READONLY_POPUPS_2026-12-20.md",
-        "config/datetime-readonly-popup-reference.json"
+        "config/datetime-readonly-popup-reference.json",
+        "reports/DATETIME_DAYLIGHT_INVENTORY_2026-12-20.md"
       ],
       "generated_assets": "Six profile/tab role planes and updated existing property-sheet-roles.json,prepared during setup;no click-time extraction.",
       "additional_reference": "config/property-sheet-role-reference.json",
-      "additional_validation_reference": "config/datetime-readonly-popup-reference.json"
+      "additional_validation_reference": "config/datetime-readonly-popup-reference.json",
+      "time_zone_catalog": "Setup regenerates native-timezones.json schema2 from existing private/reference/classic-installed-versions/START.REG,including source-bound daylight availability;no new package,service or architecture. Legacy catalogs must be restaged before this candidate is installed."
     }
   ],
   "installer_requirements": [

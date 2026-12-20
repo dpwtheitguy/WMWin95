@@ -9,27 +9,54 @@ from win95lx.assets.bitmap import icon_dib,word
 
 ROOT=Path(__file__).resolve().parents[1]
 
+
+def parse_native_timezone_registry(text):
+    """Read original TZI capability data; never use its obsolete transition rules.
+
+    The prepared native52-zone inventory independently qualifies availability
+    against both transition months. Current Linux ZoneInfo still owns actual DST.
+    """
+    from win95lx.control_panel.datetime_settings import NATIVE_ZONE_MAP
+    rows=[];seen=set()
+    for section in text.split('\n\n'):
+        header=section.split('\n')[0]
+        if '\\Time Zones\\' not in header:continue
+        key=header.rsplit('\\',1)[-1].rstrip(']')
+        display=re.search(r'^"Display"="(.*)"',section,re.M)
+        raw=re.search(r'^"TZI"=hex:([\da-fA-F,\\\s]+)',section,re.M)
+        if key in seen or key not in NATIVE_ZONE_MAP or not display or not raw:
+            raise ValueError('Missing, duplicate or unmapped original time zone: '+key)
+        seen.add(key)
+        encoded=bytes.fromhex(raw[1].replace(',',' ').replace('\\',' '))
+        if len(encoded)!=44:raise ValueError('Original time-zone TZI must contain44 bytes: '+key)
+        offset=-struct.unpack_from('<i',encoded)[0]
+        zone,expected=NATIVE_ZONE_MAP[key]
+        if offset!=expected:raise ValueError('Original time-zone bias differs from the mapping: '+key)
+        standard_month=struct.unpack_from('<H',encoded,14)[0]
+        daylight_month=struct.unpack_from('<H',encoded,30)[0]
+        if (not 0<=standard_month<=12 or not 0<=daylight_month<=12
+                or bool(standard_month)!=bool(daylight_month)):
+            raise ValueError('Invalid original time-zone transition months: '+key)
+        rows.append(dict(id=key,display=display[1],zone=zone,offset=offset,
+                         daylight_available=bool(standard_month and daylight_month)))
+    if seen!=set(NATIVE_ZONE_MAP) or len(rows)!=52:raise ValueError('Expected all52 original time zones.')
+    if len({row['display'] for row in rows})!=52:raise ValueError('Duplicate original time-zone display label.')
+    return sorted(rows,key=lambda row:(row['offset'],row['display']))
+
+
+def stage_timezone_catalog(registry,output):
+    registry=Path(registry);output=Path(output)
+    rows=parse_native_timezone_registry(registry.read_text(errors='strict'))
+    dest=output/'native-timezones.json'
+    dest.write_text(json.dumps({'schema':2,'zones':rows},indent=2)+'\n')
+    return dict(source=str(registry.relative_to(ROOT)),
+                source_sha256=hashlib.sha256(registry.read_bytes()).hexdigest(),
+                type='TIME_ZONE_CATALOG',output=dest.name,count=len(rows),schema=2)
+
 def stage(output):
     records=[]
     registry=ROOT/'private/reference/classic-installed-versions/START.REG'
-    if registry.exists():
-        from win95lx.control_panel.datetime_settings import NATIVE_ZONE_MAP
-        rows=[]
-        for section in registry.read_text(errors='strict').split('\n\n'):
-            header=section.split('\n')[0]
-            if '\\Time Zones\\' not in header:continue
-            key=header.rsplit('\\',1)[-1].rstrip(']')
-            display=re.search(r'^"Display"="(.*)"',section,re.M)
-            raw=re.search(r'^"TZI"=hex:([\da-fA-F,\\\s]+)',section,re.M)
-            if key not in NATIVE_ZONE_MAP or not display or not raw:raise ValueError('Unmapped original time zone: '+key)
-            encoded=bytes.fromhex(raw[1].replace(',',' ').replace('\\',' '));offset=-struct.unpack_from('<i',encoded)[0]
-            zone,expected=NATIVE_ZONE_MAP[key]
-            if offset!=expected:raise ValueError('Original time-zone bias differs from the mapping: '+key)
-            rows.append({'id':key,'display':display[1],'zone':zone,'offset':offset})
-        if len(rows)!=52:raise ValueError('Expected all 52 original time zones.')
-        dest=output/'native-timezones.json';dest.write_text(json.dumps({'zones':sorted(rows,key=lambda row:(row['offset'],row['display']))},indent=2)+'\n')
-        records.append({'source':str(registry.relative_to(ROOT)),'source_sha256':hashlib.sha256(registry.read_bytes()).hexdigest(),
-                        'type':'TIME_ZONE_CATALOG','output':dest.name,'count':len(rows)})
+    if registry.exists():records.append(stage_timezone_catalog(registry,output))
     captures=ROOT/'private/screenshots/cpl-20261126'
     # Individually reviewed origins; no heuristics or cross-profile resizing.
     definitions={

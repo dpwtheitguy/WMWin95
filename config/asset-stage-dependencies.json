@@ -940,6 +940,7 @@
       ],
       "conservative_code_closure": [
         "src/win95lx/apps/datetime.py",
+        "src/win95lx/control_panel/check_box.py",
         "src/win95lx/control_panel/theme_preferences.py",
         "tools/pixels.py",
         "tools/stage_property_sheet_roles.py"

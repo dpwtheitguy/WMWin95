@@ -23,7 +23,7 @@ class DateTimeThemeTests(unittest.TestCase):
         cls.reference=json.loads((Path(__file__).resolve().parents[1]/'config/datetime-color-reference.json').read_text())
     def draw(self,tab=0,focus=('month',),daylight=True):
         pending=NS(tzinfo=timezone.utc,zone='UTC',daylight=daylight)
-        window=NS(tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
+        window=NS(daylight_enabled=lambda:True,tab=tab,focus_action=focus,segment=1,controller=NS(pending=pending),value=lambda:datetime(1997,11,21,7,48,19),hit=Mock(),zones=(('UTC','UTC',0),))
         painter=Paint()
         with patch.object(Path,'read_bytes',side_effect=AssertionError('warm asset read')),patch.object(Path,'read_text',side_effect=AssertionError('warm text read')):
             DateTimeWindow.draw_content(window,painter)

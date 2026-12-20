@@ -80,11 +80,46 @@ NATIVE_ZONE_MAP={
 _existing={zone for label,zone,offset in ZONES}
 ZONES+=tuple((zone,zone,offset) for zone,offset in NATIVE_ZONE_MAP.values() if zone not in _existing)
 
-def native_zone_catalog(assets):
+def _native_zone_document(assets):
     data=json.loads((assets/'native-timezones.json').read_text())
-    rows=tuple((row['display'],row['zone'],row['offset']) for row in data['zones'])
-    if len(rows)!=52 or any((zone,offset) not in NATIVE_ZONE_MAP.values() for label,zone,offset in rows):raise ValueError('Invalid native time-zone catalog.')
-    return rows
+    if (not isinstance(data,dict) or data.get('schema') not in (None,2)
+            or not isinstance(data.get('zones'),list) or len(data['zones'])!=52):
+        raise ValueError('Invalid native time-zone catalog.')
+    rows=data['zones'];identities=set();labels=set()
+    for row in rows:
+        if (not isinstance(row,dict) or not isinstance(row.get('id'),str) or row['id'] not in NATIVE_ZONE_MAP
+                or row['id'] in identities or not isinstance(row.get('display'),str)
+                or not row['display'] or row['display'] in labels
+                or any(ord(c)<32 for c in row['display'])
+                or type(row.get('offset')) is not int
+                or (row.get('zone'),row['offset'])!=NATIVE_ZONE_MAP[row['id']]):
+            raise ValueError('Invalid native time-zone catalog entry.')
+        if data.get('schema')==2 and type(row.get('daylight_available')) is not bool:
+            raise ValueError('Missing original daylight availability.')
+        identities.add(row['id']);labels.add(row['display'])
+    if rows!=sorted(rows,key=lambda row:(row['offset'],row['display'])):
+        raise ValueError('Native time-zone catalog order differs.')
+    return data
+
+def native_zone_catalog(assets):
+    data=_native_zone_document(assets)
+    return tuple((row['display'],row['zone'],row['offset']) for row in data['zones'])
+
+def native_daylight_catalog(assets):
+    """Original UI capability, separate from current Linux transition policy.
+
+    Legacy bundles have no qualified capability metadata and must be restaged
+    before enabling this behavior; do not guess from display names or offsets.
+    """
+    data=_native_zone_document(assets)
+    if data.get('schema')!=2:raise ValueError('Restage the original time-zone capability catalog.')
+    values={}
+    for row in data['zones']:
+        zone=row['zone'];enabled=row['daylight_available']
+        if zone in values and values[zone]!=enabled:
+            raise ValueError('Conflicting original daylight availability.')
+        values[zone]=enabled
+    return values
 
 def fixed_zone_name(minutes):
     if type(minutes) is not int or not -720<=minutes<=840:raise ValueError('Invalid fixed time-zone offset')

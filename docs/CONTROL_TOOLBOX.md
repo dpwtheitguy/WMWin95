@@ -515,3 +515,14 @@ Native editable-combo follow-up: WordPad's Up/Down changes commit immediately an
 
 
 Menu ownership qualification: EntryCaret pauses its phase for a foreign GTK grab, rather than hiding it or polling. WordPad size-list dismissal consumes an owner-menubar click and returns focus to the document; the next click opens the menu. Keep peer clicks from reactivating the old owner. Actual root-cursor inheritance supports live static/animated schemes without a popup override. See reports/WORDPAD_MENU_FOCUS_2026-12-20.md;do not infer full menu/app acceptance from a field crop.
+
+## Date/Time daylight availability and checkbox roles
+
+`draw_unfocused_check_box` in control_panel/check_box.py is measured only for
+Date/Time's363×16 control at96dpi. Its disabled path is integrated;focused
+PATINVERT remains held and is not a Plus-name policy. Enabled checkbox ink uses
+WindowText;disabled text uses ButtonShadow plus offset ButtonHilight,not GrayText.
+Native capability data comes from setup's source-bound52-zone catalog. Disabling
+a checkbox must preserve its preference and exclude its action from pointer/key/
+Tab routing. Help must expose the reason. See
+reports/DATETIME_DAYLIGHT_CONTROLS_2026-12-20.md for exact states and remaining work.
