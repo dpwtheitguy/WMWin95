@@ -7,6 +7,7 @@ import struct
 import cairo
 from gi.repository import Gtk, Gdk, GLib, GdkPixbuf
 from win95lx.apps.property_sheet import PropertySheet
+from win95lx.control_panel.theme_appearance import appearance
 from win95lx.assets.qualified_palette import stock_system_palette
 from win95lx.apps.reserved_shortcuts import bind
 from win95lx.control_panel.sound_preferences import BUILTINS, sound_path, wave_details
@@ -261,6 +262,7 @@ class ThemePreviews(Gtk.Window):
         self.connect('focus-out-event',self.active)
         bind(self,self.key)
         self.connect('key-release-event',self.key_release)
+        self.watch_appearance()
         self.move_to_owner()
         self.refresh()
 
@@ -281,7 +283,22 @@ class ThemePreviews(Gtk.Window):
         self.area.queue_draw()
         return False
 
+    def watch_appearance(self):
+        if getattr(self,'appearance_redraw',None) is None:
+            self.appearance_redraw=self.redraw_appearance
+            appearance.listeners.append(self.appearance_redraw)
+
+    def redraw_appearance(self):
+        if self.live:self.area.queue_draw()
+
+    def unwatch_appearance(self):
+        callback=getattr(self,'appearance_redraw',None)
+        if callback is not None and callback in appearance.listeners:
+            appearance.listeners.remove(callback)
+        self.appearance_redraw=None
+
     def dispose(self,*_):
+        self.unwatch_appearance()
         self.close_space_armed=False
         self.live=False
         self.stop()
@@ -686,9 +703,9 @@ class ThemePreviews(Gtk.Window):
                 for j,starts in enumerate(((6,8),(5,9),(5,9),(8,),(7,),(7,),(),(7,),(7,))):
                     for start in starts:p.fill(x+start+offset,y+2+j+offset,2,1,'ButtonText')
         self.draw_tabs(p)
-        p.menu_text(('Mouse pointer type:','Sound event:','Visual element:')[self.tab],24,62,'ButtonText',0)
-        p.text('File Name:',24,220,'ButtonText')
-        p.text(('Preview:','Icon:','Picture:')[self.tab],24,269,'ButtonText')
+        p.menu_text(('Mouse pointer type:','Sound event:','Visual element:')[self.tab],24,62,'WindowText',0)
+        p.text('File Name:',24,220,'WindowText')
+        p.text(('Preview:','Icon:','Picture:')[self.tab],24,269,'WindowText')
         self.draw_rows(p)
         self.draw_edit(p)
         p.bevel(24,285,78,62,True)

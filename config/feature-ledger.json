@@ -508,7 +508,7 @@
         "status": "incomplete",
         "report": "Pointers, Sounds, etc... opens Preview with a Visuals tab that appears unfinished in the user VM.",
         "source": "src/win95lx/apps/theme_previews.py",
-        "required_followup": "Static labels:stock matches,contrast395 pixels use wrong text role. Qualify shared pages,correct WindowText role,then current filename/pointer assignment semantics. Whole Themes and missing releases remain incomplete.",
+        "required_followup": "Current icon filename/resource provenance and valid pointer assignment semantics; stale tooltip,main-sheet clipping and remaining app/theme parity. Whole Themes and missing releases remain incomplete.",
         "priority": "Themes completion; screen-saver animation preview remains separately deferred.",
         "evidence": "reports/THEME_VISUALS_AUDIT_2026-12-19.md",
         "validation": "36 related units;48 UID1001 isolated row/input cases at800/1280; actual normal Run and USB selection. Stock78x62 network picture exact at native800,zero/4836pixels. Provider custom/reset checked directly, not Apply UI.",
@@ -528,6 +528,14 @@
           "delivery": "V34 bd45e447e1b5a635 live;198 source/3047 unchanged assets,31 settings preserved.",
           "evidence": "reports/THEME_VISUALS_FOCUS_2026-12-19.md",
           "next_action": "Fix independently confirmed static-label WindowText roles and current filename/assignment semantics; qualify other pages before propagating."
+        },
+        "static_labels_2026_12_19": {
+          "status": "incomplete",
+          "implementation": "Nine static labels use native WindowText;safe appearance listener refreshes already-open pages and detaches on teardown. Whole preview incomplete.",
+          "validation": "47 units;216 guest row/input cases,108 label-page checks,live color/rollback all3pages at800/1280.90 exact label regions plus16 list regressions. Native800 PlusOSR2.5 only;larger fixed-raster compatibility. Initial failures preserved;two independent native repeats qualify stable edge.",
+          "delivery": "V35 524ee2c82d4da682 active,198 source/3047 assets,31 settings unchanged,both snapshots verified.",
+          "evidence": "reports/THEME_PREVIEW_LABELS_2026-12-19.md",
+          "next_action": "Current filename/resource semantics,tooltip fidelity,main-sheet clipping and broader app theme inheritance;no missing-release inheritance."
         }
       }
     },
