@@ -463,9 +463,9 @@ def build_window(assets=None):
         def load_theme_art(self):
             if not assets or not(assets/'wordpad-color-roles.json').is_file():return
             import json
-            from win95lx.control_panel.property_frames import load
+            from win95lx.control_panel.wordpad_art import load
             document=json.loads((assets/'wordpad-color-roles.json').read_bytes());names=tuple(sorted(document['frames']))
-            self._theme_art=load(assets,names,[self.art_image(name)for name in names],catalogue='wordpad-color-roles.json')
+            self._theme_art=load(assets,names,[self.art_image(name)for name in names])
             self._theme_art_index={name:index for index,name in enumerate(names)}
 
         def paint_art(self,p,name,original,x=0,y=0):

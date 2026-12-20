@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "WordPad4.00.950.0; three prepared OSR2.5 configurations independently; exact-source two-vector control role planes. No RTM/OSR1 or whole-app acceptance.",
+  "scope": "WordPad4.00.950.0; three prepared OSR2.5 configurations independently; exact-source two-vector control role planes. No RTM/OSR1 or whole-app acceptance. Ruler/editor-top cached birth device indices and XOR birth ButtonText are separately qualified by fresh-vector and causal ink/palette sequences.",
   "references": {
     "classic:empty": {
       "stock": {
@@ -153,7 +153,124 @@
     "private/wordpad-theme-colors-20261219/native-versions/native-plus/WORDPAD.EXE": "75d4bf611b107df98b7ee3d15755e0b5baa10534fb5e2ac2babed05c608193ea",
     "private/wordpad-theme-colors-20261219/native-versions/native-plus/RICHED32.DLL": "73d1bc415994d52c0b0f6f98f7571ac83a624b466093f730fdd80ef2020819bd",
     "private/wordpad-theme-colors-20261219/native-versions/native-plus/VERSIONS.JSN": "afbc622ed1f45ed7aab13dd629d19e70d7eb45c5abddb8a53a88a3a6ae8fb42a",
-    "private/wordpad-theme-colors-20261219/native-versions/native-plus/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e"
+    "private/wordpad-theme-colors-20261219/native-versions/native-plus/restored.json": "d00050242db73b5fbb41059660c08015f6af3f7760b9f04b460bedb595fa815e",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-stock.png": "823498d4e4b2d3c5c283debcccc7f5facaff74ed52eb9928674c0264b2b5d660",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/stock.json": "c34410e5ed0f4f087eec447a8148f483efba0cc5595f8115fb7c7da93c17c41d",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-cal1.png": "d1727276dc7bf6766e8bab16822723219c5bbe0254cdbdafcc717cde4568b42b",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/cal1.json": "7167552f79edb7bce60a3c00c8429d4eb785dff3aa1646d68818d53d8e3ce9ed",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-cal2.png": "acbfb1b20dfb898f05e30e375dc81a789dff89bfdf01adb013e0a89eb151011a",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/cal2.json": "dd60dc6cdab1a9fc5f151bf641ece735e3237888097f35ca28c1b99c7692cdf8",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/probe.c": "233f675a1aac72d20e98846d65d6598c327f7c3044f107763498dccaaabca1b0",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/capture.py": "c9158e49289f6553595b0adfc52ba824ca13d759512718df5de3d162d1afa9d3",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/build.py": "d363a6cf6ae20fbb56f7e6edefef615894215d8a06d0ec7c8ed634745708539f",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/build-receipt.json": "b1236e769c520dc61c0976feac2a9d7dc77fc740171b80a7c0c6620c24f8cbb8",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/restore-diff.json": "8f2bbc64dc0669f3a95d85f66cdbba712983ee7ec549d361567f5d4313fb9f8f",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/receipt.json": "3a07c2094c5c010039624f3fee79c4e21f319ca1c3888103e98dd1c1d24d108d",
+    "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/done.json": "c243cdaf689163d5760d8c31ae3e27c8c10548595f44c2e9d7ce7c4355523705",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-stock.png": "b52af2e28bcf96625e59e4bfe796245e7506aa2869d60f52ff17b65eff71ec37",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/stock.json": "1bc4b2a09cb071a9c68c533e3d26694e980aef7a21d68f197eaaca73368e4456",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-cal1.png": "dfce806f15ddffee5d4e2fdcad7b6e4f4ba6f5f69be07c7c211d22ee8b045a6a",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/cal1.json": "b8912c4e6b0405fe6474cc664b058587150727809ed3412cb92253f87eca58ea",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-cal2.png": "2ac1fb9732afda3c76dfb1bfa8fa86d5747522cc68abf95852565844bd9fb620",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/cal2.json": "e9166777f8e0954e351c7fcf0a8fcb44b1281688ec8fbf613c4d1c9847d9a5e3",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/probe.c": "7069126cc67a033bb61947eee6031790e236f3e3061fe35ff6e9b8fd21062c15",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/capture.py": "1d3fa5f67ad33307eb84b05e0d9cd9ea1eaabdf1ebc02f6395415dd2d0f84132",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/build.py": "bee4def1b85085bb94c0371516d3247d20d88ad3e1bbef7a70483ba1c99faa80",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/build-receipt.json": "56abbd3fc868d9ec71028440ccf0477c9b5cbcea780a793e9ed4bafc43cd6baf",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/restore-diff.json": "b045bee38cb340b27e3a57897d5065bf0a7a267e5eb6bc47ca54b2ce4c06aba1",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/receipt.json": "ee71da0d8dfadf3d63a338dba648d7963a5adf843562b612829cff957ba5f1d5",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/done.json": "18f640fbae5f55da3c424feba5fb063779501547d4981097ca2c2df61e0456ca",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-stock.png": "9bc5aedc44598eff7c39fa16e3ae65f48706805e351b1980fe67d6c0970fb36d",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/stock.json": "978dc012b4f348ad3c0d2da806b960ed8dc18f06a0eb17586c488f0eb63d7723",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-cal1.png": "9256fe6e07681b73614d7117ffca187a9fd309d26c484d4e2dca80d207ac64c7",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal1.json": "17637fb80d939087c2f70b55ac4adca2c68c4d66b2b58992a06b6d36f9d8d501",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-cal2.png": "0775e35a36073496f1d60178ba265c1e171baa5e95b2e314b78f81c59c69d9f3",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal2.json": "fbe75817a665b035140c80e7d3763b93aa27b60799d57a7498ac23e4334e864d",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/probe.c": "2d188f193f42bd570f704b7704b5ceb83fddac62d82b6e5d6f861e173bdf0d61",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/capture.py": "ea97ffce60952bb55c9e5ae8efa933fa53a449aba027c12835443d273146cc0e",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/build.py": "cce3534919eb87a63e074963751b57f2c2fd6391f1d0f17fedb638677ab5cbe5",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/build-receipt.json": "e417db974a1d7edd6c4c1e4a780fb42b1375657c4031371b3d65e8de23d7bf63",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/restore-diff.json": "0c228d60fb3ae35025025b039470bef1d02689909600fb54e535d1c124e07613",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/receipt.json": "a91b222e3afa01703b967088730bfcc4181922fe3cba7ada7f0b63d47bcd93cf",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/done.json": "005b03c382e96de399263d63ee2d3128e9d17a7e921717b15085f60f0a73bb75",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-stock.png": "d010835abb9642805a773a724360db7d52f8d2561258b6bd81361c411a646ad9",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/stock.json": "5e067ac7c7479345a471b078496e284e0e017663122ad47a1077a20335b5703b",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-cal1.png": "eafaaa4f98b703195f2d5370d0b0134dcc994a1ae6b929da0b576acb3188ea5a",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/cal1.json": "2f0b88a128b0caa91c1a2b2aacaea90e139c75d28c1f7926fda3b974081fb852",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-cal2.png": "ff4aae99cf395eff3733bb47dabc11333d865b3032fd466cd0168b9567fb8d09",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/cal2.json": "ed1963c931ebe60a6c528ed04e752c065c6858c9a2c7138db71c5ef1da265c02",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/probe.c": "233f675a1aac72d20e98846d65d6598c327f7c3044f107763498dccaaabca1b0",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/capture.py": "c9158e49289f6553595b0adfc52ba824ca13d759512718df5de3d162d1afa9d3",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/build.py": "d363a6cf6ae20fbb56f7e6edefef615894215d8a06d0ec7c8ed634745708539f",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/build-receipt.json": "b1236e769c520dc61c0976feac2a9d7dc77fc740171b80a7c0c6620c24f8cbb8",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/restore-diff.json": "c4019422f1b060c25d3488f668a20f61b9ecb8d0c432ce5be37f63562ca6159f",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/receipt.json": "79fd5c1bb5c5199e98c6fecaff9ec850ad583d9f81f243073afddcf55211da11",
+    "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/done.json": "c243cdaf689163d5760d8c31ae3e27c8c10548595f44c2e9d7ce7c4355523705",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-stock.png": "f2261e537c1a50c04f985826989b76ddb8a1bf3671a20aeba20f3f28c5ade80f",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/stock.json": "709b66dcee3c2120c653141c3d67c4d559f4557e1c9681bcf9b022464eaf5d5d",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-cal1.png": "c058f12a6d88f29f04df103d9a5374816477e89ef3affe723404c48ca2832161",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/cal1.json": "11a0543c25429ab6aed673a596b2c2a95c626e6a2caf576fe65daf802f233b24",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-cal2.png": "b83ec70895b70e9ebd2e93c78ebfcd8b660e7b3c91942b1ee5a411db5ce5a9f8",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/cal2.json": "a2be43387f9a9f746d6735ce1ff28401538e698b2249e0fd1916b5da91486f7d",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/probe.c": "7069126cc67a033bb61947eee6031790e236f3e3061fe35ff6e9b8fd21062c15",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/capture.py": "1d3fa5f67ad33307eb84b05e0d9cd9ea1eaabdf1ebc02f6395415dd2d0f84132",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/build.py": "bee4def1b85085bb94c0371516d3247d20d88ad3e1bbef7a70483ba1c99faa80",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/build-receipt.json": "56abbd3fc868d9ec71028440ccf0477c9b5cbcea780a793e9ed4bafc43cd6baf",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/restore-diff.json": "f8e36262016b05ab5263f64dfd1cb831e25a6839d9c68346c312a633902fd4d0",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/receipt.json": "ced2ff95a7e27789fb0e75a176bb166f0e0af6b4580e0353dd4e789335ee90c8",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/done.json": "18f640fbae5f55da3c424feba5fb063779501547d4981097ca2c2df61e0456ca",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-stock.png": "b41a744f8dc5fa4273d269e0ae4013e1c9a0c6553e2a7e67e7f87a63c4c1dd4d",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/stock.json": "dd2ef4e88830b5946897f9373f6d80df6b39ca993cc4f8d7ec521c37d9152a96",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-cal1.png": "2d59c39f72caddad474ec1c0019bb130db1e0920dc209169fdd5393b19a6d029",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal1.json": "b536910c87c7462c5a2e42fb32fdb5a451bba8ae18e52eb3767f8656210df0f6",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-cal2.png": "e0965058fdeea32c5232405ec24be58f2778de6b2266741ccbbe3a38124e9a18",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal2.json": "a61b8a558d40e2b8f911f93fe11d73479b2e1d430a89fbfda87cdb88f4c797cf",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/probe.c": "2d188f193f42bd570f704b7704b5ceb83fddac62d82b6e5d6f861e173bdf0d61",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/capture.py": "ea97ffce60952bb55c9e5ae8efa933fa53a449aba027c12835443d273146cc0e",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/build.py": "cce3534919eb87a63e074963751b57f2c2fd6391f1d0f17fedb638677ab5cbe5",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/build-receipt.json": "e417db974a1d7edd6c4c1e4a780fb42b1375657c4031371b3d65e8de23d7bf63",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/restore-diff.json": "c47a1216e19589fbc16af8af934137231ad5acd6c3d315ac74e326f673a17468",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/receipt.json": "0820ab9185f2b0a91fc81c7de66683130b4cf9014c4f1ceba3079a87a16fe342",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/done.json": "005b03c382e96de399263d63ee2d3128e9d17a7e921717b15085f60f0a73bb75",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-stock.png": "4e5e3bdfbde8e77d1b829d5b22b2a9df042aec32740ffc309b51f75a8e3e7af4",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/stock.json": "7378aa93424ea25baa51d27d27e98550ef8c5c410512dad42faec843544225c1",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-cal1.png": "f3310f1670fd8c39ddfcf9cbcb2e6cdeb2f20e7a70a0d6d64c69eea62c9fff58",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/cal1.json": "4828ec06ec1881f7f21e959d78a0a05e854fb5048eb34760b64839b3adee2041",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-cal2.png": "0ac3ba89198ec0f88b012d4da7c8dfb92992b2c1c63d88be069a027d725fc5d1",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/cal2.json": "e9d08b66e90f8abeb3817b2254ddaf9357bdba6a9791fb87a72bf0168cb234c1",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/probe.c": "233f675a1aac72d20e98846d65d6598c327f7c3044f107763498dccaaabca1b0",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/capture.py": "c9158e49289f6553595b0adfc52ba824ca13d759512718df5de3d162d1afa9d3",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/build.py": "d363a6cf6ae20fbb56f7e6edefef615894215d8a06d0ec7c8ed634745708539f",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/build-receipt.json": "b1236e769c520dc61c0976feac2a9d7dc77fc740171b80a7c0c6620c24f8cbb8",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/restore-diff.json": "ac4b859cc28a54bbcc56a75f58f720fd2c7b155c0520c94d2d7d52e0de929fc0",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/receipt.json": "26e287b2003972cbdbb6710e662c94fde5a56d82c6cf442342ca654dced3af12",
+    "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/done.json": "c243cdaf689163d5760d8c31ae3e27c8c10548595f44c2e9d7ce7c4355523705",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-stock.png": "aa3a3b7952008cc78a763a634c2a4be7b147a25ce790a5623382ec70851639eb",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/stock.json": "6e45988f55d5a2a6f2205b44233c9d852a2ce957c06eb1bc3a68931c7f8d8209",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-cal1.png": "ea4e1eb903e314215887de6f789fca8d30d568417f7fed1ec6a54116593a22ab",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/cal1.json": "5402aaa15fddb21b83d2135f78264a8ed24e72677b4c5005a7c975a154dbf1c8",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-cal2.png": "4db89121faf1420a5183ffa62f5305611c2c0d0e6027cdd25110af20975f0f45",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/cal2.json": "fd21e0d58e03cb8574e121625cfd23fea61bab8d7ea75bf69888e2ef97eb5c0f",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/probe.c": "7069126cc67a033bb61947eee6031790e236f3e3061fe35ff6e9b8fd21062c15",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/capture.py": "1d3fa5f67ad33307eb84b05e0d9cd9ea1eaabdf1ebc02f6395415dd2d0f84132",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/build.py": "bee4def1b85085bb94c0371516d3247d20d88ad3e1bbef7a70483ba1c99faa80",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/build-receipt.json": "56abbd3fc868d9ec71028440ccf0477c9b5cbcea780a793e9ed4bafc43cd6baf",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/restore-diff.json": "9b617ad049fcb686324c5b04f55a282fc1271324d21c41d751de732c33076d4c",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/receipt.json": "5d86ba811791b25033d7e1bf721997b8d5c842fdfb8fdf5c15e1bea0e2c1f451",
+    "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/done.json": "18f640fbae5f55da3c424feba5fb063779501547d4981097ca2c2df61e0456ca",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-stock.png": "979deb234d6ae230943b77c53204e17aa94ee47588439d873960c3b2d3b89e1f",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/stock.json": "9393688c47dcc7fdcf448b5ec2ad42fee864368a57377197506f953ee4a97f54",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-cal1.png": "3ff25f547be1ba1dc03bcf87f9edeaed1136fab31bd0cecaad9a60b1f69dd342",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal1.json": "8ba9a81cdebd94da5ad6ac66efc059841aac819669748422fa8cb89395fa332c",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-cal2.png": "2f0315b21d6aa568e826698eac4bd31e21d74e11b0edfc04ac11db35068ef565",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal2.json": "0b11cec9e8de7a3e18fb68e51cddc4dabe50fb7c12a3f44ba56eddd8efc1a6f3",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/probe.c": "2d188f193f42bd570f704b7704b5ceb83fddac62d82b6e5d6f861e173bdf0d61",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/capture.py": "ea97ffce60952bb55c9e5ae8efa933fa53a449aba027c12835443d273146cc0e",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/build.py": "cce3534919eb87a63e074963751b57f2c2fd6391f1d0f17fedb638677ab5cbe5",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/build-receipt.json": "e417db974a1d7edd6c4c1e4a780fb42b1375657c4031371b3d65e8de23d7bf63",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/restore-diff.json": "fc61df73294cf25e6ec0c8b8a41fd790b12d4c77d98b17a7f1fa2e3bd7a05324",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/receipt.json": "c13651b23c780009c13fb048ba6d1778e5ec055142046e94860d8c251c64cd34",
+    "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/done.json": "005b03c382e96de399263d63ee2d3128e9d17a7e921717b15085f60f0a73bb75"
   },
   "items": {
     "wordpad-native-disabled-copy.png": {
@@ -1109,6 +1226,388 @@
           "origin": [
             324,
             115
+          ]
+        }
+      }
+    }
+  },
+  "lifetimes": {
+    "wordpad-native-ruler.png": {
+      "profiles": {
+        "classic": {
+          "fresh": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-stock.png",
+              "image_sha256": "823498d4e4b2d3c5c283debcccc7f5facaff74ed52eb9928674c0264b2b5d660",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/stock.json",
+              "metadata_sha256": "c34410e5ed0f4f087eec447a8148f483efba0cc5595f8115fb7c7da93c17c41d"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-cal1.png",
+              "image_sha256": "d1727276dc7bf6766e8bab16822723219c5bbe0254cdbdafcc717cde4568b42b",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/cal1.json",
+              "metadata_sha256": "7167552f79edb7bce60a3c00c8429d4eb785dff3aa1646d68818d53d8e3ce9ed"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-cal2.png",
+              "image_sha256": "acbfb1b20dfb898f05e30e375dc81a789dff89bfdf01adb013e0a89eb151011a",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/cal2.json",
+              "metadata_sha256": "dd60dc6cdab1a9fc5f151bf641ece735e3237888097f35ca28c1b99c7692cdf8"
+            }
+          ],
+          "ink": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-stock.png",
+              "image_sha256": "b52af2e28bcf96625e59e4bfe796245e7506aa2869d60f52ff17b65eff71ec37",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/stock.json",
+              "metadata_sha256": "1bc4b2a09cb071a9c68c533e3d26694e980aef7a21d68f197eaaca73368e4456"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-cal1.png",
+              "image_sha256": "dfce806f15ddffee5d4e2fdcad7b6e4f4ba6f5f69be07c7c211d22ee8b045a6a",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/cal1.json",
+              "metadata_sha256": "b8912c4e6b0405fe6474cc664b058587150727809ed3412cb92253f87eca58ea"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-cal2.png",
+              "image_sha256": "2ac1fb9732afda3c76dfb1bfa8fa86d5747522cc68abf95852565844bd9fb620",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/cal2.json",
+              "metadata_sha256": "e9166777f8e0954e351c7fcf0a8fcb44b1281688ec8fbf613c4d1c9847d9a5e3"
+            }
+          ],
+          "palette": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-stock.png",
+              "image_sha256": "9bc5aedc44598eff7c39fa16e3ae65f48706805e351b1980fe67d6c0970fb36d",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/stock.json",
+              "metadata_sha256": "978dc012b4f348ad3c0d2da806b960ed8dc18f06a0eb17586c488f0eb63d7723"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-cal1.png",
+              "image_sha256": "9256fe6e07681b73614d7117ffca187a9fd309d26c484d4e2dca80d207ac64c7",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal1.json",
+              "metadata_sha256": "17637fb80d939087c2f70b55ac4adca2c68c4d66b2b58992a06b6d36f9d8d501"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-cal2.png",
+              "image_sha256": "0775e35a36073496f1d60178ba265c1e171baa5e95b2e314b78f81c59c69d9f3",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal2.json",
+              "metadata_sha256": "fbe75817a665b035140c80e7d3763b93aa27b60799d57a7498ac23e4334e864d"
+            }
+          ]
+        },
+        "ie4": {
+          "fresh": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-stock.png",
+              "image_sha256": "d010835abb9642805a773a724360db7d52f8d2561258b6bd81361c411a646ad9",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/stock.json",
+              "metadata_sha256": "5e067ac7c7479345a471b078496e284e0e017663122ad47a1077a20335b5703b"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-cal1.png",
+              "image_sha256": "eafaaa4f98b703195f2d5370d0b0134dcc994a1ae6b929da0b576acb3188ea5a",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/cal1.json",
+              "metadata_sha256": "2f0b88a128b0caa91c1a2b2aacaea90e139c75d28c1f7926fda3b974081fb852"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-cal2.png",
+              "image_sha256": "ff4aae99cf395eff3733bb47dabc11333d865b3032fd466cd0168b9567fb8d09",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/cal2.json",
+              "metadata_sha256": "ed1963c931ebe60a6c528ed04e752c065c6858c9a2c7138db71c5ef1da265c02"
+            }
+          ],
+          "ink": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-stock.png",
+              "image_sha256": "f2261e537c1a50c04f985826989b76ddb8a1bf3671a20aeba20f3f28c5ade80f",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/stock.json",
+              "metadata_sha256": "709b66dcee3c2120c653141c3d67c4d559f4557e1c9681bcf9b022464eaf5d5d"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-cal1.png",
+              "image_sha256": "c058f12a6d88f29f04df103d9a5374816477e89ef3affe723404c48ca2832161",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/cal1.json",
+              "metadata_sha256": "11a0543c25429ab6aed673a596b2c2a95c626e6a2caf576fe65daf802f233b24"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-cal2.png",
+              "image_sha256": "b83ec70895b70e9ebd2e93c78ebfcd8b660e7b3c91942b1ee5a411db5ce5a9f8",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/cal2.json",
+              "metadata_sha256": "a2be43387f9a9f746d6735ce1ff28401538e698b2249e0fd1916b5da91486f7d"
+            }
+          ],
+          "palette": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-stock.png",
+              "image_sha256": "b41a744f8dc5fa4273d269e0ae4013e1c9a0c6553e2a7e67e7f87a63c4c1dd4d",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/stock.json",
+              "metadata_sha256": "dd2ef4e88830b5946897f9373f6d80df6b39ca993cc4f8d7ec521c37d9152a96"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-cal1.png",
+              "image_sha256": "2d59c39f72caddad474ec1c0019bb130db1e0920dc209169fdd5393b19a6d029",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal1.json",
+              "metadata_sha256": "b536910c87c7462c5a2e42fb32fdb5a451bba8ae18e52eb3767f8656210df0f6"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-cal2.png",
+              "image_sha256": "e0965058fdeea32c5232405ec24be58f2778de6b2266741ccbbe3a38124e9a18",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal2.json",
+              "metadata_sha256": "a61b8a558d40e2b8f911f93fe11d73479b2e1d430a89fbfda87cdb88f4c797cf"
+            }
+          ]
+        },
+        "plus": {
+          "fresh": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-stock.png",
+              "image_sha256": "4e5e3bdfbde8e77d1b829d5b22b2a9df042aec32740ffc309b51f75a8e3e7af4",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/stock.json",
+              "metadata_sha256": "7378aa93424ea25baa51d27d27e98550ef8c5c410512dad42faec843544225c1"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-cal1.png",
+              "image_sha256": "f3310f1670fd8c39ddfcf9cbcb2e6cdeb2f20e7a70a0d6d64c69eea62c9fff58",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/cal1.json",
+              "metadata_sha256": "4828ec06ec1881f7f21e959d78a0a05e854fb5048eb34760b64839b3adee2041"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-cal2.png",
+              "image_sha256": "0ac3ba89198ec0f88b012d4da7c8dfb92992b2c1c63d88be069a027d725fc5d1",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/cal2.json",
+              "metadata_sha256": "e9d08b66e90f8abeb3817b2254ddaf9357bdba6a9791fb87a72bf0168cb234c1"
+            }
+          ],
+          "ink": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-stock.png",
+              "image_sha256": "aa3a3b7952008cc78a763a634c2a4be7b147a25ce790a5623382ec70851639eb",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/stock.json",
+              "metadata_sha256": "6e45988f55d5a2a6f2205b44233c9d852a2ce957c06eb1bc3a68931c7f8d8209"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-cal1.png",
+              "image_sha256": "ea4e1eb903e314215887de6f789fca8d30d568417f7fed1ec6a54116593a22ab",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/cal1.json",
+              "metadata_sha256": "5402aaa15fddb21b83d2135f78264a8ed24e72677b4c5005a7c975a154dbf1c8"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-cal2.png",
+              "image_sha256": "4db89121faf1420a5183ffa62f5305611c2c0d0e6027cdd25110af20975f0f45",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/cal2.json",
+              "metadata_sha256": "fd21e0d58e03cb8574e121625cfd23fea61bab8d7ea75bf69888e2ef97eb5c0f"
+            }
+          ],
+          "palette": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-stock.png",
+              "image_sha256": "979deb234d6ae230943b77c53204e17aa94ee47588439d873960c3b2d3b89e1f",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/stock.json",
+              "metadata_sha256": "9393688c47dcc7fdcf448b5ec2ad42fee864368a57377197506f953ee4a97f54"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-cal1.png",
+              "image_sha256": "3ff25f547be1ba1dc03bcf87f9edeaed1136fab31bd0cecaad9a60b1f69dd342",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal1.json",
+              "metadata_sha256": "8ba9a81cdebd94da5ad6ac66efc059841aac819669748422fa8cb89395fa332c"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-cal2.png",
+              "image_sha256": "2f0315b21d6aa568e826698eac4bd31e21d74e11b0edfc04ac11db35068ef565",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal2.json",
+              "metadata_sha256": "0b11cec9e8de7a3e18fb68e51cddc4dabe50fb7c12a3f44ba56eddd8efc1a6f3"
+            }
+          ]
+        }
+      }
+    },
+    "wordpad-native-editor-top.png": {
+      "profiles": {
+        "classic": {
+          "fresh": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-stock.png",
+              "image_sha256": "823498d4e4b2d3c5c283debcccc7f5facaff74ed52eb9928674c0264b2b5d660",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/stock.json",
+              "metadata_sha256": "c34410e5ed0f4f087eec447a8148f483efba0cc5595f8115fb7c7da93c17c41d"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-cal1.png",
+              "image_sha256": "d1727276dc7bf6766e8bab16822723219c5bbe0254cdbdafcc717cde4568b42b",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/cal1.json",
+              "metadata_sha256": "7167552f79edb7bce60a3c00c8429d4eb785dff3aa1646d68818d53d8e3ce9ed"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/state-cal2.png",
+              "image_sha256": "acbfb1b20dfb898f05e30e375dc81a789dff89bfdf01adb013e0a89eb151011a",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/classic-fresh1/cal2.json",
+              "metadata_sha256": "dd60dc6cdab1a9fc5f151bf641ece735e3237888097f35ca28c1b99c7692cdf8"
+            }
+          ],
+          "ink": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-stock.png",
+              "image_sha256": "b52af2e28bcf96625e59e4bfe796245e7506aa2869d60f52ff17b65eff71ec37",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/stock.json",
+              "metadata_sha256": "1bc4b2a09cb071a9c68c533e3d26694e980aef7a21d68f197eaaca73368e4456"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-cal1.png",
+              "image_sha256": "dfce806f15ddffee5d4e2fdcad7b6e4f4ba6f5f69be07c7c211d22ee8b045a6a",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/cal1.json",
+              "metadata_sha256": "b8912c4e6b0405fe6474cc664b058587150727809ed3412cb92253f87eca58ea"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/state-cal2.png",
+              "image_sha256": "2ac1fb9732afda3c76dfb1bfa8fa86d5747522cc68abf95852565844bd9fb620",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/classic-cache1/cal2.json",
+              "metadata_sha256": "e9166777f8e0954e351c7fcf0a8fcb44b1281688ec8fbf613c4d1c9847d9a5e3"
+            }
+          ],
+          "palette": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-stock.png",
+              "image_sha256": "9bc5aedc44598eff7c39fa16e3ae65f48706805e351b1980fe67d6c0970fb36d",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/stock.json",
+              "metadata_sha256": "978dc012b4f348ad3c0d2da806b960ed8dc18f06a0eb17586c488f0eb63d7723"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-cal1.png",
+              "image_sha256": "9256fe6e07681b73614d7117ffca187a9fd309d26c484d4e2dca80d207ac64c7",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal1.json",
+              "metadata_sha256": "17637fb80d939087c2f70b55ac4adca2c68c4d66b2b58992a06b6d36f9d8d501"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/state-cal2.png",
+              "image_sha256": "0775e35a36073496f1d60178ba265c1e171baa5e95b2e314b78f81c59c69d9f3",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/classic-palette3/cal2.json",
+              "metadata_sha256": "fbe75817a665b035140c80e7d3763b93aa27b60799d57a7498ac23e4334e864d"
+            }
+          ]
+        },
+        "ie4": {
+          "fresh": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-stock.png",
+              "image_sha256": "d010835abb9642805a773a724360db7d52f8d2561258b6bd81361c411a646ad9",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/stock.json",
+              "metadata_sha256": "5e067ac7c7479345a471b078496e284e0e017663122ad47a1077a20335b5703b"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-cal1.png",
+              "image_sha256": "eafaaa4f98b703195f2d5370d0b0134dcc994a1ae6b929da0b576acb3188ea5a",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/cal1.json",
+              "metadata_sha256": "2f0b88a128b0caa91c1a2b2aacaea90e139c75d28c1f7926fda3b974081fb852"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/state-cal2.png",
+              "image_sha256": "ff4aae99cf395eff3733bb47dabc11333d865b3032fd466cd0168b9567fb8d09",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/ie4-fresh1/cal2.json",
+              "metadata_sha256": "ed1963c931ebe60a6c528ed04e752c065c6858c9a2c7138db71c5ef1da265c02"
+            }
+          ],
+          "ink": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-stock.png",
+              "image_sha256": "f2261e537c1a50c04f985826989b76ddb8a1bf3671a20aeba20f3f28c5ade80f",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/stock.json",
+              "metadata_sha256": "709b66dcee3c2120c653141c3d67c4d559f4557e1c9681bcf9b022464eaf5d5d"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-cal1.png",
+              "image_sha256": "c058f12a6d88f29f04df103d9a5374816477e89ef3affe723404c48ca2832161",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/cal1.json",
+              "metadata_sha256": "11a0543c25429ab6aed673a596b2c2a95c626e6a2caf576fe65daf802f233b24"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/state-cal2.png",
+              "image_sha256": "b83ec70895b70e9ebd2e93c78ebfcd8b660e7b3c91942b1ee5a411db5ce5a9f8",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/ie4-cache1/cal2.json",
+              "metadata_sha256": "a2be43387f9a9f746d6735ce1ff28401538e698b2249e0fd1916b5da91486f7d"
+            }
+          ],
+          "palette": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-stock.png",
+              "image_sha256": "b41a744f8dc5fa4273d269e0ae4013e1c9a0c6553e2a7e67e7f87a63c4c1dd4d",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/stock.json",
+              "metadata_sha256": "dd2ef4e88830b5946897f9373f6d80df6b39ca993cc4f8d7ec521c37d9152a96"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-cal1.png",
+              "image_sha256": "2d59c39f72caddad474ec1c0019bb130db1e0920dc209169fdd5393b19a6d029",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal1.json",
+              "metadata_sha256": "b536910c87c7462c5a2e42fb32fdb5a451bba8ae18e52eb3767f8656210df0f6"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/state-cal2.png",
+              "image_sha256": "e0965058fdeea32c5232405ec24be58f2778de6b2266741ccbbe3a38124e9a18",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/ie4-palette3/cal2.json",
+              "metadata_sha256": "a61b8a558d40e2b8f911f93fe11d73479b2e1d430a89fbfda87cdb88f4c797cf"
+            }
+          ]
+        },
+        "plus": {
+          "fresh": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-stock.png",
+              "image_sha256": "4e5e3bdfbde8e77d1b829d5b22b2a9df042aec32740ffc309b51f75a8e3e7af4",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/stock.json",
+              "metadata_sha256": "7378aa93424ea25baa51d27d27e98550ef8c5c410512dad42faec843544225c1"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-cal1.png",
+              "image_sha256": "f3310f1670fd8c39ddfcf9cbcb2e6cdeb2f20e7a70a0d6d64c69eea62c9fff58",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/cal1.json",
+              "metadata_sha256": "4828ec06ec1881f7f21e959d78a0a05e854fb5048eb34760b64839b3adee2041"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/state-cal2.png",
+              "image_sha256": "0ac3ba89198ec0f88b012d4da7c8dfb92992b2c1c63d88be069a027d725fc5d1",
+              "metadata": "private/wordpad-theme-colors-20261219/native-fresh/plus-fresh1/cal2.json",
+              "metadata_sha256": "e9d08b66e90f8abeb3817b2254ddaf9357bdba6a9791fb87a72bf0168cb234c1"
+            }
+          ],
+          "ink": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-stock.png",
+              "image_sha256": "aa3a3b7952008cc78a763a634c2a4be7b147a25ce790a5623382ec70851639eb",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/stock.json",
+              "metadata_sha256": "6e45988f55d5a2a6f2205b44233c9d852a2ce957c06eb1bc3a68931c7f8d8209"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-cal1.png",
+              "image_sha256": "ea4e1eb903e314215887de6f789fca8d30d568417f7fed1ec6a54116593a22ab",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/cal1.json",
+              "metadata_sha256": "5402aaa15fddb21b83d2135f78264a8ed24e72677b4c5005a7c975a154dbf1c8"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/state-cal2.png",
+              "image_sha256": "4db89121faf1420a5183ffa62f5305611c2c0d0e6027cdd25110af20975f0f45",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-ink/plus-cache1/cal2.json",
+              "metadata_sha256": "fd21e0d58e03cb8574e121625cfd23fea61bab8d7ea75bf69888e2ef97eb5c0f"
+            }
+          ],
+          "palette": [
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-stock.png",
+              "image_sha256": "979deb234d6ae230943b77c53204e17aa94ee47588439d873960c3b2d3b89e1f",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/stock.json",
+              "metadata_sha256": "9393688c47dcc7fdcf448b5ec2ad42fee864368a57377197506f953ee4a97f54"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-cal1.png",
+              "image_sha256": "3ff25f547be1ba1dc03bcf87f9edeaed1136fab31bd0cecaad9a60b1f69dd342",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal1.json",
+              "metadata_sha256": "8ba9a81cdebd94da5ad6ac66efc059841aac819669748422fa8cb89395fa332c"
+            },
+            {
+              "image": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/state-cal2.png",
+              "image_sha256": "2f0315b21d6aa568e826698eac4bd31e21d74e11b0edfc04ac11db35068ef565",
+              "metadata": "private/wordpad-theme-colors-20261219/native-cache-palette/plus-palette4/cal2.json",
+              "metadata_sha256": "0b11cec9e8de7a3e18fb68e51cddc4dabe50fb7c12a3f44ba56eddd8efc1a6f3"
+            }
           ]
         }
       }

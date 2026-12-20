@@ -660,9 +660,9 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Shared application; no speculative per-release UI fork",
-      "validation": "Native WordPad4.0.950.0 and RichEd32 4.0.834.839 identified in all three OSR2.5 references;261 prepared-art comparisons pass, fresh gate fails1566 pixels; whole-window candidate7490 different pixels.",
+      "validation": "Three OSR2.5 native lifetime sequences;882 prepared-art comparisons/994968pixels exact. Candidate5 ordinary UID1001 launch and XTest edit preservation pass;whole-window still7490 pixels different.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
-      "next_action": "Resolve cached birth-color semantics and font/border discrepancies before all-preset/scaling/input acceptance; no release inheritance.",
+      "next_action": "Caption/menu/status font and border ownership,matched fresh full-window evidence,all13 presets at800/1280 and modern scaling/input/lifecycle;truecolor/dither/cross-mode lifetime unqualified.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],

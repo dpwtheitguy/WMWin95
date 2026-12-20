@@ -643,7 +643,7 @@
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "Fresh-window cached ruler colors, caption/menu/status fonts, borders, all-preset input/persistence and scaling remain unaccepted; isolated candidate only."
+      "remaining": "Recorded8-bit fresh ruler lifetime defect corrected;caption/menu/status fonts,borders,all-preset input/persistence and scaling remain unaccepted. Candidate5 isolated guest only;visibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",

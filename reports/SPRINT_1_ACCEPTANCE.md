@@ -634,3 +634,6 @@ Final source200 shared-sheet/focus candidate:18 exact native row/input compariso
 
 
 20 December WordPad checkpoint: native role staging and ordinary guest candidate reduce settled whole-window mismatch to7490 pixels;261 prepared-art comparisons pass259110 pixels. Fresh-window discovery still fails1566 pixels and holds publication.26 targeted tests pass; warm ruler callback median49.83µs→2.70µs. No full applet/theme/scaling acceptance; visibleV38 unchanged. See WORDPAD_THEME_COLORS_2026-12-20.md.
+
+
+WordPad lifetime follow-up: native birth-device-index/XOR marker defect corrected;882 prepared runtime-art comparisons pass994968 pixels,including previously failing fresh states. Candidate5 ordinary nonadmin guest launch and XTest edit/selection/clipboard preservation across themes pass;source202/assets3099 verified.19 WordPad tests pass. Whole-window7490-pixel font/border failure remains;visibleV38 unchanged. See WORDPAD_THEME_COLORS_2026-12-20.md.

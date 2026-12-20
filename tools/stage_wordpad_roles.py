@@ -7,12 +7,75 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools')]
 from pixels import read
 from win95lx.control_panel.theme_preferences import native_256_component
+from win95lx.control_panel.system_colors import SystemColors
+from win95lx.apps.theme_frame import SYSTEM_COLORS
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def checked(root,name,expected):
  path=root/name
  if digest(path)!=expected:raise ValueError('WordPad reference changed: '+name)
  return path
+
+def lifetime_planes(root,spec,originals,planes,capture):
+ """Derive birth/XOR coordinates from independent fresh-window vectors.
+
+ Also check causal born-green/live-red/born-red and born-custom/live-default/
+ born-default captures. These distinguish cached indices from logical RGB.
+ """
+ result={}
+ for asset,item in spec.get('lifetimes',{}).items():
+  w,h,original=originals[asset];profile_planes=[]
+  if set(item['profiles'])!={'classic','ie4','plus'}:raise ValueError('Missing WordPad lifetime profile.')
+  for profile,groups in item['profiles'].items():
+   loaded={}
+   for group,entries in groups.items():
+    states=[];previous=None
+    for entry in entries:
+     meta=json.loads(checked(root,entry['metadata'],entry['metadata_sha256']).read_bytes())
+     sw,sh,pixels=capture(entry['image'],entry['image_sha256'])
+     if meta['screen']!=[800,600]or(sw,sh)!=(800,600)or meta['window']!=[80,65,600,411]or meta['bpp']!=8 or meta['dpi']!=96 or meta['lcid']!=1033 or meta['os']!=[4,0,1111]:raise ValueError('Mismatched WordPad lifetime conditions.')
+     colors={role:tuple((value>>shift)&255 for shift in(0,8,16))for role,value in zip(SYSTEM_COLORS,meta['colors'])}
+     if len(meta['colors'])!=25:raise ValueError('Incomplete WordPad lifetime colors.')
+     state=SystemColors.prepare(colors,{},previous);previous=state
+     x,y=spec['items'][asset]['profiles'][profile]['origin']
+     crop=[pixel for yy in range(y,y+h)for pixel in pixels[yy*sw+x:yy*sw+x+w]]
+     states.append((colors,state,crop))
+    if len(states)!=3:raise ValueError('Incomplete WordPad lifetime sequence.')
+    loaded[group]=states
+   fresh=loaded['fresh'];birth=bytearray([254])*len(original);xor=bytearray(birth)
+   def physical(state,index):
+    if not(index<10 or index>=246):raise ValueError('Unqualified WordPad middle palette index.')
+    return tuple(native_256_component(c)for c in state.palette[index if index<10 else index-236])+(255,)
+   def role_index(state,role):
+    tile=state.indices.get(SYSTEM_COLORS[role])
+    if tile is None or len(set(tile))!=1:raise ValueError('Unqualified WordPad lifetime brush.')
+    return tile[0]
+   pairs={(physical(a[1],role_index(a[1],role)),physical(b[1],role_index(b[1],role))):role for role in range(25)for a,b in[(fresh[1],fresh[2])]}
+   if len(pairs)!=25:raise ValueError('Ambiguous WordPad lifetime vectors.')
+   for i,code in enumerate(planes[asset]):
+    values=[entry[2][i]for entry in fresh]
+    if code==254:
+     role=pairs.get(tuple(values[1:]),254)
+     if role!=254 and values[0]==physical(fresh[0][1],role_index(fresh[0][1],role)):birth[i]=role
+     elif any(value!=original[i]for value in values):raise ValueError('Unclassified WordPad birth coordinate.')
+    elif any(value!=physical(state,role_index(state,code))for (_,state,_),value in zip(fresh,values)):
+     if not all(value==physical(state,role_index(state,code)^role_index(state,18))for (_,state,_),value in zip(fresh,values)):raise ValueError('Unclassified WordPad XOR coordinate.')
+     xor[i]=code
+   # Independently observed sequences qualify both static cache and XOR.
+   for group,states in loaded.items():
+    born=None
+    for n,(_,state,crop)in enumerate(states):
+     if group=='fresh'or n in(0,2):born=state
+     for i,(a,b)in enumerate(zip(birth,xor)):
+      if a!=254:expected=physical(state,role_index(born,a))
+      elif b!=254:expected=physical(state,role_index(state,b)^role_index(born,18))
+      elif planes[asset][i]!=254:expected=physical(state,role_index(state,planes[asset][i]))
+      else:expected=original[i]
+      if expected!=crop[i]:raise ValueError('WordPad lifetime causal gate failed: '+asset+' '+profile+' '+group+' '+str(n)+' '+str(i))
+   profile_planes.append((bytes(birth),bytes(xor)))
+  if len(set(profile_planes))!=1:raise ValueError('WordPad lifetime profile coordinates disagree.')
+  result[asset]=profile_planes[0]
+ return result
 
 def stage(output,*,project_root=ROOT,reference=None):
  root=Path(project_root);output=Path(output);reference=Path(reference or ROOT/'config/wordpad-color-role-reference.json')
@@ -54,12 +117,21 @@ def stage(output,*,project_root=ROOT,reference=None):
    if not set(spec['items'][asset]['required_roles'])<=set(cells):raise ValueError('Missing required WordPad control role.')
    if asset in planes and planes[asset]!=cells:raise ValueError('Native profile role planes disagree: '+asset)
    planes[asset]=cells;evidence.setdefault(asset,[]).append(dict(profile=profile,reference=refid,origin=[x,y]))
+ lifetimes=lifetime_planes(root,spec,originals,planes,capture)
  frames={}
  for asset,item in spec['items'].items():
   if set(item['profiles'])!={'classic','ie4','plus'}or len(evidence.get(asset,()))!=3:raise ValueError('Missing independent WordPad profile evidence.')
   cells=planes[asset];name=asset.removesuffix('.png')+'.roles.zlib';packed=zlib.compress(bytes(cells));pending[name]=packed
   frames[asset]=dict(source_sha256=item['source_sha256'],size=item['size'],roles=name,roles_sha256=hashlib.sha256(packed).hexdigest(),required_roles=item['required_roles'],role_counts=dict(Counter(cells)),native_profiles=evidence[asset])
   records.append(dict(output=name,source=str(reference),source_sha256=digest(reference),type='INDEPENDENT_NATIVE_WORDPAD_COORDINATE_ROLES',native_profiles=evidence[asset]))
+  if asset in lifetimes:
+   lifetime=dict(operation='birth-device-indices-xor-birth-buttontext')
+   for kind,cells in zip(('birth','xor'),lifetimes[asset]):
+    file=asset.removesuffix('.png')+'.'+kind+'.zlib';packed=zlib.compress(cells);pending[file]=packed
+    lifetime[kind]=dict(file=file,sha256=hashlib.sha256(packed).hexdigest(),counts=dict(Counter(cells)))
+    records.append(dict(output=file,source=str(reference),source_sha256=digest(reference),type='INDEPENDENT_NATIVE_WORDPAD_LIFETIME_ROLES',native_profiles=sorted(spec['lifetimes'][asset]['profiles'])))
+   frames[asset]['lifetime']=lifetime
+
  document=dict(schema=1,scope=spec['scope'],reference_sha256=digest(reference),frames=frames)
  pending['wordpad-color-roles.json']=(json.dumps(document,indent=2)+'\n').encode()
  records.append(dict(output='wordpad-color-roles.json',source=str(reference),source_sha256=digest(reference),type='SOURCE_BOUND_WORDPAD_ROLE_CATALOGUE'))
