@@ -28,6 +28,8 @@ For GTK focus captures, read unobscured root-window pixels and record actual foc
 
 Preflight packaged-app launch prerequisites before a long isolated GUI matrix. Installer status authentication requires the actual active local graphical login; an owned Xvfb or same-UID systemd/runuser process does not establish that identity. A denied status read is not evidence of a service outage. Use an authenticated ordinary desktop entry for that acceptance path, keep isolated rendering evidence separately scoped, and bound unexpected modal waits with diagnostic captures/traces.
 
+Before promoting an incremental release, run `tools/check_asset_bundle.py` against the complete frozen asset tree and its external inventory, including unchanged inherited files. External hashes alone do not validate internal provenance records. A stale digest or missing member holds publication; reconcile only against independently qualified outputs and producer/source receipts, then recheck on the guest. Do not repair a manifest by blindly hashing whichever files happen to exist.
+
 Run `python3 tools/theme_consumer_audit.py` and its unit tests when introducing a GUI entry point. Register new consumers and evidence in the audit/feature ledger. This guard detects missing coverage metadata; native pixels, live effects and input tests are still required. Update sprint evidence with actual results and unresolved discrepancies. A working subset remains incomplete.
 
 Known audit priorities and current evidence live in the repository reports, rather than this skill: Web View illustration/title backgrounds, applet body colors, WordPad, Notepad, Calculator, Event Viewer and the other reproduced apps.

@@ -1,6 +1,6 @@
 # Original small Network Neighborhood artwork
 
-Setup candidate prepared; the visible user VM remains V32. Guest bundle/consumer qualification is pending. This does not complete Themes or functional-level switching.
+The scoped16px asset increment is delivered as V33; see THEME_TEST_BUILD_V33_2026-12-19.md. This does not complete Themes or functional-level switching.
 
 The original Windows95 cabinet has a native16×16,4bpp image41 in Shell32 group18. It was absent from the delivered asset bundle. A no-resize extractor has negative tests for absent small entries, mismatched dimensions and missing image references. Missing16px art must not be replaced by a scaled32px image or by the Network Control Panel applet icon.
 
@@ -15,3 +15,12 @@ The qualified producer outputs match all nine original framebuffer24×24 regions
 Nine new extractor/profile tests plus existing icon,path and cache tests total84 passing checks. Tests reject changed input hashes,wrong native DPI,missing profile inheritance and unknown selections; profile defaults retain different alpha pixels. A repeated final producer run emits byte-identical files for all three artifacts. In-process setup timings after imports are approximately0.7–1.0ms with cached filesystem inputs; these are not startup or UI response measurements. Evidence:qualified-comparison-summary.json andproducer-reproduction.json in the private packet.
 
 Next: build and validate the complete new asset inventory and provenance bindings,exercise the actual non-admin guest's loaded16px defaults/custom/reset and drawing,input,persistence and failure behavior at both viewports,then perform normal-desktop checks before incremental delivery. Current filename provenance and Visuals focus raster remain open. No larger native mode,additional release,theme palette or whole-window acceptance is inferred. RTM/retailSP1/OSR1 remain not_tested.
+
+
+## Actual guest qualification and delivery
+
+The full defaultIE4 artifact now has3047 files and3046 bound provenance records. Source198 files is byte/mode-identical to V32. UID1001 owned-X11 runs at800×600 and1280×720 pass48 actual row/input checks across current/custom/reset/reopened previews. Loaded small defaults are16×16,retain the original opaque teal pixel,and return by object identity after custom/reset. Real provider persistence/reset is distinguished from native Apply-button input. Two actual shared-Painter grids per viewport capture current/reset over gray,white,black. Twelve24×24 comparisons are exact,zero/6912pixels: six match native800 mode; six are fixed-raster compatibility at1280against native800,not full native1280-profile acceptance. Evidence archivecb4120cf31b94332b6ce4c8890a0fae3ff53b157a8f819a0b982744d65b683ac underprivate/theme-user-build-v33-20261219/.
+
+The complete inherited bundle check rejected two preparatory artifacts: a stale catalog binding and missing records for38 files previously shipped sinceV28–V30. All actual artwork/glyph bytes were already accepted and remain unchanged. The font catalog exactly matches the independently accepted66-record artifact,all66 glyph records,two label files and17 qualification inputs. Thirteen previously unrecorded glyphs also match their original exported source bytes. Twenty-five Explorer role files reproduce exactly using the current pinned source-bound producer. Only those demonstrated bindings were reconciled; no generic rehash was used to accept unknown files. The final host and guest full inventories pass. Existing stale-digest/extra-member regressions detect these classes;97 related tests pass. Failed packets remain preserved.
+
+Normal desktop Run→Themes→Previews→Visuals→Network succeeds after promotion with USB pointer coordinate/focus readback. ShellPID266805 uses the exact new pair;31 promotion-time settings entries are unchanged. Before/working VM checkpoints are verified. Filename provenance,focus raster,larger native modes,other palettes and complete Themes remain open.
