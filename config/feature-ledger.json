@@ -660,13 +660,13 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Shared application; no speculative per-release UI fork",
-      "validation": "Candidate15 existing and fresh empty Dangerous WordPad each match246600 pixels at800/1280,zero masks.981 native art comparisons and525 API answers pass;33 WordPad unit tests. Actual combo input passes, but open popup styling/focus remains a discovered defect.",
+      "validation": "Source17 existing/fresh empty Dangerous windows each exact246600 pixels at800/1280,no masks.36 WordPad tests pass. Native16-size inventory and Ctrl+A Entry behavior verified;actual custom18.5/reset10 tests pass. Open popup colors/spacing/owner activation still failed.",
       "delivery": "Existing app deployed; no new runtime functional-level switch introduced",
       "next_action": "Replace GTK combo popup with native list geometry,roles,selection and input ownership;all13 complete presets,larger metrics,typed text,persistence and modern scaling remain incomplete.",
       "source_files": [
         "src/win95lx/apps/wordpad.py"
       ],
-      "source_sha256": "7c4a24581caa1d4620a4fab73d25847da49b6c93ef441dbf8f3a417fec2b6322",
+      "source_sha256": "45b67151213c92ea6c1c48b440903d27c0ff1a21db2fa5a712192512623d981d",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -680,7 +680,12 @@
         "private/wordpad-theme-colors-20261219/official15-existing/report.json",
         "private/wordpad-theme-colors-20261219/official15-fresh/report.json",
         "private/wordpad-theme-colors-20261219/official15-1280-existing/report.json",
-        "private/wordpad-theme-colors-20261219/official15-1280-fresh/report.json"
+        "private/wordpad-theme-colors-20261219/official15-1280-fresh/report.json",
+        "private/wordpad-theme-colors-20261219/official17-existing/report.json",
+        "private/wordpad-theme-colors-20261219/official17-fresh/report.json",
+        "private/wordpad-theme-colors-20261219/official17-1280-existing/report.json",
+        "private/wordpad-theme-colors-20261219/official17-1280-fresh/report.json",
+        "private/wordpad-theme-colors-20261219/combo-native-vectors-analysis1.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -720,7 +725,7 @@
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Candidate13 settled existing empty Dangerous window matches246600 pixels at800/1280;stock800 same window exact. No fresh/all-preset/full-app inheritance. Independently qualified birth-scroll13 family/size role variants. Candidate15 existing/fresh empty Dangerous whole windows exact at800/1280,full native theme values matched. Open combo popup is visually failed;not full-app/all-theme acceptance.",
+          "scope": "Independent native stock/color-vector/NCM lifetime chrome primitives only;not whole app,all themes,scaling or functional parity. Candidate13 settled existing empty Dangerous window matches246600 pixels at800/1280;stock800 same window exact. No fresh/all-preset/full-app inheritance. Independently qualified birth-scroll13 family/size role variants. Candidate15 existing/fresh empty Dangerous whole windows exact at800/1280,full native theme values matched. Open combo popup is visually failed;not full-app/all-theme acceptance. Source17 native size inventory/Entry Ctrl+A/custom-size input fixed;empty whole-window matches retained. Popup appearance remains failed.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",

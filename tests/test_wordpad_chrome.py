@@ -126,3 +126,46 @@ class WordPadChrome(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WordPadSizeSelection(unittest.TestCase):
+    def method(self):
+        source=Path(__file__).resolve().parents[1]/'src/win95lx/apps/wordpad.py'
+        tree=ast.parse(source.read_text())
+        node=next(n for n in ast.walk(tree)if isinstance(n,ast.FunctionDef)and n.name=='sync_formatting')
+        namespace={};exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(source),'exec'),namespace)
+        return namespace['sync_formatting']
+    def test_known_size_selects_model_row_without_replacing_entry_text(self):
+        from unittest.mock import Mock
+        size=Mock();owner=NS(syncing=False,format_buttons={},pending_style=NS(half_points=20),point_sizes=(8,9,10,11),size=size)
+        self.method()(owner)
+        size.set_active.assert_called_once_with(2)
+        size.get_child.assert_not_called()
+        self.assertFalse(owner.syncing)
+    def test_custom_half_point_text_clears_stale_row_and_restores_sync_guard(self):
+        from unittest.mock import Mock
+        size=Mock();owner=NS(syncing=False,format_buttons={},pending_style=NS(half_points=37),point_sizes=(8,9,10,11),size=size)
+        self.method()(owner)
+        size.set_active.assert_called_once_with(-1)
+        size.get_child().set_text.assert_called_once_with('18.5')
+        self.assertFalse(owner.syncing)
+        size.set_active.side_effect=RuntimeError('entry unavailable')
+        with self.assertRaises(RuntimeError):self.method()(owner)
+        self.assertFalse(owner.syncing)
+
+
+class WordPadEditFocus(unittest.TestCase):
+    def test_select_all_targets_focused_entry_and_preserves_document_selection(self):
+        from unittest.mock import Mock
+        class Entry:
+            def __init__(self):self.select_region=Mock()
+        source=Path(__file__).resolve().parents[1]/'src/win95lx/apps/wordpad.py'
+        node=next(n for n in ast.walk(ast.parse(source.read_text()))if isinstance(n,ast.FunctionDef)and n.name=='select_all')
+        namespace={'Gtk':NS(Editable=Entry)};exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(source),'exec'),namespace)
+        entry=Entry();buffer=Mock();owner=NS(get_focus=lambda:entry,buffer=buffer)
+        namespace['select_all'](owner)
+        entry.select_region.assert_called_once_with(0,-1)
+        buffer.select_range.assert_not_called()
+        owner.get_focus=lambda:object()
+        namespace['select_all'](owner)
+        buffer.select_range.assert_called_once_with(buffer.get_end_iter(),buffer.get_start_iter())

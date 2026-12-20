@@ -364,7 +364,8 @@ def build_window(assets=None):
             family.set_size_request(239, 21)
             formatting.pack_start(self.native_combo(family,'family-field',240,lambda:'Times New Roman'),False,False,0)
             self.size = Gtk.ComboBoxText.new_with_entry()
-            for points in (8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72):
+            self.point_sizes=(8,9,10,11,12,14,16,18,20,22,24,26,28,36,48,72)
+            for points in self.point_sizes:
                 self.size.append_text(str(points))
             self.size.set_size_request(49,21)
             self.size.get_child().set_width_chars(3)
@@ -782,7 +783,12 @@ def build_window(assets=None):
             try:
                 for name, button in self.format_buttons.items():
                     button.set_active(getattr(self.pending_style, name))
-                self.size.get_child().set_text(f'{self.pending_style.half_points / 2:g}')
+                points=self.pending_style.half_points/2
+                if points in self.point_sizes:
+                    self.size.set_active(self.point_sizes.index(points))
+                else:
+                    self.size.set_active(-1)
+                    self.size.get_child().set_text(f'{points:g}')
             finally:
                 self.syncing = False
 
@@ -831,6 +837,10 @@ def build_window(assets=None):
             self.view.grab_focus()
 
         def select_all(self):
+            focus=self.get_focus()
+            if isinstance(focus,Gtk.Editable):
+                focus.select_region(0,-1)
+                return
             self.buffer.select_range(self.buffer.get_end_iter(), self.buffer.get_start_iter())
 
         def undo(self):
