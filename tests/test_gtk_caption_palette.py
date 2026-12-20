@@ -12,7 +12,7 @@ import cairo
 from win95lx.assets.live_regions import LiveContext
 from win95lx.control_panel.display_preferences import install_palette_filter
 from win95lx.control_panel.theme_appearance import appearance
-from win95lx.shell.widgets import Painter
+from win95lx.shell.widgets import Painter,widget_painter
 
 class Window:
     def connect(self,name,callback):self.before=callback
@@ -73,6 +73,64 @@ class CaptionPaletteTests(unittest.TestCase):
         self.window.after(self.window,self.context)
         self.assertEqual(self.pixel(5,6),(191,167,159))
         self.assertEqual(self.pixel(20,12),(204,153,153))
+    def child(self):
+        return SimpleNamespace(get_toplevel=lambda:self.window,
+            get_allocated_width=lambda:12,get_allocated_height=lambda:6)
+
+    def test_widget_painter_bounds_and_later_ordinary_overlay(self):
+        self.window.win95_register_qualified_region=self.regions.append
+        self.window.before(self.window,self.context)
+        self.context.save();self.context.translate(4,5)
+        p=widget_painter(self.child(),self.context,None)
+        p.fill(0,0,12,6,'ActiveTitle');p.fill(2,2,1,1,(7,11,19))
+        self.context.restore();self.after()
+        self.assertEqual(len(self.regions),1)
+        region=self.regions[0]
+        self.assertEqual((region.x,region.y,region.mask.get_width(),region.mask.get_height()),(4,5,12,6))
+        self.assertEqual(self.pixel(5,6),(7,11,19))
+        self.assertEqual(self.pixel(6,7),(255,255,255))
+        self.assertEqual(self.pixel(16,6),(255,255,255))
+
+    def test_stock_indexed_art_retains_only_registered_sprite_coverage(self):
+        appearance.color_state.dynamic=False
+        self.window.win95_register_qualified_region=self.regions.append
+        self.window.before(self.window,self.context)
+        self.context.translate(4,5)
+        self.assertIs(widget_painter(self.child(),self.context,None).cr,self.context)
+        p=widget_painter(self.child(),self.context,None,indexed_art=True)
+        art=cairo.ImageSurface(cairo.FORMAT_RGB24,12,6)
+        ac=cairo.Context(art);ac.set_source_rgb(7/255,11/255,19/255);ac.paint()
+        mask=cairo.ImageSurface(cairo.FORMAT_A8,12,6)
+        mc=cairo.Context(mask);mc.set_source_rgba(1,1,1,1);mc.rectangle(0,0,3,6);mc.fill()
+        p.cr.register(art,mask);p.image(art,0,0)
+        self.context.identity_matrix();self.after()
+        self.assertEqual(self.pixel(5,6),(7,11,19))
+        self.assertEqual(self.pixel(8,6),(255,255,255))
+
+    def test_toolbar_background_excludes_child_art_from_parent_coverage(self):
+        from win95lx.control_panel.wordpad_colors import draw_toolbar_background
+        colors={'ButtonFace':(7,11,19),'ButtonHilight':(23,29,31),'ButtonShadow':(37,41,43)}
+        appearance.color_state.brushes.update(colors);appearance.color_state.display.update(colors)
+        self.window.win95_register_qualified_region=self.regions.append
+        self.window.before(self.window,self.context)
+        self.context.set_source_rgb(7/255,11/255,19/255);self.context.paint()
+        self.context.save();self.context.translate(4,5)
+        p=widget_painter(self.child(),self.context,None)
+        draw_toolbar_background(p,12,6,[(3,1,5,4)])
+        self.context.restore();self.after()
+        self.assertEqual(self.pixel(5,5),colors['ButtonHilight'])
+        self.assertEqual(self.pixel(5,10),colors['ButtonShadow'])
+        self.assertEqual(self.pixel(5,7),colors['ButtonFace'])
+        self.assertEqual(self.pixel(8,7),(255,255,255))
+
+    def test_unsupported_transforms_and_missing_owner_do_not_claim_coverage(self):
+        self.window.win95_register_qualified_region=self.regions.append
+        for matrix in (cairo.Matrix(xx=1.25,yy=1.25),cairo.Matrix(x0=.5,y0=0)):
+            self.context.set_matrix(matrix)
+            self.assertIs(widget_painter(self.child(),self.context,None).cr,self.context)
+        self.context.identity_matrix();del self.window.win95_register_qualified_region
+        self.assertIs(widget_painter(self.child(),self.context,None).cr,self.context)
+        self.assertEqual(self.regions,[])
     def test_next_frame_clears_old_coverage_before_ordinary_paint(self):
         self.window.before(self.window,self.context);self.caption();self.after();self.assertTrue(self.regions)
         self.window.before(self.window,self.context);self.assertFalse(self.regions)

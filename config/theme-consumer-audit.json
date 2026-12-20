@@ -654,10 +654,11 @@
         "reports/WORDPAD_COMBO_POPUP_2026-12-20.md",
         "reports/WORDPAD_CARET_PERFORMANCE_2026-12-20.md",
         "config/entry-caret-reference.json",
-        "reports/WORDPAD_MENU_FOCUS_2026-12-20.md"
+        "reports/WORDPAD_MENU_FOCUS_2026-12-20.md",
+        "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "Source33:66 affected units,84 full-window prior-state comparisons,18 menu-field and3 first-dismissal full-window comparisons pass;native loop phases/focus and3 staged inherited pointer schemes verified. All13 full presets,remaining menu commands,default-rate alignment,long-field/clipboard/Page/repeat behavior,native larger resolutions,persistence and physical DPI/input remain incomplete. VisibleV38 unchanged."
+      "remaining": "controls2:menus/ruler23px-art/status17px HWND have52 exact row-band comparisons;36/52 toolbar bands exact. Fullwindow16/52exact;36088differences remain. Editor/frame,caption18/20icons,Travel glyph,residual toolbar art,popup/app commands,other profiles,physical/DPI and release gates incomplete. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",

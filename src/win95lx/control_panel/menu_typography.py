@@ -43,7 +43,7 @@ def draw_band_edge(p,width,height):
 def install_wordpad_headings(bar, fallback):
     """Bind qualified text to original GtkMenuItems, without event overlays."""
     from gi.repository import Gtk, Pango
-    from win95lx.shell.widgets import Painter
+    from win95lx.shell.widgets import widget_painter
     provider = Gtk.CssProvider()
     provider.load_from_data(b'''
 menubar {padding:0;min-height:0;border:0;margin:0;box-shadow:none;}
@@ -54,18 +54,7 @@ menubar > menuitem {padding:0;min-height:0;min-width:0;border:0;box-shadow:none;
     prepared_padding=[None]
     prepared_right=[0]
     def painter(widget,cr):
-        owner=widget.get_toplevel()
-        register=getattr(owner,'win95_register_qualified_region',None)
-        state=appearance.color_state
-        m=cr.get_matrix()
-        if (state is not None and state.dynamic and callable(register)
-                and(m.xx,m.yx,m.xy,m.yy)==(1,0,0,1)
-                and m.x0==int(m.x0)and m.y0==int(m.y0)):
-            from win95lx.assets.live_regions import LiveContext
-            cr=LiveContext(cr,widget.get_allocated_width(),widget.get_allocated_height(),
-                origin=(int(m.x0),int(m.y0)))
-            register(cr.region)
-        return Painter(cr,fallback)
+        return widget_painter(widget,cr,fallback)
     for item in bar.get_children():
         child = item.get_child()
         label = item.get_label()

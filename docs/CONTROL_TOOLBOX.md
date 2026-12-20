@@ -607,3 +607,14 @@ independent layers need coordinated ordering. Current WordPad menu use is1:1
 integer-device coordinates. Do not infer whole-app coverage from these masks.
 See reports/WORDPAD_LIVE_PALETTE_2026-12-20.md for the RGB-twin regression,cost
 measurements and remaining failures.
+
+`shell.widgets.widget_painter(widget,cr,font,indexed_art=False)` collects bounded
+known operations for an accessory-owned child at integer1:1 device translation.
+Prepared indexed artwork opts into `indexed_art=True`: birth device colors can
+remain nonstandard after returning to stock colors. Unknown pictures are never
+qualified by that flag; only registered PreparedFrames masks survive. Use
+`wordpad_colors.draw_toolbar_background` for the measured WordPad band roles,
+excluding every disjoint child allocation from the parent's independent plane.
+Do not paint a parent mask through child artwork or reuse it over later ordinary
+overlays. Other transforms/owners retain the existing unqualified path. See
+WORDPAD_TOOLBAR_PALETTE_2026-12-20.md for exact scope and measured added cost.

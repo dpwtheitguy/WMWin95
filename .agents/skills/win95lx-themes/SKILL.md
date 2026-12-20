@@ -53,3 +53,10 @@ bounded masks and explicit device origins;later ordinary paint must revoke
 eligibility. Do not use RGB matching,whole-widget exemptions or disable palette
 conversion. Check final guest pixels as well as isolated renderers,and measure
 added mask memory and draw cost at normal and large control widths.
+
+Independent parent/child coverage planes require explicit ownership boundaries.
+Exclude child allocations when repainting a toolbar's known background roles;
+otherwise a parent tag can incorrectly protect ordinary child image pixels.
+Test that hole with an identical-RGB ordinary image. Prepared indexed artwork
+may retain birth device colors after the logical theme returns to stock,so
+qualify its registered operation masks separately from the dynamic-theme flag.

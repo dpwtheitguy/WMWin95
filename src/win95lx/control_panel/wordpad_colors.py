@@ -43,3 +43,22 @@ def draw_editor_bottom(p,width,y):
  p.fill(0,y,width,1,'ButtonLight')
  p.fill(0,y,1,1,'ButtonShadow')
  p.fill(width-1,y,1,1,'ButtonHilight')
+
+
+def draw_toolbar_background(p,width,height,children):
+ """Paint the known band roles, excluding every child-owned rectangle.
+
+ Children are disjoint GtkBox allocations. Excluding them is essential: the
+ parent's independent coverage must never protect later ordinary child art.
+ """
+ import cairo
+ p.cr.save()
+ try:
+  p.cr.new_path();p.cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+  p.cr.rectangle(0,0,width,height)
+  for x,y,w,h in children:p.cr.rectangle(x,y,w,h)
+  p.cr.clip()
+  p.fill(0,0,width,height,'ButtonFace')
+  p.fill(0,0,width,1,'ButtonHilight')
+  p.fill(0,height-1,width,1,'ButtonShadow')
+ finally:p.cr.restore()

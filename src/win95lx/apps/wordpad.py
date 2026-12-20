@@ -243,7 +243,7 @@ def build_window(assets=None):
     from gi.repository import Gdk, Gtk, Pango, PangoCairo
     import cairo
     from win95lx.assets.bitmap import BitmapFont
-    from win95lx.shell.widgets import Painter, FACE
+    from win95lx.shell.widgets import Painter, FACE, widget_painter
     from win95lx.shell.accessories import SCROLLBAR_STYLE,style_scrollbars
     from win95lx.recent_documents import record_document
     from win95lx.apps.dialogs import SAVE_CHANGES, about_dialog, choose_file, message_box, run_dialog
@@ -434,7 +434,7 @@ def build_window(assets=None):
             if self._control_font:
                 from win95lx.control_panel.status_bar import draw_wordpad_status
                 def status_draw(widget,context):
-                    draw_wordpad_status(Painter(context,self._control_font),self.status_label.get_text(),widget.get_allocated_width())
+                    draw_wordpad_status(widget_painter(widget,context,self._control_font),self.status_label.get_text(),widget.get_allocated_width())
                     return False
                 self.status.connect_after('draw',status_draw)
             else:self.status_label.set_opacity(1)
@@ -536,7 +536,15 @@ def build_window(assets=None):
                 return
             font=self._control_font
             def draw(widget,context):
-                p=Painter(context,font)
+                from win95lx.control_panel.wordpad_colors import draw_toolbar_background
+                p=widget_painter(widget,context,font)
+                children=[]
+                for child in widget.get_children():
+                    if child.get_visible():
+                        xy=child.translate_coordinates(widget,0,0)
+                        if xy is not None:
+                            children.append((*xy,child.get_allocated_width(),child.get_allocated_height()))
+                draw_toolbar_background(p,widget.get_allocated_width(),widget.get_allocated_height(),children)
                 p.toolbar_band_edges(widget.get_allocated_width(),widget.get_allocated_height(),
                                      raised_width,top_extent,bottom_extent)
                 return False
@@ -571,8 +579,8 @@ def build_window(assets=None):
             if name=='size-field':
                 from win95lx.apps.combo_popup import install
                 install(self,combo,font,width,button_width,return_focus=self.view)
-            def draw(_widget,context):
-                p=Painter(context,font)
+            def draw(widget,context):
+                p=widget_painter(widget,context,font,indexed_art=True)
                 self.paint_art(p,art_name,frame)
                 text=get_text()
                 default='10' if name=='size-field' else 'Times New Roman'
@@ -623,8 +631,8 @@ def build_window(assets=None):
                 area = Gtk.DrawingArea()
                 area.set_size_request(23,22)
                 button.add(area)
-                def draw(_widget,context):
-                    p=Painter(context,font)
+                def draw(widget,context):
+                    p=widget_painter(widget,context,font,indexed_art=True)
                     pressed = bool(button.get_state_flags() & (Gtk.StateFlags.ACTIVE|Gtk.StateFlags.CHECKED))
                     if left_active:
                         self.paint_art(p,active_path.name,left_active)
@@ -647,18 +655,18 @@ def build_window(assets=None):
             image=self.ruler_image
             if image is not None:
                 width = widget.get_allocated_width()
+                p=widget_painter(widget,cr,self._control_font,indexed_art=True)
+                cr=p.cr
                 cr.save()
                 cr.rectangle(0,0,width,23)
                 cr.clip()
                 cr.set_source_rgb(.75,.75,.75)
                 cr.paint()
-                cr.set_source_surface(image,0,0)
-                cr.paint()
+                self.paint_art(p,'wordpad-native-ruler.png',image)
                 if width != image.get_width():
                     cr.rectangle(width-10,0,10,23)
                     cr.clip()
-                    cr.set_source_surface(image,width-image.get_width(),0)
-                    cr.paint()
+                    self.paint_art(p,'wordpad-native-ruler.png',image,width-image.get_width(),0)
                 cr.restore()
                 return
             width = widget.get_allocated_width()

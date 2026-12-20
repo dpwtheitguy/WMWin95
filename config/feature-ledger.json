@@ -660,19 +660,20 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "WordPad variable captions and font-cell/ascent menu metrics retained. Bounded device-origin semantic coverage now preserves live menu role pixels across final palette conversion;ordinary RGB twins remain converted. Other consumer coverage,icons/glyphs,popups and app functionality incomplete.",
-      "validation": "77 targeted tests;52 actual menu bands/629888pixels exact,including14 formerly failing live bands. Both13-preset/menu-input matrices and Close edges pass. Fullwindow16/52 exact,36fail,526790differences. Callback CPU median0.483/0.524ms with16.5/79.3KB masks at592/3732px;not end-to-end or zero-cost acceptance.",
-      "delivery": "palette1 frozen215-file source validated on isolated owned Clock QA displays;regular V38/native reference states unchanged. Whole-app promotion held.",
-      "next_action": "Extend bounded role coverage to toolbar/status/ruler and inspect remaining conversion/asset failures;retain RGB-twin and exact menu gates. Finish icons18/20,Travel glyph,popup functions/art and physical/profile performance gates.",
+      "implementation": "Shared bounded widget_painter now covers WordPad toolbar buttons/fields/status/prepared ruler. Known toolbar background roles exclude child allocations;ordinary child art is not exempted. Menu/caption fixes retained. Editor/frame,icons,residual toolbar/popup and app functionality remain incomplete.",
+      "validation": "81 targeted tests pass. Both13-preset owned guest matrices/312menu rectangles/26input flows/2Close-edge checks pass.52fullwindow checks:16exact,36fail,36088differences versus526790 before;none worsened.52menu/ruler-art/status bands exact;36/52toolbar bands exact. Four-strip draw CPU0.541\u21921.222ms normal,0.597\u21921.328ms offscreen large-width probe;not zero-cost or4K/input-latency acceptance.",
+      "delivery": "controls2 frozen215-file WordPad source validated on owned Clock QA displays;not combined diagnostic/core package acceptance. Regular V38/native states unchanged;whole-app promotion held.",
+      "next_action": "Finish bounded editor/frame roles and residual toolbar-art differences;icons18/20,Travel glyph,popup/app functions;repeat profile/physical/package/performance gates before promotion.",
       "source_files": [
         "src/win95lx/apps/wordpad.py",
         "src/win95lx/control_panel/menu_typography.py",
         "src/win95lx/shell/widgets.py",
         "src/win95lx/shell/accessories.py",
         "src/win95lx/shell/window_caption.py",
-        "src/win95lx/assets/live_regions.py"
+        "src/win95lx/assets/live_regions.py",
+        "src/win95lx/control_panel/wordpad_colors.py"
       ],
-      "source_sha256": "0782f2d036abedcaf73ddd336801b4bebb6986d3f6569ff8b41f8c111dbc3491",
+      "source_sha256": "4212f744f2b0da52e3344110b3f24466623acf07851bbd5a646cb6b81937cd47",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -718,7 +719,11 @@
         "reports/WORDPAD_NATIVE_PRESET_GAPS_2026-12-20.md",
         "reports/WORDPAD_CAPTION_METRICS_2026-12-20.md",
         "reports/WORDPAD_MENU_METRICS_2026-12-20.md",
-        "reports/WORDPAD_LIVE_PALETTE_2026-12-20.md"
+        "reports/WORDPAD_LIVE_PALETTE_2026-12-20.md",
+        "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
+        "private/wordpad-current-20261220/controls2-comparison/summary.json",
+        "private/wordpad-current-20261220/controls2-canonical-band-proof.json",
+        "private/wordpad-current-20261220/controls-units2/receipt.json"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -780,7 +785,7 @@
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4-plus95 native evidence:source33 has14 exact600x411 comparisons at matched800 and14 fixed-window Linux1280 against native800;plus6 exact menu-field states and1 matched800 full-window first-click dismissal. Native menu-loop focus/timing and first-click/second-click sequence verified independently;no masks. No all-preset,whole-menu,full-app,RTM/OSR1,larger-native or physical input/DPI acceptance.",
+          "scope": "controls2:13presets Colors+Fonts+Metrics existing/fresh,52fullwindows16exact/36fail/36088differences.52menu,ruler23px-art,status17px-HWND bands exact;36toolbar60px bands exact.26menu-input flows/2Close edges pass. Native800x600/8bpp/96dpi vs Linux800/1280 fixed600x411window/24bit+logical256. Not full WordPad,popup/profile/physical/indexed hardware or packaged release acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
@@ -797,7 +802,11 @@
             "private/wordpad-theme-colors-20261219/caret-gate6/result.json",
             "private/wordpad-theme-colors-20261219/official33-fresh-summary.json",
             "private/wordpad-theme-colors-20261219/menu-field-gate2/result.json",
-            "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json"
+            "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json",
+            "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
+            "private/wordpad-current-20261220/controls2-comparison/summary.json",
+            "private/wordpad-current-20261220/controls2-canonical-band-proof.json",
+            "private/wordpad-current-20261220/controls-units2/receipt.json"
           ]
         }
       }

@@ -858,3 +858,12 @@ targeted backend/alias,asset,audit and live-palette units pass. Guest evidence
 belongs to the agent source,not the combined release;not deployed. Exact Office95
 MSInfo visuals,classic Print UI,indexed-mode integration and packaged Run gates
 remain incomplete. See [report](SYSTEM_INFORMATION_2026-12-20.md).
+
+## WordPad toolbar palette coverage — 20 December 2026
+
+Bounded child painters and child-excluding toolbar background roles remove490702
+differences:526790→36088 across52 canonical wholewindow checks.16remain exact;
+36still fail.81units and both guest/menu-input matrices pass. Menu,ruler-art and
+status bands exact52/52;toolbar36/52. Added four-strip CPU0.680–0.731ms;no
+zero-cost claim. VisibleV38 unchanged;whole-app/release held. See
+[report](WORDPAD_TOOLBAR_PALETTE_2026-12-20.md).

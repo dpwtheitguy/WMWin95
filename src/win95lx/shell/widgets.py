@@ -67,6 +67,28 @@ def menu_frame(p,x,y,width,height):
     p.fill(x+3,y+3,width-6,height-6,'Menu')
 
 
+def widget_painter(widget,cr,font,*,indexed_art=False):
+    """Collect only known paint operations in a bounded child-device plane.
+
+    Prepared indexed art can retain device colors after returning to the stock
+    theme, so its callers also collect when the current state is not dynamic.
+    This is not a widget-rectangle exemption: ordinary later paint still clears
+    the corresponding coverage. Callers must not overlap independent planes
+    with later unqualified child overlays.
+    """
+    owner=widget.get_toplevel()
+    register=getattr(owner,'win95_register_qualified_region',None)
+    state=appearance.color_state
+    m=cr.get_matrix()
+    width,height=widget.get_allocated_width(),widget.get_allocated_height()
+    if (state is not None and(state.dynamic or indexed_art)and callable(register)
+            and width>0 and height>0 and(m.xx,m.yx,m.xy,m.yy)==(1,0,0,1)
+            and m.x0==int(m.x0)and m.y0==int(m.y0)):
+        cr=LiveContext(cr,width,height,origin=(int(m.x0),int(m.y0)))
+        register(cr.region)
+    return Painter(cr,font)
+
+
 class Painter:
     def __init__(self,cr,font):self.cr=cr;self.font=font;cr.set_antialias(cairo.ANTIALIAS_NONE)
     def source(self,color,*,brush=False):
