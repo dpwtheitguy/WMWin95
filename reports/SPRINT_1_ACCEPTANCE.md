@@ -889,3 +889,14 @@ guard passes4unit methods and an actual interrupted owned-floppy rollback with
 0framebuffer/media differences. Runtime/UI remains unchanged and9068pixel
 differences remain in the prior WordPad matrix. See
 [report](WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md).
+
+
+## Caption creation/payload follow-up — 20 December 2026
+
+Native target-size icons retained from window birth match12/12 measured caption
+crops across classic/IE4/Plus; current-size loading differs for existing IE4/Plus
+windows. Generated-byte guard catches a real research-palette corruption; earlier
+valid payloads pass. Corrected four-state Plus experiment completes with exact
+framebuffer/media restoration;24-bit conversion remains rejected. Eight targeted
+unit methods pass. Runtime9068-pixel remainder and visibleV38 remain unchanged;
+no full-app acceptance. See the caption-icon research report.

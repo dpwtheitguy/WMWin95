@@ -478,3 +478,15 @@ report documents the failing/fixed example. Preflight the context schema and a
 small painted state before a long matrix. Put new peer-consumer checks first;
 checkpoint detailed partial results so a later fixture failure does not erase
 finished evidence. GTK grab_focus alone is not X11 input focus.
+
+
+## Generated native probe asset bytes
+
+Avoid global textual replacements after embedding binary resources in C source.
+A geometry edit can silently change a palette while retaining its byte count.
+For the narrow decimal array format, run `tools/check_embedded_bytes.py --source
+PROBE.c --payload NAME=INDEPENDENT_RESOURCE` before compiling. Pin the original
+resource and conversion inputs separately, compile the exact checked source,
+and bind source/binary identities in the capture receipt. Expectations derived
+from the generated array itself do not establish identity. This guard is not a
+C parser or a native visual gate; reject affected captures and preserve them.

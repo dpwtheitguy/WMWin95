@@ -75,3 +75,11 @@ that merely reduce differences remain rejected. GetDIBits bitmap identity is
 not a substitute for the visible framebuffer color oracle. Restoring native
 capture harnesses also need TERM/INT recovery and bounded media reads as
 described in docs/VISUAL_REGRESSION.md.
+
+
+Generated native probes must preserve embedded asset bytes. Check decimal C
+arrays against independently pinned resource payloads with
+`tools/check_embedded_bytes.py` before compiling the exact checked source. Do not
+use broad text replacement after inserting arrays or rehash corrupted output as
+its own expectation. Bind source/binary identities separately; this source guard
+does not replace framebuffer and restoration gates.

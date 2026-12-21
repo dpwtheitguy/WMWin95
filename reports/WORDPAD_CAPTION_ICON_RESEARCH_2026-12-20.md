@@ -111,3 +111,62 @@ harnesses should adopt the guard plus bounded I/O and independent verification;
 do not assume this addition retrofits all older private scripts. No new runtime
 package,service,architecture or private asset input is introduced. No product
 performance or full-app acceptance claim follows from these developer tools.
+
+
+## Creation size and palette lifetime: native API grid
+
+`private/wordpad-current-20261220/native-icon-api-grid4/` preserves complete
+four-state captures and independent analyses for classic, IE4 and Plus OSR2.5.
+Each run restored its framebuffer with zero differing pixels, restored media,
+and resumed running. Fifteen API cases were compared against the real WordPad
+caption in each captured framebuffer, with matching backgrounds and recorded
+18/20px icon metrics. These are native discovery comparisons, not Linux parity.
+
+An icon loaded from the document resource at the target dimensions **when the
+window was created**, then retained through the palette change, matches all
+12 native caption crops exactly. Loading at the current target size matches
+all fresh windows. For existing IE4/Plus windows it differs by115pixels at18px
+and67 at20px; the classic configuration matches in those cases. Direct creation
+from the independently checked original16px resource gives the same results.
+Drawing an already-loaded16/32px icon at the target size and CopyImage variants
+do not reproduce these captions. Keep these profile/lifetime differences;
+this does not establish RTM, SP1 or OSR1 behavior.
+
+The Linux implementation still needs a qualified creation-size conversion and
+palette-lifetime path. This evidence rejects using an arbitrary nearest/filtered
+resize of the existing rendered icon. It does not qualify a specific resampling
+kernel or imply that Explorer's separate stretch primitive can be reused.
+
+## Generated-payload corruption gate
+
+The subsequent `native-icon-bitmap24-grid1` generator used a broad textual
+window-size replacement that also changed embedded palette bytes. Its embedded
+resource cases are rejected. The earlier grid3/grid4 payload audits pass against
+resources independently extracted from the owned WORDPAD.EXE. The separate
+on-disk24-bit BMP is byte-identical to an independent reconstruction, but that
+alone does not accept an entire experiment.
+
+`tools/check_embedded_bytes.py` checks the narrow generated decimal C array
+format against independent payloads before compilation. Four unit methods pass:
+external geometry edits preserve bytes; the actual same-length palette
+corruption is detected; missing/duplicate/invalid declarations fail; swapped
+payloads and ambiguous expectations fail. This is a source-byte guard, not a C
+parser or compiled-program/native acceptance test. Compile the exact checked
+source and bind the binary separately; never derive expected bytes from the
+array under test.
+
+The corrected private `native-icon-bitmap24-grid2` rebuilds all three arrays
+from the independently pinned original resource and reconstructs the24-bit BMP
+and AND mask. Its build runs the copied checker and records the checked source
+and compiled binary identities. The failed build invoked from the source
+worktree could not find the private cross-compiler; the subsequent build from
+the private tooling root succeeded. Neither attempt changes runtime assets.
+The corrected Plus native capture completed all four states, restored zero
+framebuffer pixels and identical media, and resumed running. Its independent
+analysis preserves the earlier positive result: birth-loaded target icons match
+all four caption crops; direct original16px creation matches both fresh crops.
+The24-bit resource conversion and24-bit bitmap/CreateIconIndirect cases still
+fail, so neither is a qualified Linux conversion model. See
+`native-icon-bitmap24-grid2/plus-bmpgrid2/` and `analysis1/result.json`.
+The corrected experiment changes the next action, not product pixels: investigate
+the indexed creation path rather than adopting the rejected24-bit conversion.
