@@ -878,3 +878,14 @@ toolbar36/52. Editor added observed CPU0.055/0.228ms normal/large-width probe;
 not latency or4K-mode acceptance. Combined edge1 diagnostic commands pass36
 scenarios per size and30native Winver regions. No visible deployment;see
 [report](WORDPAD_EDITOR_PALETTE_2026-12-20.md).
+
+## Caption icon source/recovery research — 20 December 2026
+
+12native controlled states across3OSR2.5 configurations establish handle/bitmap
+dimensions,not renderer acceptance. Plus source-plane checks distinguish class
+ICON1 from window ICON3. Larger nearest/filtered candidates remain rejected.
+A terminal capture interruption was manually recovered exactly;the new TERM/INT
+guard passes4unit methods and an actual interrupted owned-floppy rollback with
+0framebuffer/media differences. Runtime/UI remains unchanged and9068pixel
+differences remain in the prior WordPad matrix. See
+[report](WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md).

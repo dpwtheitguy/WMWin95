@@ -1,5 +1,28 @@
 # Exact-pixel acceptance workflow
 
+## Interruption of restoring reference captures
+
+For a batch harness that promises to restore its original checkpoint, install
+`dev/reference_capture_signals.RestorationSignals` before the first VM mutation.
+Keep the existing checkpoint/media/framebuffer verification in `finally`;call
+`guard.begin_restore()` first in that block. The guard routes TERM/INT through
+unwinding and latches repeated interruptions while recovery runs. Close the
+guard afterward to restore the caller's signal handlers. It does not implement
+VM recovery or turn a prepared reference into feature acceptance.
+
+Bound external media-copy commands as well as QMP observations. Keep a durable
+checkpoint tag,owned-media path and before-state journal. SIGKILL,host failure
+and a hung recovery call still require independent journal-based recovery.
+If a capture exits without its restoration receipt,inspect the actual VM and
+owned process/lease before taking further input;never restart solely because an
+observation expired. Verify framebuffer equality,media identity and running
+status after recovery. A restored checkpoint is not a completed capture.
+
+The normal interactive `capture_control_panel.py` deliberately leaves its final
+sheet visible;this guard does not silently change that workflow into rollback.
+See WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md for the real interruption,
+manual recovery and controlled guarded-recovery evidence.
+
 ## Installed baseline and pointing-device identity
 
 Before comparing an isolated input candidate with the user's guest, export the

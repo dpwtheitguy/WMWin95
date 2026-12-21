@@ -66,3 +66,12 @@ their coverage to strips,include prepared image fringes,and test partial damage
 without allocating a document-sized plane. Compare themes where Face and
 ButtonLight differ (Sports is one prepared case);stock-gray equality cannot
 establish that those roles are interchangeable.
+
+For variable caption icons,query the window small/big and class small/big
+handles separately. A zero WM_GETICON small result does not mean no icon,and
+class/window resources can differ. Bind the actual source bitmap identity and
+AND/XOR planes before reusing a qualified scaling path. Nearest/filtered models
+that merely reduce differences remain rejected. GetDIBits bitmap identity is
+not a substitute for the visible framebuffer color oracle. Restoring native
+capture harnesses also need TERM/INT recovery and bounded media reads as
+described in docs/VISUAL_REGRESSION.md.
