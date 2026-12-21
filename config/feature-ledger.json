@@ -661,9 +661,9 @@
       "title": "Wordpad generation parity",
       "owner": "root",
       "implementation": "Bounded local strip coverage for prepared editor-top/fringe,sides,bottom and WordPad-only caption gap. Sports distinguishes inner ButtonLight at measured row5. Existing menu/toolbar/status/ruler and variable-caption fixes retained;remaining artwork/icons/functions incomplete.",
-      "validation": "110 targeted units pass(85appearance+25diagnostic/asset/audit),90prior native primitives exact. Final13preset guest matrices/312menu rectangles/26input flows/2Close edges pass.52fullwindows:16exact,36fail,9068differences;canonical maps prove27020fixed and0newwrong vs controls2. Gap/menu/ruler-art/status52exact;editor38/52,toolbar36/52. Editor CPU0.039\u21920.094ms normal/2.027\u21922.256ms offscreen-large;not end-to-end performance acceptance. Native API discovery:12/12 birth-loaded18/20px caption crops exact across classic/IE4/Plus;not Linux acceptance. Generated payload corruption rejected;corrected Plus four-state capture restored exactly;8 guard unit methods pass. See caption icon research report. Native device-plane measurement qualified separately:24regions/8688pixels exact across classic/IE4/Plus,full recovery;4 bounded-reader units pass. DAC-corrected GetDIBits opaque regions also exact;not Linux resize acceptance.",
+      "validation": "110 targeted units pass(85appearance+25diagnostic/asset/audit),90prior native primitives exact. Final13preset guest matrices/312menu rectangles/26input flows/2Close edges pass.52fullwindows:16exact,36fail,9068differences;canonical maps prove27020fixed and0newwrong vs controls2. Gap/menu/ruler-art/status52exact;editor38/52,toolbar36/52. Editor CPU0.039\u21920.094ms normal/2.027\u21922.256ms offscreen-large;not end-to-end performance acceptance. Native API discovery:12/12 birth-loaded18/20px caption crops exact across classic/IE4/Plus;not Linux acceptance. Generated payload corruption rejected;corrected Plus four-state capture restored exactly;8 guard unit methods pass. See caption icon research report. Native device-plane measurement qualified separately:24regions/8688pixels exact across classic/IE4/Plus,full recovery;4 bounded-reader units pass. DAC-corrected GetDIBits opaque regions also exact;not Linux resize acceptance. Creation probes:360synthetic regions/128800pixels reconstruct exactly across independently captured profiles and traced followups;not Linux acceptance.15 input/reader/signal unit methods pass. Tested payloads unchanged;repeat sequence stable;simple resize models rejected.",
       "delivery": "edge3 frozen218-file combined source matches217 current tracked runtime byte identities plus qualifiedABI1 library. Complete3110-file augmented assets verified by owned guest inventories. Source-bound QA only;visibleV38/native states unchanged;whole-app promotion held.",
-      "next_action": "Qualify original16px indexed icon creation at18/20 and birth/current palette lifetime;native24-bit conversion is rejected. Complete remaining Sports toolbar,Travel glyph/fringe,physical/menu/theme/full-app/release gates. Runtime canonical9068 differing pixels remains.",
+      "next_action": "Isolate stretched-icon quantization with independently specified RGB ramps/native translation queries;constrain edge sampling and birth/current palette behavior. Do not ship a guessed gamma or fixed index map. Complete remaining canonical9068pixels,input/full-app/package gates.",
       "source_files": [
         "src/win95lx/apps/wordpad.py",
         "src/win95lx/control_panel/menu_typography.py",
@@ -732,7 +732,8 @@
         "reports/WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md",
         "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json",
         "private/wordpad-current-20261220/icon-big-source-identities.json",
-        "reports/WORDPAD_CAPTION_DEVICE_PLANES_2026-12-20.md"
+        "reports/WORDPAD_CAPTION_DEVICE_PLANES_2026-12-20.md",
+        "reports/WORDPAD_CAPTION_CREATION_PROBES_2026-12-20.md"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",

@@ -500,3 +500,13 @@ palette entries are needed to test SRCAND/SRCINVERT fringes. The bounded
 keep the original masks, orientation controls, unique background-index check,
 packet/source/framebuffer identities and full restoration receipts. A successful
 native reconstruction does not establish the Linux creation/resizing algorithm.
+
+
+When probing mutable native resource APIs, record actual pre/post argument bytes
+and verify them against independently pinned inputs. Use
+`check_runtime_payload` from `tools/check_embedded_bytes.py` for canonical hex;
+equal corrupted traces are not independent expectations. Decode palette labels
+from actual BGR entries, and distinguish carrier-window lifetime from newly
+created probe assets. Constant-color endpoints do not uniquely identify a
+prequantization curve. Keep expected state lists/counts explicit for split runs;
+a count-rejected or interrupted packet is not a completed larger matrix.

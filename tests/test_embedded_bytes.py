@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
-from check_embedded_bytes import check
+from check_embedded_bytes import check, check_runtime_payload
 
 
 class EmbeddedBytesTests(unittest.TestCase):
@@ -31,3 +31,23 @@ class EmbeddedBytesTests(unittest.TestCase):
             check(source, {'small': b'\x03\x04', 'large': b'\x01\x02'})
         for expected in ({}, {'bad name': b'1'}, {'icon': bytearray(self.payload)}):
             with self.subTest(expected=expected), self.assertRaises(ValueError):check(self.source, expected)
+
+
+class RuntimePayloadTests(unittest.TestCase):
+    def test_independent_source_matches_before_and_after_native_call(self):
+        source = bytes((0, 191, 192, 255))
+        result = check_runtime_payload('00bfc0ff', '00bfc0ff', source)
+        self.assertEqual(result['bytes'], 4)
+        self.assertTrue(result['unchanged'])
+
+    def test_equal_before_and_after_corruption_does_not_accept_itself(self):
+        source = bytes((0, 191, 192, 255))
+        for before, after in (('00bfc0ff','00bff0ff'),('00bff0ff','00bfc0ff'),('00bff0ff','00bff0ff')):
+            with self.subTest(before=before, after=after), self.assertRaises(ValueError):
+                check_runtime_payload(before, after, source)
+
+    def test_rejects_noncanonical_truncated_and_vacuous_traces(self):
+        for before, after, expected in (('BF','bf',b'\xbf'),('bf ','bf',b'\xbf'),('b','bf',b'\xbf'),
+                                        (b'bf','bf',b'\xbf'),('','',b''),('bf','bf',bytearray(b'\xbf'))):
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                check_runtime_payload(before, after, expected)

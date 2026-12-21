@@ -39,6 +39,22 @@ def check(source, expected):
                 scope='Generated source byte identity only;not compiled/native feature acceptance.')
 
 
+
+def check_runtime_payload(before_hex, after_hex, expected):
+    """Verify a native call's canonical hex inputs against independent bytes.
+
+    This accepts the measured payload only. It does not prove API behavior or
+    native capture conditions, and expectations must not come from the trace.
+    """
+    if type(expected) is not bytes or not expected:
+        raise ValueError('Independent nonempty immutable source bytes are required.')
+    canonical = expected.hex()
+    if (type(before_hex) is not str or type(after_hex) is not str or
+            before_hex != canonical or after_hex != canonical):
+        raise ValueError('Native payload differs before or after the call.')
+    return dict(bytes=len(expected), sha256=hashlib.sha256(expected).hexdigest(), unchanged=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)

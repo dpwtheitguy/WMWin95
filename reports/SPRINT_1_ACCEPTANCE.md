@@ -911,3 +911,15 @@ previous opaque RGB mismatches; corrected RGB exports also match opaque regions.
 Raw indices remain necessary for XOR fringes. Runtime rendering/visibleVM and
 the9068-pixel product remainder are unchanged. See
 [device-plane report](WORDPAD_CAPTION_DEVICE_PLANES_2026-12-20.md).
+
+
+## Caption creation probes — 20 December 2026
+
+360 synthetic native region reconstructions / 128,800 pixels match exactly in
+independently captured profile and traced follow-up packets, all with exact
+restoration. Fifteen input/reader/signal unit methods pass. Input mutation and the
+tested call-history sequence do not explain conversion; uniform gray projection
+and edge sampling still need an exact producer. Simple/fitted models remain
+rejected. Interrupted/count-rejected packets remain explicitly unaccepted.
+Production pixels and visible VM remain unchanged; see the
+[creation-probe report](WORDPAD_CAPTION_CREATION_PROBES_2026-12-20.md).
