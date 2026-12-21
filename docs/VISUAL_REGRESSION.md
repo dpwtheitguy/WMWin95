@@ -490,3 +490,13 @@ resource and conversion inputs separately, compile the exact checked source,
 and bind source/binary identities in the capture receipt. Expectations derived
 from the generated array itself do not establish identity. This guard is not a
 C parser or a native visual gate; reject affected captures and preserve them.
+
+
+For8-bit native icon-plane diagnosis, exported GetDIBits RGB is not automatically
+screenRGB: apply the separately qualified reference DAC conversion before an
+opaque-pixel comparison. GetBitmapBits device indices plus all256 physical
+palette entries are needed to test SRCAND/SRCINVERT fringes. The bounded
+`tools/native_bitmap_probe.py` reads the private probe packet, not arbitrary BMPs;
+keep the original masks, orientation controls, unique background-index check,
+packet/source/framebuffer identities and full restoration receipts. A successful
+native reconstruction does not establish the Linux creation/resizing algorithm.

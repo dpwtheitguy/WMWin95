@@ -900,3 +900,14 @@ valid payloads pass. Corrected four-state Plus experiment completes with exact
 framebuffer/media restoration;24-bit conversion remains rejected. Eight targeted
 unit methods pass. Runtime9068-pixel remainder and visibleV38 remain unchanged;
 no full-app acceptance. See the caption-icon research report.
+
+
+## Caption device-plane measurement — 20 December 2026
+
+Independent classic/IE4/Plus raw-plane captures and reconstruction match24native
+icon regions/8688complete pixels,0differences,with exact framebuffer/media recovery.
+Four new bounded-reader unit methods pass. The omitted DAC conversion explains
+previous opaque RGB mismatches; corrected RGB exports also match opaque regions.
+Raw indices remain necessary for XOR fringes. Runtime rendering/visibleVM and
+the9068-pixel product remainder are unchanged. See
+[device-plane report](WORDPAD_CAPTION_DEVICE_PLANES_2026-12-20.md).
