@@ -510,3 +510,11 @@ from actual BGR entries, and distinguish carrier-window lifetime from newly
 created probe assets. Constant-color endpoints do not uniquely identify a
 prequantization curve. Keep expected state lists/counts explicit for split runs;
 a count-rejected or interrupted packet is not a completed larger matrix.
+
+
+An owned systemd job's exit0 does not prove its application scenario completed:
+a deliberate stop may also return0. Require the scenario result, expected case
+count, read-back effects and required captures. Check an app's real dirty-state
+model when preparing unmodified-document fixtures; clearing GTK's modified flag
+is insufficient when the app compares document snapshots. Fixture baseline
+setup does not establish real Save/persistence behavior.

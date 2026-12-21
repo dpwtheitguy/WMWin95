@@ -628,3 +628,14 @@ extent. Its inner right edge changes from Face to ButtonLight at editor row5,
 distinguished by the native Sports theme. The caption/menu spacer is an opt-in
 Face operation;interior caret damage skips its mask. See
 WORDPAD_EDITOR_PALETTE_2026-12-20.md for per-band evidence and remaining gaps.
+
+
+### WordPad toolbar raised edge
+
+Use `control_panel.wordpad_colors.draw_toolbar_button_border` for the measured
+23×22 WordPad toolbar canvas. Its raised inner edge uses ButtonFace; the ordinary
+command-button bevel uses ButtonLight. Contrast both roles during review: stock
+colors hide this distinction, while Sports exposes it. Preserve the pressed
+shared bevel and prepared disabled artwork. This consumer-specific evidence does
+not establish Explorer or every toolbar style; see
+`reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md` for exact scope and remaining gates.

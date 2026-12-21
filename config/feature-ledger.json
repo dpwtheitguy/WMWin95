@@ -660,10 +660,10 @@
       "id": "APP-WORDPAD-LEVELS",
       "title": "Wordpad generation parity",
       "owner": "root",
-      "implementation": "Bounded local strip coverage for prepared editor-top/fringe,sides,bottom and WordPad-only caption gap. Sports distinguishes inner ButtonLight at measured row5. Existing menu/toolbar/status/ruler and variable-caption fixes retained;remaining artwork/icons/functions incomplete.",
-      "validation": "110 targeted units pass(85appearance+25diagnostic/asset/audit),90prior native primitives exact. Final13preset guest matrices/312menu rectangles/26input flows/2Close edges pass.52fullwindows:16exact,36fail,9068differences;canonical maps prove27020fixed and0newwrong vs controls2. Gap/menu/ruler-art/status52exact;editor38/52,toolbar36/52. Editor CPU0.039\u21920.094ms normal/2.027\u21922.256ms offscreen-large;not end-to-end performance acceptance. Native API discovery:12/12 birth-loaded18/20px caption crops exact across classic/IE4/Plus;not Linux acceptance. Generated payload corruption rejected;corrected Plus four-state capture restored exactly;8 guard unit methods pass. See caption icon research report. Native device-plane measurement qualified separately:24regions/8688pixels exact across classic/IE4/Plus,full recovery;4 bounded-reader units pass. DAC-corrected GetDIBits opaque regions also exact;not Linux resize acceptance. Creation probes:360synthetic regions/128800pixels reconstruct exactly across independently captured profiles and traced followups;not Linux acceptance.15 input/reader/signal unit methods pass. Tested payloads unchanged;repeat sequence stable;simple resize models rejected.",
-      "delivery": "edge3 frozen218-file combined source matches217 current tracked runtime byte identities plus qualifiedABI1 library. Complete3110-file augmented assets verified by owned guest inventories. Source-bound QA only;visibleV38/native states unchanged;whole-app promotion held.",
-      "next_action": "Isolate stretched-icon quantization with independently specified RGB ramps/native translation queries;constrain edge sampling and birth/current palette behavior. Do not ship a guessed gamma or fixed index map. Complete remaining canonical9068pixels,input/full-app/package gates.",
+      "implementation": "Bounded palette coverage for WordPad chrome/editor and measured caption gap. Raised toolbar inner edge now uses Face instead of Light; shared pressed and prepared artwork paths retained. Caption scaling/artwork/functions still incomplete.",
+      "validation": "sports1:87 targeted tests pass;52 native wholewindows:20exact,32fail,7092differences.1976fixed/0newwrong vs edge3.4Sports scenes exact;6 independent native normal-edge regions qualify changed role. Guest13preset/retention/menu matrices pass at800/1280. Complete3110-file assets/provenance rechecked. Warm covered button CPU0.0298\u21920.0346ms host;not end-to-end acceptance. Caption creation research remains incomplete;independent boundary controls reject near-fit quantization variants. Dedicated owned XTest toolbar checks:8scenarios across800/1280 pass,with exact helper/source/assets and effect readback;rejected dirty-fixture jobs preserved,not counted.",
+      "delivery": "sports1 frozen218-member source matches current tracked runtime plus qualified ABI1 library;source-bound isolated QA only. VisibleV38 unchanged;package/full-app promotion held.",
+      "next_action": "User priority:shared-control and app color/theme correctness first;pixel geometry/resampling second. Continue broad color-consumer audit and remaining7092canonical pixels;caption creation precision and Travel glyph/fringe remain open. Toolbar pointer/key follow-up passed;complete full-app/profile/physical/package gates.",
       "source_files": [
         "src/win95lx/apps/wordpad.py",
         "src/win95lx/control_panel/menu_typography.py",
@@ -673,7 +673,7 @@
         "src/win95lx/assets/live_regions.py",
         "src/win95lx/control_panel/wordpad_colors.py"
       ],
-      "source_sha256": "a3baf4d8cceb371df02685d6f6330a466eb6d117b5297d296f6031375e7237aa",
+      "source_sha256": "7f0582d402ccfff58e3cc99e7c670095865f3e7a4973ba462cb97c3529b552b3",
       "evidence": [
         "config/accessory-version-evidence.json",
         "reports/WORDPAD_THEME_COLORS_2026-12-20.md",
@@ -733,7 +733,8 @@
         "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json",
         "private/wordpad-current-20261220/icon-big-source-identities.json",
         "reports/WORDPAD_CAPTION_DEVICE_PLANES_2026-12-20.md",
-        "reports/WORDPAD_CAPTION_CREATION_PROBES_2026-12-20.md"
+        "reports/WORDPAD_CAPTION_CREATION_PROBES_2026-12-20.md",
+        "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md"
       ],
       "blockers": [
         "No OSR2/OSR2.1-specific installed accessory comparison yet",
@@ -751,7 +752,7 @@
       "variants": {
         "osr2_5-classic": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-classic native evidence:source33 has14 exact600x411 comparisons at matched800 and14 fixed-window Linux1280 against native800;plus6 exact menu-field states and1 matched800 full-window first-click dismissal. Native menu-loop focus/timing and first-click/second-click sequence verified independently;no masks. No all-preset,whole-menu,full-app,RTM/OSR1,larger-native or physical input/DPI acceptance. Separate controlled caption-icon handle inventory has4states for this profile;no new rendering acceptance.",
+          "scope": "Independent osr2_5-classic native evidence:source33 has14 exact600x411 comparisons at matched800 and14 fixed-window Linux1280 against native800;plus6 exact menu-field states and1 matched800 full-window first-click dismissal. Native menu-loop focus/timing and first-click/second-click sequence verified independently;no masks. No all-preset,whole-menu,full-app,RTM/OSR1,larger-native or physical input/DPI acceptance. Separate controlled caption-icon handle inventory has4states for this profile;no new rendering acceptance. Latest independent raw Sports normal toolbar inner-edge native gate:2states/76pixels. This does not establish current full-runtime/Plus/theme-Apply acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
@@ -770,12 +771,13 @@
             "private/wordpad-theme-colors-20261219/menu-field-gate2/result.json",
             "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json",
             "reports/WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md",
-            "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json"
+            "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json",
+            "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md"
           ]
         },
         "osr2_5-ie4": {
           "status": "partial_evidence",
-          "scope": "Independent osr2_5-ie4 native evidence:source33 has14 exact600x411 comparisons at matched800 and14 fixed-window Linux1280 against native800;plus6 exact menu-field states and1 matched800 full-window first-click dismissal. Native menu-loop focus/timing and first-click/second-click sequence verified independently;no masks. No all-preset,whole-menu,full-app,RTM/OSR1,larger-native or physical input/DPI acceptance. Separate controlled caption-icon handle inventory has4states for this profile;no new rendering acceptance.",
+          "scope": "Independent osr2_5-ie4 native evidence:source33 has14 exact600x411 comparisons at matched800 and14 fixed-window Linux1280 against native800;plus6 exact menu-field states and1 matched800 full-window first-click dismissal. Native menu-loop focus/timing and first-click/second-click sequence verified independently;no masks. No all-preset,whole-menu,full-app,RTM/OSR1,larger-native or physical input/DPI acceptance. Separate controlled caption-icon handle inventory has4states for this profile;no new rendering acceptance. Latest independent raw Sports normal toolbar inner-edge native gate:2states/76pixels. This does not establish current full-runtime/Plus/theme-Apply acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
@@ -794,12 +796,13 @@
             "private/wordpad-theme-colors-20261219/menu-field-gate2/result.json",
             "private/wordpad-theme-colors-20261219/menu-first-click-full-window-phase-off.json",
             "reports/WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md",
-            "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json"
+            "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json",
+            "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md"
           ]
         },
         "osr2_5-ie4-plus95": {
           "status": "partial_evidence",
-          "scope": "edge3:13presets Colors+Fonts+Metrics existing/fresh;52fullwindows16exact/36fail/9068differences. Canonical maps0newwrong/27020fixed vscontrols2.52gap/menu/ruler23px-art/status17px-HWND bands exact;38editor bands and36toolbar bands exact.26menu flows/2Close edges pass. Native800x600/8bpp/96dpi vs Linux800/1280 fixed600x411window/24bit+logical256. Not full WordPad/popup/profile/physical or release acceptance. Separate controlled caption-icon handle inventory has4states for this profile;no new rendering acceptance.",
+          "scope": "Latest sports1 source:20/52wholewindows exact,32fail/7092differences;4Sports scenes exact. Gap/menu/ruler-art/status52exact,editor38/52 and toolbar40/52. Native800x600/8bpp/96dpi/enUS versus Linux800/1280 fixed600x411window/24bit+logical256. Normal inner Face role independently gated. Existing retention/menu matrices pass;not complete WordPad,pressed artwork,popup,otherprofile,physical-display or release acceptance.",
           "evidence": [
             "config/wordpad-typography-reference.json",
             "private/wordpad-theme-colors-20261219/typography-gate2/result.json",
@@ -827,7 +830,8 @@
             "private/wordpad-current-20261220/edge-units3/receipt.json",
             "private/wordpad-current-20261220/edge3-prior-primitives/result.json",
             "reports/WORDPAD_CAPTION_ICON_RESEARCH_2026-12-20.md",
-            "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json"
+            "private/wordpad-current-20261220/icon-source-research-verification1/receipt.json",
+            "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md"
           ]
         }
       },

@@ -1,6 +1,20 @@
 # Win95LX delivery plan
 
-Updated 2026-11-25. Sprint 1 scoped increments are validated; see reports/SPRINT_1_ACCEPTANCE.md for evidence and remaining discrepancies.
+Updated 2026-12-20. Sprint 1 scoped increments are validated; see reports/SPRINT_1_ACCEPTANCE.md for evidence and remaining discrepancies.
+
+## Current delivery priority — user direction, 20 December 2026
+
+1. Theme/color correctness comes first across shared GTK-backed controls and every
+   app/applet consumer: defaults, live changes, popup surfaces, selection,
+   disabled/pressed states and artwork backgrounds must respect the intended
+   system color roles. Audit broadly before spending more time on isolated
+   icon-resampling or spacing discrepancies.
+2. Exact pixel geometry follows: spacing, alignment, font metrics and scaling.
+
+Both remain required for final parity. A color pass is not full pixel acceptance;
+retain functional/input/persistence/error and performance checks throughout.
+Keep supported release/component evidence separate and preserve unresolved
+geometry work in the feature ledger.
 
 ## Product and reference
 

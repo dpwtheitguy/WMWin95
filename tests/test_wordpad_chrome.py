@@ -11,7 +11,7 @@ import cairo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from win95lx.control_panel.menu_typography import heading_geometry, heading_padding,ALPHABET,draw_heading, draw_band_edge
 from win95lx.control_panel.status_bar import draw_wordpad_status
-from win95lx.control_panel.wordpad_colors import draw_editor_bottom
+from win95lx.control_panel.wordpad_colors import draw_editor_bottom,draw_toolbar_button_border
 from win95lx.control_panel.theme_appearance import appearance, DEFAULT_COLORS
 from win95lx.shell.widgets import Painter
 from win95lx.shell.window_caption import draw_frame_edges
@@ -41,6 +41,24 @@ class WordPadChrome(unittest.TestCase):
     def restore(self):
         appearance.values = self.old_values
         appearance.color_state = self.old_state
+    def test_toolbar_inner_edge_follows_face_when_light_contrasts(self):
+        appearance.values['colors'].update(ButtonFace=[176,224,160],ButtonLight=[192,192,192],ButtonHilight=[216,240,208])
+        image=cairo.ImageSurface(cairo.FORMAT_RGB24,23,22)
+        draw_toolbar_button_border(Painter(cairo.Context(image),Font()))
+        ring={(1+x,1)for x in range(20)}|{(1,1+y)for y in range(19)}
+        self.assertEqual(len(ring),38)
+        self.assertEqual({pixel(image,x,y)for x,y in ring},{(176,224,160)})
+        self.assertEqual(pixel(image,0,0),(216,240,208))
+
+    def test_toolbar_pressed_border_preserves_shared_sunken_pixels(self):
+        appearance.values['colors'].update(ButtonFace=[1,2,3],ButtonLight=[4,5,6],ButtonHilight=[7,8,9],ButtonShadow=[10,11,12])
+        expected=cairo.ImageSurface(cairo.FORMAT_RGB24,23,22)
+        actual=cairo.ImageSurface(cairo.FORMAT_RGB24,23,22)
+        Painter(cairo.Context(expected),Font()).bevel(0,0,23,22,True)
+        draw_toolbar_button_border(Painter(cairo.Context(actual),Font()),True)
+        expected.flush();actual.flush()
+        self.assertEqual(bytes(actual.get_data()),bytes(expected.get_data()))
+
     def test_measured_heading_widths_and_font_height_centering(self):
         self.assertEqual(heading_geometry(Font(), '_File', 18), ('File', 0, 28, 2))
         self.assertEqual(heading_geometry(Font(), '_Edit', 18), ('Edit', 0, 30, 2))

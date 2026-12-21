@@ -72,3 +72,11 @@ def draw_toolbar_background(p,width,height,children):
   p.fill(0,0,width,1,'ButtonHilight')
   p.fill(0,height-1,width,1,'ButtonShadow')
  finally:p.cr.restore()
+
+
+def draw_toolbar_button_border(p,pressed=False):
+ """Measured toolbar soft edge; ordinary command buttons keep ButtonLight."""
+ p.bevel(0,0,23,22,pressed)
+ if not pressed:
+  p.fill(1,1,20,1,'ButtonFace')
+  p.fill(1,1,1,19,'ButtonFace')

@@ -656,10 +656,11 @@
         "config/entry-caret-reference.json",
         "reports/WORDPAD_MENU_FOCUS_2026-12-20.md",
         "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
-        "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md"
+        "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md",
+        "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
-      "remaining": "edge3:52exact gap/menu/ruler23px-art/status17px HWND bands;38/52editor and36/52toolbar bands exact. Fullwindow16/52exact;9068differences remain.18/20caption icons,Travel glyph,text/marker/fringes,disabled toolbar art,popup/app functions,other profiles,physical/DPI and package gates incomplete. VisibleV38 unchanged."
+      "remaining": "sports1:20/52wholewindows exact;32fail/7092pixels remain. Sports toolbar inner color fixed;4Sports scenes exact and8toolbar input scenarios pass. Caption18/20 creation,Travel glyph/text/fringes,popup/app workflows,other profiles,physical/DPI and package gates remain incomplete. Color/theme correctness across controls/apps is now the first priority;geometry/resampling follows. VisibleV38 unchanged."
     },
     {
       "id": "win95lx.apps.dialogs",

@@ -115,3 +115,31 @@ repeat experiment separately. Do not derive expectations from the measured hex.
 
 No runtime package, service, architecture or private product asset was added.
 No product CPU/input-latency benefit or parity claim follows from these tools.
+
+
+## Grayscale and palette-query follow-up
+
+`native-icon-gray-grid1` independently captures classic/IE4/Plus at the18px
+controlled profile, with 20 constant gray cases in each of two carrier states.
+`native-icon-cube-query1` adds native GetNearestPaletteIndex queries for all216
+RGB cube points against an explicit palette made from the actual20 system
+entries. `native-icon-boundary-grid1` tests independent exact component boundaries
+and near-white/mixed-color values. All listed packets complete their declared
+state counts and restore exact framebuffer/media/running state. Input arrays and
+before/after payloads are independently checked. Reconstructed measurements total
+200regions/64,800pixels, zero differences; this is not product acceptance.
+
+The432 native cube queries (two states) match squared-distance palette selection
+with first-entry tie handling. This qualifies that query only. Uniform gray and
+color cases agree with component truncation to multiples of51 before palette
+selection. Native source gray153 maps to247 and blue204 maps to252. A /256-based
+variant that almost fits the interpolated WordPad icon contradicts these boundary
+controls and remains rejected. Constant input conversion and interpolated pixels
+must not be conflated. Endpoint/fixed-point interpolation candidates get close
+but none is accepted as the final creation transform. No guessed gamma or
+nearly-matching resize entered runtime code.
+
+See the private gray/cube/boundary folders, per-packet analysis JSON/logs,
+`nearest-check1.json` and `native-icon-raw-grid1/` discovery files. The independent
+Sports toolbar correction is tracked separately; its current product remainder
+is7,092pixels rather than this report's earlier9,068 baseline.

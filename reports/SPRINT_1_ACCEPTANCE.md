@@ -923,3 +923,14 @@ and edge sampling still need an exact producer. Simple/fitted models remain
 rejected. Interrupted/count-rejected packets remain explicitly unaccepted.
 Production pixels and visible VM remain unchanged; see the
 [creation-probe report](WORDPAD_CAPTION_CREATION_PROBES_2026-12-20.md).
+
+
+## Sports toolbar edge — 20 December 2026
+
+Delivered source correction: WordPad raised toolbar inner edge follows Face,
+not ordinary-command Light. Independently gated on classic/IE4 raw Sports roles
+and sealed Plus. Frozen source218/assets3110 verify;87 targeted units pass.
+The52-window matrix improves16→20 exact and9068→7092 wrong pixels. All four Sports
+windows now exact;1976pixels fixed and0newwrong globally. Remaining32 failures keep
+full parity/release held. See the
+[soft-edge report](WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md).

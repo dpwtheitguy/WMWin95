@@ -6,6 +6,7 @@ import tempfile
 from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
+from win95lx.control_panel.wordpad_colors import draw_toolbar_button_border
 
 
 @dataclass(frozen=True)
@@ -654,7 +655,7 @@ def build_window(assets=None):
                     elif not button.get_sensitive() and disabled:
                         self.paint_art(p,disabled_path.name,disabled)
                     else:
-                        p.bevel(0,0,23,22,pressed)
+                        draw_toolbar_button_border(p,pressed)
                         self.paint_art(p,image_path.name,sprite,3+int(pressed),3+int(pressed))
                     return False
                 area.connect('draw',draw)
