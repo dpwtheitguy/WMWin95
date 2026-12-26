@@ -78,7 +78,7 @@ identified. Earlier candidate checks are not inherited by the final source.
 ## Scope still open
 
 Native exact-pixel Classic menu spacing, all original release/component profiles,
-every preset/DPI, boot artwork changes, additional Plus package gates and external
+every preset/DPI, full boot animation, additional Plus package gates and external
 application-specific toolbar generations are not accepted by these two switches.
 This does not emulate RTM/OSR release numbers. The new options sheet is a Win95LX
 extension using existing controls, not a claim that Microsoft shipped that CPL.
@@ -97,12 +97,16 @@ unit logs and metadata guard results are indexed in that private root. Earlier
 failed/intermediate packets are retained separately. No native screenshot or
 profile acceptance is fabricated for the custom options sheet.
 
-## Startup artwork follow-up — explicit user requirement
+## Startup artwork — delivered in isolated QA
 
-Startup branding must follow the component switches too: original/classic,
-Internet Explorer and Plus! artwork. This boot integration is required work,
-not accepted by the desktop-only V6 checks. Existing Plymouth staging is a
-single fixed Internet Explorer splash. Original Plus LOGO.SYS is available
-locally. A file labelled RTM/logo2_0.sys was inspected and actually contains the
-Internet Explorer logo; it must not be mislabeled as the plain classic splash.
-Verified art preparation and typed next-boot synchronization are in progress.
+Passed: classic, Internet Explorer and Plus! startup branding all displayed in
+actual QA reboots after ordinary non-admin applet clicks. Both enabled selects
+Plus! art. Root setup installs the three-profile bundle once; an asynchronous
+fixed service updates the next-boot selection. Six additional unit tests pass.
+Failed/remaining: classic and Plus loading ribbons are static; early boot text
+and non-GRUB platforms remain outside acceptance. See
+[boot switching evidence](BOOT_PROFILE_SWITCHING_2026-12-26.md).
+
+V7 follow-up:44 guest checks pass,0 fail,14 screenshots at800×600 and1280×720,
+including Help popup dismissal.223 source files match the checkout; the224th
+member is the unchanged guest-built palette accelerator pinned to sealed V6.

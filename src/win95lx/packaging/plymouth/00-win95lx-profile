@@ -1,0 +1,16 @@
+#!/bin/sh
+# Runs inside initramfs before Plymouth starts; all artwork is installed by setup.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "${1:-}" in prereqs) prereqs; exit 0 ;; esac
+theme=/usr/share/plymouth/themes/win95lx
+profile=ie4
+for option in $(cat /proc/cmdline); do
+    case "$option" in
+        win95lx.boot=classic) profile=classic ;;
+        win95lx.boot=ie4) profile=ie4 ;;
+        win95lx.boot=plus) profile=plus ;;
+    esac
+done
+test -f "$theme/$profile.script" || exit 0
+cp "$theme/$profile.script" "$theme/win95lx.script"

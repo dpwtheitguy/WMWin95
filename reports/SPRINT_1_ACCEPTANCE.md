@@ -957,6 +957,17 @@ Passed:42 nonadmin guest workflow checks across800×600 and1280×720,12 captured
 screens;229 unit/regression methods pass,3 skip,0 fail. Plus removal hides the
 Themes applet and restores prepared default appearance including icon spacing;
 IE4 chrome toggles independently with persistence and selection retention.
-Browser integration is preserved in the candidate. Main deployment and the
-newly requested startup-branding integration remain open. See
+Browser integration is preserved in the candidate. Main deployment remains open. Startup branding now passes actual classic/IE/Plus
+QA reboot checks; classic/Plus animation and early boot text remain open. See
 [feature evidence](DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md).
+
+## Startup profile branding — 26 December 2026
+
+Passed: three next-boot artwork variants selected through the non-admin applet
+and displayed in actual QA reboots; six boot-service unit tests pass, zero fail.
+Failed/remaining: classic/Plus ribbon animation, early boot-text suppression and
+main-VM promotion. See [boot report](BOOT_PROFILE_SWITCHING_2026-12-26.md).
+
+V7 follow-up:44 guest checks pass,0 fail,14 screenshots at800×600 and1280×720,
+including Help popup dismissal.223 source files match the checkout; the224th
+member is the unchanged guest-built palette accelerator pinned to sealed V6.

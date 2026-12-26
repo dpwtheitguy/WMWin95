@@ -489,6 +489,32 @@
         "Exact Office95 native window pixels and all-theme acceptance remain incomplete until separate evidence is delivered.",
         "Setup must prepare winver-icon-32.png before launch; compare native141,56,32,32 icon/body fields and all13 themed existing/fresh windows. No asset extraction or package installation from the Run handler."
       ]
+    },
+    "boot-branding": {
+      "purpose": "Classic/Internet Explorer/Plus startup branding follows the Add Remove Desktop Enhancements flags without applet elevation or on-click initramfs rebuilds",
+      "packages": [
+        "python3",
+        "plymouth",
+        "initramfs-tools",
+        "grub-common",
+        "grub2-common"
+      ],
+      "architecture": "Native Ubuntu Plymouth script plugin; startup graphics are data, no Wine or x86 emulation",
+      "optional_services": [
+        "win95lx-boot-branding.path",
+        "win95lx-boot-branding.service"
+      ],
+      "private_asset_inputs": "Private classic native640x400 splash capture, existing IE4 native ribbon captures, and original Plus95 LOGO.SYS. tools/stage_boot_profiles.py prepares a pinned three-profile bundle; preserve original sources and profiles.json. Classic/Plus are currently static ribbon phases; complete native animation cycles remain open.",
+      "setup_requirements": [
+        "Install all three profile scripts/images and initramfs init-top selector once, then update-initramfs during setup only",
+        "Install root-owned minimal boot-branding module and protected UID/settings binding",
+        "Delegate only typed boolean settings to a fixed GRUB drop-in plus /usr/sbin/update-grub; no arbitrary applet commands",
+        "Record installed package versions, initramfs member check, actual service readback and cold-boot captures"
+      ],
+      "known_limitations": [
+        "GRUB-based target only; other boot managers need a separate adapter",
+        "The main shared VM rollout is coordinated with the browser project"
+      ]
     }
   },
   "profiles": {
@@ -503,7 +529,8 @@
       "screensavers",
       "screensaver-opengl",
       "audio",
-      "datetime-settings"
+      "datetime-settings",
+      "boot-branding"
     ],
     "development": [
       "desktop",
@@ -1724,6 +1751,11 @@
       "additional_reference": "config/property-sheet-role-reference.json",
       "additional_validation_reference": "config/datetime-readonly-popup-reference.json",
       "time_zone_catalog": "Setup schema3 from existing START.REG includes52 zone identities,availability and104 Std/Dlt fields;atomic publication preserves reused hardlinks. Legacy catalogs must restage;no new private input or architecture."
+    },
+    {
+      "kind": "original-startup-profile-graphics",
+      "catalog": "private/boot-profiles-20261226/staged/win95lx/profiles.json",
+      "installation": "Setup imports authorized local classic/IE4/Plus originals. No Microsoft art is published in Git. Reject the IE-branded logo2_0.sys found under an RTM directory as a plain classic reference."
     }
   ],
   "installer_requirements": [

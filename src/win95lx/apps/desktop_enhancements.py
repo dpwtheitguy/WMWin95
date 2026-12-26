@@ -37,3 +37,22 @@ class DesktopEnhancementsWindow(PropertySheet):
         if event.state&Gdk.ModifierType.MOD1_MASK and(name or'').lower()in ('i','p'):
             self.action(('toggle','ie4'if name.lower()=='i'else'plus'));return True
         return super().key(window,event)
+    def help(self):
+        from pathlib import Path
+        from hashlib import sha256
+        import json
+        from gi.repository import Gtk
+        from win95lx.apps.dialogs import message_box
+        text=('IE4 Desktop Update controls Explorer buttons, address bars, Web View and Favorites. '
+              'Microsoft Plus! Desktop Themes controls the Themes icon. Turning it off restores Windows Default; saved themes are kept.\n\n'
+              'Startup artwork follows these choices on the next boot. Plus! artwork takes precedence when both components are enabled.\n\n')
+        try:
+            with Path('/var/lib/win95lx/boot-branding.json').open('rb')as f:raw=f.read(16385)
+            if len(raw)>16384:raise ValueError('Startup status is too large.')
+            state=json.loads(raw)
+            if state.get('passed')is False:text+='Startup artwork could not be updated: '+str(state.get('error','Check the setup service.'))
+            elif self.controller.raw is not None and state.get('settings_sha256')==sha256(self.controller.raw).hexdigest():text+='Startup artwork is ready for the next restart.'
+            else:text+='Startup artwork synchronization is pending.'
+        except FileNotFoundError:text+='Startup artwork switching requires the boot-profile setup component.'
+        except (OSError,ValueError):text+='Startup artwork status is unavailable. Check the boot-profile setup component.'
+        message_box(self,self.title,text,Gtk.MessageType.INFO)
