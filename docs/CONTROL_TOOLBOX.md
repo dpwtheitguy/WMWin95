@@ -650,3 +650,12 @@ colors hide this distinction, while Sports exposes it. Preserve the pressed
 shared bevel and prepared disabled artwork. This consumer-specific evidence does
 not establish Explorer or every toolbar style; see
 `reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md` for exact scope and remaining gates.
+
+
+Desktop feature levels are compiled once through
+`control_panel/desktop_enhancements.py`. Use `shell.enhancements.ie4` and `.plus`
+for cached capability decisions and `shell.control_panel_entries()` for visible
+CPL routes. Do not infer IE4 from an installed browser or Plus from asset files.
+`window_profile` preserves each window's IE4 view choices while classic is active.
+The Add/Remove-hosted options sheet uses existing checkbox/button and property
+sheet behavior; it is a Win95LX extension, not an original Microsoft applet.

@@ -304,7 +304,14 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    child=PackageDialog(self,programmes,choose);self.children.append(child);child.connect('destroy',lambda w:self.children.remove(w)if w in self.children else None);child.show_all()
   elif kind=='programme':
    rows=self.rows()
-   if rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements':self.tab=1;self.tab_changed()
+   if rows and self.selection>=0 and rows[self.selection][0]=='desktop-enhancements':
+    from win95lx.apps.desktop_enhancements import DesktopEnhancementsWindow
+    try:child=DesktopEnhancementsWindow(self.shell)
+    except (OSError,ValueError)as error:self.error(error);return
+    self.children.append(child)
+    child.set_transient_for(self)
+    child.connect('destroy',lambda w:self.children.remove(w)if w in self.children else None)
+    child.show_all();return
    elif rows and self.selection>=0:
     if rows[self.selection][0] in component_groups(self.controller.backend):self.show_component_group(component_groups(self.controller.backend)[rows[self.selection][0]]);return
     if not programme_removable(self.controller.backend):return

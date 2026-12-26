@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Planning index for37 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
+  "scope": "Planning index for38 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
   "profiles": [
     "osr2_5-classic",
     "osr2_5-ie4",
@@ -896,6 +896,27 @@
         "reports/SYSTEM_INFORMATION_2026-12-20.md",
         "private/system-information-qa-20261220/v10-evidence/",
         "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md"
+      ]
+    },
+    {
+      "id": "desktop_enhancements",
+      "source": "src/win95lx/apps/desktop_enhancements.py",
+      "windows": [
+        "DesktopEnhancementsWindow"
+      ],
+      "explicitly_requested": true,
+      "reference": "Win95LX extension inside Add/Remove Programs; shared classic sheet, checkbox and command-button controls. No original Windows CPL is claimed.",
+      "status": "partial_evidence",
+      "required_regions": [
+        "caption",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "selection",
+        "dialogs"
+      ],
+      "evidence": [
+        "reports/DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md"
       ]
     }
   ],

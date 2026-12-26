@@ -99,6 +99,12 @@ class Shell(Gtk.Window):
         from win95lx.explorer.browsing import BrowsingPreferences
         self.browsing_path=Path.home()/'.config/win95lx/folders.json'
         self.browsing_preferences=BrowsingPreferences.load(self.browsing_path)
+        from win95lx.control_panel.desktop_enhancements import read,Enhancements,activate
+        self.enhancements_path=Path.home()/'.config/win95lx/desktop-enhancements.json'
+        try:_,enhancements=read(self.enhancements_path)
+        except (OSError,ValueError)as error:
+            enhancements=Enhancements();print('Desktop component preferences unavailable:',error)
+        activate(self,enhancements)
         self.window_operation = None
         from win95lx.shell.start_customization import StartMenuEntries
         self.shortcut_folders = StartMenuEntries(builtin_visible=self.component_set_activation.builtin_visible)
@@ -516,14 +522,22 @@ class Shell(Gtk.Window):
             win.kind,win.title,win.folder,win.browser=source.pop()
             self.item_selection=None;win.focus_item=None;self.popup=None
 
+    def control_panel_entries(self):return self._cpl_entries
+    def control_panel_labels(self):return tuple(row[1]for row in self._cpl_entries)
+    def control_panel_targets(self):return {label:target for _,label,target in self._cpl_entries}
+    def apply_enhancements(self,value,before):
+        from win95lx.control_panel.desktop_enhancements import apply_to_shell
+        return apply_to_shell(self,value,before)
+
     def open(self,kind,folder=None):
+        if kind=='themes':self.launch_accessory(kind);return
         if kind=='display':
             from win95lx.control_panel import display_body
             try:display_body.warm(self)
             except ValueError as error:
                 display_body.show_error(self,error);return
         self.desktop_focus=False
-        if kind in cpl_catalog.targets().values() and kind not in ('display','printers'):
+        if kind in self.control_panel_targets().values() and kind not in ('display','printers'):
             self.launch_accessory(kind);return
         if kind == 'drive':
             try:
@@ -615,6 +629,10 @@ class Shell(Gtk.Window):
         return self.component_activation.components_changed(state)
 
     def launch_accessory(self, kind):
+        if kind=='themes'and not self.enhancements.plus:
+            from win95lx.apps.dialogs import message_box
+            message_box(self,'Desktop Themes','Microsoft Plus! Desktop Themes is disabled. Enable it in Add/Remove Programs, Desktop Enhancements.',Gtk.MessageType.INFO)
+            return
         self.state.start_open = False
         self.menu_path.clear()
         self.popup = None
@@ -749,7 +767,7 @@ class Shell(Gtk.Window):
                 p.drag_image(icon,ix,iy)
         if self.namespace_item_drag and self.namespace_pointer_point:
             win,label,point,start_x,start_y,initial_scroll=self.namespace_item_drag
-            ident=next((entry[0] for entry in cpl_catalog.entries() if entry[1]==label),None) if win.kind=='control' else {'(C:)':9,'Control Panel':36,'Printers':'printers'}.get(label)
+            ident=next((entry[0] for entry in self.control_panel_entries() if entry[1]==label),None) if win.kind=='control' else {'(C:)':9,'Control Panel':36,'Printers':'printers'}.get(label)
             image=self.images.get(ident)
             if image:
                 gx,gy=self.namespace_pointer_point;vx,vy,_,_=win.namespace_viewport
@@ -1007,7 +1025,7 @@ class Shell(Gtk.Window):
                 computer_view.draw(self,p,win)
                 return
             explorer_chrome.draw(p, win, self.explorer_menu_art, self.hit)
-            items={'computer':[(9,'(C:)','drive'),(36,'Control Panel','control')],'control':cpl_catalog.entries(),'recycle':[]}.get(win.kind)
+            items={'computer':[(9,'(C:)','drive'),(36,'Control Panel','control')],'control':self.control_panel_entries(),'recycle':[]}.get(win.kind)
             if win.kind == 'start-folder':
                 items = [(icon, label, ('start-folder', action[1]) if action[0] == 'submenu' else action)
                          for label, icon, action in self.shortcut_folders.entries(win.folder)]
@@ -1246,7 +1264,7 @@ class Shell(Gtk.Window):
         return self.clamp_shortcut(win, *self.shortcut_icons.position(win.folder, label, default))
 
     def start_layout(self):
-        return menu.layout(self.taskbar_preferences.small_icons)
+        return menu.layout(self.taskbar_preferences.small_icons,ie4=self.enhancements.ie4)
 
     def menu_origin(self):
         return 2, self.height - self.start_layout().height - 24
@@ -1263,10 +1281,11 @@ class Shell(Gtk.Window):
         if not layout.small:
             p.fill(x+3,y+3,21,layout.height-6,'ButtonShadow')
             if 'banner' in self.images:p.image(self.images['banner'],x+3,y+layout.height-133)
-        separator=y+3+7*layout.row_height+(2 if layout.small else 3)
+        separator=y+3+(7-int(not layout.ie4))*layout.row_height+(2 if layout.small else 3)
         p.fill(x+layout.content_left+2,separator,layout.width-layout.content_left-7,1,'ButtonShadow')
         p.fill(x+layout.content_left+2,separator+1,layout.width-layout.content_left-7,1,'ButtonHilight')
         for index,(label,icon,mnemonic,action) in enumerate(menu.ROWS):
+            if not layout.ie4 and index==1:continue
             row_y=layout.row_top(y,index);selected=index==self.state.menu_index
             color='HilightText' if selected else 'MenuText'
             if selected:p.fill(x+layout.content_left,row_y,layout.width-layout.content_left-3,layout.row_height,'Hilight')
@@ -1346,7 +1365,23 @@ class Shell(Gtk.Window):
             play_event(self.assets,'MenuCommand')
             self.action(action)
 
+    def refresh_browser_shortcut_icons(self):
+        # Warm native-size package artwork before menu painting; detect install
+        # and uninstall while preserving every user shortcut document.
+        from win95lx.shell.browser_integration import browser_registration
+        registration = browser_registration()
+        for images, attribute in ((self.small_images, 'icon16'), (self.images, 'icon32')):
+            path = getattr(registration, attribute, None)
+            try:
+                if path is not None and path.is_file():
+                    images['retro-explorer'] = cairo.ImageSurface.create_from_png(str(path))
+                else:
+                    images.pop('retro-explorer', None)
+            except (OSError, cairo.Error):
+                images.pop('retro-explorer', None)
+
     def show_start(self):
+        self.refresh_browser_shortcut_icons()
         self.start_context = None
         self.state.start_open = not self.state.start_open
         self.state.menu_index = -1
@@ -1364,11 +1399,16 @@ class Shell(Gtk.Window):
 
     def namespace_file_rows(self,win):
         selection=(self.item_selection[1] or '*') if self.item_selection and self.item_selection[0] is win else None
-        if win.kind=='computer':return explorer_menu.computer_file_rows(self.work_offline,selection)
+        if win.kind=='computer':
+            rows=explorer_menu.computer_file_rows(self.work_offline,selection)
+            if not win.ie4:
+                from win95lx.control_panel.desktop_enhancements import classic_file_rows
+                rows=classic_file_rows(rows)
+            return rows
         from win95lx.explorer.commands import Context,Item,file_commands,Command
         if win.kind=='printers':
             return (Command('Open','open','o',selection is not None),None,Command('Close','close','c',True))
-        names=() if selection is None else cpl_catalog.labels() if selection=='*' else (selection,)
+        names=() if selection is None else self.control_panel_labels() if selection=='*' else (selection,)
         return file_commands(Context('control',tuple(Item('applet',name,False) for name in names)))
 
     def context(self,p,x,y,kind):
@@ -1392,6 +1432,8 @@ class Shell(Gtk.Window):
                 'Help': [('About Win95LX',('about',))],
                 'Item': [],
             }[menu]
+            if menu=='View'and not win.ie4:
+                options=[('Refresh',('dismiss',))]
             if win.kind in ('computer','control','printers') and menu=='View':
                 options=options[:-1]+[(label,('namespace-view',win,mode)) for mode,label in
                     (('large','Large Icons'),('small','Small Icons'),('list','List'),('details','Details'))]+[
@@ -1951,6 +1993,7 @@ class Shell(Gtk.Window):
         elif kind in ('file-menu','window-menu'):
             if event is not None and event.type in (Gdk.EventType._2BUTTON_PRESS,Gdk.EventType._3BUTTON_PRESS):return
             win=action[1]
+            if kind=='window-menu'and not win.ie4 and action[2]in ('Go','Favorites'):return
             pressed=bool(event and getattr(event,'button',0)==1)
             if pressed and self.popup and isinstance(self.popup[2],tuple) and self.popup[2][0] is win and self.popup[2][1]==(action[2]if kind=='window-menu'else'File'):
                 self.popup=None;self.menu_pointer_down=False;self.area.queue_draw();return
@@ -1986,9 +2029,11 @@ class Shell(Gtk.Window):
         elif kind=='namespace-scroll':
             win,axis,delta=action[1:];position=list(win.namespace_scroll);position[axis]=max(0,position[axis]+delta);win.namespace_scroll=tuple(position)
         elif kind=='computer-view-toggle':
+            if not self.enhancements.ie4:return
             setattr(action[1],action[2],not getattr(action[1],action[2]))
             self.popup=None
         elif kind=='explorer-tool':
+            if not self.enhancements.ie4:return
             self.popup=None
             win,command=action[1:]
             if command=='views':
@@ -1997,8 +2042,8 @@ class Shell(Gtk.Window):
             elif command=='properties':
                 if self.item_selection==(win,'(C:)'):
                     self.action(('computer-menu',win,'properties'))
-                elif self.item_selection and self.item_selection[0] is win and self.item_selection[1] in cpl_catalog.targets():
-                    self.open(cpl_catalog.targets()[self.item_selection[1]])
+                elif self.item_selection and self.item_selection[0] is win and self.item_selection[1] in self.control_panel_targets():
+                    self.open(self.control_panel_targets()[self.item_selection[1]])
                 elif win.kind=='computer' and (not self.item_selection or self.item_selection[0] is not win):
                     self.open('system')
             elif command=='back':
@@ -2028,9 +2073,9 @@ class Shell(Gtk.Window):
                 if target:self.action(target)
             elif action[2] in ('open','explore'):
                 selection=self.item_selection[1] if self.item_selection and self.item_selection[0] is action[1] else None
-                labels=(selection,) if selection else (cpl_catalog.labels() if action[1].kind=='control' else ('(C:)','Control Panel'))
+                labels=(selection,) if selection else (self.control_panel_labels() if action[1].kind=='control' else ('(C:)','Control Panel'))
                 for label in labels:
-                    self.navigate_namespace(action[1],{'(C:)':'drive','Control Panel':'control',**cpl_catalog.targets()}[label],new_window=action[2]=='explore' or len(labels)>1)
+                    self.navigate_namespace(action[1],{'(C:)':'drive','Control Panel':'control',**self.control_panel_targets()}[label],new_window=action[2]=='explore' or len(labels)>1)
             elif action[2]=='find':
                 self.action(('find',))
             elif action[2]=='format':
@@ -2038,8 +2083,8 @@ class Shell(Gtk.Window):
                 message_box(self,'Format',"Windows cannot format this drive because it is in use.",Gtk.MessageType.ERROR)
             elif action[2]=='computer':
                 self.item_selection=None
-            elif action[2]=='properties' and self.item_selection and self.item_selection[0] is action[1] and self.item_selection[1] in cpl_catalog.targets():
-                self.open(cpl_catalog.targets()[self.item_selection[1]])
+            elif action[2]=='properties' and self.item_selection and self.item_selection[0] is action[1] and self.item_selection[1] in self.control_panel_targets():
+                self.open(self.control_panel_targets()[self.item_selection[1]])
             elif action[2]=='properties' and self.item_selection and self.item_selection==(action[1],'(C:)'):
                 import shutil
                 from win95lx.apps.dialogs import message_box
@@ -2051,7 +2096,7 @@ class Shell(Gtk.Window):
                 if answer==Gtk.ResponseType.YES:
                     from win95lx.explorer.namespace import create_shortcut
                     try:
-                        labels=(self.item_selection[1],) if self.item_selection[1] else (cpl_catalog.labels() if action[1].kind=='control' else ('(C:)','Control Panel'))
+                        labels=(self.item_selection[1],) if self.item_selection[1] else (self.control_panel_labels() if action[1].kind=='control' else ('(C:)','Control Panel'))
                         for label in labels:create_shortcut(self.desktop_folder,label)
                         self.refresh_desktop_files()
                     except (OSError,KeyError) as error:
@@ -2659,7 +2704,7 @@ class Shell(Gtk.Window):
         created=[]
         try:
             if not directory.is_dir():raise NotADirectoryError()
-            labels=(label,) if self.item_selection!=(win,None) else (cpl_catalog.labels() if win.kind=='control' else ('(C:)','Control Panel'))
+            labels=(label,) if self.item_selection!=(win,None) else (self.control_panel_labels() if win.kind=='control' else ('(C:)','Control Panel'))
             for selected in labels:created.append(create_shortcut(directory,selected))
         except (OSError,KeyError):
             for path in created:
@@ -3067,6 +3112,7 @@ class Shell(Gtk.Window):
             layout=self.start_layout()
             if x+layout.content_left <= event.x < x+layout.width-3:
                 for index in range(len(menu.ROWS)):
+                    if not layout.ie4 and index==1:continue
                     row_y = layout.row_top(y,index)
                     if row_y <= event.y < row_y + layout.row_height:
                         if index != self.state.menu_index or (index in menu.SUBMENUS and not self.menu_path):
@@ -3261,7 +3307,9 @@ class Shell(Gtk.Window):
                     current=self.state.menu_index
                     if current<0:
                         current=-1 if direction==1 else 0
-                    self.state.menu_index=(current+direction)%len(menu.ROWS)
+                    visible=[i for i in range(len(menu.ROWS))if self.enhancements.ie4 or i!=1]
+                    position=visible.index(current)if current in visible else(-1 if direction==1 else 0)
+                    self.state.menu_index=visible[(position+direction)%len(visible)]
             elif name=='Left':
                 if self.menu_path:
                     self.menu_path.pop()
@@ -3275,12 +3323,12 @@ class Shell(Gtk.Window):
                 elif index>=0 and (name=='Return' or index in menu.SUBMENUS):
                     self.choose_menu_row(index)
             elif len(name or '')==1:
-                match=next((i for i,row in enumerate(menu.ROWS) if row[2]==name.lower()),None)
+                match=next((i for i,row in enumerate(menu.ROWS) if row[2]==name.lower()and(self.enhancements.ie4 or i!=1)),None)
                 if match is not None:
                     self.choose_menu_row(match)
         elif self.state.active and self.state.active.kind in ('computer','control','printers') and name in ('Left','Right','Up','Down','Home','End'):
             from win95lx.explorer.namespace_layout import reveal
-            win=self.state.active;labels=[label for _,label,_ in self.printer_namespace().entries()] if win.kind=='printers' else list(cpl_catalog.labels()) if win.kind=='control' else ['(C:)','Control Panel'];layout=win.namespace_layout
+            win=self.state.active;labels=[label for _,label,_ in self.printer_namespace().entries()] if win.kind=='printers' else list(self.control_panel_labels()) if win.kind=='control' else ['(C:)','Control Panel'];layout=win.namespace_layout
             if labels and layout:
                 current=labels.index(win.focus_item) if win.focus_item in labels else 0
                 if name=='Home':index=0
@@ -3328,7 +3376,7 @@ class Shell(Gtk.Window):
                 if row:
                     action = row[2]
                     self.action(('start-folder', action[1]) if action[0]=='submenu' else action)
-            target={('computer','(C:)'):'drive',('computer','Control Panel'):'control',**{('control',name):kind for name,kind in cpl_catalog.targets().items()}}.get((active,label))
+            target={('computer','(C:)'):'drive',('computer','Control Panel'):'control',**{('control',name):kind for name,kind in self.control_panel_targets().items()}}.get((active,label))
             if target:self.open(target)
         self.area.queue_draw();return True
 

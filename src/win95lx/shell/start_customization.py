@@ -74,6 +74,8 @@ class StartMenuEntries(ShortcutFolders):
         return (ShortcutFolders.accepts(folder)and folder not in self.document.get('hidden_folders',[]))or isinstance(folder,str)and folder in self.document['folders']
 
     def folder_parent(self,folder):
+        from win95lx.shell.browser_integration import FOLDER_ID
+        if folder == FOLDER_ID:return 0
         if folder in self.document['folders']:return self.document['folders'][folder]['parent']
         if folder in (None,0):return None
         if folder=='accessories':return 0
@@ -81,6 +83,8 @@ class StartMenuEntries(ShortcutFolders):
         raise ValueError('The program folder no longer exists.')
 
     def folder_title(self,folder):
+        from win95lx.shell.browser_integration import FOLDER_ID
+        if folder == FOLDER_ID:return 'Internet Explorer'
         return FOLDER_TITLES.get(folder) or self.document['folders'][folder]['name']
 
     def folders(self):
@@ -96,6 +100,8 @@ class StartMenuEntries(ShortcutFolders):
         return tuple(result)
 
     def entries(self,folder):
+        from win95lx.shell.browser_integration import FOLDER_ID, menu_entries
+        if folder == FOLDER_ID:return menu_entries(folder, self.document)
         if folder not in self.document['folders']:
             rows=super().entries(folder)
         else:rows=tuple(row for key,(default,row) in SHORTCUTS.items()if self.locations.get(key,default)==folder)
@@ -105,7 +111,7 @@ class StartMenuEntries(ShortcutFolders):
         rows=tuple(row for row in rows if row[2][0]!='accessory' or self.builtin_visible(row[2][1]))
         added=[(row['name'],4,('submenu',ident)) for ident,row in self.document['folders'].items() if row['parent']==folder]
         added +=[(row['name'],row.get('icon',2),('start-command',row['command'])) for row in self.document['shortcuts'].values() if row['folder']==folder]
-        return rows+tuple(sorted(added,key=lambda row:row[0].casefold()))
+        return rows+menu_entries(folder, self.document)+tuple(sorted(added,key=lambda row:row[0].casefold()))
 
     def _commit(self,data):
         if self.read_error:raise ValueError(self.read_error)

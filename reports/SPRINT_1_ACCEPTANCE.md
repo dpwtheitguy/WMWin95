@@ -950,3 +950,13 @@ checks at800×600 and1280×720. The original seven themed-thumb failures are
 corrected, and both System Information panes use shared styling. Failed:0 in
 this targeted final guest matrix. Full native scrollbar pixel/state parity is
 not claimed. See [fix evidence](SCROLLBAR_THEME_FIXES_2026-12-26.md).
+
+## Desktop Enhancements switches — 26 December 2026
+
+Passed:42 nonadmin guest workflow checks across800×600 and1280×720,12 captured
+screens;229 unit/regression methods pass,3 skip,0 fail. Plus removal hides the
+Themes applet and restores prepared default appearance including icon spacing;
+IE4 chrome toggles independently with persistence and selection retention.
+Browser integration is preserved in the candidate. Main deployment and the
+newly requested startup-branding integration remain open. See
+[feature evidence](DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md).

@@ -46,7 +46,8 @@ def resolve_command(value):
         command = command[:-4]
         if command in ('desk.cpl', 'c:'):
             return None
-    return COMMANDS.get(command)
+    from win95lx.shell.browser_integration import resolve_browser_command
+    return COMMANDS.get(command) or resolve_browser_command(value)
 
 
 class RunDialog:

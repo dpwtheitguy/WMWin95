@@ -16,6 +16,7 @@ class Window:
     toolbar: bool = True
     address_bar: bool = True
     web_view: bool = True
+    ie4: bool = True
     focus_item: str | None = None
     namespace_view: str = "large"
     namespace_scroll: tuple = (0,0)
@@ -29,7 +30,7 @@ class Window:
     forward_history: list = field(default_factory=list)
 class DesktopState:
     def __init__(self):
-        self.windows=[];self.start_open=False;self.menu_index=0;self.selection=None;self.dialog=None
+        self.windows=[];self.start_open=False;self.menu_index=0;self.selection=None;self.dialog=None;self.ie4=True
     def open(self,kind,folder=None):
         titles={'printers':'Printers','computer':'My Computer','control':'Control Panel','display':'Display Properties','system':'System Properties','notepad':'Untitled - Notepad','drive':'(C:)','recycle':'Recycle Bin','start-folder':'Start Menu'}
         existing=next((w for w in self.windows if w.kind==kind and w.folder==folder),None)
@@ -39,6 +40,8 @@ class DesktopState:
                             folder=folder)
             if kind == 'computer':
                 window.width, window.height = 512, 461
+            from win95lx.control_panel.desktop_enhancements import window_profile
+            window_profile(window,self.ie4)
             self.windows.append(window)
         self.start_open=False
     @property

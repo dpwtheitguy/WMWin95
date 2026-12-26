@@ -34,7 +34,7 @@ def draw(shell,p,win,*,metrics=None):
     if 'mouse' not in shell.images and (shell.assets/'mouse-icon.png').exists():shell.images['mouse']=cairo.ImageSurface.create_from_png(str(shell.assets/'mouse-icon.png'))
     computer=win.kind=='computer'
     printers=win.kind=='printers'
-    entries=shell.printer_namespace().entries() if printers else ((9,'(C:)','drive'),(36,'Control Panel','control')) if computer else control_entries()
+    entries=shell.printer_namespace().entries() if printers else ((9,'(C:)','drive'),(36,'Control Panel','control')) if computer else shell.control_panel_entries()
     small_icon='cpl-printers' if printers else 'computer' if computer else 36
     if shell.popup and isinstance(shell.popup[2],tuple) and shell.popup[2]==(win,'File'):
         p.bevel(left+11,y+26,32,19,True)

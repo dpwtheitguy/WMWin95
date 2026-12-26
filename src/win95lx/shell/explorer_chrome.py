@@ -20,6 +20,15 @@ def draw(p, win, artwork, hit):
     p.fill(x+5, y+53, w-10, 1, 'ButtonDkShadow')
     p.fill(x+5, y+53, 1, h-76, 'ButtonDkShadow')
     p.fill(x+PANE_X, y+PANE_Y, w-2*PANE_X, h-PANE_Y-PANE_BOTTOM, 'Window')
+    if not getattr(win,'ie4',True):
+        p.fill(x+4,y+STRIP_TOP,w-8,30,'ButtonFace')
+        left=12
+        for label in ('File','Edit','View','Help'):
+            width=p.font.width(label)+12
+            p.menu_text(label,x+left,y+29,'MenuText',label[0])
+            hit(x+left-6,y+MENU_TOP,width,MENU_HEIGHT,('window-menu',win,label,left))
+            left+=width
+        return
     if (len(artwork) == 3 and w >= 292 and
             uses_standard_colors('ButtonFace','ButtonHilight','ButtonShadow','MenuText')):
         left, middle, right = (artwork[part] for part in ('left', 'middle', 'right'))

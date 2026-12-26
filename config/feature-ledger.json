@@ -2419,6 +2419,23 @@
           ]
         }
       }
+    },
+    {
+      "id": "DESKTOP-ENHANCEMENT-LEVELS",
+      "title": "Add/Remove Desktop Enhancements: IE4 and Plus switches",
+      "owner": "root",
+      "implementation": "Implemented candidate: independent persisted IE4 Desktop Update and Plus Desktop Themes enable/disable flags; cached runtime bindings. Plus removal applies Windows Default including icon-spacing reset. Existing package installer authority is unchanged.",
+      "validation": "V6 actual nonadmin guest:42 workflow checks pass at800x600/1280x720,12 full screenshots; exact complete222-member source and unchanged art inventories.229 unit/regression methods pass,3 skip,0 fail. Native full-profile pixel parity not accepted.",
+      "delivery": "Isolated QA candidate; main VM browser-owned release is unchanged pending coordinated merge/promotion.",
+      "next_action": "Wire startup branding to the same flags using verified classic/IE4/Plus assets; coordinate browser-owned main VM promotion. Native classic geometry and additional generation gates remain open.",
+      "evidence": [
+        "reports/DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md",
+        "private/desktop-levels-20261226/"
+      ],
+      "blockers": [
+        "The main VM release has concurrent Retro Explorer integration; it must not be overwritten by an older source/art bundle."
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {
