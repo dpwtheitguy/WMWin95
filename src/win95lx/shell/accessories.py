@@ -66,6 +66,46 @@ def style_scrollbars(scroller):
     if getattr(scroller,'_win95_scrollbar_styled',False):return
     scroller._win95_scrollbar_styled=True;bindings=[];notify=[]
     scroller._win95_scrollbar_connections=bindings
+    pressed={}
+    def press(bar,event):
+        vertical=bar.get_orientation()==Gtk.Orientation.VERTICAL
+        point=event.y if vertical else event.x
+        length=bar.get_allocated_height()if vertical else bar.get_allocated_width()
+        edge=bar.get_allocated_width()if vertical else bar.get_allocated_height()
+        pressed[bar]=('back'if point<edge else'forward'if point>=length-edge else None)
+        bar.queue_draw();return False
+    def release(bar,*_):
+        pressed.pop(bar,None);bar.queue_draw();return False
+    def draw_thumb(bar,cr):
+        from win95lx.control_panel.theme_appearance import appearance
+        from win95lx.shell.widgets import widget_painter
+        from win95lx.shell.scrollbar_colors import draw_thumb as paint_thumb,draw_stepper
+        owner=bar.get_toplevel()
+        if not callable(getattr(owner,'win95_register_qualified_region',None)):return False
+        if appearance.color_state is None or not appearance.color_state.dynamic:return False
+        begin,end=bar.get_slider_range();w,h=bar.get_allocated_width(),bar.get_allocated_height()
+        vertical=bar.get_orientation()==Gtk.Orientation.VERTICAL
+        edge=min(w,h);length=h if vertical else w
+        adjustment=bar.get_adjustment()
+        absent=bar.get_style_context().has_class('win95-unscrollable')
+        if not absent:
+            bounds=(0,begin,w,end-begin)if vertical else(begin,0,end-begin,h)
+            x,y,width,height=bounds
+            if min(width,height)>0 and x>=0 and y>=0 and x+width<=w and y+height<=h:
+                paint_thumb(widget_painter(bar,cr,None,bounds=bounds),*bounds)
+        if edge>0 and length>=2*edge:
+            for forward in (False,True):
+                offset=length-edge if forward else 0
+                bounds=(0,offset,w,edge)if vertical else(offset,0,edge,h)
+                disabled=absent or not bar.is_sensitive()or(adjustment.get_value()>=adjustment.get_upper()-adjustment.get_page_size()-1e-9 if forward else adjustment.get_value()<=adjustment.get_lower()+1e-9)
+                draw_stepper(widget_painter(bar,cr,None,bounds=bounds),*bounds,vertical=vertical,forward=forward,disabled=disabled,pressed=pressed.get(bar)==('forward'if forward else'back'))
+        return False
+    # Hook each actual range once, independently of adjustment replacement.
+    for bar in (scroller.get_hscrollbar(),scroller.get_vscrollbar()):
+        bar.connect_after('draw',draw_thumb)
+        bar.connect('button-press-event',press)
+        bar.connect('button-release-event',release)
+        bar.connect('grab-broken-event',release)
     def update(*_):
         for bar,adjustment in ((scroller.get_hscrollbar(),scroller.get_hadjustment()),(scroller.get_vscrollbar(),scroller.get_vadjustment())):
             context=bar.get_style_context();context.add_class('win95-app-scrollbar')

@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-20",
+  "updated_local_date": "2026-12-26",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -1700,7 +1700,7 @@
       "title": "Desktop Themes live semantic shell colors",
       "owner": "root",
       "implementation": "partial: fourteen-path candidate",
-      "validation": "bounded Colors-only workflows and control comparisons; incomplete applet",
+      "validation": "bounded Colors-only workflows and control comparisons; incomplete applet; 2026-12-26 isolated GTK scrollbar fix: passed150 thumb/stepper-face pixel samples at800/1280 and10 XTest/state actions across default,Sports,custom/live/fresh/return-to-stock. Full scrollbar geometry/native state matrix remains unaccepted.",
       "delivery": "Visible V26 b8177f4e7f76d100 source193/assets3004; final inventory/12 prefs unchanged. Actual coordinate-verified pointer Run/Cancel and unchanged desktop icon/Start regions pass. Initial redraw interpretation was falsified by raw pixels. Themes incomplete.",
       "next_action": "Bind remaining CPL surfaces after native color/geometry gate; qualify caption ownership",
       "evidence": [
@@ -1710,7 +1710,8 @@
         "reports/THEMES_EIGHT_COMPONENT_QA_2026-12-19.md",
         "reports/DISPLAY_BODY_COLORS_2026-12-19.md",
         "reports/THEME_WINDOW_ICON_OWNERSHIP_2026-12-19.md",
-        "reports/THEME_EXPLORER_BANDS_2026-12-19.md"
+        "reports/THEME_EXPLORER_BANDS_2026-12-19.md",
+        "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md"
       ],
       "blockers": [
         "Fixed-color applet bodies and toolbar/address/Web View surfaces remain"

@@ -1,5 +1,16 @@
 # Win95LX control toolbox
 
+GTK scrollbars use `style_scrollbars(scroller)` and the shared
+`shell/scrollbar_colors.py` appearance CSS. Call the helper for each actual
+ScrolledWindow; application-specific CSS alone does not supply no-range
+tracking or stepper behavior. The shared provider refreshes colors on live
+changes and return to stock. Palette-filtered windows also need a qualified
+region collector: thumb/stepper role operations are bounded to their actual
+GtkRange allocations, leaving the trough and document outside that ownership.
+Do not exempt whole widgets from conversion or infer roles from RGB values.
+See [scrollbar fixes](../reports/SCROLLBAR_THEME_FIXES_2026-12-26.md) for scoped
+color/input evidence and remaining native geometry checks.
+
 Date/Time static theme frames reuse `control_panel/property_frames.py`,with
 independent classic/IE4/Plus keys bound to the original two bitmap files.
 `stage_property_sheet_roles.py` validates pinned native Date/Time JSON and

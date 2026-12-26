@@ -374,7 +374,8 @@
         "dialogs"
       ],
       "evidence": [
-        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
+        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
+        "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
@@ -657,7 +658,8 @@
         "reports/WORDPAD_MENU_FOCUS_2026-12-20.md",
         "reports/WORDPAD_TOOLBAR_PALETTE_2026-12-20.md",
         "reports/WORDPAD_EDITOR_PALETTE_2026-12-20.md",
-        "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md"
+        "reports/WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md",
+        "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
       "remaining": "sports1:20/52wholewindows exact;32fail/7092pixels remain. Sports toolbar inner color fixed;4Sports scenes exact and8toolbar input scenarios pass. Caption18/20 creation,Travel glyph/text/fringes,popup/app workflows,other profiles,physical/DPI and package gates remain incomplete. Color/theme correctness across controls/apps is now the first priority;geometry/resampling follows. VisibleV38 unchanged."
@@ -892,7 +894,8 @@
       ],
       "evidence": [
         "reports/SYSTEM_INFORMATION_2026-12-20.md",
-        "private/system-information-qa-20261220/v10-evidence/"
+        "private/system-information-qa-20261220/v10-evidence/",
+        "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md"
       ]
     }
   ],

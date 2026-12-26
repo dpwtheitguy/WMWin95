@@ -10,6 +10,8 @@ from gi.repository import Gdk, GLib, Gtk, Pango
 from win95lx.apps.dialogs import choose_file, message_box
 from win95lx.control_panel.diagnostic_inventory import CATEGORIES, collect, write_report
 from win95lx.control_panel.theme_appearance import appearance
+from win95lx.shell.accessories import SCROLLBAR_STYLE, style_scrollbars
+from win95lx.shell.scrollbar_colors import css as scrollbar_css
 
 
 class SystemInformationWindow(Gtk.Window):
@@ -56,6 +58,7 @@ class SystemInformationWindow(Gtk.Window):
         self.categories.append_column(Gtk.TreeViewColumn('Category', renderer, text=0))
         self.categories.get_selection().connect('changed', self.category_changed)
         scroller = Gtk.ScrolledWindow(); scroller.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        style_scrollbars(scroller); scroller.set_overlay_scrolling(False)
         scroller.add(self.categories); paned.pack1(scroller, False, False); paned.set_position(165)
         self.store = Gtk.ListStore(str, str)
         self.details = Gtk.TreeView(model=self.store)
@@ -66,6 +69,7 @@ class SystemInformationWindow(Gtk.Window):
             column.set_resizable(True); column.set_min_width(130 if index == 0 else 220)
             self.details.append_column(column)
         scroller = Gtk.ScrolledWindow(); scroller.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        style_scrollbars(scroller); scroller.set_overlay_scrolling(False)
         scroller.add(self.details); paned.pack2(scroller, True, False)
         search = Gtk.Box(spacing=5); search.set_border_width(5)
         search.pack_start(Gtk.Label.new_with_mnemonic('_Find:'), False, False, 0)
@@ -110,10 +114,8 @@ class SystemInformationWindow(Gtk.Window):
         .win95-sysinfo menubar, .win95-sysinfo menuitem, .win95-sysinfo menuitem label {{{font_css('menu')}}}
         .win95-sysinfo .sysinfo-status {{{font_css('status')}}}
         .win95-sysinfo menuitem:hover {{background:{color('Hilight')};color:{color('HilightText')};}}
-        .win95-sysinfo scrollbar, .win95-sysinfo scrollbar trough {{background:{color('Scrollbar')};}}
-        .win95-sysinfo scrollbar slider, .win95-sysinfo scrollbar button {{background:{color('ButtonFace')};color:{color('ButtonText')};border:1px solid;border-color:{color('ButtonHilight')} {color('ButtonDkShadow')} {color('ButtonDkShadow')} {color('ButtonHilight')};min-width:14px;min-height:14px;}}
         '''
-        self.css.load_from_data(css.encode())
+        self.css.load_from_data(css.encode()+SCROLLBAR_STYLE+scrollbar_css(appearance))
         # TreeView header gadgets are internal child nodes, not all exposed by
         # Gtk.Container.get_children(). One scoped screen provider reaches those
         # nodes and owned menus while leaving other app windows untouched.

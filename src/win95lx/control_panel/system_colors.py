@@ -110,8 +110,9 @@ class SystemColors:
 def css_colors(runtime):
     """Override only explicit Win95 controls. Leave unrelated GTK widgets alone."""
     from win95lx.control_panel.theme_appearance import DEFAULT_COLORS
+    from win95lx.shell.scrollbar_colors import css as scrollbar_css
     if runtime.values['colors']==DEFAULT_COLORS:
-        return b''
+        return scrollbar_css(runtime)
     c={k:'#%02x%02x%02x'%runtime.display_color(k) for k in runtime.values['colors']}
     return ('''
 .win95-accessory-frame, .win95-file, .win95-native-file {{
@@ -135,4 +136,4 @@ def css_colors(runtime):
 .win95-app-menu > menuitem:disabled, .win95-file button:disabled {{color:{GrayText};}}
 .win95-app-menu > separator {{background-color:{ButtonShadow};}}
 .win95-file .caption {{background-color:{ActiveTitle};color:{TitleText};}}
-'''.format(**c)).encode('ascii')
+'''.format(**c)).encode('ascii')+scrollbar_css(runtime)

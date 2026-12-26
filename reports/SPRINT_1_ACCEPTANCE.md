@@ -934,3 +934,19 @@ The52-window matrix improves16→20 exact and9068→7092 wrong pixels. All four 
 windows now exact;1976pixels fixed and0newwrong globally. Remaining32 failures keep
 full parity/release held. See the
 [soft-edge report](WORDPAD_TOOLBAR_SOFT_EDGE_2026-12-20.md).
+# Scrollbar theme review — 26 December 2026
+
+Quick shared-path audit and two contrasting Cairo role-vector regressions:
+[review](SCROLLBAR_THEME_REVIEW_2026-12-26.md). Subsequently31 targeted
+scrollbar/preview/combo test methods pass; see the review for exact scope and
+durable logs. Fresh isolated QA preflight stopped before GUI mutation.
+GTK stock-color leaks remain confirmed and System Information has two unstyled
+scrollers; no whole-app, all-theme or scrollbar-input acceptance is claimed.
+
+## Scrollbar theme fixes — 26 December 2026
+
+Passed:150 actual guest thumb/stepper-face color samples and10 pointer/state
+checks at800×600 and1280×720. The original seven themed-thumb failures are
+corrected, and both System Information panes use shared styling. Failed:0 in
+this targeted final guest matrix. Full native scrollbar pixel/state parity is
+not claimed. See [fix evidence](SCROLLBAR_THEME_FIXES_2026-12-26.md).

@@ -12,6 +12,24 @@ class Font:
 
 @unittest.skipIf(cairo is None,'Cairo rendering dependency unavailable')
 class ScrollbarRendering(unittest.TestCase):
+    def test_contrasting_roles_refresh_without_stock_color_leaks(self):
+        from copy import deepcopy
+        from unittest.mock import patch
+        from win95lx.control_panel.theme_appearance import appearance
+        # Distinct roles expose accidental Face/Window/Scrollbar aliases.
+        for face,track,window in (((176,224,160),(37,59,83),(240,230,170)),
+                                  ((77,43,99),(192,71,113),(23,201,221))):
+            values=deepcopy(appearance.values)
+            values['colors'].update(ButtonFace=list(face),Scrollbar=list(track),Window=list(window))
+            with patch.object(appearance,'values',values),patch.object(appearance,'color_state',None):
+                for position in (0,50,100):
+                    bar,rgb=self.render(120,100,position)
+                    self.assertEqual(rgb(14,9+bar.thumb_top(position)+8),face)
+                    exposed=[y for y in range(16,104) if not bar.thumb_top(position)<=y<bar.thumb_top(position)+21]
+                    self.assertEqual({rgb(14,9+y) for y in exposed},{track})
+                    _,white_exception=self.render(120,100,position,'window')
+                    self.assertEqual({white_exception(14,9+y) for y in exposed},{window})
+
     def render(self,height,maximum,value,style='classic',origin=(7,9)):
         from win95lx.shell.widgets import Painter
         surface=cairo.ImageSurface(cairo.FORMAT_RGB24,40,height+20)

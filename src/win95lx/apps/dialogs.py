@@ -80,7 +80,10 @@ def install_style(dialog, css):
         parent = parent.get_transient_for()
     if parent is not None:
         regions = getattr(dialog, '_qualified_palette_regions', None)
-        options = {} if regions is None else dict(qualified_regions=lambda: regions, begin_frame=regions.clear)
+        if regions is None:
+            regions=[];dialog._qualified_palette_regions=regions
+        dialog.win95_register_qualified_region=regions.append
+        options = dict(qualified_regions=lambda: regions, begin_frame=regions.clear)
         install_palette_filter(dialog, lambda: parent.display_preferences.palette, **options)
     style = Gtk.CssProvider()
     style.load_from_data(css)
