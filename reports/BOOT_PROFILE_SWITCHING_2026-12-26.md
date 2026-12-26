@@ -64,3 +64,16 @@ capture, original IO.SYS and Plus LOGO.SYS hashes, staged profile provenance,
 unit logs and actual reboot frames are retained separately. QEMU641-pixel modes
 contain row padding; private contact previews explicitly normalize that padding,
 without changing original raw frames. Main browser-owned VM is not modified.
+
+## Main VM delivery
+
+Passed: deployed exact V7 source/assets to `desktop-levels-9164f77-v7`, installed
+the boot helper and rebooted the visible main VM. Kernel selects Plus and normal
+Run `control appwiz.cpl` opened Add/Remove; pointer selection opens Desktop
+Enhancements. Both flags remain enabled for user tests. Previous browser28
+release retained, browser hooks preserved. Evidence: private/desktop-levels-main-20261226/.
+Initial staging stopped on eight asset file-mode mismatches caused by safe local
+archive extraction stripping write bits. Content hashes were unchanged; original
+archive modes were used for the external inventory and complete source/art
+verification then passed before promotion. This was a staging failure, not a
+feature pass.

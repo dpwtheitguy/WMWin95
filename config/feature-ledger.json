@@ -2426,17 +2426,16 @@
       "owner": "root",
       "implementation": "Implemented candidate: independent persisted IE4 Desktop Update and Plus Desktop Themes enable/disable flags; cached runtime bindings. Plus removal applies Windows Default including icon-spacing reset. Existing package installer authority is unchanged. Next-boot classic/IE/Plus artwork uses a setup-installed asynchronous service and curated initramfs profiles.",
       "validation": "V6 actual nonadmin guest:42 workflow checks pass at800x600/1280x720,12 full screenshots; exact complete222-member source and unchanged art inventories.229 unit/regression methods pass,3 skip,0 fail. Native full-profile pixel parity not accepted. Boot:6 units pass; actual nonadmin clicks and classic/IE/Plus QA reboots display requested artwork. V7:44 guest checks pass,14 screenshots including Help at both sizes;223 host-source matches and unchanged sealed guest accelerator.",
-      "delivery": "Isolated QA candidate; main VM browser-owned release is unchanged pending coordinated merge/promotion.",
-      "next_action": "Coordinate browser-owned main VM promotion. Classic/Plus ribbon animation, early boot text, classic geometry and additional generation gates remain open.",
+      "delivery": "Main user VM deployed to /opt/win95lx/releases/desktop-levels-9164f77-v7; boot helper installed, rebooted with Plus artwork, normal Run/AddRemove opens options. Previous browser28 release retained. User manual testing now owns main.",
+      "next_action": "Collect user testing; classic/Plus ribbon animation, early boot text, classic geometry and additional generation gates remain open.",
       "evidence": [
         "reports/DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md",
         "private/desktop-levels-20261226/",
         "reports/BOOT_PROFILE_SWITCHING_2026-12-26.md",
-        "private/boot-profiles-20261226/"
+        "private/boot-profiles-20261226/",
+        "private/desktop-levels-main-20261226/"
       ],
-      "blockers": [
-        "The main VM release has concurrent Retro Explorer integration; it must not be overwritten by an older source/art bundle."
-      ],
+      "blockers": [],
       "variants": {}
     }
   ],
