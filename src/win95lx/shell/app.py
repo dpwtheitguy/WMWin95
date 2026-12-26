@@ -763,7 +763,7 @@ class Shell(Gtk.Window):
             if icon:
                 _,point,_,_=self.file_drag_origin
                 ix=win.x+explorer_chrome.PANE_X+point[0]+16+gx-start_x
-                iy=win.y+explorer_chrome.PANE_Y+point[1]+gy-start_y
+                iy=win.y+explorer_chrome.pane_y(win)+point[1]+gy-start_y
                 p.drag_image(icon,ix,iy)
         if self.namespace_item_drag and self.namespace_pointer_point:
             win,label,point,start_x,start_y,initial_scroll=self.namespace_item_drag
@@ -1048,9 +1048,9 @@ class Shell(Gtk.Window):
                     point = browser.icon_position(i, columns)
                     point = self.shortcut_icons.position(
                         'drive:'+str(browser.view.resolve(browser.directory)), label, point)
-                xx, yy = x+explorer_chrome.PANE_X+point[0], y+explorer_chrome.PANE_Y+point[1]
+                xx, yy = x+explorer_chrome.PANE_X+point[0], y+explorer_chrome.pane_y(win)+point[1]
                 if win.kind == 'drive':
-                    left, top = x+explorer_chrome.PANE_X, y+explorer_chrome.PANE_Y
+                    left, top = x+explorer_chrome.PANE_X, y+explorer_chrome.pane_y(win)
                     pane_width,pane_height = self.drive_pane_size(win)
                     pane_width -= 16 if maximum else 0
                     p.cr.save()
@@ -1082,12 +1082,12 @@ class Shell(Gtk.Window):
     @staticmethod
     def drive_pane_size(win):
         return (win.width-2*explorer_chrome.PANE_X,
-                win.height-explorer_chrome.PANE_Y-explorer_chrome.PANE_BOTTOM)
+                win.height-explorer_chrome.pane_y(win)-explorer_chrome.PANE_BOTTOM)
 
     def draw_drive_scrollbar(self, p, win, height, maximum):
         browser = self.browser_for(win)
         x = win.x+win.width-explorer_chrome.PANE_X-SCROLLBAR_WIDTH
-        y = win.y+explorer_chrome.PANE_Y
+        y = win.y+explorer_chrome.pane_y(win)
         bar = VerticalScrollbar(height, maximum)
         bar.draw(p, x, y, browser.scroll)
         thumb = bar.thumb_top(browser.scroll)
@@ -1255,7 +1255,7 @@ class Shell(Gtk.Window):
     @staticmethod
     def clamp_shortcut(win, x, y):
         return (max(0, min(x, win.width-2*explorer_chrome.PANE_X-ICON_WIDTH)),
-                max(0, min(y, win.height-explorer_chrome.PANE_Y-explorer_chrome.PANE_BOTTOM-ICON_HEIGHT)))
+                max(0, min(y, win.height-explorer_chrome.pane_y(win)-explorer_chrome.PANE_BOTTOM-ICON_HEIGHT)))
 
     def shortcut_position(self, win, label, default):
         if self.shortcut_drag and self.shortcut_drag[:2] == (win, label):
@@ -2007,9 +2007,9 @@ class Shell(Gtk.Window):
             self.state.windows.append(win)
             menu,offset=action[2:] if kind=='window-menu' else ('File',7)
             self.drive_menu_highlight = None
-            left = offset-8 if win.kind == 'drive' and menu == 'Edit' else offset-9 if menu == 'File' else offset-5
+            left = offset-5 if not win.ie4 else offset-8 if win.kind == 'drive' and menu == 'Edit' else offset-9 if menu == 'File' else offset-5
             dx,dy=(-4,-5) if win.kind in ('computer','control','printers') and win.restored_bounds is not None else (0,0)
-            self.popup=(win.x+left+dx,win.y+explorer_chrome.POPUP_TOP+dy,(win,menu))
+            self.popup=(win.x+left+dx,win.y+(explorer_chrome.POPUP_TOP if win.ie4 else 42)+dy,(win,menu))
             # Reuse the renderer's geometry on a clipped scratch target. This
             # makes press/motion/release in one event batch work before repaint,
             # without duplicating menu measurements or repainting the desktop.
@@ -2526,7 +2526,7 @@ class Shell(Gtk.Window):
                 return True
         if (win and win.kind=='drive' and not self.state.start_open and not self.state.dialog
                 and win.x <= event.x < win.x+win.width
-                and win.y+explorer_chrome.PANE_Y <= event.y < win.y+win.height-explorer_chrome.PANE_BOTTOM
+                and win.y+explorer_chrome.pane_y(win) <= event.y < win.y+win.height-explorer_chrome.PANE_BOTTOM
                 and event.direction in (Gdk.ScrollDirection.UP, Gdk.ScrollDirection.DOWN)):
             self.action(('drive-scroll', win, -1 if event.direction == Gdk.ScrollDirection.UP else 1))
             return True
@@ -2639,7 +2639,7 @@ class Shell(Gtk.Window):
             win = self.state.active
             if win and win.kind == 'drive' and not self.state.start_open and (
                     win.x+explorer_chrome.PANE_X <= event.x < win.x+win.width
-                    and win.y+explorer_chrome.PANE_Y <= event.y < win.y+win.height):
+                    and win.y+explorer_chrome.pane_y(win) <= event.y < win.y+win.height):
                 hit = next((action for x,y,w,h,action in reversed(self.hits)
                             if x <= event.x < x+w and y <= event.y < y+h
                             and action[0] == 'item' and action[1] is win), None)
@@ -2684,7 +2684,7 @@ class Shell(Gtk.Window):
                 continue
             if win.kind != 'start-folder' or not (
                 win.x+explorer_chrome.PANE_X <= x < win.x+win.width-explorer_chrome.PANE_X
-                and win.y+explorer_chrome.PANE_Y <= y < win.y+win.height-explorer_chrome.PANE_BOTTOM
+                and win.y+explorer_chrome.pane_y(win) <= y < win.y+win.height-explorer_chrome.PANE_BOTTOM
             ):
                 return None
             for hx, hy, width, height, action in reversed(self.hits):
@@ -2724,7 +2724,7 @@ class Shell(Gtk.Window):
         for hx,hy,hw,hh,action in reversed(self.hits):
             path=None
             if top and top.kind=='drive' and action[0]=='item' and action[1] is top and action[3].casefold().endswith('.desktop'):
-                px,py=action[4];rect=folder_drop_rect(top.x+explorer_chrome.PANE_X+px,top.y+explorer_chrome.PANE_Y+py,min(72,self.font.width(action[3])))
+                px,py=action[4];rect=folder_drop_rect(top.x+explorer_chrome.PANE_X+px,top.y+explorer_chrome.pane_y(top)+py,min(72,self.font.width(action[3])))
                 if contains(rect,x,y):path=self.browser_for(top).view.resolve(self.browser_for(top).directory/action[3])
             elif top is None and action[0]=='desktop' and action[1].startswith('file:') and action[1].casefold().endswith('.desktop'):
                 if contains(folder_drop_rect(hx,hy,min(72,self.font.width(action[1][5:])),True),x,y):path=self.desktop_folder/action[1][5:]
@@ -2737,11 +2737,11 @@ class Shell(Gtk.Window):
         for win in reversed(self.state.windows):
             if win.minimized or not (win.x <= x < win.x+win.width and win.y <= y < win.y+win.height):
                 continue
-            if win.kind == 'recycle' and y >= win.y+explorer_chrome.PANE_Y:
+            if win.kind == 'recycle' and y >= win.y+explorer_chrome.pane_y(win):
                 return win,RECYCLE_TARGET
             if win.kind != 'drive' or not (
                     win.x+explorer_chrome.PANE_X <= x < win.x+win.width-explorer_chrome.PANE_X
-                    and win.y+explorer_chrome.PANE_Y <= y < win.y+win.height-explorer_chrome.PANE_BOTTOM):
+                    and win.y+explorer_chrome.pane_y(win) <= y < win.y+win.height-explorer_chrome.PANE_BOTTOM):
                 return None
             browser = self.browser_for(win)
             folder = browser.directory
@@ -2752,7 +2752,7 @@ class Shell(Gtk.Window):
                     continue
                 px,py = action[4]
                 rect = folder_drop_rect(win.x+explorer_chrome.PANE_X+px,
-                                        win.y+explorer_chrome.PANE_Y+py,
+                                        win.y+explorer_chrome.pane_y(win)+py,
                                         min(72,self.font.width(action[3])))
                 if contains(rect,x,y):
                     folder /= action[3]
@@ -3065,7 +3065,7 @@ class Shell(Gtk.Window):
             _, height = self.drive_pane_size(win)
             _, _, maximum = self.browser_for(win).grid(*self.drive_pane_size(win))
             bar = VerticalScrollbar(height, maximum)
-            self.browser_for(win).scroll = bar.value_at(event.y-offset-win.y-explorer_chrome.PANE_Y)
+            self.browser_for(win).scroll = bar.value_at(event.y-offset-win.y-explorer_chrome.pane_y(win))
             self.area.queue_draw()
         elif self.file_drag:
             win,_,start_x,start_y = self.file_drag

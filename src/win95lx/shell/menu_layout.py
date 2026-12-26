@@ -24,5 +24,14 @@ def explorer_menubar(font):
         yield label, x, left, right-left
 
 
+
+def classic_explorer_menubar(font):
+    """Classic shell32 4.0.1111:6px gutters,10px first label origin."""
+    x=10
+    for label in ('File','Edit','View','Help'):
+        width=font.width(label)+12
+        yield label,x,x-6,width
+        x+=width
+
 def popup_width(font, labels):
     return POPUP_GUTTER + max((font.width(label) for label in labels), default=0) + POPUP_RIGHT_GUTTER

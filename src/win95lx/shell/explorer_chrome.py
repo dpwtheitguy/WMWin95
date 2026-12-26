@@ -2,7 +2,7 @@
 
 import cairo
 
-from win95lx.shell.menu_layout import explorer_menubar
+from win95lx.shell.menu_layout import explorer_menubar, classic_explorer_menubar
 from win95lx.shell.widgets import uses_standard_colors
 
 STRIP_TOP = 22
@@ -14,20 +14,22 @@ PANE_Y = 54
 PANE_BOTTOM = 24
 
 
+def pane_y(win):return PANE_Y if getattr(win,'ie4',True) else 44
+
 def draw(p, win, artwork, hit):
     x, y, w, h = win.x, win.y, win.width, win.height
-    p.bevel(x+4, y+52, w-8, h-74, True)
-    p.fill(x+5, y+53, w-10, 1, 'ButtonDkShadow')
-    p.fill(x+5, y+53, 1, h-76, 'ButtonDkShadow')
-    p.fill(x+PANE_X, y+PANE_Y, w-2*PANE_X, h-PANE_Y-PANE_BOTTOM, 'Window')
+    top=pane_y(win)
+    p.bevel(x+4, y+top-2, w-8, h-top-20, True)
+    p.fill(x+5, y+top-1, w-10-int(not getattr(win,'ie4',True)), 1, 'ButtonDkShadow')
+    p.fill(x+5, y+top-1, 1, h-top-22, 'ButtonDkShadow')
+    p.fill(x+PANE_X, y+top, w-2*PANE_X, h-top-PANE_BOTTOM, 'Window')
     if not getattr(win,'ie4',True):
-        p.fill(x+4,y+STRIP_TOP,w-8,30,'ButtonFace')
-        left=12
-        for label in ('File','Edit','View','Help'):
-            width=p.font.width(label)+12
-            p.menu_text(label,x+left,y+29,'MenuText',label[0])
-            hit(x+left-6,y+MENU_TOP,width,MENU_HEIGHT,('window-menu',win,label,left))
-            left+=width
+        p.fill(x+4,y+STRIP_TOP,w-8,20,'ButtonFace')
+        from win95lx.control_panel.theme_appearance import appearance
+        font=appearance.font('menu',p.font)
+        for label,origin,left,width in classic_explorer_menubar(font):
+            p.menu_text(label,x+origin,y+25,'MenuText',label[0])
+            hit(x+left,y+STRIP_TOP,width,20,('window-menu',win,label,origin))
         return
     if (len(artwork) == 3 and w >= 292 and
             uses_standard_colors('ButtonFace','ButtonHilight','ButtonShadow','MenuText')):

@@ -659,3 +659,14 @@ CPL routes. Do not infer IE4 from an installed browser or Plus from asset files.
 `window_profile` preserves each window's IE4 view choices while classic is active.
 The Add/Remove-hosted options sheet uses existing checkbox/button and property
 sheet behavior; it is a Win95LX extension, not an original Microsoft applet.
+
+## Classic Explorer menu profile
+
+Use `classic_explorer_menubar()` for the pre-Desktop Update headings. Resolve
+the menu-role font before computing advances or hit targets; the icon/default
+font is not a menu measurement. Prepared shell32 4.0.1111 stock evidence gives
+label origins10,38,68,103 and a20px band beginning at windowY+22; glyph drawing
+begins atY+25. Classic folder client content begins atY+44. IE4 keeps its own
+layout. Use `explorer_chrome.pane_y(win)` in drawing,input,scrolling and drop
+geometry. Do not remove a separator while keeping its surplus band height.
+See reports/CLASSIC_EXPLORER_MENU_2026-12-26.md and the classic layout tests.

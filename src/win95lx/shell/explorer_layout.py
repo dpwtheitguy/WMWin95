@@ -23,7 +23,7 @@ class IE4Metrics:
             if type(value) is not int or not 1 <= value <= 128:
                 raise ValueError('Invalid realized band font height.')
 
-    def layout(self, x, y, width, height, *, toolbar=True, address_bar=True):
+    def layout(self, x, y, width, height, *, toolbar=True, address_bar=True, classic=False):
         if any(type(v) is not int for v in (x, y, width, height)):
             raise ValueError('Integer Explorer window bounds are required.')
         fx, fy = self.caption.frame_x, self.caption.frame_y
@@ -33,7 +33,7 @@ class IE4Metrics:
             raise TypeError('Band visibility must be Boolean.')
         left, inner_width = x+fx, width-2*fx
         top = y+fy+self.caption.height
-        menu = (left, top, inner_width, max(22, self.menu_font_height+6)+2)
+        menu = (left, top, inner_width, max(20,self.menu_font_height+7) if classic else max(22, self.menu_font_height+6)+2)
         top += menu[3]
         tools = (left, top, inner_width, self.toolbar_button_height+6 if toolbar else 0)
         top += tools[3]

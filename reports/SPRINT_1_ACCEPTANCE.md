@@ -971,3 +971,13 @@ main-VM promotion. See [boot report](BOOT_PROFILE_SWITCHING_2026-12-26.md).
 V7 follow-up:44 guest checks pass,0 fail,14 screenshots at800×600 and1280×720,
 including Help popup dismissal.223 source files match the checkout; the224th
 member is the unchanged guest-built palette accelerator pinned to sealed V6.
+
+## Classic Explorer menu spacing — 26 December 2026
+
+Passed: native bitmap glyph identity; classic20px menu/text origins/client edge;
+six actual guest regions compare0/7304 pixels each at two resolutions. Final V2
+guest matrix:110 checks pass,0 fail. New layout tests:5 pass. Existing Explorer92,
+control layout11,desktop-level12,drag12 pass; drop10 pass and3 private-fixture skips.
+Failed/remaining: classic View contents/state marks,icon pitch,status sections and
+full-window/native release parity. Main VM unchanged for this comparison.
+[Comparison and acceptance scope](CLASSIC_EXPLORER_MENU_2026-12-26.md).

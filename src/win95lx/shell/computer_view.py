@@ -29,7 +29,7 @@ def draw(shell,p,win,*,metrics=None):
     x,y,w,h=geometry(win)
     if metrics is None:metrics=IE4Metrics()
     if type(metrics)is not IE4Metrics:raise TypeError('Realized IE4 band metrics are required.')
-    bands=metrics.layout(x,y,w,h,toolbar=win.toolbar,address_bar=win.address_bar)
+    bands=metrics.layout(x,y,w,h,toolbar=win.toolbar,address_bar=win.address_bar,classic=not win.ie4)
     left,width=bands.view[0],bands.view[2]
     if 'mouse' not in shell.images and (shell.assets/'mouse-icon.png').exists():shell.images['mouse']=cairo.ImageSurface.create_from_png(str(shell.assets/'mouse-icon.png'))
     computer=win.kind=='computer'
