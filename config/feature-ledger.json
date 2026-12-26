@@ -2425,9 +2425,9 @@
       "title": "Add/Remove Desktop Enhancements: IE4 and Plus switches",
       "owner": "root",
       "implementation": "Implemented candidate: independent persisted IE4 Desktop Update and Plus Desktop Themes enable/disable flags; cached runtime bindings. Plus removal applies Windows Default including icon-spacing reset. Existing package installer authority is unchanged. Next-boot classic/IE/Plus artwork uses a setup-installed asynchronous service and curated initramfs profiles.",
-      "validation": "V6 actual nonadmin guest:42 workflow checks pass at800x600/1280x720,12 full screenshots; exact complete222-member source and unchanged art inventories.229 unit/regression methods pass,3 skip,0 fail. Native full-profile pixel parity not accepted. Boot:6 units pass; actual nonadmin clicks and classic/IE/Plus QA reboots display requested artwork. V7:44 guest checks pass,14 screenshots including Help at both sizes;223 host-source matches and unchanged sealed guest accelerator. Classic menu V2 follow-up:110 guest checks pass; six unmasked menu/border comparisons zero wrong pixels, five new layout units pass. Main still uses prior deployed V7 geometry.",
-      "delivery": "Main user VM deployed to /opt/win95lx/releases/desktop-levels-9164f77-v7; boot helper installed, rebooted with Plus artwork, normal Run/AddRemove opens options. Previous browser28 release retained. User manual testing now owns main.",
-      "next_action": "Promote tested classic menu correction when user VM available; complete native classic View commands/state marks, icon pitch/status geometry, classic/Plus boot animation and early boot text.",
+      "validation": "V6 actual nonadmin guest:42 workflow checks pass at800x600/1280x720,12 full screenshots; exact complete222-member source and unchanged art inventories.229 unit/regression methods pass,3 skip,0 fail. Native full-profile pixel parity not accepted. Boot:6 units pass; actual nonadmin clicks and classic/IE/Plus QA reboots display requested artwork. V7:44 guest checks pass,14 screenshots including Help at both sizes;223 host-source matches and unchanged sealed guest accelerator. Classic menu V2 follow-up:110 guest checks pass; six unmasked menu/border comparisons zero wrong pixels, five new layout units pass. Main still uses prior deployed V7 geometry. Additional IE4-only,classic Plus/Sports,IE4 Plus/Nature and default mode review:294 checks pass,0 fail,110 screenshots at800x600/1280x720; IE4 chrome unchanged.",
+      "delivery": "Main VM deployed to classic-menu-d9a3a59 after294 passed mode checks; complete source/art inventories verified. User settings unchanged (both off); normal Run opens My Computer for visual review. Previous release retained.",
+      "next_action": "Collect user visual review; complete native classic View commands/state marks, icon pitch/status geometry, classic/Plus boot animation and early boot text.",
       "evidence": [
         "reports/DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md",
         "private/desktop-levels-20261226/",
@@ -2435,7 +2435,9 @@
         "private/boot-profiles-20261226/",
         "private/desktop-levels-main-20261226/",
         "reports/CLASSIC_EXPLORER_MENU_2026-12-26.md",
-        "private/classic-explorer-menu-20261226/"
+        "private/classic-explorer-menu-20261226/",
+        "reports/CLASSIC_MODE_RELEASE_2026-12-26.md",
+        "private/mode-release-20261226/"
       ],
       "blockers": [],
       "variants": {}

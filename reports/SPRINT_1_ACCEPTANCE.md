@@ -981,3 +981,10 @@ control layout11,desktop-level12,drag12 pass; drop10 pass and3 private-fixture s
 Failed/remaining: classic View contents/state marks,icon pitch,status sections and
 full-window/native release parity. Main VM unchanged for this comparison.
 [Comparison and acceptance scope](CLASSIC_EXPLORER_MENU_2026-12-26.md).
+
+## Additional mode review and main release — 26 December 2026
+
+Passed:294 checks in classic,IE4-only and Plus combinations at two resolutions.
+Source/art inventories verify; main now runs classic-menu-d9a3a59, with user
+settings preserved and My Computer open. Known wider classic discrepancies
+remain. See [release evidence](CLASSIC_MODE_RELEASE_2026-12-26.md).
