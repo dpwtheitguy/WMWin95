@@ -16,6 +16,13 @@ retain functional/input/persistence/error and performance checks throughout.
 Keep supported release/component evidence separate and preserve unresolved
 geometry work in the feature ledger.
 
+## VM recovery policy — 26 December 2026
+
+Git and rebuild tooling are the software system of record. Keep no more than
+three useful persistent VM checkpoints and clean up disposable capture snapshots
+after verified restoration. Preserve private media, evidence and guest data.
+See [snapshot retention](docs/VM_SNAPSHOT_RETENTION.md).
+
 ## Product and reference
 
 Build a Linux desktop whose appearance and ordinary interactions reproduce Windows 95 OSR 2.5 with IE4 Desktop Update. Judge the full experience through normal desktop, Explorer, and application entry points. Use the installed original Windows 95 VM as the reference.

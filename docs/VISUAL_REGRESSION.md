@@ -518,3 +518,14 @@ count, read-back effects and required captures. Check an app's real dirty-state
 model when preparing unmodified-document fixtures; clearing GTK's modified flag
 is insufficient when the app compares document snapshots. Fixture baseline
 setup does not establish real Save/persistence behavior.
+
+
+## Snapshot retention
+
+Follow `docs/VM_SNAPSHOT_RETENTION.md`: at most three persistent checkpoints per
+VM, with Git/build manifests recording software milestones. A run's temporary
+checkpoint is needed until recovery is independently verified, then should be
+removed and logged rather than accumulating saved RAM. Preserve failed recovery
+checkpoints, native screenshots/metadata and private media separately. Explicit
+user-authorized pruning is documented in the retention report; disk pressure
+alone does not authorize deletion.
