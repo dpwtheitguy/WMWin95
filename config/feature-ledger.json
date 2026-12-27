@@ -2542,6 +2542,28 @@
       ],
       "blockers": [],
       "variants": {}
+    },
+    {
+      "id": "GTK-COLOR-EXCEPTION-AUDIT",
+      "title": "Repository GTK/fixed-color inventory and explained-exception hooks",
+      "owner": "root",
+      "implementation": "Full authored-code static audit; scoped real comments require kind and specific because justification. Aliases, GTK constructors/factories, local CSS, manual colors and legacy fixed aliases covered. Full queue remains failed; new/staged guards integrated with reuse hook and make.",
+      "validation": "411 combined tests pass including27 audit regressions plus two reuse/exception integration cases.740 code files scanned;818 unreviewed production sites(165 GTK,653 color); no blanket waivers. Native visual acceptance not established by comments.",
+      "delivery": "Development tooling only, no VM/runtime behavior change; hook active in current worktree.",
+      "next_action": "Review queue by consumer, migrate to shared controls first; document only actual intentional exceptions with evidence. Start Event Viewer/shared dialogs; retain whole-control theme/input/native gates.",
+      "source_files": [
+        "tools/audit_gtk_usage.py",
+        "docs/GTK_THEME_EXCEPTIONS.md",
+        ".githooks/pre-commit"
+      ],
+      "evidence": [
+        "reports/GTK_EXCEPTION_AUDIT_2026-12-27.md",
+        "private/gtk-audit-20261227/"
+      ],
+      "blockers": [
+        "818 existing production review sites keep full-repository audit failed; findings are static risks, not confirmed visual defects"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {

@@ -17,6 +17,13 @@ class ReuseTests(unittest.TestCase):
  def test_shared_implementation_can_build_primitive(self):self.assertEqual(check_change('shared.py','','class C(Gtk.Dialog): pass',INV),[])
  def test_unknown_control_is_explicit_gap(self):self.assertEqual(check_change('app.py','','x=Gtk.FutureControl()',INV)[0]['map_status'],'unmapped')
 
+ def test_scoped_explained_exception_can_pass_reuse_gate(self):
+  s='# win95lx-theme-allow[gtk]: because this test-owned root hosts a measured canvas and its pixels are painted by the shared role renderer.\nx=Gtk.Dialog()'
+  self.assertEqual(check_change('app.py','',s,INV),[])
+ def test_placeholder_exception_cannot_pass_reuse_gate(self):
+  s='# win95lx-theme-allow[gtk]: because TODO use a shared wrapper when time permits later.\nx=Gtk.Dialog()'
+  self.assertTrue(check_change('app.py','',s,INV))
+
 class StagedIndexTests(unittest.TestCase):
  def test_unstaged_repair_cannot_mask_staged_raw_control(self):
   import tempfile,subprocess,json,io

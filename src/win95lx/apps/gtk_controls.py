@@ -35,6 +35,7 @@ def bind_system_controls(dialog):
     dialog.connect('destroy',close)
 
 
+# win95lx-theme-allow[gtk]: because this shared base binds system roles at construction while retaining GTK modal ownership and response handling.
 class SystemDialog(Gtk.Dialog):
     """GTK dialogs in the shared toolbox inherit semantic styling on creation."""
     def __init__(self,*args,**kwargs):

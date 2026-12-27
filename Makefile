@@ -364,3 +364,11 @@ install-control-hooks:
 	@test -z "$$(git config --get core.hooksPath)" || test "$$(git config --get core.hooksPath)" = .githooks
 	git config extensions.worktreeConfig true
 	git config --worktree core.hooksPath .githooks
+
+.PHONY: audit-gtk-themes check-gtk-theme-new
+check: check-gtk-theme-new
+check-ui: check-gtk-theme-new
+check-gtk-theme-new:
+	$(PYTHON) tools/audit_gtk_usage.py --new
+audit-gtk-themes:
+	$(PYTHON) tools/audit_gtk_usage.py --output private/gtk-audit-$$(date +%s%N).json

@@ -695,3 +695,15 @@ the staged index, so unstaged fixes cannot mask staged violations. Run
 overwriting an existing hook configuration. Actual UI/theme regression gates are
 independent. The hook cannot detect every manually drawn primitive or replace
 review of a shared implementation.
+
+## Full GTK/color review queue and exception comments
+
+[GTK exception policy](GTK_THEME_EXCEPTIONS.md) defines the scoped
+`win95lx-theme-allow[gtk]` and `[color]` comments. They need a specific “because,”
+not an unexplained waiver. `make audit-gtk-themes` scans the full authored code
+repository; existing undocumented sites keep the full audit failed. The commit
+hook and `make check-gtk-theme-new` separately reject new undocumented production
+sites or removal of a valid justification. Staged code, not unstaged repairs, is
+authoritative. Test/development findings stay separate from runtime findings.
+Shared controls remain the default; an exception comment is documentation for
+review and never proves native pixels or correct application effects.

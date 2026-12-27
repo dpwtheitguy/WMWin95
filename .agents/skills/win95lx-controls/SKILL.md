@@ -135,3 +135,19 @@ Run `make check-control-reuse` before committing. The staged pre-commit gate
 checks new raw GTK construction/subclassing, including aliases/factory methods.
 Legacy baseline sites remain debt; this gate does not accept them or detect every
 hand-drawn primitive. Consumer input and real theme pixels remain mandatory.
+
+## Document every deliberate GTK/color exception
+
+Run `tools/audit_gtk_usage.py --output /absolute/private/fresh.json` for the full
+authored-repo review queue, and `make check-gtk-theme-new` before committing.
+Default to the shared control library and global appearance roles. A deliberate
+raw GTK or fixed-color exception needs a real adjacent comment:
+`# win95lx-theme-allow[color]: because this A8 mask encodes alpha coverage rather than visible system colors.`
+Use `[gtk]` for GTK construction and `[color]` for local/fixed color. Explain the
+specific reason and reference native/source evidence where relevant. Do not use
+TODOs, generic approval text, a marker string, or a broad file-level waiver. A
+comment before a CSS constant covers that literal block only. The staged hook
+rejects new undocumented sites and loss of a documented exception; unchanged
+legacy findings stay visible as debt. The audit covers test/development sources
+separately and excludes ignored private/generated trees. Static comments and
+shared registration never establish rendered/native acceptance.

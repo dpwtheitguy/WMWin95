@@ -1026,3 +1026,11 @@ SystemDialog-derived controls; pending edits, safe defaults, pointer/keyboard
 responses, actual focus and cleanup pass. Five original-art dialog implementations
 remain AST-identical; no new native pixel acceptance or main deployment claimed.
 See [migration sample](GTK_MIGRATION_SAMPLE_2026-12-27.md).
+
+## Repository GTK/color exception enforcement —27 December2026
+
+Passed:411 combined checks; new/staged GTK/color guards and skill validation.
+Failed/full audit:740 authored code files yield818 undocumented production review
+sites(165 GTK,653 color). No blanket exceptions added; two genuine shared-base/
+coverage-mask reasons documented in code. Comments are not native acceptance.
+See [audit and remaining queue](GTK_EXCEPTION_AUDIT_2026-12-27.md).

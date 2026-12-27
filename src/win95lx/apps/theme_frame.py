@@ -56,6 +56,7 @@ class RoleFrame:
         if state is not None and state.dynamic:
             self.coverage = cairo.ImageSurface(cairo.FORMAT_A8, *self.size)
             tags = cairo.Context(self.coverage)
+            # win95lx-theme-allow[color]: because this A8 coverage mask uses white alpha tags, not a visible themed surface.
             tags.set_source_rgb(1,1,1)
         def set_role(name):
             value = state.brushes[name] if state is not None else palette[name]

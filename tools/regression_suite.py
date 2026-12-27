@@ -11,7 +11,7 @@ SUITES={
  'gtk-controls':('test_file_dialog_close_key','test_control_reuse','test_theme_consumer_audit'),
  'network':('test_wireless','test_network_preferences','test_network_service','test_network_registration','test_network_capabilities','test_network_secondary_qa'),
  'lifecycle':('test_window_lifecycle_contract',),
- 'tooling':('test_regression_summary','test_control_reuse','test_theme_consumer_audit'),
+ 'tooling':('test_regression_summary','test_gtk_usage_audit','test_control_reuse','test_theme_consumer_audit'),
  'installer':('test_local_installer','test_local_component_boundary','test_package_service','test_component_set_contract','test_component_recovery_inventory','test_local_apt_repair'),
  'views':('test_namespace_layout','test_explorer_namespace','test_namespace_rearrange','test_drop_geometry','test_classic_explorer_layout','test_view_commands','test_file_view_modes'),
  'start-menu':('test_installed_applications','test_start_customization','test_run_recovery'),

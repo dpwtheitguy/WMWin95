@@ -43,7 +43,7 @@ def sites(source):
 def check_change(path,before,after,inventory):
     shared=path in inventory['shared_implementations']
     old=Counter((control,shape,owner)for control,shape,owner,_,_ in sites(before))
-    controls={gtk:r for r in inventory['controls']for gtk in r['gtk']};errors=[]
+    controls={gtk:r for r in inventory['controls']for gtk in r['gtk']};errors=[];documented=None
     for control,shape,owner,bound,line in sites(after):
         key=(control,shape,owner)
         if old[key]:old[key]-=1;continue
@@ -51,6 +51,10 @@ def check_change(path,before,after,inventory):
         if shared and rule:continue
         if rule and rule['kind']=='layout':continue
         if bound and rule and rule.get('system_dialog_adapter'):continue
+        if documented is None:
+            from audit_gtk_usage import scan
+            documented={(r['line'],r['symbol'])for r in scan(path,after,inventory)if r['kind']=='gtk'and r['status']=='documented_exception'}
+        if (line,control)in documented:continue
         errors.append(dict(path=path,line=line,gtk=control,owner='.'.join(owner),
             reason='Use the mapped shared control first; implement a shared adapter before adding a missing control.',
             alternatives=rule['win95lx']if rule else[],map_status=rule['status']if rule else'unmapped'))
