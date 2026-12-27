@@ -918,6 +918,29 @@
       "evidence": [
         "reports/DESKTOP_ENHANCEMENT_LEVELS_2026-12-26.md"
       ]
+    },
+    {
+      "id": "wireless",
+      "source": "src/win95lx/apps/wireless.py",
+      "windows": [
+        "WirelessConnectDialog",
+        "WirelessOptionsDialog"
+      ],
+      "explicitly_requested": true,
+      "reference": "XP-inspired wireless workflow, Windows95 semantic controls; no native Win95 wireless tab existed.",
+      "status": "not_tested",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": []
     }
   ],
   "additional_shell_consumers": [

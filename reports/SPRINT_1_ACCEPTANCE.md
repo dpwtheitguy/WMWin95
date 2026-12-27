@@ -997,3 +997,12 @@ and require separate managed/no-WM evidence. A read-only snapshot helper and
 transition receipt validator are available. Generic external-app live acceptance
 and performance remain not_tested; main/browser runtime unchanged. See
 [scope and evidence](EXTERNAL_WINDOW_LESSONS_2026-12-27.md).
+
+## Network Wireless functional increment —27 December2026
+
+Candidate XP-inspired Wireless page and key/options dialogs added.170 Network
+units,361 combined regressions and44 final source-bound owned-GUI fixture checks
+pass. Actual unprivileged NetworkManager inventory confirms no wireless adapter.
+The optional settings tray icon defaults off. Real Wi-Fi effects, native pixels
+and whole Network parity remain unaccepted; main VM not changed. See
+[capabilities and remaining work](NETWORK_WIRELESS_2026-12-27.md).

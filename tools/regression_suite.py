@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools'),str(ROOT/'tests')]
 SUITES={
+ 'network':('test_wireless','test_network_preferences','test_network_service','test_network_registration','test_network_capabilities','test_network_secondary_qa'),
  'lifecycle':('test_window_lifecycle_contract',),
  'tooling':('test_regression_summary',),
  'installer':('test_local_installer','test_local_component_boundary','test_package_service','test_component_set_contract','test_component_recovery_inventory','test_local_apt_repair'),

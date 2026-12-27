@@ -125,14 +125,25 @@
       ]
     },
     "network": {
-      "purpose": "Optional NetworkManager backend; scoped service still under qualification",
+      "purpose": "NetworkManager inventory, scoped IPv4 helper and on-demand Wi-Fi D-Bus client",
       "packages": [
-        "network-manager"
+        "network-manager",
+        "python3-dbus"
       ],
       "checks": [
         "Normal desktop caller authorization",
-        "Disposable profile apply/readback/rollback; preserve active connection"
-      ]
+        "Disposable profile apply/readback/rollback; preserve active connection",
+        "Wireless permission=yes without elevation; private D-Bus connection closes after each operation",
+        "Actual adapter scan/connect/saved-profile readback; no secret argv or logs",
+        "No-adapter and hardware-block states; setup supplies dependencies, never click handlers"
+      ],
+      "validated_versions": {
+        "network-manager": "1.46.0-1ubuntu2.9 amd64",
+        "python3-dbus": "1.3.2-5build3 amd64",
+        "python3-gi": "3.48.2-1 amd64"
+      },
+      "version_evidence": "private/clock-vm-20261220/network-wireless-v3-final.log",
+      "new_services": "None; existing NetworkManager D-Bus, no new daemon or private artwork"
     },
     "development": {
       "purpose": "Build, asset extraction and isolated regression checks; excluded from runtime profile",

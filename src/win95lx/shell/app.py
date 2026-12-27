@@ -63,6 +63,8 @@ class Shell(Gtk.Window):
         super().__init__(title='Win95LX Development Shell');self.set_decorated(False);self.set_default_size(800,600);self.move(0,0);self.fullscreen();self.state=DesktopState();self.assets=assets;self.font=BitmapFont((assets/'ms-sans-serif-8.fnt').read_bytes());self.images={};self.small_images={};self.hits=[];self.drag=None;self.clock=None;self.popup=None;self.item_selection=None;self.pending_resolution=None;self.menu_pointer_down=False;self.popup_hover_action=None;self.popup_hit_start=0
         self.start_small_images={index:cairo.ImageSurface.create_from_png(str(assets/f'start-small-{index}.png')) for index in range(len(menu.ROWS))}
         self.accessory_windows = {}
+        from win95lx.control_panel.network_ui import load_tray
+        self.network_tray=load_tray()
         from win95lx.control_panel.component_activation import bootstrap
         self.component_activation = bootstrap(self)
         from win95lx.control_panel.component_set_activation import bootstrap as bootstrap_component_set
@@ -851,7 +853,14 @@ class Shell(Gtk.Window):
         tray = self.display_preferences.tray
         language=bool(self.keyboard_preferences and self.keyboard_preferences.indicator and len(self.keyboard_preferences.layouts)>1)
         volume=bool(self.audio_preferences.tray)
-        self.draw_tasks(p, bar, tray_edge-(95 if tray else 75)-(24 if language else 0)-(24 if volume else 0))
+        network=bool(getattr(self,'network_tray',False))
+        self.draw_tasks(p, bar, tray_edge-(95 if tray else 75)-(24 if language else 0)-(24 if volume else 0)-(24 if network else 0))
+        if network:
+            left=tray_edge-(112 if tray else 88)-(24 if volume else 0)-(24 if language else 0)
+            icon=self.small_images.get('cpl-network')or self.small_images.get('network')
+            if icon:p.image(icon,left+3,bar+7)
+            else:p.text('N',left+6,bar+8,'ButtonText')
+            self.hit(left,bar+4,22,22,('network-tray-open',))
         if language:
             from win95lx.control_panel.keyboard_preferences import KeyboardGroups
             try:
@@ -1965,6 +1974,8 @@ class Shell(Gtk.Window):
                 from win95lx.apps.dialogs import message_box
                 message_box(self,'Keyboard Properties',str(error),Gtk.MessageType.ERROR)
             self.start_context=None
+        elif kind == 'network-tray-open':
+            self.open('network')
         elif kind == 'volume-tray-open':
             if self.volume_popup:self.volume_popup.finish()
             else:

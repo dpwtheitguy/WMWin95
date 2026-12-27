@@ -2476,6 +2476,32 @@
       ],
       "blockers": [],
       "variants": {}
+    },
+    {
+      "id": "NETWORK-WIRELESS",
+      "title": "XP-inspired Wireless tab in Windows95 Network sheet",
+      "owner": "root",
+      "implementation": "Candidate available/saved lists, personal WPA/WPA2/WPA3/hidden requests, reveal, radio/disconnect/forget/autoconnect, adapter selection and optional settings tray icon default off; on-demand private D-Bus client with permission=yes gate, no secret argv/logging.",
+      "validation": "170 network units and361 combined regressions pass. Final V4 actual isolated nonadmin GTK/XTest fixture22 checks per800/1280 pass; final actual NM read-only snapshot confirms0 Wi-Fi adapters. No real radio connection or native pixel acceptance.",
+      "delivery": "Source candidate only, not main VM. Browser-controlled main deployment unchanged.",
+      "next_action": "Qualify scan-completion/error states, actual wireless hardware connection/disconnect/remember/forget and saved-key behavior. Complete enterprise/IPv6/properties/captive-portal UX and original Network wired/sharing workflows; integrate user-visible VM after preserving concurrent browser work.",
+      "source_files": [
+        "src/win95lx/apps/network.py",
+        "src/win95lx/apps/wireless.py",
+        "src/win95lx/control_panel/wireless.py",
+        "src/win95lx/control_panel/network_ui.py"
+      ],
+      "evidence": [
+        "reports/NETWORK_WIRELESS_2026-12-27.md",
+        "private/network-wireless-20261227/",
+        "private/clock-vm-20261220/network-wireless-v3-final.log",
+        "private/clock-vm-20261220/network-wireless-v4-final.log"
+      ],
+      "blockers": [
+        "Isolated QA VM exposes no wireless adapter; actual radio scan/connect not_tested",
+        "Enterprise EAP/certificates,legacy WEP,OWE and full Network applet remain unfinished software, not hardware limitations"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {
