@@ -2461,10 +2461,10 @@
       "id": "EXTERNAL-WINDOW-LIFECYCLE",
       "title": "External app stacking, minimize and task restoration",
       "owner": "root",
-      "implementation": "Shared apps/focus skill gates; read-only one-shot X11 capture; source-bound minimize/restore receipt validator. No generic WM policy implemented.",
+      "implementation": "Shared apps/focus skill gates; read-only one-shot X11 capture; source-bound minimize/restore receipt validator. No generic WM policy implemented. Credential-prompt coupling checklist now separates secure-grab recipient from visible/X focus, stale timestamp presentation and request consumption.",
       "validation": "9 lifecycle contract regressions and191 combined tests pass. Observer CLI/compile and kernel identity checks pass; observer actual X11 capture and generic managed/no-WM live UI matrix remain not_tested.",
       "delivery": "Documentation/tooling only; main VM and browser deployment remain owned by browser chat.",
-      "next_action": "Use installed artifacts in isolated managed and genuine no-WM sessions; test generic two-window/modal/covered/popup lifecycle and idle resources. Do not inherit Retro-only acceptance.",
+      "next_action": "Use installed artifacts in isolated managed and genuine no-WM sessions; test generic two-window/modal/covered/popup lifecycle and idle resources. Do not inherit Retro-only acceptance. Browser-reported coupled no-WM keyring results are not independently rerun; runtime193 managed proxy eligibility remains under test.",
       "source_files": [
         "tools/window_lifecycle_contract.py",
         "dev/capture_window_lifecycle.py"

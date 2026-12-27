@@ -117,3 +117,18 @@ The Retro-only private task protocol is not generic Linux window management.
 Keep held-input dismissal, desktop/Start/Run/peer transfers, stale XIDs and idle
 restack/resource measurements as separate gates. Isolate0700 runtime/DBus as well
 as HOME/config/cache; installed files do not update a still-running process.
+
+## Credential prompts and delayed applet activation
+
+For coupled prompt/applet launches, read the credential-prompt section in
+`docs/EXTERNAL_WINDOW_ACCEPTANCE.md`. A visibly active caption or even X focus
+does not identify the secure-grab recipient. Observe actual harmless pointer/key
+delivery, mapping order, transient owner and loaded grab-library identity; never
+log credential text or weaken grabs to pass a focus test. Check prompt-first and
+applet-first, Cancel, repeated launch, newer peer focus and retained pending tabs.
+Delayed marker callbacks must not reactivate/recreate a sheet or reset its page.
+A stale GTK user timestamp can reject map-time presentation: use the responsible
+owner's actual map lifecycle and a fresh server/event timestamp under its WM
+policy, rather than an activation timer or forced foreign focus. WM focus proxy
+shapes/properties are version-specific observations, not universal eligibility
+rules. Keep managed and no-WM results independent.

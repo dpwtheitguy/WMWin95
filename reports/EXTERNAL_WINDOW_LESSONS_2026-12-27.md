@@ -33,3 +33,15 @@ changed. No restarts or live capture took place concurrently with browser work.
 No evidence inheritance across browser versions, Windows profiles or managed and
 genuine no-WM sessions was recorded. The feature ledger retains no accepted
 generic profile. Browser chat continues to own its controlled main deployment.
+
+## Follow-up: keyring / Internet applet coupling
+
+Added the browser-reported GCR grab vs visible/X-focus mismatch and stale
+map-presentation timestamp to the shared focus skill and acceptance matrix.
+Require coupled prompt-first/applet-first, actual harmless input recipient,
+Cancel/repeat/newer-peer and pending-tab tests without credential logging or
+weakened grabs. Browser chat reports strict no-WM passes; not rerun here. The
+saved runtime191 audit still describes its earlier pending state. Runtime193
+xfwm proxy eligibility remains under test; no managed acceptance is claimed.
+Documentation-only follow-up; no shell, applet, helper, browser or desktop runtime
+changes and no new live/visual/performance test claims.

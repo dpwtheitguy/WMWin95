@@ -84,3 +84,44 @@ app management, two-window cycles, task context/Alt+Tab and idle-performance gat
 remain open. Main deployment belongs to the browser chat; this update changes no
 main VM, browser adapter or session. Do not import its acceptance into generic
 native applications or into a different source/profile.
+
+## Credential-prompt / applet launch coupling
+
+Browser handoff27 December reports a real GCR/CPL mismatch: upstream GCR retained
+an all-device grab while bootstrap callbacks activated the applet above it. A
+separate helper map-time gtk_window_present used an earlier request's timestamp,
+which could be rejected after newer CPL focus. Theme timers must be audited by
+what they actually call; a CSS/draw timer is not evidence of repeating activation.
+
+Require a coupled trace, not separate passing prompt and applet tests:
+
+- Record prompt-first and applet-first mapping, real input recipient, X focus,
+  root stack, transient/modal ownership and actual loaded GCR/helper identities.
+  Prompt detection is a presentation heuristic, not proof of secure-grab state
+  or an authentication boundary. Do not inspect or log secret widget contents.
+- Complete/Cancel the prompt physically, then enter a harmless fixture in the
+  intended applet field; verify no hidden recipient. Repeat launch/navigation
+  callbacks and retain Security/tab/pending values without an unsolicited Show.
+- Close either owner, test child modals and newer peer/Start focus. Pending
+  requests must cancel with their owner/navigation, be consumed before Show, and
+  explicit new requests must remain possible. Restoration must not steal newer
+  focus. Polling, when necessary, belongs to the live request/owner lifetime,
+  never paint; measure idle cleanup and do not invent a timeout for a real user
+  prompt that remains open.
+- Preserve upstream secure grabs/backend. At the prompt owner's real map event,
+  ordering relative to the upstream grab and freshness of event/server time
+  matter. Managed activation follows EWMH/WM policy; do not force foreign focus
+  or add repeated presentation to compensate for rejected stale timestamps.
+
+Reported strict no-WM coupled tests passed in browser-owned fixtures with exact
+PID/class/ELF identities, both startup orders, Cancel/repeated launch and pending
+Security edits. This team has not independently rerun them. The browser reports
+a separate xfwm4 control proxy:5×5 override-redirect root child at(-1000,-1000),
+with _NET_ACTIVE_WINDOW data[None,timestamp]. Treat this as a version-specific
+xfwm4 observation, not a generic app/window classification rule. Runtime193
+narrow proxy eligibility remains under test; no managed acceptance is imported.
+
+Source/design: InternetExplorerUI/docs/keyring-internet-focus-audit.md. Its saved
+runtime191 candidate status predates the newer chat-reported coupled results;
+retain both provenance and that distinction. No shared-shell or active-desktop
+change is authorized by this lesson update. Main/live keyring was not touched.
