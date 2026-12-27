@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools'),str(ROOT/'tests')]
 SUITES={
+ 'lifecycle':('test_window_lifecycle_contract',),
  'tooling':('test_regression_summary',),
  'installer':('test_local_installer','test_local_component_boundary','test_package_service','test_component_set_contract','test_component_recovery_inventory','test_local_apt_repair'),
  'views':('test_namespace_layout','test_explorer_namespace','test_namespace_rearrange','test_drop_geometry','test_classic_explorer_layout','test_view_commands','test_file_view_modes'),

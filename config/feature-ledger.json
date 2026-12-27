@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_local_date": "2026-12-26",
+  "updated_local_date": "2026-12-27",
   "timezone": "America/Los_Angeles",
   "purpose": "Compact coordination index, not a replacement for evidence or a claim of whole-product acceptance.",
   "rules": [
@@ -2453,6 +2453,26 @@
       "evidence": [
         "reports/INSTALLER_RECOVERY_INVENTORY_2026-12-26.md",
         "private/addremove-regression-20261226/"
+      ],
+      "blockers": [],
+      "variants": {}
+    },
+    {
+      "id": "EXTERNAL-WINDOW-LIFECYCLE",
+      "title": "External app stacking, minimize and task restoration",
+      "owner": "root",
+      "implementation": "Shared apps/focus skill gates; read-only one-shot X11 capture; source-bound minimize/restore receipt validator. No generic WM policy implemented.",
+      "validation": "9 lifecycle contract regressions and191 combined tests pass. Observer CLI/compile and kernel identity checks pass; observer actual X11 capture and generic managed/no-WM live UI matrix remain not_tested.",
+      "delivery": "Documentation/tooling only; main VM and browser deployment remain owned by browser chat.",
+      "next_action": "Use installed artifacts in isolated managed and genuine no-WM sessions; test generic two-window/modal/covered/popup lifecycle and idle resources. Do not inherit Retro-only acceptance.",
+      "source_files": [
+        "tools/window_lifecycle_contract.py",
+        "dev/capture_window_lifecycle.py"
+      ],
+      "evidence": [
+        "reports/EXTERNAL_WINDOW_LESSONS_2026-12-27.md",
+        "docs/EXTERNAL_WINDOW_ACCEPTANCE.md",
+        "private/window-lifecycle-20261227/"
       ],
       "blockers": [],
       "variants": {}

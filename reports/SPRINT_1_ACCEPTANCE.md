@@ -988,3 +988,12 @@ Passed:294 checks in classic,IE4-only and Plus combinations at two resolutions.
 Source/art inventories verify; main now runs classic-menu-d9a3a59, with user
 settings preserved and My Computer open. Known wider classic discrepancies
 remain. See [release evidence](CLASSIC_MODE_RELEASE_2026-12-26.md).
+
+## External-window lessons and reusable gates —27 December2026
+
+Passed:9 lifecycle receipt regressions and191 combined checks. Shared apps/focus
+skills now distinguish coverage, mapping, task membership and process lifetime,
+and require separate managed/no-WM evidence. A read-only snapshot helper and
+transition receipt validator are available. Generic external-app live acceptance
+and performance remain not_tested; main/browser runtime unchanged. See
+[scope and evidence](EXTERNAL_WINDOW_LESSONS_2026-12-27.md).

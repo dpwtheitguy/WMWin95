@@ -42,3 +42,7 @@ Token discipline: inspect compact receipts, query the feature ledger, and read
 only changed facts and failing logs. Do not paste complete asset inventories,
 repeat passing suites without a changed input, or recapture sealed native states
 whose inputs still match. Record discrepancies and follow-ups in the ledger.
+
+For external-app lifecycle changes, run `--suite lifecycle` and consult
+[external-window acceptance](EXTERNAL_WINDOW_ACCEPTANCE.md). Its synthetic
+receipt regressions do not replace the actual managed/no-WM actor matrix.
