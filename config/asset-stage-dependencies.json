@@ -123,7 +123,8 @@
         "tools/pixels.py",
         "tools/resources.py",
         "tools/stage_control_panel_assets.py",
-        "tools/stage_sound_library.py"
+        "tools/stage_sound_library.py",
+        "tools/stage_display_small_icon.py"
       ]
     },
     "stage_multimedia_assets": {

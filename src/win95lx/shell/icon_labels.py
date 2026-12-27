@@ -87,6 +87,10 @@ def draw_list_label(p,text,x,y,mode,maximum,row_height,*,selected=False,focused=
     "Single-line LVIR_LABEL ink, focus and name target for folder rows."
     from win95lx.control_panel.theme_appearance import appearance
     font=appearance.font('icon',p.font)
+    maximum=max(0,maximum)
+    if font.width(text)>max(0,maximum-4):
+        while text and font.width(text+'...')>max(0,maximum-4):text=text[:-1]
+        text=text+'...' if font.width('...')<=maximum else ''
     width=min(maximum,font.width(text)+(8 if mode=='details' else 4))
     dy=0 if mode=='small' else (row_height-font.height)//2
     result={'lines':(text,),'origins':((x+2,y+dy),),'rect':(x,y,width,row_height)}

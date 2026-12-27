@@ -149,6 +149,8 @@ def stage(output):
                 if index==identifier%16:descriptions[name]=value
         records.append({'source':filename,'type':'STRING','id':identifier,'output':'cpl-descriptions.json','source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
     (output/'cpl-descriptions.json').write_text(json.dumps(descriptions,indent=2)+'\n')
+    from stage_display_small_icon import stage as stage_display_small
+    records.append(stage_display_small(output,ROOT/'private/cabsets/windows95/desk.cpl'))
     return records
 
 if __name__=='__main__':

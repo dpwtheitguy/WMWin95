@@ -108,7 +108,10 @@ class LocalInstaller:
   # --no-upgrade makes APT skip installed targets even with --reinstall.
   # Reinstall plans have already rejected every version-changing upgrade.
   args+=['--reinstall']if plan.reinstall else['--no-upgrade']
-  args+=['--download-only']if download else['--no-download']
+  # APT24 treats --no-download plus a local DEB as a relative archive name.
+  # Preparation already downloaded pinned dependencies; normal install still
+  # uses the reviewed absolute staged file and exact dependency versions.
+  if download:args+=['--download-only']
   # Bind repository dependencies to the exact versions reviewed by the user.
   pins=[f'{c.package}={c.new_version}'for c in plan.changes if c.package.split(':')[0]!=staged.info.package]
   return args+['install','--',str(staged.path),*pins]

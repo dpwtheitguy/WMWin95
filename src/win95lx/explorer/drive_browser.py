@@ -17,6 +17,7 @@ class DriveBrowser:
         self.scroll = 0
         self.selection = set()
         self.anchor = None
+        self.generation = 0
 
     @property
     def title(self):
@@ -26,6 +27,7 @@ class DriveBrowser:
     def navigate(self, relative):
         target = self.view.resolve(relative).relative_to(self.view.root)
         entries = self.view.entries(target)
+        self.generation += 1
         self.directory = target
         self.selection.clear()
         self.anchor = None
@@ -33,6 +35,7 @@ class DriveBrowser:
         self.scroll = 0
 
     def refresh(self):
+        self.generation += 1
         entries = self.view.entries(self.directory)
         self.entries = entries
         self.selection.intersection_update(name for name, _ in entries)

@@ -129,16 +129,19 @@ def draw(shell,p,win,*,metrics=None):
         icon_top=origin[1]+(34 if compact else 58)
         step=75
     else:
-        icon_left=origin[0]+10;icon_top=origin[1]+10;step=102
+        icon_left,icon_top=origin;step=75
     from win95lx.shell.namespace_view import draw as draw_namespace
-    defaults=(((step,0),(0,75)) if win.web_view else ((0,0),(step,0))) if computer else None
-    if computer:
+    defaults=((step,0),(0,75)) if computer and win.web_view else None
+    if win.namespace_view!='large':
+        if not win.web_view:icon_left,icon_top=origin
+        elif panel_visible:icon_left-=5
+    if computer and win.namespace_view=='large' and win.web_view:
         # Native centered selection labels extend two pixels left of the image cell.
         # Reserve that client padding while keeping the measured icon origins.
         icon_left-=2
         defaults=tuple((dx+2,dy) for dx,dy in defaults)
     draw_namespace(shell,p,win,entries,icon_left,icon_top,
-                   max(0,left+width-2-icon_left),max(0,bottom-2-icon_top),defaults=defaults)
+                   max(0,left+width-2-icon_left),max(0,bottom-2-icon_top),defaults=defaults,columns=getattr(win,'namespace_columns',None),details=getattr(win,'namespace_details',None))
     if printers and shell.printer_namespace().error:
         p.text('The printing service is unavailable. Choose Refresh to try again.',origin[0]+8,max(origin[1]+4,bottom-18))
     p.cr.restore()

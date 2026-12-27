@@ -592,6 +592,7 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    if status in window.children:status.destroy()
    window.busy=False
    if error:window.error(error)
+   if hasattr(window.shell,'schedule_installed_refresh'):window.shell.schedule_installed_refresh()
    window.controller.backend.cached=None
    window.loading=True
    def reload():

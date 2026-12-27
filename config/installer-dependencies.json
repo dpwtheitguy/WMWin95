@@ -24,7 +24,8 @@
         "libxi6",
         "gir1.2-pango-1.0",
         "tzdata",
-        "systemd"
+        "systemd",
+        "gir1.2-glib-2.0"
       ],
       "checks": [
         "Python imports gi and cairo",
@@ -33,7 +34,8 @@
         "X11 root SubstructureNotify watch and shaped dock stacking on/off; libX11 via ctypes, no redirect or polling",
         "X11 desktop menu replay: libXi.so.6 with XInput2 synchronous grabs and replay; GTK3/GDK3 runtime behavior requires guest pointer validation",
         "Fontconfig >=2.12 reference-safe current configuration APIs; Add Fonts refresh preserves session application faces; validated target 2.15.0-1.1ubuntu2 amd64 (existing package).",
-        "WordPad PangoCairo1.0 namespace and per-context font options; observed gir1.2-pango-1.0 1.52.1+ds-1ubuntu0.24.04.1 amd64, python3-gi-cairo3.48.2-1, Cairo1.18.0-3build1, GTK3.24.41-4ubuntu1.3; existing installed packages, setup-only requirement."
+        "WordPad PangoCairo1.0 namespace and per-context font options; observed gir1.2-pango-1.0 1.52.1+ds-1ubuntu0.24.04.1 amd64, python3-gi-cairo3.48.2-1, Cairo1.18.0-3build1, GTK3.24.41-4ubuntu1.3; existing installed packages, setup-only requirement.",
+        "Gio.AppInfo/AppInfoMonitor supplies cached XDG desktop launchers; GTK IconTheme warms16/32px icons outside menu painting. Native/deb wrappers remain separate, and NoDisplay/OnlyShowIn filters are respected."
       ]
     },
     "screensavers": {

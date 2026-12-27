@@ -13,7 +13,7 @@ class NamespaceLayoutTests(unittest.TestCase):
                 self.assertTrue(a.vertical)
                 self.assertGreater(a.extent[1],a.viewport[1])
             for x,y in a.positions:
-                self.assertLessEqual(x+70,max(72,a.viewport[0]))
+                self.assertLessEqual(x+70,max(75,a.viewport[0]))
     def test_wide_short_count_has_no_scrollbars(self):
         a=arrange(9,700,200);self.assertFalse(a.horizontal);self.assertFalse(a.vertical)
     def test_small_wraps_and_list_flows_down_then_right(self):

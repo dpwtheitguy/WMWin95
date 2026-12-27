@@ -84,7 +84,11 @@ def activate(shell,value):
     shell.control_panel_profile='ie4'if value.ie4 else'classic'
     shell.desktop_menu_profile=shell.control_panel_profile
     shell._cpl_entries=tuple(row for row in catalog.entries()if value.plus or row[2]!='themes')
-    for window in shell.state.windows:window_profile(window,value.ie4)
+    for window in shell.state.windows:
+        window_profile(window,value.ie4)
+        if window.kind in ('computer','control','printers')and hasattr(shell,'_drive'):
+            from win95lx.shell.namespace_details import prepare
+            prepare(shell,window)
     shell.popup=None
     if hasattr(shell,'menu_path'):shell.menu_path.clear()
     selected=getattr(shell,'item_selection',None)

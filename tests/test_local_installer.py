@@ -27,7 +27,7 @@ class LocalInstallerTests(unittest.TestCase):
   job=self.job();self.local.execute('token',self.entry(),job)
   self.assertEqual(job['state'],'done');self.assertTrue(job['changed']);self.assertEqual(self.resolve.call_count,2)
   commands=[call.args[0]for call in self.engine.run.call_args_list]
-  self.assertIn('--download-only',commands[0]);self.assertIn('--no-download',commands[1]);self.assertEqual(commands[2][0],'/usr/bin/dpkg-query');self.assertFalse(self.file.exists())
+  self.assertIn('--download-only',commands[0]);self.assertNotIn('--no-download',commands[1]);self.assertEqual(commands[2][0],'/usr/bin/dpkg-query');self.assertFalse(self.file.exists())
  def test_stale_inventory_never_runs_apt(self):
   self.engine.inventory.return_value='different';job=self.job();self.local.execute('token',self.entry(),job)
   self.assertEqual(job['state'],'failed');self.engine.run.assert_not_called();self.assertFalse(self.engine.recovery)
@@ -84,6 +84,14 @@ class LocalInstallerTests(unittest.TestCase):
   self.assertEqual(job['state'],'done')
   commands=[c.args[0]for c in self.engine.run.call_args_list]
   self.assertIn('--reinstall',commands[0]);self.assertIn('--reinstall',commands[1]);self.assertNotIn('--no-upgrade',commands[0]);self.assertNotIn('--no-upgrade',commands[1])
+ def test_local_install_does_not_trigger_apt_no_download_path_bug(self):
+  install=self.local.command(self.staged,self.plan)
+  download=self.local.command(self.staged,self.plan,download=True)
+  self.assertNotIn('--no-download',install)
+  self.assertNotIn('--download-only',install)
+  self.assertIn('--download-only',download)
+  self.assertIn(str(self.staged.path),install)
+  self.assertTrue(self.staged.path.is_absolute())
  def test_nonboolean_local_option_rejected(self):
   with self.assertRaises(SetupError):self.local.operation({'op':'local-plan','path':'/home/u/package.deb','reinstall':'--anything'})
  def test_remove_uses_existing_reviewed_service_plan(self):

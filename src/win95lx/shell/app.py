@@ -99,6 +99,8 @@ class Shell(Gtk.Window):
         from win95lx.explorer.browsing import BrowsingPreferences
         self.browsing_path=Path.home()/'.config/win95lx/folders.json'
         self.browsing_preferences=BrowsingPreferences.load(self.browsing_path)
+        path=self.assets/'cpl-descriptions.json'
+        self.cpl_descriptions=json.loads(path.read_text())if path.is_file()else {}
         from win95lx.control_panel.desktop_enhancements import read,Enhancements,activate
         self.enhancements_path=Path.home()/'.config/win95lx/desktop-enhancements.json'
         try:_,enhancements=read(self.enhancements_path)
@@ -107,7 +109,9 @@ class Shell(Gtk.Window):
         activate(self,enhancements)
         self.window_operation = None
         from win95lx.shell.start_customization import StartMenuEntries
-        self.shortcut_folders = StartMenuEntries(builtin_visible=self.component_set_activation.builtin_visible)
+        from win95lx.shell.installed_applications import DesktopApplications
+        self.installed_apps=DesktopApplications();self.installed_refresh_timer=0;self._installed_closed=False
+        self.shortcut_folders = StartMenuEntries(builtin_visible=self.component_set_activation.builtin_visible,installed_entries=self.installed_apps.entries)
         self.shortcut_drop = None
         self.explorer_menu_art = {}
         for part in ('left', 'middle', 'right'):
@@ -255,6 +259,10 @@ class Shell(Gtk.Window):
         for component, error in load_session(Path.home()/'.config/win95lx', assets/'font-library',display=self.display_preferences):
             print('Appearance preference unavailable:', component, error)
         self.area=Gtk.DrawingArea();self.add(self.area);self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.POINTER_MOTION_MASK);self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('button-release-event',self.release);self.area.connect('motion-notify-event',self.motion);self.connect('key-press-event',self.key);bind_reserved_shortcuts(self,None);self.connect('destroy',Gtk.main_quit)
+        self.refresh_installed_applications()
+        self.installed_app_monitor=Gio.AppInfoMonitor.get()
+        self.installed_app_handler=self.installed_app_monitor.connect('changed',self.schedule_installed_refresh)
+        self.connect('destroy',self.close_installed_applications)
         screen = self.get_screen()
         self.area.add_events(Gdk.EventMask.SCROLL_MASK)
         self.area.connect('scroll-event', self.scroll_wallpaper)
@@ -468,6 +476,35 @@ class Shell(Gtk.Window):
             win.browser = DriveBrowser(self._drive.view.root)
         return win.browser
 
+    def close_installed_applications(self,*_):
+        self._installed_closed=True
+        self.installed_app_monitor.disconnect(self.installed_app_handler)
+        if self.installed_refresh_timer:GLib.source_remove(self.installed_refresh_timer);self.installed_refresh_timer=0
+
+    def schedule_installed_refresh(self,*_):
+        if not self._installed_closed and not self.installed_refresh_timer:
+            self.installed_refresh_timer=GLib.timeout_add(250,self.refresh_installed_applications)
+
+    def refresh_installed_applications(self):
+        self.installed_refresh_timer=0
+        if self._installed_closed:return False
+        apps=self.installed_apps.refresh()
+        current={'xdg:'+app.ident for app in apps}
+        for mapping in (self.images,self.small_images):
+            for key in tuple(mapping):
+                if isinstance(key,str)and key.startswith('xdg:')and key not in current:del mapping[key]
+        theme=Gtk.IconTheme.get_default()
+        for app in apps:
+            for size,mapping in ((16,self.small_images),(32,self.images)):
+                key='xdg:'+app.ident
+                try:
+                    info=theme.lookup_by_gicon(app.icon,size,Gtk.IconLookupFlags.FORCE_SIZE)if app.icon else None
+                    pix=info.load_icon()if info else None
+                    mapping[key]=Gdk.cairo_surface_create_from_pixbuf(pix,1,None)if pix else mapping.get(2)
+                except (GLib.Error,ValueError):mapping[key]=mapping.get(2)
+        if hasattr(self,'area'):self.area.queue_draw()
+        return False
+
     def refresh_desktop_files(self):
         try:
             relative = self.desktop_folder.relative_to(self._drive.view.root)
@@ -511,6 +548,9 @@ class Shell(Gtk.Window):
         win.kind=kind;win.folder=folder;win.browser=browser
         win.title=browser.title if browser else {'computer':'My Computer','control':'Control Panel','printers':'Printers'}[kind]
         self.item_selection=None;win.focus_item=None;self.popup=None
+        if kind in ('computer','control','printers'):
+            from win95lx.shell.namespace_details import prepare
+            prepare(self,self.state.active)
         if kind=='printers':self.refresh_printers()
         self.state.windows.remove(win);self.state.windows.append(win)
 
@@ -762,9 +802,14 @@ class Shell(Gtk.Window):
             icon = self.images.get(4 if directory else self.drive_file_icon(label))
             if icon:
                 _,point,_,_=self.file_drag_origin
-                ix=win.x+explorer_chrome.PANE_X+point[0]+16+gx-start_x
+                large=win.namespace_view=='large'
+                ix=win.x+explorer_chrome.PANE_X+point[0]+(16 if large else 0)+gx-start_x
                 iy=win.y+explorer_chrome.pane_y(win)+point[1]+gy-start_y
-                p.drag_image(icon,ix,iy)
+                small=self.small_images.get(4 if directory else self.drive_file_icon(label))if not large else None
+                if large:p.drag_image(icon,ix,iy)
+                elif small:p.drag_image(small,ix,iy)
+                else:
+                    p.cr.save();p.cr.translate(ix,iy);p.cr.scale(.5,.5);p.drag_image(icon,0,0);p.cr.restore()
         if self.namespace_item_drag and self.namespace_pointer_point:
             win,label,point,start_x,start_y,initial_scroll=self.namespace_item_drag
             ident=next((entry[0] for entry in self.control_panel_entries() if entry[1]==label),None) if win.kind=='control' else {'(C:)':9,'Control Panel':36,'Printers':'printers'}.get(label)
@@ -1016,7 +1061,7 @@ class Shell(Gtk.Window):
             p.caption_button('close',x+w-21,y+6)
             self.hit(x+w-21,y+6,16,14,('close',win))
         if explorer:
-            if win.kind in ('control','printers') or win.kind=='computer' and (win.toolbar or win.address_bar or win.web_view):
+            if win.kind in ('computer','control','printers'):
                 from copy import copy
                 frame=copy(win);frame.x,frame.y,frame.width,frame.height=x,y,w,h
                 explorer_chrome.draw(p,frame,self.explorer_menu_art,
@@ -1025,6 +1070,12 @@ class Shell(Gtk.Window):
                 computer_view.draw(self,p,win)
                 return
             explorer_chrome.draw(p, win, self.explorer_menu_art, self.hit)
+            if win.kind=='drive':
+                from win95lx.shell.file_view import draw as draw_files
+                draw_files(self,p,win)
+                p.bevel(x+4,y+h-19,w-8,15,True)
+                p.text(str(len(browser.entries))+' object(s)',x+8,y+h-18,'ButtonText')
+                return
             items={'computer':[(9,'(C:)','drive'),(36,'Control Panel','control')],'control':self.control_panel_entries(),'recycle':[]}.get(win.kind)
             if win.kind == 'start-folder':
                 items = [(icon, label, ('start-folder', action[1]) if action[0] == 'submenu' else action)
@@ -1109,6 +1160,8 @@ class Shell(Gtk.Window):
         except (OSError, RuntimeError) as error:
             message_box(self, '(C:)', str(error), Gtk.MessageType.ERROR)
             return
+        from win95lx.shell.file_view import navigate_reset
+        navigate_reset(win)
         win.folder = browser.directory
         win.title = browser.title
         browser.selection.clear()
@@ -1437,7 +1490,7 @@ class Shell(Gtk.Window):
             if win.kind in ('computer','control','printers') and menu=='View':
                 options=options[:-1]+[(label,('namespace-view',win,mode)) for mode,label in
                     (('large','Large Icons'),('small','Small Icons'),('list','List'),('details','Details'))]+[
-                    ('Auto Arrange',('namespace-auto',win)),('Refresh',('dismiss',))]
+                    ('Auto Arrange',('namespace-auto',win)),('Refresh',('namespace-refresh',win))]
             if win.kind=='printers' and menu=='View':
                 options=[(label,('printer-refresh',) if action==('dismiss',) else action) for label,action in options]
             if win.kind == 'recycle' and menu == 'File':
@@ -1449,7 +1502,7 @@ class Shell(Gtk.Window):
                 return
             if win.kind == 'drive':
                 if menu == 'View':
-                    options = [('Refresh', ('drive-navigate', win, browser.directory))]
+                    options=[(label,('namespace-view',win,mode))for mode,label in (('large','Large Icons'),('small','Small Icons'),('list','List'),('details','Details'))]+[('Auto Arrange',('namespace-auto',win)),('Refresh',('namespace-refresh',win))]
                 elif menu == 'Go' and browser.directory != Path('.'):
                     options.insert(0, ('Up One Level', ('drive-navigate', win, browser.directory.parent)))
             if menu == 'Go' and win.kind == 'start-folder' and win.folder is not None:
@@ -1466,7 +1519,9 @@ class Shell(Gtk.Window):
                 checked=(action[0]=='namespace-view' and action[1].namespace_view==action[2]
                          or action[0]=='namespace-auto' and action[1].namespace_auto
                          or action[0]=='computer-view-toggle' and getattr(action[1],action[2]))
-                if checked and 'menu-check' in self.images:p.image(self.images['menu-check'],x+5,row+4)
+                if checked and action[0]=='namespace-view':
+                    p.fill(x+8,row+7,3,5,'MenuText');p.fill(x+7,row+8,5,3,'MenuText')
+                elif checked and 'menu-check' in self.images:p.image(self.images['menu-check'],x+5,row+4)
                 selected=self.popup_hover_action==action
                 if selected:p.fill(x+3,row,width-6,POPUP_ROW_HEIGHT,'Hilight')
                 p.text(label, x+POPUP_GUTTER, row+1,'HilightText' if selected else 'MenuText')
@@ -1643,6 +1698,13 @@ class Shell(Gtk.Window):
                 self.finish_resolution_trial(action[1])
             return
         if self.state.dialog and self.state.dialog!='run' and kind not in ('exit','cancel','dialog-submit'):return
+        if kind=='installed-application':
+            self.state.start_open=False;self.menu_path.clear();self.popup=None
+            try:self.installed_apps.launch(action[1],Gdk.Display.get_default().get_app_launch_context())
+            except (OSError,GLib.Error)as error:
+                from win95lx.apps.dialogs import message_box
+                message_box(self,'Error Starting Program',str(error),Gtk.MessageType.ERROR)
+            self.area.queue_draw();return
         if kind=='start-command':
             from win95lx.shell.run_dialog import resolve_command
             target=resolve_command(action[1])
@@ -1821,6 +1883,7 @@ class Shell(Gtk.Window):
                     self.edit_drive_selection(label, modifiers)
                 self.file_drag_point = None
                 self.file_drag_origin = label, point, event.x, event.y
+                self.file_drag_initial_scroll=win.namespace_scroll
                 self.file_drag = win, label, event.x, event.y
                 from win95lx.shell.file_drag_source import FileDragSource
                 self.file_drag_source = FileDragSource.capture(self.browser_for(win))
@@ -2017,11 +2080,24 @@ class Shell(Gtk.Window):
             self.context(Painter(cairo.Context(scratch),self.font),*self.popup)
             play_event(self.assets,'MenuPopup')
         elif kind=='namespace-view':
-            win,mode=action[1:];win.namespace_view=mode;win.namespace_scroll=(0,0);win.namespace_positions=();self.popup=None
+            from win95lx.shell.file_view import switch,metadata
+            win,mode=action[1:];switch(win,mode);self.popup=None
+            if win.kind=='drive'and mode=='details':metadata(self.browser_for(win))
+            elif win.kind in ('computer','control','printers'):
+                from win95lx.shell.namespace_details import prepare
+                prepare(self,win)
         elif kind=='namespace-auto':
-            win=action[1];win.namespace_auto=not win.namespace_auto;self.popup=None
-            try:self.shortcut_icons.move('namespace:'+win.kind,'$auto',(int(win.namespace_auto),0))
-            except OSError as error:print(f'Could not save namespace arrangement: {error}',flush=True)
+            from win95lx.shell.namespace_state import set_auto,entries
+            win=action[1];self.popup=None
+            try:
+                from win95lx.shell.file_view import storage_key
+                set_auto(win,entries(self,win),self.shortcut_icons,not win.namespace_auto,root=storage_key(self.browser_for(win))if win.kind=='drive'else None)
+            except OSError as error:
+                from win95lx.apps.dialogs import message_box
+                message_box(self,'Explorer',str(error),Gtk.MessageType.ERROR)
+        elif kind=='namespace-refresh':
+            from win95lx.shell.namespace_state import refresh
+            refresh(self,action[1])
         elif kind=='namespace-thumb':
             win,axis,x,y,length,maximum,thumb=action[1:]
             coordinate=(event.x-x if axis==0 else event.y-y) if event else thumb
@@ -2514,7 +2590,7 @@ class Shell(Gtk.Window):
         if self.pointer_scale != 1:
             event = ScaledPointer(event, self.pointer_scale)
         win = self.state.active
-        if win and win.kind in ('control','printers') and not self.state.start_open and not self.state.dialog and not self.popup:
+        if win and win.kind in ('computer','control','printers','drive') and not self.state.start_open and not self.state.dialog and not self.popup:
             x,y,w,h=win.namespace_viewport
             if x<=event.x<x+w and y<=event.y<y+h and event.direction in (Gdk.ScrollDirection.UP,Gdk.ScrollDirection.DOWN):
                 axis=0 if win.namespace_view=='list' or win.namespace_layout and not win.namespace_layout.vertical else 1
@@ -2743,6 +2819,8 @@ class Shell(Gtk.Window):
                     win.x+explorer_chrome.PANE_X <= x < win.x+win.width-explorer_chrome.PANE_X
                     and win.y+explorer_chrome.pane_y(win) <= y < win.y+win.height-explorer_chrome.PANE_BOTTOM):
                 return None
+            vx,vy,vw,vh=win.namespace_viewport
+            if not (vx<=x<vx+vw and vy+(win.namespace_layout.header if win.namespace_layout else 0)<=y<vy+vh):return None
             browser = self.browser_for(win)
             folder = browser.directory
             for hx,hy,w,h,action in reversed(self.hits):
@@ -2751,9 +2829,8 @@ class Shell(Gtk.Window):
                 if browser.directory/action[3] in sources:
                     continue
                 px,py = action[4]
-                rect = folder_drop_rect(win.x+explorer_chrome.PANE_X+px,
-                                        win.y+explorer_chrome.pane_y(win)+py,
-                                        min(72,self.font.width(action[3])))
+                from win95lx.shell.file_view import folder_target_rect
+                rect=folder_target_rect(win,action,(hx,hy,w,h),self.font)
                 if contains(rect,x,y):
                     folder /= action[3]
                     break
@@ -2880,10 +2957,9 @@ class Shell(Gtk.Window):
         if target_win is win and folder == browser.directory and not copy:
             if not copy and self.file_drag_origin:
                 label, point, start_x, start_y = self.file_drag_origin
-                x = max(0,min(int(point[0]+event.x-start_x),win.width-90))
-                y = max(0,min(int(point[1]+event.y-start_y),win.height-140))
                 try:
-                    self.shortcut_icons.move('drive:'+str(browser.view.resolve(folder)),label,(x,y))
+                    from win95lx.shell.file_view import store_drag
+                    store_drag(self,win,label,point,(start_x,start_y),(event.x,event.y))
                 except OSError as error:
                     print(f'Could not save icon position: {error}',flush=True)
             return
@@ -3041,7 +3117,7 @@ class Shell(Gtk.Window):
             return True
         if self.namespace_drag:
             win,axis,x,y,length,maximum,offset=self.namespace_drag
-            value=VerticalScrollbar(length,maximum).value_at((event.x-x if axis==0 else event.y-y)-offset)
+            value=VerticalScrollbar.for_page(length,maximum,max(1,win.namespace_layout.viewport[axis])).value_at((event.x-x if axis==0 else event.y-y)-offset)
             position=list(win.namespace_scroll);position[axis]=value;win.namespace_scroll=tuple(position);self.area.queue_draw();return True
         if self.window_operation:
             win, operation = self.window_operation
@@ -3326,6 +3402,9 @@ class Shell(Gtk.Window):
                 match=next((i for i,row in enumerate(menu.ROWS) if row[2]==name.lower()and(self.enhancements.ie4 or i!=1)),None)
                 if match is not None:
                     self.choose_menu_row(match)
+        elif self.state.active and self.state.active.kind=='drive' and name in ('Left','Right','Up','Down','Home','End'):
+            from win95lx.shell.file_view import select_key
+            win=self.state.active;select_key(win,self.browser_for(win),name,bool(event.state&Gdk.ModifierType.SHIFT_MASK))
         elif self.state.active and self.state.active.kind in ('computer','control','printers') and name in ('Left','Right','Up','Down','Home','End'):
             from win95lx.explorer.namespace_layout import reveal
             win=self.state.active;labels=[label for _,label,_ in self.printer_namespace().entries()] if win.kind=='printers' else list(self.control_panel_labels()) if win.kind=='control' else ['(C:)','Control Panel'];layout=win.namespace_layout
@@ -3347,10 +3426,11 @@ class Shell(Gtk.Window):
             if command == 'close':
                 self.action(('close', win))
             elif command == 'refresh':
-                self.navigate_drive(win, self.drive.directory)
+                self.action(('namespace-refresh',win))
             else:
                 self.action(('drive-edit', win, command))
-        elif name=='F5' and self.state.active and self.state.active.kind=='printers':self.refresh_printers()
+        elif name=='F5' and self.state.active and self.state.active.kind in ('computer','control','printers','drive'):
+            self.action(('namespace-refresh',self.state.active))
         elif name=='F5' and not self.state.active:
             self.action(('desktop-refresh',))
         elif alt and name=='Return' and self.state.selection=='computer':self.open('system')

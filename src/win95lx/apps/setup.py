@@ -97,6 +97,8 @@ class Setup(Gtk.Window):
    self.failure='Setup cannot read the installation status. It will keep checking. '+error;return
   self.failure='';self.message=result['message'];phase=result['state']
   if phase in ('done','failed','cancelled'):
+   refresh=getattr(self.shell,'schedule_installed_refresh',None)
+   if refresh:refresh()
    self.model.completed(phase,self.message)
    if phase=='cancelled':self.destroy();return
    self.focus='next'
