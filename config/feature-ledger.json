@@ -2441,6 +2441,21 @@
       ],
       "blockers": [],
       "variants": {}
+    },
+    {
+      "id": "INSTALLER-RECOVERY-INVENTORY",
+      "title": "Read-only Add Remove inventory during recovery",
+      "owner": "root",
+      "implementation": "Separate stable read-only observation from mutation admission; preserve recovery lock and expose reasons.",
+      "validation": "5 new plus27 existing units pass; actual normal nonadmin main GUI restored list while failed transaction journal remains recovery_required=true.",
+      "delivery": "Main inventory-recovery-fix-20261226; view-mode changes remain unreleased.",
+      "next_action": "Fix/reproduce local APT path failure, verify repair, add package-launcher roundtrip regression.",
+      "evidence": [
+        "reports/INSTALLER_RECOVERY_INVENTORY_2026-12-26.md",
+        "private/addremove-regression-20261226/"
+      ],
+      "blockers": [],
+      "variants": {}
     }
   ],
   "dimensions": {

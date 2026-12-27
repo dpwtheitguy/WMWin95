@@ -10,15 +10,16 @@ class BatchFailure(SetupError):
 
 class ComponentBatch:
  def __init__(self,reader,client,gate=None):
-  self.reader=reader;self.client=client;self.gate=gate or LaunchGate({});self.after_publish=None;self.actual=None;self.desired={};self.phase='idle';self.current=None;self.review=None;self.submitted=False;self.controllers={k:PilotController(reader,client,s.binding)for k,s in SPECS.items()}
- def refresh(self):
+  self.reader=reader;self.client=client;self.gate=gate or LaunchGate({});self.after_publish=None;self.actual=None;self.recovery_required=False;self.desired={};self.phase='idle';self.current=None;self.review=None;self.submitted=False;self.controllers={k:PilotController(reader,client,s.binding)for k,s in SPECS.items()}
+ def refresh(self,*,allow_recovery=False):
   self.actual=None
   status=self.client.request(op='status')
   if not isinstance(status,dict)or type(status.get('recovery_required'))is not bool or not isinstance(status.get('active'),list):self.actual=None;raise SetupError('Invalid global installer status.')
-  if status['active'] or status['recovery_required']:self.actual=None;raise SetupError('Installer is busy or requires recovery.')
+  if status['active'] or status['recovery_required'] and not allow_recovery:self.actual=None;raise SetupError('Installer is busy or requires recovery.')
   states={k:self.reader.read(s.binding)for k,s in SPECS.items()}
   status2=self.client.request(op='status');verify={k:self.reader.read(s.binding)for k,s in SPECS.items()};status3=self.client.request(op='status')
   if status2!=status or status3!=status or states!=verify or len({s.generation for s in states.values()})!=1:self.actual=None;raise SetupError('Component inventory is not stable.')
+  self.recovery_required=status['recovery_required']
   self.actual=MappingProxyType(states);return self.actual
  def stage(self,choices):
   if self.phase not in ('idle','done','failed','cancelled'):raise SetupError('Finish or cancel the existing batch first.')

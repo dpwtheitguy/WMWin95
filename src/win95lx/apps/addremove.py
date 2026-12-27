@@ -56,9 +56,12 @@ def component_unresolved(backend):
  pilot=getattr(backend,'pilot',None)
  return bool(pilot and (pilot.phase in ('starting','queued','downloading','installing','cancelling','indeterminate','observing') or getattr(pilot,'observed',())))
 
+def installer_available(backend):
+ return bool(getattr(backend,'package_client',None))and not getattr(backend,'read_only_reason','')
+
 def programme_removable(backend):
  # Diagnostics writability grants no authority over unrelated registered programs.
- return bool(getattr(backend,'package_client',None) or getattr(backend,'programmes_writable',False))
+ return not getattr(backend,'read_only_reason','')and bool(getattr(backend,'package_client',None) or getattr(backend,'programmes_writable',False))
 
 class ComponentList:
  def _appearance_changed(self):
@@ -179,7 +182,9 @@ class AddRemoveWindow(ComponentList,PropertySheet):
   def worker():
    controller=None;error=None
    try:controller=SetupController(backend or (shell.component_setup_backend()if hasattr(shell,'component_setup_backend')else default_backend()));controller.load()
-   except Exception as caught:error=caught
+   except Exception as caught:
+    error=caught
+    print('Add/Remove inventory load failed: '+str(caught),flush=True)
    def done():
     window=owner()
     if window is None or not window.alive or window.generation!=generation:return False
@@ -234,8 +239,13 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    from win95lx.shell.command_button import draw_command_button
    painter=Painter(cr,self.shell.font)
    draw_command_button(painter,'OK',self.buttons[0],enabled=not self.busy)
-   draw_command_button(painter,'&Install...',(246,110,96,23),default=self.caption_active,enabled=bool(getattr(self.controller.backend,'package_client',None)) and not self.busy and not self.loading and self.controller.applied is not None)
+   draw_command_button(painter,'&Install...',(246,110,96,23),default=self.caption_active,enabled=installer_available(self.controller.backend) and not self.busy and not self.loading and self.controller.applied is not None)
   return result
+ def help(self):
+  if self.load_error:
+   from win95lx.apps.dialogs import message_box
+   message_box(self,self.title,'Installed software could not be read.\n\n'+self.load_error,Gtk.MessageType.ERROR);return
+  super().help()
  def rows(self):
   if self.loading or self.controller.pending is None:return ()
   if self.tab==0:return tuple((p.id,p.label,None,False,'') for p in installed_programmes(self.controller.pending))
@@ -247,7 +257,7 @@ class AddRemoveWindow(ComponentList,PropertySheet):
   rows=self.rows();self.selection=min(self.selection,max(-1,len(rows)-1))
   if self.tab==0:
    package_client=getattr(self.controller.backend,'package_client',None)
-   self.button(p,'&Install...',(246,110,96,23),('install',),bool(package_client) and not self.loading and self.controller.applied is not None,'Reading installed software information...' if self.loading else 'Installed software information is unavailable. Reopen this window to refresh.' if self.controller.applied is None else INSTALL_REASON)
+   self.button(p,'&Install...',(246,110,96,23),('install',),installer_available(self.controller.backend) and not self.loading and self.controller.applied is not None,'Reading installed software information...' if self.loading else 'Installed software information is unavailable. Reopen this window to refresh.' if self.controller.applied is None else getattr(self.controller.backend,'read_only_reason','')or INSTALL_REASON)
    self.scroll=self.draw_list(p,(24,222,318,121),rows,self.selection,self.scroll)
    builtin=bool(rows and self.selection>=0 and (rows[self.selection][0]=='desktop-enhancements' or rows[self.selection][0] in component_groups(self.controller.backend)))
    removable=bool(rows and self.selection>=0 and programme_removable(self.controller.backend) and not builtin)
@@ -288,7 +298,7 @@ class AddRemoveWindow(ComponentList,PropertySheet):
    except (SetupError,ValueError) as error:self.error(error)
    self.selection=list(self.controller.backend.catalogue.groups).index(action[1]);self.focus_action=('select',self.selection)
   elif kind=='install':
-   if self.loading or self.controller.applied is None or not getattr(self.controller.backend,'package_client',None):return
+   if self.loading or self.controller.applied is None or not installer_available(self.controller.backend):return
    from win95lx.apps.package_dialog import PackageDialog
    installed={p.id for p in self.controller.applied.programmes if p.installed}
    programmes=tuple(sorted((p for p in self.controller.backend.catalogue.programmes if not p.builtin and p.id not in installed and p.id not in component_groups(self.controller.backend)),key=lambda p:(p.label.casefold(),p.id)))
