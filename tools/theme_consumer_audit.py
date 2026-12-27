@@ -12,7 +12,7 @@ from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
 GTK_WINDOWS={'Gtk.Window','Gtk.Dialog','Gtk.MessageDialog','Gtk.FileChooserDialog',
              'Gtk.ColorChooserDialog','Gtk.FontChooserDialog','Gtk.AboutDialog'}
-WINDOW_BASES=GTK_WINDOWS|{'PropertySheet','FontWindow','ComboPopup'}
+WINDOW_BASES=GTK_WINDOWS|{'PropertySheet','FontWindow','ComboPopup','SystemDialog'}
 
 
 def discover(source):

@@ -528,6 +528,34 @@
         "GRUB-based target only; other boot managers need a separate adapter",
         "The main shared VM rollout is coordinated with the browser project"
       ]
+    },
+    "wifi-simulation-qa": {
+      "purpose": "Optional isolated KVM simulated-radio/AP QA only; never installed by an applet or included in default runtime",
+      "packages": [
+        "hostapd",
+        "iw",
+        "dnsmasq-base"
+      ],
+      "kernel_module": "mac80211_hwsim, already present in QA kernel7.0.0-44-generic",
+      "validated_versions": {
+        "hostapd": "2:2.10-21ubuntu0.4 amd64",
+        "iw": "6.7-1build1 amd64",
+        "dnsmasq-base": "2.91-0ubuntu0.24.04.1 amd64"
+      },
+      "services": [
+        "Transient win95lx-wifi-sim-ap and win95lx-wifi-sim-dhcp; QA boot only, not enabled at startup"
+      ],
+      "private_asset_input": "None; public fixture SSID/key in root-only generated config",
+      "checks": [
+        "Recognized isolated QA KVM only",
+        "Real NM scan/WPA2/DHCP/disconnect/reconnect",
+        "Unchanged existing default routes and resolver file; DHCP advertises no gateway or DNS",
+        "Owned cleanup/rebuild; no physical RF or normal-desktop authorization acceptance"
+      ],
+      "evidence": [
+        "private/clock-vm-20261220/wifi-simulation-install-20261227.log",
+        "private/clock-vm-20261220/wifi-simulation-backend-roundtrip-v2-20261227.log"
+      ]
     }
   },
   "profiles": {
@@ -589,6 +617,10 @@
     "datetime-settings": [
       "desktop",
       "datetime-settings"
+    ],
+    "wifi-simulation-qa": [
+      "network",
+      "wifi-simulation-qa"
     ]
   },
   "private_assets": [

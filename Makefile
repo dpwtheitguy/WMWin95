@@ -354,3 +354,13 @@ check-explorer-font-ownership:
 check-ui: check-theme-consumers
 check-theme-consumers:
 	$(PYTHON) tools/theme_consumer_audit.py
+
+.PHONY: check-control-reuse install-control-hooks
+check: check-control-reuse
+check-ui: check-control-reuse
+check-control-reuse:
+	$(PYTHON) tools/check_control_reuse.py
+install-control-hooks:
+	@test -z "$$(git config --get core.hooksPath)" || test "$$(git config --get core.hooksPath)" = .githooks
+	git config extensions.worktreeConfig true
+	git config --worktree core.hooksPath .githooks

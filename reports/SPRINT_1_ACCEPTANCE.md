@@ -1006,3 +1006,14 @@ pass. Actual unprivileged NetworkManager inventory confirms no wireless adapter.
 The optional settings tray icon defaults off. Real Wi-Fi effects, native pixels
 and whole Network parity remain unaccepted; main VM not changed. See
 [capabilities and remaining work](NETWORK_WIRELESS_2026-12-27.md).
+
+## Reuse gate, virtual Wi-Fi and Plus color increment —27 December2026
+
+Passed:377 combined checks;23 tooling tests;44 final-source wireless UI checks;
+28 scheme/size cases with196 named color samples and pending-state retention.
+Actual simulated NM/WPA2/DHCP/disconnect/saved-reconnect backend passes8 checks
+under a privileged QA caller. Existing routes/resolver unchanged; not a normal
+desktop authorization or physical-radio pass. Shared SystemDialog/map/staged hook
+added; legacy controls remain debt. Main not modified. See
+[Wi-Fi/color evidence](NETWORK_WIFI_SIM_PLUS_2026-12-27.md) and
+[reuse guard](CONTROL_REUSE_GATE_2026-12-27.md).

@@ -115,7 +115,11 @@ class DBusWireless:
         values=self.permissions()
         if any(values.get(p)!='yes'for p in permissions):raise NetworkError('This wireless operation is not enabled by the installed session policy. No password or elevation prompt is used.')
     def devices(self):
-        return tuple(str(p)for p in tuple(self.call(ROOT,NM,'GetDevices'))[:32]if int(self.properties(p,NM+'.Device').get('DeviceType',0))==2)
+        result=[]
+        for path in tuple(self.call(ROOT,NM,'GetDevices'))[:32]:
+            props=self.properties(path,NM+'.Device')
+            if int(props.get('DeviceType',0))==2 and bool(props.get('Managed',True)):result.append(str(path))
+        return tuple(result)
     def snapshot(self,scan=False):
         manager=self.properties(ROOT,NM);devices=self.devices();points=[]
         for device in devices:

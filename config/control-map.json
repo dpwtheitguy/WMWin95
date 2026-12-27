@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "scope": "All GTK symbols currently observed by the project AST audit are catalogued bidirectionally, with adapter gaps explicit. Not a complete GTK API implementation or pixel-parity certificate.",
+  "shared_implementations": [
+    "src/win95lx/apps/gtk_controls.py"
+  ],
+  "controls": [
+    {
+      "gtk": [
+        "Gtk.Dialog"
+      ],
+      "win95lx": [
+        "apps.gtk_controls.SystemDialog"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Window"
+      ],
+      "win95lx": [
+        "apps.property_sheet.PropertySheet",
+        "shell.accessories.FontWindow"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "no generic GTK window adapter"
+    },
+    {
+      "gtk": [
+        "Gtk.Button",
+        "Gtk.ToggleButton"
+      ],
+      "win95lx": [
+        "shell.command_button.draw_command_button",
+        "SystemDialog scoped GTK button adapter"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Entry"
+      ],
+      "win95lx": [
+        "shell.text_entry.SingleLineEdit",
+        "shell.text_entry.ClassicEdit",
+        "SystemDialog scoped GTK entry adapter"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.TextView",
+        "Gtk.TextBuffer"
+      ],
+      "win95lx": [
+        "Notepad/WordPad editor adapters; review consumer before reuse"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "consumer-specific"
+    },
+    {
+      "gtk": [
+        "Gtk.CheckButton",
+        "Gtk.RadioButton"
+      ],
+      "win95lx": [
+        "SystemDialog scoped GTK indicators",
+        "Network measured native radio"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "GTK color adapter; native states remain scoped"
+    },
+    {
+      "gtk": [
+        "Gtk.ComboBoxText",
+        "Gtk.ComboBox"
+      ],
+      "win95lx": [
+        "apps.combo_popup.ComboPopup",
+        "SystemDialog scoped GTK combo adapter"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.ListBox",
+        "Gtk.TreeView",
+        "Gtk.ListStore",
+        "Gtk.TreeStore"
+      ],
+      "win95lx": [
+        "shell.namespace_view",
+        "SystemDialog scoped GTK list adapter"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Scrollbar",
+        "Gtk.ScrolledWindow",
+        "Gtk.Adjustment"
+      ],
+      "win95lx": [
+        "shell.scrollbar.VerticalScrollbar",
+        "shell.accessories.style_scrollbars"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "must bind shared scrollbar explicitly"
+    },
+    {
+      "gtk": [
+        "Gtk.Menu",
+        "Gtk.MenuBar",
+        "Gtk.MenuItem",
+        "Gtk.CheckMenuItem"
+      ],
+      "win95lx": [
+        "shell.start_menu",
+        "shell.explorer_menu",
+        "shell.accessories.style_menus"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Notebook"
+      ],
+      "win95lx": [
+        "apps.property_sheet.PropertySheet"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Scale",
+        "Gtk.SpinButton",
+        "Gtk.ProgressBar"
+      ],
+      "win95lx": [
+        "No general shared adapter yet; build shared primitive first"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "gap"
+    },
+    {
+      "gtk": [
+        "Gtk.FileChooserDialog",
+        "Gtk.MessageDialog"
+      ],
+      "win95lx": [
+        "apps.dialogs.FileDialog",
+        "apps.dialogs.message_box"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.ColorChooserDialog",
+        "Gtk.FontChooserDialog",
+        "Gtk.AboutDialog"
+      ],
+      "win95lx": [
+        "Consumer-specific historical dialog required"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "gap"
+    },
+    {
+      "gtk": [
+        "Gtk.Label"
+      ],
+      "win95lx": [
+        "shell.widgets.Painter.text",
+        "SystemDialog inherited GTK label"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Image"
+      ],
+      "win95lx": [
+        "shell.widgets.Painter.image",
+        "SystemDialog fixed-asset GTK image"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Box",
+        "Gtk.Grid",
+        "Gtk.Fixed",
+        "Gtk.Alignment",
+        "Gtk.DrawingArea",
+        "Gtk.SizeGroup"
+      ],
+      "win95lx": [
+        "Layout only; visible drawing uses shared painters"
+      ],
+      "kind": "layout",
+      "system_dialog_adapter": false,
+      "status": "layout not a native control acceptance"
+    },
+    {
+      "gtk": [
+        "Gtk.AccelFlags",
+        "Gtk.AccelGroup",
+        "Gtk.Clipboard",
+        "Gtk.CssProvider",
+        "Gtk.EventControllerKey",
+        "Gtk.GestureMultiPress",
+        "Gtk.IconTheme",
+        "Gtk.Settings",
+        "Gtk.StyleContext",
+        "Gtk.TargetEntry",
+        "Gtk.TreePath",
+        "Gtk.WindowGroup"
+      ],
+      "win95lx": [
+        "Nonvisual GTK infrastructure; use existing input/theme/asset owners"
+      ],
+      "kind": "layout",
+      "system_dialog_adapter": false,
+      "status": "infrastructure; no independent control pixels"
+    },
+    {
+      "gtk": [
+        "Gtk.EventBox",
+        "Gtk.Overlay"
+      ],
+      "win95lx": [
+        "Layout/event surface; contained controls still require their mapped adapter"
+      ],
+      "kind": "layout",
+      "system_dialog_adapter": false,
+      "status": "layout"
+    },
+    {
+      "gtk": [
+        "Gtk.CellRendererPixbuf",
+        "Gtk.CellRendererText",
+        "Gtk.TreeViewColumn"
+      ],
+      "win95lx": [
+        "SystemDialog list adapter or consumer-specific measured file/details renderer"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": true,
+      "status": "partial"
+    },
+    {
+      "gtk": [
+        "Gtk.Frame",
+        "Gtk.Paned",
+        "Gtk.SeparatorMenuItem"
+      ],
+      "win95lx": [
+        "PropertySheet/frame and existing menu/separator primitives; shared GTK adapter needed"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "gap"
+    },
+    {
+      "gtk": [
+        "Gtk.PageSetup",
+        "Gtk.PrintOperation",
+        "Gtk.PrintSettings"
+      ],
+      "win95lx": [
+        "Consumer-specific printing integration; reuse existing printing owner"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "consumer-specific; no general native wizard adapter"
+    },
+    {
+      "gtk": [
+        "Gtk.Separator"
+      ],
+      "win95lx": [
+        "Shared menu/group separator bevel; do not use stock separator directly"
+      ],
+      "kind": "control",
+      "system_dialog_adapter": false,
+      "status": "explicit shared separator adapter required"
+    }
+  ]
+}

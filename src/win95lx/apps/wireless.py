@@ -1,40 +1,18 @@
 """Functional classic-style Wi-Fi child sheets; pixel qualification pending."""
-import json
 from gi.repository import Gtk
-from win95lx.control_panel.theme_appearance import appearance
+from win95lx.apps.gtk_controls import SystemDialog
 from win95lx.control_panel.wireless import ConnectRequest
 from win95lx.apps.dialogs import run_dialog
 
 
-def theme_dialog(dialog):
-    dialog.get_style_context().add_class('win95-wireless')
-    provider=Gtk.CssProvider()
-    def update():
-        def color(role):return '#%02x%02x%02x'%tuple(appearance.display_color(role))
-        font=appearance.values['fonts']['message']
-        css=f'''.win95-wireless {{ background:{color('ButtonFace')}; color:{color('ButtonText')}; font-family:{json.dumps(font['family'])}; font-size:{abs(font['height'])}px; }}
-.win95-wireless entry, .win95-wireless treeview {{ background:{color('Window')}; color:{color('WindowText')}; border-radius:0; }}
-.win95-wireless entry selection, .win95-wireless treeview:selected {{ background:{color('Hilight')};color:{color('HilightText')}; }}
-.win95-wireless button {{ background-image:none;background:{color('ButtonFace')};color:{color('ButtonText')};border-radius:0; }}
-.win95-wireless .wireless-caption {{ background:{color('ActiveTitle')};color:{color('TitleText')};padding:3px;font-weight:bold; }}
-.win95-wireless *:disabled {{ color:{color('GrayText')}; }}'''
-        provider.load_from_data(css.encode())
-    update();appearance.listeners.append(update)
-    Gtk.StyleContext.add_provider_for_screen(dialog.get_screen(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION+1)
-    def close(*_):
-        if update in appearance.listeners:appearance.listeners.remove(update)
-        Gtk.StyleContext.remove_provider_for_screen(dialog.get_screen(),provider)
-    dialog.connect('destroy',close)
 
-
-class WirelessConnectDialog(Gtk.Dialog):
+class WirelessConnectDialog(SystemDialog):
     def __init__(self,parent,device,point=None):
         super().__init__(title='Connect to Wireless Network',transient_for=parent,modal=True)
         self.device=device;self.point=point;self.set_border_width(8);self.set_decorated(False)
-        caption=Gtk.Label(label='Connect to Wireless Network',xalign=0);caption.get_style_context().add_class('wireless-caption');self.get_content_area().pack_start(caption,False,False,0)
+        caption=Gtk.Label(label='Connect to Wireless Network',xalign=0);caption.get_style_context().add_class('win95-caption');self.get_content_area().pack_start(caption,False,False,0)
         self.add_buttons('_Cancel',Gtk.ResponseType.CANCEL,'_Connect',Gtk.ResponseType.OK)
         self.set_default_response(Gtk.ResponseType.OK)
-        theme_dialog(self)
         grid=Gtk.Grid(column_spacing=8,row_spacing=8,margin=8)
         self.get_content_area().add(grid)
         self.name=Gtk.Entry(text=point.name if point else'',hexpand=True)
@@ -71,11 +49,11 @@ class WirelessConnectDialog(Gtk.Dialog):
             return None
         finally:self.password.set_text('');self.destroy()
 
-class WirelessOptionsDialog(Gtk.Dialog):
+class WirelessOptionsDialog(SystemDialog):
     def __init__(self,parent,enabled=False,devices=(),current=None,names=None):
         super().__init__(title='Wireless Options',transient_for=parent,modal=True)
         self.set_border_width(12);self.add_buttons('_Cancel',Gtk.ResponseType.CANCEL,'_OK',Gtk.ResponseType.OK)
-        self.set_default_response(Gtk.ResponseType.OK);theme_dialog(self)
+        self.set_default_response(Gtk.ResponseType.OK)
         self.tray=Gtk.CheckButton.new_with_mnemonic('_Show network settings icon on the taskbar');self.tray.set_active(enabled)
         self.get_content_area().pack_start(self.tray,False,False,4)
         self.adapter=Gtk.ComboBoxText()

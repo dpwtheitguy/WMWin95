@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Planning index for38 reproduced app/shared GUI modules. Registration is checked automatically; no runtime dependency or visual acceptance.",
+  "scope": "Planning index for reproduced app/shared GUI modules; registration is not visual acceptance.",
   "profiles": [
     "osr2_5-classic",
     "osr2_5-ie4",
@@ -927,8 +927,8 @@
         "WirelessOptionsDialog"
       ],
       "explicitly_requested": true,
-      "reference": "XP-inspired wireless workflow, Windows95 semantic controls; no native Win95 wireless tab existed.",
-      "status": "not_tested",
+      "reference": "Semantic role pixels at13 shipped colors and custom contrast; no native Win95 wireless dialog exists; remaining states/geometry not accepted.",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -940,7 +940,33 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md"
+      ]
+    },
+    {
+      "id": "gtk-system-controls",
+      "source": "src/win95lx/apps/gtk_controls.py",
+      "windows": [
+        "SystemDialog"
+      ],
+      "explicitly_requested": true,
+      "reference": "Semantic role pixels at13 shipped colors and custom contrast; no native Win95 wireless dialog exists; remaining states/geometry not accepted.",
+      "status": "partial_evidence",
+      "required_regions": [
+        "caption",
+        "menus",
+        "body",
+        "buttons",
+        "text-and-fonts",
+        "lists-editors",
+        "selection",
+        "scrollbars",
+        "dialogs"
+      ],
+      "evidence": [
+        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md"
+      ]
     }
   ],
   "additional_shell_consumers": [

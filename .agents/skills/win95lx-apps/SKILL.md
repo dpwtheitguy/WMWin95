@@ -54,3 +54,9 @@ Keep test HOME/config/cache,0700 runtime and DBus isolated. The linked matrix
 covers multiwindow/modal/teardown, dock policy, popup and performance gates;
 missing gates remain not_tested. Normal Linux apps remain exempt from Retro Run
 aliases. Use the receipt tools to reduce repeated diagnosis, not to replace input.
+
+Before implementing visible controls, query the active checkout's
+`config/control-map.json` with `tools/check_control_reuse.py --lookup`. Reuse
+first; if no adapter exists, build/register/test the shared control before the
+consumer. Use SystemDialog for new GTK child sheets rather than local CSS.
+Run the control-reuse gate; it detects new raw GTK paths, not pixel correctness.

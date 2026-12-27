@@ -41,6 +41,17 @@ class NetworkWindow(PropertySheet):
     tabs=('configuration','identification','access','wireless')
     tab_rects=((10,29,76,22),(86,29,71,22),(157,29,82,22),(239,29,76,22))
     buttons=((202,427,75,23),(283,427,75,23))
+    def _paint_frame(self,p,x=0,y=0):
+        if self.tab!=3:return super()._paint_frame(p,x,y)
+        # This modern page is drawn from explicit roles, not recolored pixels.
+        p.cr.save();p.cr.translate(x,y)
+        w,h=self.size;p.window_frame(0,0,w,h)
+        p.fill(3,3,w-6,17,'ActiveTitle'if self.caption_active else'InactiveTitle')
+        p.text(self.title,5,4,'TitleText'if self.caption_active else'InactiveTitleText',bold=True,role='caption')
+        p.bevel(w-39,4,16,15);p.text('?',w-35,5,'ButtonText',bold=True)
+        p.caption_button('close',w-21,4,width=16,height=15)
+        p.bevel(10,50,w-20,369)
+        p.cr.restore()
     def load_frames(self):
         # Wireless is a modern extension, not fabricated original artwork.
         import cairo

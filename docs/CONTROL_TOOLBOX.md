@@ -670,3 +670,28 @@ begins atY+25. Classic folder client content begins atY+44. IE4 keeps its own
 layout. Use `explorer_chrome.pane_y(win)` in drawing,input,scrolling and drop
 geometry. Do not remove a separator while keeping its surplus band height.
 See reports/CLASSIC_EXPLORER_MENU_2026-12-26.md and the classic layout tests.
+
+## Enforced reuse and GTK mapping
+
+Query `python3 tools/check_control_reuse.py --lookup Gtk.Entry` or a Win95LX
+name for forward/reverse lookup in `config/control-map.json`. The map explicitly
+separates Cairo painters/models, GTK adapters, layouts and gaps. It catalogues all49 GTK symbols observed in current project code, including
+explicit gaps; it is not a complete GTK API implementation or equivalence claim. New raw GTK construction is checked against
+the baseline; unchanged legacy calls remain technical debt.
+
+New GTK dialogs use `win95lx.apps.gtk_controls.SystemDialog`. Its constructor
+attaches the shared semantic provider, including live colors and teardown, before
+children appear. Standard GTK children inside this adapter are mapped separately
+from Cairo TextEntry/CommandButton counterparts. Rooting a dialog does not prove
+each control's native states, fonts, metrics or pixels. Scrollbars and menus keep
+their explicit specialized adapters; do not assume the dialog provider accepts
+them. Missing controls require a shared implementation and inventory entry before
+consumer use. Exceptions belong to named shared implementation paths, not a
+blanket per-app waiver.
+
+`make check-control-reuse` checks worktree changes; the pre-commit hook checks
+the staged index, so unstaged fixes cannot mask staged violations. Run
+`make install-control-hooks` in each checkout to enable its local hook without
+overwriting an existing hook configuration. Actual UI/theme regression gates are
+independent. The hook cannot detect every manually drawn primitive or replace
+review of a shared implementation.

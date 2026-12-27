@@ -2481,9 +2481,9 @@
       "id": "NETWORK-WIRELESS",
       "title": "XP-inspired Wireless tab in Windows95 Network sheet",
       "owner": "root",
-      "implementation": "Candidate available/saved lists, personal WPA/WPA2/WPA3/hidden requests, reveal, radio/disconnect/forget/autoconnect, adapter selection and optional settings tray icon default off; on-demand private D-Bus client with permission=yes gate, no secret argv/logging.",
-      "validation": "170 network units and361 combined regressions pass. Final V4 actual isolated nonadmin GTK/XTest fixture22 checks per800/1280 pass; final actual NM read-only snapshot confirms0 Wi-Fi adapters. No real radio connection or native pixel acceptance.",
-      "delivery": "Source candidate only, not main VM. Browser-controlled main deployment unchanged.",
+      "implementation": "Candidate available/saved lists, personal WPA/WPA2/WPA3/hidden requests, reveal, radio/disconnect/forget/autoconnect, adapter selection and optional settings tray icon default off; on-demand private D-Bus client with permission=yes gate, no secret argv/logging. Wireless child dialogs now inherit shared SystemDialog; modern Wireless page owns semantic-role background/frame.",
+      "validation": "377 combined unit/regressions pass.44 current-source XTest routing checks across800/1280.28 theme/size cases(13 presets+custom) with196 named role-color samples plus live/fresh pending-state retention pass. Actual simulated radio:8 real backend scan/WPA2/DHCP/disconnect/reconnect checks pass under privileged fixture caller; normal desktop authority not accepted.",
+      "delivery": "Source pushed candidate only; virtual radio/AP available in isolated clockQA for current boot. Main/browser deployment unchanged.",
       "next_action": "Qualify scan-completion/error states, actual wireless hardware connection/disconnect/remember/forget and saved-key behavior. Complete enterprise/IPv6/properties/captive-portal UX and original Network wired/sharing workflows; integrate user-visible VM after preserving concurrent browser work.",
       "source_files": [
         "src/win95lx/apps/network.py",
@@ -2495,12 +2495,33 @@
         "reports/NETWORK_WIRELESS_2026-12-27.md",
         "private/network-wireless-20261227/",
         "private/clock-vm-20261220/network-wireless-v3-final.log",
-        "private/clock-vm-20261220/network-wireless-v4-final.log"
+        "private/clock-vm-20261220/network-wireless-v4-final.log",
+        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md"
       ],
       "blockers": [
-        "Isolated QA VM exposes no wireless adapter; actual radio scan/connect not_tested",
-        "Enterprise EAP/certificates,legacy WEP,OWE and full Network applet remain unfinished software, not hardware limitations"
+        "Physical radio, normal-desktop authorization and wider security modes remain unaccepted",
+        "Original Network/TCPIP static-frame theming, enterprise/certificate setup and full applet remain incomplete"
       ],
+      "variants": {}
+    },
+    {
+      "id": "CONTROL-REUSE-GATE",
+      "title": "Bidirectional control map and staged reuse hook",
+      "owner": "root",
+      "implementation": "Searchable GTK/Win95LX inventory covering49 currently observed GTK symbols with gaps and partial adapters explicit; SystemDialog attaches shared GTK theme on creation; new raw GTK gate reads staged files and staged map.",
+      "validation": "23 tooling tests pass including alias factories, unsupported controls and actual Git index vs unstaged repair.377 combined tests pass; skill validation passes. No native widget parity inferred.",
+      "delivery": "Hook enabled only for current display-body-v1 worktree via worktree-specific config; tracked installer provided for other checkouts.",
+      "next_action": "Migrate legacy direct GTK gradually; add shared primitives for listed gaps and per-consumer full-state visuals/input. AST guard does not detect every hand-drawn custom control.",
+      "source_files": [
+        "config/control-map.json",
+        "tools/check_control_reuse.py",
+        "src/win95lx/apps/gtk_controls.py"
+      ],
+      "evidence": [
+        "reports/CONTROL_REUSE_GATE_2026-12-27.md",
+        "private/network-wireless-plus-20261227/"
+      ],
+      "blockers": [],
       "variants": {}
     }
   ],
