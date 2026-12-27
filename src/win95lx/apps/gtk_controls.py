@@ -40,3 +40,34 @@ class SystemDialog(Gtk.Dialog):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
         bind_system_controls(self)
+
+class TextPromptDialog(SystemDialog):
+    """Reusable name-entry prompt; caller owns validation and result handling."""
+    def __init__(self,parent,title,original=''):
+        super().__init__(title=title,transient_for=parent,modal=True)
+        self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT);self.set_decorated(False)
+        content=self.get_content_area();content.set_border_width(4)
+        self.caption=Gtk.Label(label=title,xalign=0);self.caption.get_style_context().add_class('win95-caption')
+        content.pack_start(self.caption,False,False,0)
+        self.entry=Gtk.Entry(text=original,activates_default=True,margin=10)
+        content.pack_start(self.entry,False,False,0)
+        self.add_buttons('_OK',Gtk.ResponseType.OK,'_Cancel',Gtk.ResponseType.CANCEL)
+        self.set_default_response(Gtk.ResponseType.OK)
+        content.show_all();self.entry.grab_focus();self.entry.select_region(0,-1)
+
+
+class NoticeDialog(SystemDialog):
+    """Reusable fallback notice; original-art message boxes keep their own path."""
+    def __init__(self,parent,title,text,icon,buttons,default):
+        super().__init__(title=title,transient_for=parent,modal=True)
+        self.set_decorated(False);self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
+        self.set_default_size(340,116)
+        content=self.get_content_area();content.set_border_width(4)
+        caption=Gtk.Label(label=title,xalign=0);caption.get_style_context().add_class('win95-caption')
+        content.pack_start(caption,False,False,0)
+        row=Gtk.Box(spacing=12,margin=10)
+        row.pack_start(Gtk.Image.new_from_icon_name(icon,Gtk.IconSize.DIALOG),False,False,0)
+        row.pack_start(Gtk.Label(label=text,xalign=0,wrap=True,max_width_chars=44),True,True,0)
+        content.pack_start(row,True,True,0)
+        for label,response in buttons:self.add_button(label,response).set_size_request(72,-1)
+        self.set_default_response(default);content.show_all()

@@ -502,23 +502,9 @@ SAVE_CHANGES = (*YES_NO, ('_Cancel', Gtk.ResponseType.CANCEL))
 
 
 def name_dialog(parent, title, original):
-    dialog = Gtk.Dialog(title=title, transient_for=parent, modal=True)
-    dialog.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
-    dialog.set_decorated(False)
-    dialog.get_style_context().add_class('win95-file')
-    install_style(dialog, STYLE)
-    content = dialog.get_content_area()
-    content.set_border_width(4)
-    caption = Gtk.Label(label=title, xalign=0)
-    caption.get_style_context().add_class('caption')
-    content.pack_start(caption, False, False, 0)
-    entry = Gtk.Entry(text=original, activates_default=True, margin=10)
-    content.pack_start(entry, False, False, 0)
-    dialog.add_buttons('OK', Gtk.ResponseType.OK, 'Cancel', Gtk.ResponseType.CANCEL)
-    dialog.set_default_response(Gtk.ResponseType.OK)
-    content.show_all()
-    entry.grab_focus()
-    entry.select_region(0,-1)
+    from win95lx.apps.gtk_controls import TextPromptDialog
+    dialog = TextPromptDialog(parent,title,original)
+    entry = dialog.entry
     try:
         return entry.get_text() if run_dialog(dialog) == Gtk.ResponseType.OK else None
     finally:
@@ -719,39 +705,14 @@ def message_box(parent, title, text, kind, buttons=(('OK', Gtk.ResponseType.OK),
         return native_prompt(parent,title,text,buttons,default,art,kind,profile,return_focus=return_focus)
     from win95lx.sound import notify
     notify(parent,{Gtk.MessageType.ERROR:'SystemHand',Gtk.MessageType.WARNING:'SystemExclamation',Gtk.MessageType.QUESTION:'SystemQuestion',Gtk.MessageType.INFO:'SystemAsterisk'}.get(kind,'.Default'))
-    dialog = Gtk.Dialog(title=title, transient_for=parent, modal=True)
-    dialog.set_decorated(False)
-    dialog.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
-    dialog.set_default_size(340, 116)
-    dialog.get_style_context().add_class('win95-file')
-    style = Gtk.CssProvider()
-    style.load_from_data(STYLE)
-    screen = dialog.get_screen()
-    Gtk.StyleContext.add_provider_for_screen(screen, style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-    content = dialog.get_content_area()
-    content.set_border_width(4)
-    caption = Gtk.Label(label=title, xalign=0)
-    caption.get_style_context().add_class('caption')
-    content.pack_start(caption, False, False, 0)
-    row = Gtk.Box(spacing=12, margin=10)
-    icon = {
-        Gtk.MessageType.QUESTION: 'dialog-question',
-        Gtk.MessageType.ERROR: 'dialog-error',
-        Gtk.MessageType.WARNING: 'dialog-warning',
-    }.get(kind, 'dialog-information')
-    row.pack_start(Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.DIALOG), False, False, 0)
-    label = Gtk.Label(label=text, xalign=0, wrap=True, max_width_chars=44)
-    row.pack_start(label, True, True, 0)
-    content.pack_start(row, True, True, 0)
-    for label, response in buttons:
-        dialog.add_button(label, response).set_size_request(72, -1)
-    dialog.set_default_response(default)
-    content.show_all()
+    from win95lx.apps.gtk_controls import NoticeDialog
+    icon = {Gtk.MessageType.QUESTION:'dialog-question', Gtk.MessageType.ERROR:'dialog-error',
+            Gtk.MessageType.WARNING:'dialog-warning'}.get(kind,'dialog-information')
+    dialog = NoticeDialog(parent,title,text,icon,buttons,default)
     try:
         return run_dialog(dialog) if return_focus is None else run_dialog(dialog,return_focus=return_focus)
     finally:
         dialog.destroy()
-        Gtk.StyleContext.remove_provider_for_screen(screen, style)
 
 
 def about_dialog(parent, application):

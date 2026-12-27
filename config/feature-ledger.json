@@ -2523,6 +2523,25 @@
       ],
       "blockers": [],
       "variants": {}
+    },
+    {
+      "id": "GTK-MIGRATION-SHARED-PROMPTS",
+      "title": "Migrate shared GTK name-entry and fallback notice workflows",
+      "owner": "root",
+      "implementation": "name_dialog and fallback message_box now use shared TextPromptDialog/NoticeDialog, inheriting SystemDialog colors/lifetime without local CSS. Original-art dialog routes retain their implementation.",
+      "validation": "382 combined regressions pass.220 owned nonadmin XTest/color/focus/result/cleanup checks at800/1280 across Windows Default,Nature,Sports,custom. Five native-path AST identities unchanged; dispatch boundary checked, not native pixel acceptance.",
+      "delivery": "Source candidate only; main VM unchanged.",
+      "next_action": "Continue legacy GTK consumers, prioritizing Event Viewer property/filter surfaces and fallback file lists. Preserve native artwork paths and qualify focused/disabled/popup/full-font/native states before whole-app acceptance.",
+      "source_files": [
+        "src/win95lx/apps/gtk_controls.py",
+        "src/win95lx/apps/dialogs.py"
+      ],
+      "evidence": [
+        "reports/GTK_MIGRATION_SAMPLE_2026-12-27.md",
+        "private/gtk-migration-20261227/"
+      ],
+      "blockers": [],
+      "variants": {}
     }
   ],
   "dimensions": {

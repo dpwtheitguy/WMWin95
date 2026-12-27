@@ -674,7 +674,7 @@
       ],
       "explicitly_requested": false,
       "reference": "Shared GUI entry point; compare each relevant native consumer/profile independently.",
-      "status": "not_tested",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -686,7 +686,9 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/GTK_MIGRATION_SAMPLE_2026-12-27.md"
+      ]
     },
     {
       "id": "win95lx.apps.property_sheet",
@@ -948,7 +950,9 @@
       "id": "gtk-system-controls",
       "source": "src/win95lx/apps/gtk_controls.py",
       "windows": [
-        "SystemDialog"
+        "SystemDialog",
+        "TextPromptDialog",
+        "NoticeDialog"
       ],
       "explicitly_requested": true,
       "reference": "Semantic role pixels at13 shipped colors and custom contrast; no native Win95 wireless dialog exists; remaining states/geometry not accepted.",
@@ -965,7 +969,8 @@
         "dialogs"
       ],
       "evidence": [
-        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md"
+        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md",
+        "reports/GTK_MIGRATION_SAMPLE_2026-12-27.md"
       ]
     }
   ],

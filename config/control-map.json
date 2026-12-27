@@ -10,7 +10,9 @@
         "Gtk.Dialog"
       ],
       "win95lx": [
-        "apps.gtk_controls.SystemDialog"
+        "apps.gtk_controls.SystemDialog",
+        "apps.gtk_controls.TextPromptDialog",
+        "apps.gtk_controls.NoticeDialog"
       ],
       "kind": "control",
       "system_dialog_adapter": false,
@@ -48,7 +50,8 @@
       "win95lx": [
         "shell.text_entry.SingleLineEdit",
         "shell.text_entry.ClassicEdit",
-        "SystemDialog scoped GTK entry adapter"
+        "SystemDialog scoped GTK entry adapter",
+        "apps.gtk_controls.TextPromptDialog"
       ],
       "kind": "control",
       "system_dialog_adapter": true,

@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools'),str(ROOT/'tests')]
 SUITES={
+ 'gtk-controls':('test_file_dialog_close_key','test_control_reuse','test_theme_consumer_audit'),
  'network':('test_wireless','test_network_preferences','test_network_service','test_network_registration','test_network_capabilities','test_network_secondary_qa'),
  'lifecycle':('test_window_lifecycle_contract',),
  'tooling':('test_regression_summary','test_control_reuse','test_theme_consumer_audit'),

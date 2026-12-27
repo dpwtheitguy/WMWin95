@@ -1017,3 +1017,12 @@ desktop authorization or physical-radio pass. Shared SystemDialog/map/staged hoo
 added; legacy controls remain debt. Main not modified. See
 [Wi-Fi/color evidence](NETWORK_WIFI_SIM_PLUS_2026-12-27.md) and
 [reuse guard](CONTROL_REUSE_GATE_2026-12-27.md).
+
+## Shared GTK prompt migration —27 December2026
+
+Passed:382 combined regressions and220 owned GTK/XTest checks across two sizes
+and four color schemes. Shared name-entry and fallback notices now reuse
+SystemDialog-derived controls; pending edits, safe defaults, pointer/keyboard
+responses, actual focus and cleanup pass. Five original-art dialog implementations
+remain AST-identical; no new native pixel acceptance or main deployment claimed.
+See [migration sample](GTK_MIGRATION_SAMPLE_2026-12-27.md).
