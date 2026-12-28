@@ -25,7 +25,7 @@ def sites(source):
         return value.replace('gi.repository.Gtk.','Gtk.')
     def walk(node,owner=(),bound=False):
         if isinstance(node,ast.ClassDef):
-            bound=any(name(base)=='win95lx.apps.gtk_controls.SystemDialog'for base in node.bases)
+            bound=any(name(base)in('win95lx.apps.gtk_controls.SystemDialog','win95lx.apps.gtk_controls.SystemWindow')for base in node.bases)
             owner=owner+(node.name,)
             for base in node.bases:
                 value=name(base)

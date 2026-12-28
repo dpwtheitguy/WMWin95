@@ -214,7 +214,8 @@
         "dialogs"
       ],
       "evidence": [
-        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
+        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
+        "reports/EVENT_VIEWER_TEN_FIXES_2026-12-27.md"
       ],
       "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
     },
@@ -959,7 +960,8 @@
       "windows": [
         "SystemDialog",
         "TextPromptDialog",
-        "NoticeDialog"
+        "NoticeDialog",
+        "SystemWindow"
       ],
       "explicitly_requested": true,
       "reference": "Semantic role pixels at13 shipped colors and custom contrast; no native Win95 wireless dialog exists; remaining states/geometry not accepted.",

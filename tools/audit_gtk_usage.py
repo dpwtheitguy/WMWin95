@@ -91,7 +91,7 @@ def scan(path,source,inventory):
             add('gtk',value,node.lineno,owner,ast.dump(node,include_attributes=False),status=status)
         def walk(node,owner=(),bound=False):
             if isinstance(node,ast.ClassDef):
-                owner=owner+(node.name,);bound=any(name(b)in('win95lx.apps.gtk_controls.SystemDialog','win95lx.apps.gtk_controls.TextPromptDialog','win95lx.apps.gtk_controls.NoticeDialog')for b in node.bases)
+                owner=owner+(node.name,);bound=any(name(b)in('win95lx.apps.gtk_controls.SystemDialog','win95lx.apps.gtk_controls.SystemWindow','win95lx.apps.gtk_controls.TextPromptDialog','win95lx.apps.gtk_controls.NoticeDialog')for b in node.bases)
                 for base in node.bases:
                     value=name(base)
                     if value.startswith('Gtk.'):widget(value,base,'.'.join(owner),False)

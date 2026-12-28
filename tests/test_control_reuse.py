@@ -37,3 +37,14 @@ class StagedIndexTests(unittest.TestCase):
    git('init');(root/'src/app.py').write_text('pass\n');git('add','.');git('-c','user.name=QA','-c','user.email=qa@example.invalid','commit','-m','baseline')
    p=root/'src/app.py';p.write_text('from gi.repository import Gtk\nx=Gtk.Entry()\n');git('add','src/app.py');p.write_text('pass\n')
    with patch.object(checker,'ROOT',root),patch('sys.argv',['check','--staged']),redirect_stdout(io.StringIO()):self.assertEqual(checker.main(),1)
+
+class SystemWindowReuseTests(unittest.TestCase):
+ def test_imported_shared_window_allows_mapped_children(self):
+  s='from gi.repository import Gtk\nfrom win95lx.apps.gtk_controls import SystemWindow\nclass App(SystemWindow):\n def make(self): return Gtk.Entry()'
+  self.assertEqual(check_change('app.py','',s,INV),[])
+ def test_local_lookalike_window_is_not_an_adapter(self):
+  s='from gi.repository import Gtk\nclass App(SystemWindow):\n def make(self): return Gtk.Entry()'
+  self.assertTrue(check_change('app.py','',s,INV))
+ def test_shared_window_does_not_allow_unbound_child_dialog(self):
+  s='from gi.repository import Gtk\nfrom win95lx.apps.gtk_controls import SystemWindow\nclass App(SystemWindow):\n def make(self): return Gtk.Dialog()'
+  self.assertTrue(check_change('app.py','',s,INV))

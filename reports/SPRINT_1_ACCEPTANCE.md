@@ -1049,3 +1049,13 @@ private-runtime/private-bus guest checks and110 shared-prompt checks pass.6 stoc
 comparisons remain exact against an equally isolated baseline. The inherited
 session runtime/bus gap in owned_x11 was corrected; prior runs remain diagnostics.
 No main/browser release or native-Windows whole-control acceptance implied.
+
+## Ten Event Viewer theme targets —27 December2026
+
+Passed:475 host checks (one optional UI module skipped),48 GTK-capable guest
+checks,441 two-size True Color theme/input assertions and110 shared-prompt
+assertions. Shared console CSS replaces local fixed colors in ten areas.
+Failed:256-color final-frame rounding and pre-existing scrollbar stipple
+expectation. Stock Linux crops differ4387 pixels; native period-console parity
+remains unaccepted. Main not promoted. See
+[targets, evidence and remaining gates](EVENT_VIEWER_TEN_FIXES_2026-12-27.md).

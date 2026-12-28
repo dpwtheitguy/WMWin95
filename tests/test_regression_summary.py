@@ -26,3 +26,16 @@ class SummaryTests(unittest.TestCase):
     def test_unknown_schema_rejected(self):
         with self.assertRaises(ValueError):
             summarize({})
+
+class LoaderTests(unittest.TestCase):
+    def test_missing_optional_ui_runtime_is_reported_as_skip(self):
+        from regression_suite import load_module
+        class Loader:
+            def loadTestsFromName(self,name):
+                raise unittest.SkipTest('Optional GI bridge absent')
+        result=unittest.TestResult()
+        load_module(Loader(),'optional_ui').run(result)
+        self.assertEqual(result.testsRun,1)
+        self.assertEqual(len(result.skipped),1)
+        self.assertEqual(result.skipped[0][1],'Optional GI bridge absent')
+        self.assertEqual(result.errors,[])

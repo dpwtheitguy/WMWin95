@@ -718,3 +718,22 @@ Use the owned GUI helper with private0700 XDG_RUNTIME_DIR and dbus-run-session,
 not merely a temporary HOME. Its actual Xvfb-parent check recognizes the owned
 bus wrapper ancestry. Record the resulting environment in acceptance evidence;
 legacy fixtures that inherit session runtime/bus need independent requalification.
+
+### Shared GTK console adapter
+
+`apps.gtk_controls.SystemWindow` binds the same appearance/lifetime adapter as
+`SystemDialog`. For a diagnostics-style GTK console, use `variant='console'`
+on either host. It adds semantic surface classes (`system-bar`, `system-status`,
+`system-head`, `system-section`, `system-actions`, `system-inset`) and shared
+entry, selection, text-view, notebook, button and combo CSS from
+`control_panel.gtk_theme_css`. Consumers own layout and their existing fonts;
+they must not copy fixed RGB declarations into local layout CSS. The default
+variant retains existing prompt styling. Providers/listeners detach on destroy.
+
+This is a partial GTK adapter, not a complete native-control port. Event Viewer
+has True Color theme/input evidence at two sizes; its 256-color final-frame
+quantization still changes some role colors. A matching CSS computed style does
+not accept framebuffer RGB. Do not exempt whole GTK widgets from palette
+conversion or preserve pixels by RGB matching to hide this discrepancy. Native
+font/geometry qualification, and scrollbar stipple fidelity, remain separate.
+See `reports/EVENT_VIEWER_TEN_FIXES_2026-12-27.md` for scope and failures.

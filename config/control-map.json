@@ -23,12 +23,13 @@
         "Gtk.Window"
       ],
       "win95lx": [
+        "apps.gtk_controls.SystemWindow",
         "apps.property_sheet.PropertySheet",
         "shell.accessories.FontWindow"
       ],
       "kind": "control",
-      "system_dialog_adapter": false,
-      "status": "no generic GTK window adapter"
+      "system_dialog_adapter": true,
+      "status": "partial: semantic GTK host; consumer/native caption and window lifecycle acceptance separate"
     },
     {
       "gtk": [

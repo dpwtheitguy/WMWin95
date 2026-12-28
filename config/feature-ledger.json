@@ -2589,6 +2589,30 @@
       ],
       "blockers": [],
       "variants": {}
+    },
+    {
+      "id": "GTK-CONSOLE-THEME-BATCH-20261227",
+      "title": "Ten Event Viewer shared console theme targets",
+      "owner": "root",
+      "implementation": "Ten color/control areas migrated to reusable SystemWindow/SystemDialog console CSS; existing geometry/font CSS retained",
+      "validation": "Partial:475 host passed/1 optional module skipped;48 guest tests;441 two-size True Color input/theme assertions;110 shared-prompt checks. Failed256-color rounding and scrollbar stipple; native font/geometry not accepted",
+      "delivery": "isolated QA candidate only; main/browser-controlled VM unchanged",
+      "next_action": "Qualify256-color semantic GTK paint boundary, stock text fringes and scrollbar native states before promotion",
+      "source_files": [
+        "src/win95lx/apps/event_viewer.py",
+        "src/win95lx/apps/gtk_controls.py",
+        "src/win95lx/control_panel/gtk_theme_css.py"
+      ],
+      "evidence": [
+        "reports/EVENT_VIEWER_TEN_FIXES_2026-12-27.md",
+        "private/event-ten-20261227/unit-final-v2/result.json",
+        "private/event-ten-20261227/evidence/linux-stock-diff-matching.json"
+      ],
+      "blockers": [
+        "No prepared native period Event Viewer full-control qualification",
+        "256-color framebuffer role rounding differs from resolved CSS"
+      ],
+      "variants": {}
     }
   ],
   "dimensions": {

@@ -7,8 +7,12 @@ import tempfile
 from threading import Thread
 import time
 
+import gi
+gi.require_version('Gtk','3.0')
+gi.require_version('Gdk','3.0')
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, Pango
 from win95lx.apps.choice_dialog import ChoicePopup
+from win95lx.apps.gtk_controls import SystemWindow,SystemDialog,watch_system_appearance
 from win95lx.apps.dialogs import choose_file, message_box, run_dialog
 from win95lx.logging.events import DEFAULT_PATH, ReadResult, read_events
 from win95lx.logging.model import EventIndex
@@ -23,47 +27,47 @@ STYLE = b"""
     font: 11px "Liberation Sans", sans-serif; border-radius:0; text-shadow:none;
     transition:none; animation:none;
 }
-.event-console {background:#c0c0c0;color:black;}
-.event-console .event-bar {border:1px solid; border-color:#808080 #fff #fff #808080; padding:3px;}
-.event-console .event-status {border:1px solid; border-color:#808080 white white #808080; padding:1px 4px; min-height:14px;}
-.event-console .event-head {background:#808080; color:white; font-weight:bold; padding:2px 5px; min-height:15px;}
-.event-console .event-section {background:#c0c0c0; color:black; font-weight:bold; padding:2px 4px; min-height:15px;
-    border:1px solid; border-color:white black black white; box-shadow:inset -1px -1px #808080;}
-.event-console .event-actions {background:white; color:black; padding:0;}
+.event-console {}
+.event-console .event-bar {border:1px solid;  padding:3px;}
+.event-console .event-status {border:1px solid;  padding:1px 4px; min-height:14px;}
+.event-console .event-head {  font-weight:bold; padding:2px 5px; min-height:15px;}
+.event-console .event-section {  font-weight:bold; padding:2px 4px; min-height:15px;
+    border:1px solid;  }
+.event-console .event-actions {  padding:0;}
 .event-console .event-inset,.event-console entry,.event-console combobox {
-    background:white;color:black;border:1px solid;border-color:#808080 white white #808080;
-    box-shadow:inset 1px 1px black, inset -1px -1px #c0c0c0; padding:1px;
+    border:1px solid;
+     padding:1px;
 }
-.event-console entry {min-height:17px;padding:1px 4px;caret-color:black;}
-.event-console entry selection,.event-console text selection {background:#000080;color:white;}
-.event-console button.text-button:not(.flat), .event-console treeview header button:not(.flat) {background:#c0c0c0;color:black;min-height:19px;min-width:0;padding:0 6px;
-    border:1px solid;border-color:white black black white;box-shadow:inset -1px -1px #808080;}
-.event-console button.text-button:active:not(.flat), .event-console treeview header button:active:not(.flat) {border-color:black white white black;box-shadow:inset 1px 1px #808080;}
-.event-console button.text-button:disabled, .event-console button:disabled label {color:#808080;}
-.event-console button:focus,.event-console treeview:focus {outline:1px dotted black;outline-offset:-3px;}
-.event-console combobox button:not(.flat) {background:white;min-height:17px;padding:0 0 0 2px;border:0;box-shadow:none;}
+.event-console entry {min-height:17px;padding:1px 4px;}
+.event-console entry selection,.event-console text selection {}
+.event-console button.text-button:not(.flat), .event-console treeview header button:not(.flat) {min-height:19px;min-width:0;padding:0 6px;
+    border:1px solid;}
+.event-console button.text-button:active:not(.flat), .event-console treeview header button:active:not(.flat) {}
+.event-console button.text-button:disabled, .event-console button:disabled label {}
+.event-console button:focus,.event-console treeview:focus {outline:1px dotted;outline-offset:-3px;}
+.event-console combobox button:not(.flat) {min-height:17px;padding:0 0 0 2px;border:0;box-shadow:none;}
 .event-console combobox box,.event-console combobox cellview {min-height:0;padding:0;margin:0;}
-.event-console combobox arrow {color:black;background:#c0c0c0;min-height:15px;min-width:15px;
-    border:1px solid;border-color:white black black white;box-shadow:inset -1px -1px #808080;}
-.event-console treeview {background:white;color:black;-GtkTreeView-vertical-separator:1;-GtkTreeView-horizontal-separator:3;
+.event-console combobox arrow {min-height:15px;min-width:15px;
+    border:1px solid;}
+.event-console treeview {-GtkTreeView-vertical-separator:1;-GtkTreeView-horizontal-separator:3;
     -GtkTreeView-expander-size:12; -GtkTreeView-indent-expanders:true;}
-.event-console treeview:selected, .event-console treeview:selected:focus {background:#000080;color:white;}
-.event-console treeview:selected:not(:focus) {background:#c0c0c0;color:black;}
+.event-console treeview:selected, .event-console treeview:selected:focus {}
+.event-console treeview:selected:not(:focus) {}
 .event-console treeview header button:not(.flat) {min-height:18px;padding:0 4px;}
 .event-console treeview header button label {font-weight:normal;}
-.event-console textview,.event-console textview text {color:black;background:white;}
-.event-console notebook, .event-console notebook header, .event-console notebook stack {background:#c0c0c0;border:0;box-shadow:none;padding:0;}
+.event-console textview,.event-console textview text {}
+.event-console notebook, .event-console notebook header, .event-console notebook stack {border:0;box-shadow:none;padding:0;}
 .event-console notebook header {padding:2px 2px 0 2px;}
-.event-console notebook tab {background:#c0c0c0;box-shadow:none;min-height:16px;min-width:0;margin:2px 0 0 0;
-    border:1px solid;border-color:white black #fff white;padding:0 7px;}
-.event-console notebook tab:checked {margin-top:0;border-bottom-color:#c0c0c0;padding-top:1px;}
-.event-console notebook tab label {color:black;}
-.event-console notebook stack {border:1px solid;border-color:white #808080 #808080 white;padding:3px;}
-.event-console paned > separator {background:#c0c0c0;min-width:4px;min-height:4px;box-shadow:none;}
+.event-console notebook tab {box-shadow:none;min-height:16px;min-width:0;margin:2px 0 0 0;
+    border:1px solid;padding:0 7px;}
+.event-console notebook tab:checked {margin-top:0;padding-top:1px;}
+.event-console notebook tab label {}
+.event-console notebook stack {border:1px solid;padding:3px;}
+.event-console paned > separator {min-width:4px;min-height:4px;box-shadow:none;}
 .event-console scrolledwindow undershoot,.event-console scrolledwindow overshoot {background:none;box-shadow:none;}
-.event-console .event-actions button.flat {background:white;box-shadow:none;border:0;padding:0 5px; min-width:0;min-height:23px;color:black;}
-.event-console .event-actions button.flat:hover,.event-console .event-actions button.flat:active {background:#000080;color:white;}
-.event-console .event-actions button.flat:disabled {background:white;color:#808080;}
+.event-console .event-actions button.flat {box-shadow:none;border:0;padding:0 5px; min-width:0;min-height:23px;}
+.event-console .event-actions button.flat:hover,.event-console .event-actions button.flat:active {}
+.event-console .event-actions button.flat:disabled {}
 .event-console .event-actions button.flat:focus {outline-offset:-2px;}
 """
 FIELDS = ('All fields', 'Description', 'Source', 'Event ID', 'Log name')
@@ -134,6 +138,7 @@ def export_snapshot(path, rows):
 
 def styled(widget, name):
     widget.get_style_context().add_class('event-' + name)
+    if name in('bar','status','head','section','actions','inset'):widget.get_style_context().add_class('system-'+name)
     return widget
 
 def label(text, style, expand=True):
@@ -183,9 +188,9 @@ def show_record(views, row):
         buf.place_cursor(buf.get_start_iter())
         view.scroll_to_mark(buf.get_insert(), 0, True, 0, 0)
 
-class EventViewer(Gtk.Window):
+class EventViewer(SystemWindow):
     def __init__(self, shell, path=DEFAULT_PATH):
-        super().__init__(title='Event Viewer')
+        super().__init__(title='Event Viewer',variant='console')
         self.shell = shell
         self.assets = self.dialog_assets = shell.assets
         self.path = Path(path)
@@ -785,7 +790,7 @@ class EventViewer(Gtk.Window):
         row = self.selected()
         if not row:
             return
-        dialog = Gtk.Dialog(title='Event Properties', transient_for=self, modal=True, destroy_with_parent=True)
+        dialog = SystemDialog(title='Event Properties', transient_for=self, modal=True, destroy_with_parent=True,variant='console')
         dialog.set_decorated(False)
         dialog.set_default_size(440, 350)
         dialog.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
@@ -799,9 +804,9 @@ class EventViewer(Gtk.Window):
         def draw(area, cr):
             width = area.get_allocated_width()
             painter = Painter(cr, self.shell.font)
-            painter.fill(0, 0, width, 20, FACE)
-            painter.fill(0, 0, width, 18, NAVY)
-            painter.text('Event Properties', 4, 2, LIGHT, bold=True)
+            painter.fill(0, 0, width, 20, 'ButtonFace')
+            painter.fill(0, 0, width, 18, 'ActiveTitle')
+            painter.text('Event Properties', 4, 2, 'TitleText', bold=True)
             painter.caption_button('close', width - 18, 2)
         def press(area, event):
             nonlocal drag
@@ -819,6 +824,7 @@ class EventViewer(Gtk.Window):
                 dialog.response(Gtk.ResponseType.CLOSE)
             drag = None
             return True
+        watch_system_appearance(caption)
         caption.connect('draw', draw)
         caption.connect('button-press-event', press)
         caption.connect('motion-notify-event', motion)
