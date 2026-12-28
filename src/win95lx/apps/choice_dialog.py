@@ -7,6 +7,7 @@ from win95lx.shell.scrollbar import VerticalScrollbar
 from win95lx.shell.command_button import draw_command_button
 from win95lx.apps.popup_events import dismiss_and_replay,local_point
 
+# win95lx-theme-allow[gtk]: because this popup hosts a fully role-painted shared list and retains the required GTK popup grab lifecycle.
 class ChoicePopup(Gtk.Window):
     max_rows=12
 
@@ -21,6 +22,8 @@ class ChoicePopup(Gtk.Window):
         self.move(max(0,left),max(0,top));self.area=Gtk.DrawingArea();self.area.set_size_request(self.width,self.height);self.add(self.area)
         self.area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.POINTER_MOTION_MASK|Gdk.EventMask.SCROLL_MASK)
         self.area.connect('draw',self.draw);self.area.connect('button-press-event',self.press);self.area.connect('motion-notify-event',self.motion);self.area.connect('scroll-event',self.wheel)
+        from win95lx.apps.gtk_controls import watch_system_appearance
+        watch_system_appearance(self.area)
         self.connect('realize',lambda *_:self.get_window().set_cursor(self.shell.cursor_for('arrow')))
         # GTK redirects an outside click to the grabbed Window, not its child
         # DrawingArea. Listening only on the area leaves the popup trapped.
@@ -32,12 +35,12 @@ class ChoicePopup(Gtk.Window):
         self.parent_destroy=self.parent.connect('destroy',lambda *_:self.finish(None,restore_focus=False))
         self.show_all();self.grab_add();self.present();self.get_window().focus(Gdk.CURRENT_TIME)
     def draw(self,_area,cr):
-        p=Painter(cr,self.shell.font);p.fill(0,0,self.width,self.height,BLACK);p.fill(1,1,self.width-2,self.height-2,LIGHT)
+        p=Painter(cr,self.shell.font);p.fill(0,0,self.width,self.height,'WindowFrame');p.fill(1,1,self.width-2,self.height-2,'Window')
         gutter=16 if len(self.choices)>self.visible else 0
         for row,label in enumerate(self.choices[self.scroll:self.scroll+self.visible]):
             y=1+row*13;selected=self.scroll+row==self.value
-            if selected:p.fill(1,y,self.width-2-gutter,13,NAVY)
-            p.text(label,3,y,LIGHT if selected else BLACK)
+            if selected:p.fill(1,y,self.width-2-gutter,13,'Hilight')
+            p.text(label,3,y,'HilightText'if selected else'WindowText')
         if gutter:VerticalScrollbar(self.height-2,len(self.choices)-self.visible).draw(p,self.width-17,1,self.scroll)
         return False
     def cleanup(self,*_):

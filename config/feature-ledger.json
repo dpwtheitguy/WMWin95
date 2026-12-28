@@ -2548,7 +2548,7 @@
       "title": "Repository GTK/fixed-color inventory and explained-exception hooks",
       "owner": "root",
       "implementation": "Full authored-code static audit; scoped real comments require kind and specific because justification. Aliases, GTK constructors/factories, local CSS, manual colors and legacy fixed aliases covered. Full queue remains failed; new/staged guards integrated with reuse hook and make.",
-      "validation": "411 combined tests pass including27 audit regressions plus two reuse/exception integration cases.740 code files scanned;818 unreviewed production sites(165 GTK,653 color); no blanket waivers. Native visual acceptance not established by comments.",
+      "validation": "411 combined tests pass including27 audit regressions plus two reuse/exception integration cases.740 code files scanned;818 unreviewed production sites(165 GTK,653 color); no blanket waivers. Native visual acceptance not established by comments. Conditional-alias successor: same-detector HEAD878 vs candidate861 unreviewed production sites;0 new violations. Count expansion vs prior818 is broader detection, not new defects.",
       "delivery": "Development tooling only, no VM/runtime behavior change; hook active in current worktree.",
       "next_action": "Review queue by consumer, migrate to shared controls first; document only actual intentional exceptions with evidence. Start Event Viewer/shared dialogs; retain whole-control theme/input/native gates.",
       "source_files": [
@@ -2558,11 +2558,36 @@
       ],
       "evidence": [
         "reports/GTK_EXCEPTION_AUDIT_2026-12-27.md",
-        "private/gtk-audit-20261227/"
+        "private/gtk-audit-20261227/",
+        "reports/TEN_THEME_FIXES_2026-12-27.md"
       ],
       "blockers": [
-        "818 existing production review sites keep full-repository audit failed; findings are static risks, not confirmed visual defects"
+        "861 current static production review sites remain; current detector finds878 on the previous source. Not counts of confirmed visual bugs."
       ],
+      "variants": {}
+    },
+    {
+      "id": "SMALL-THEME-WINS-10-20261227",
+      "title": "Ten choice-list, Minesweeper dialog and Notepad Find fixes",
+      "owner": "root",
+      "implementation": "Five shared popup role fixes; four Minesweeper dialog role groups; Notepad Find moved to shared TextPromptDialog. Shared appearance watcher redraws without resetting state and detaches/idempotently registers. Conditional fixed-color aliases now covered by audit. Owned X11 helper now isolates0700 runtime and DBus, validates wrapper ancestry and retains cleanup.",
+      "validation": "Final:441 unit/regressions;238 isolated guest assertions(234 role/input/lifetime plus4 runtime/bus checks) across800/1280 and4schemes;110 shared-prompt checks at800.6 stock Linux before/after comparisons0 pixels against likewise isolated baseline. Earlier v1 isolation incomplete, retained as diagnostics. No native Windows profile acceptance.",
+      "delivery": "Frozen candidate tested in isolated QA only; main/browser release unchanged.",
+      "next_action": "Continue next consumer batch with full native visual/function checks. Preserve all remaining Minesweeper/Notepad/Language dialog gaps and broader audit debt.",
+      "source_files": [
+        "src/win95lx/apps/choice_dialog.py",
+        "src/win95lx/apps/minesweeper.py",
+        "src/win95lx/apps/notepad.py",
+        "src/win95lx/apps/gtk_controls.py"
+      ],
+      "evidence": [
+        "reports/TEN_THEME_FIXES_2026-12-27.md",
+        "private/ten-fixes-20261227/",
+        "private/clock-vm-20261220/ten-fixes-shared-prompts-regression.log",
+        "private/clock-vm-20261220/ten-fixes-isolated-v2.log",
+        "private/clock-vm-20261220/ten-fixes-final-private-compare.log"
+      ],
+      "blockers": [],
       "variants": {}
     }
   ],

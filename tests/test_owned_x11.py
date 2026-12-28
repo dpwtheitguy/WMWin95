@@ -40,4 +40,28 @@ class FixtureWineOwnership(unittest.TestCase):
             (Path(td)/'prefix').mkdir()
             with self.assertRaises(subprocess.CalledProcessError):owned.stop_fixture_wine(td)
 
+
+
+class PrivateSessionEnvironment(unittest.TestCase):
+    def test_inherited_user_bus_runtime_and_session_are_replaced(self):
+        from unittest.mock import Mock
+        import os,stat
+        server=Mock(pid=12345)
+        def execute(args,**kwargs):
+            env=kwargs['env'];self.assertEqual(args[:2],['/usr/bin/dbus-run-session','--'])
+            self.assertNotIn('DBUS_SESSION_BUS_ADDRESS',env);self.assertNotIn('SESSION_MANAGER',env)
+            self.assertNotIn('DBUS_STARTER_ADDRESS',env)
+            for name in('HOME','XDG_CONFIG_HOME','XDG_CACHE_HOME','XDG_DATA_HOME','XDG_RUNTIME_DIR'):
+                path=Path(env[name]);self.assertIn('win95lx-owned-x11-',str(path));self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o700)
+        environment={'DBUS_SESSION_BUS_ADDRESS':'unix:path=/run/user/actual/bus','XDG_RUNTIME_DIR':'/run/user/actual','SESSION_MANAGER':'actual-session','DBUS_STARTER_ADDRESS':'actual-starter'}
+        with patch.dict(os.environ,environment),patch.object(owned.shutil,'which',side_effect=lambda name:'/usr/bin/'+name),patch.object(owned.subprocess,'Popen',return_value=server),patch.object(owned.select,'select',return_value=([1],[],[])),patch.object(owned.os,'read',return_value=b'99\n'),patch.object(owned.subprocess,'run',side_effect=execute):
+            owned.run(__file__,[],timeout=3)
+        server.terminate.assert_called_once();server.wait.assert_called_once()
+    def test_child_failure_still_stops_owned_display(self):
+        from unittest.mock import Mock
+        server=Mock(pid=12345)
+        with patch.object(owned.shutil,'which',side_effect=lambda name:'/usr/bin/'+name),patch.object(owned.subprocess,'Popen',return_value=server),patch.object(owned.select,'select',return_value=([1],[],[])),patch.object(owned.os,'read',return_value=b'99\n'),patch.object(owned.subprocess,'run',side_effect=subprocess.CalledProcessError(1,'fixture')):
+            with self.assertRaises(subprocess.CalledProcessError):owned.run(__file__,[],timeout=3)
+        server.terminate.assert_called_once();server.wait.assert_called_once()
+
 if __name__=='__main__':unittest.main()

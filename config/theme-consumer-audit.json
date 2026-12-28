@@ -124,7 +124,7 @@
       ],
       "explicitly_requested": false,
       "reference": "Prepared classic/IE4/Plus OSR2.5 independently; available native equivalent only.",
-      "status": "not_tested",
+      "status": "partial_evidence",
       "required_regions": [
         "caption",
         "menus",
@@ -136,7 +136,10 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/TEN_THEME_FIXES_2026-12-27.md"
+      ],
+      "evidence_scope": "Named popup/dialog/Find paths only, role colors/input/lifetime; no whole-app or native profile acceptance."
     },
     {
       "id": "datetime",
@@ -282,9 +285,11 @@
         "dialogs"
       ],
       "evidence": [
-        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md"
+        "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
+        "reports/TEN_THEME_FIXES_2026-12-27.md"
       ],
-      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
+      "evidence_scope": "Named popup/dialog/Find paths only, role colors/input/lifetime; no whole-app or native profile acceptance."
     },
     {
       "id": "mouse",
@@ -375,9 +380,11 @@
       ],
       "evidence": [
         "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
-        "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md"
+        "reports/SCROLLBAR_THEME_FIXES_2026-12-26.md",
+        "reports/TEN_THEME_FIXES_2026-12-27.md"
       ],
-      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
+      "evidence_scope": "Named popup/dialog/Find paths only, role colors/input/lifetime; no whole-app or native profile acceptance."
     },
     {
       "id": "package_dialog",
@@ -970,8 +977,10 @@
       ],
       "evidence": [
         "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md",
-        "reports/GTK_MIGRATION_SAMPLE_2026-12-27.md"
-      ]
+        "reports/GTK_MIGRATION_SAMPLE_2026-12-27.md",
+        "reports/TEN_THEME_FIXES_2026-12-27.md"
+      ],
+      "evidence_scope": "Named popup/dialog/Find paths only, role colors/input/lifetime; no whole-app or native profile acceptance."
     }
   ],
   "additional_shell_consumers": [

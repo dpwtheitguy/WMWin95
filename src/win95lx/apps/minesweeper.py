@@ -411,6 +411,7 @@ def build_window(assets=None):
             from win95lx.shell.text_entry import TextEntry
             from win95lx.shell.widgets import Painter,FACE,BLACK,LIGHT,NAVY,SHADOW
             from win95lx.shell.command_button import draw_command_button,parse_label
+            # win95lx-theme-allow[gtk]: because this modal hosts a shared role-painted canvas while GTK retains modal responses and input ownership.
             dialog=Gtk.Dialog(title='Custom Field'if kind=='custom'else'Best Times',transient_for=self,modal=True)
             dialog.set_decorated(False);dialog.set_resizable(False);dialog.set_skip_taskbar_hint(True)
             width,height=(237,135)if kind=='custom'else(330,178);dialog.set_default_size(width,height)
@@ -422,21 +423,21 @@ def build_window(assets=None):
             content=dialog.get_content_area();content.set_border_width(0);content.set_spacing(0);dialog.get_action_area().set_no_show_all(True);dialog.get_action_area().hide()
             area=Gtk.DrawingArea();area.set_size_request(width,height);area.set_can_focus(True);content.pack_start(area,True,True,0)
             def draw(_,cr):
-                p=Painter(cr,self.font);p.window_frame(0,0,width,height);p.fill(3,3,width-6,18,NAVY);p.text(dialog.get_title(),5,3,LIGHT,bold=True);p.caption_button('close',width-20,4)
+                p=Painter(cr,self.font);p.window_frame(0,0,width,height);p.fill(3,3,width-6,18,'ActiveTitle');p.text(dialog.get_title(),5,3,'TitleText',bold=True);p.caption_button('close',width-20,4)
                 if fields:
                     for name,entry in fields.items():
-                        x,y,w,h=rects[name];p.menu_text(name.capitalize()+':',13,y+4,BLACK,0);p.bevel(x,y,w,h,True)
-                        p.fill(x+1,y+1,w-2,1,BLACK);p.fill(x+1,y+1,1,h-2,BLACK);p.fill(x+2,y+2,w-4,h-4,LIGHT)
+                        x,y,w,h=rects[name];p.menu_text(name.capitalize()+':',13,y+4,'ButtonText',0);p.bevel(x,y,w,h,True)
+                        p.fill(x+1,y+1,w-2,1,'ButtonDkShadow');p.fill(x+1,y+1,1,h-2,'ButtonDkShadow');p.fill(x+2,y+2,w-4,h-4,'Window')
                         cr.save();cr.rectangle(x+3,y+2,w-6,h-4);cr.clip();a,b=entry.selection
-                        if focus[0]==name and a!=b:p.fill(x+3+self.font.width(entry.text[:a]),y+3,self.font.width(entry.text[a:b]),13,NAVY)
-                        p.text(entry.text[:a],x+3,y+3);p.text(entry.text[a:b],x+3+self.font.width(entry.text[:a]),y+3,LIGHT if focus[0]==name and a!=b else BLACK);p.text(entry.text[b:],x+3+self.font.width(entry.text[:b]),y+3)
-                        if focus[0]==name and a==b:p.fill(x+3+self.font.width(entry.text[:entry.cursor]),y+3,1,13,BLACK)
+                        if focus[0]==name and a!=b:p.fill(x+3+self.font.width(entry.text[:a]),y+3,self.font.width(entry.text[a:b]),13,'Hilight')
+                        p.text(entry.text[:a],x+3,y+3,'WindowText');p.text(entry.text[a:b],x+3+self.font.width(entry.text[:a]),y+3,'HilightText'if focus[0]==name and a!=b else'WindowText');p.text(entry.text[b:],x+3+self.font.width(entry.text[:b]),y+3,'WindowText')
+                        if focus[0]==name and a==b:p.fill(x+3+self.font.width(entry.text[:entry.cursor]),y+3,1,13,'WindowText')
                         cr.restore()
                 else:
-                    p.bevel(14,37,302,98,True);p.fill(20,34,112,13,FACE);p.text('Fastest Mine Sweepers',22,34)
+                    p.bevel(14,37,302,98,True);p.fill(20,34,112,13,'ButtonFace');p.text('Fastest Mine Sweepers',22,34,'ButtonText')
                     for i,name in enumerate(DIFFICULTIES):
-                        value=self.times[name];p.text(name+':',24,54+26*i);p.text(str(value['seconds'])+' seconds',119,54+26*i)
-                        cr.save();cr.rectangle(215,54+26*i,98,13);cr.clip();p.text(value['name'],215,54+26*i);cr.restore()
+                        value=self.times[name];p.text(name+':',24,54+26*i,'ButtonText');p.text(str(value['seconds'])+' seconds',119,54+26*i,'ButtonText')
+                        cr.save();cr.rectangle(215,54+26*i,98,13);cr.clip();p.text(value['name'],215,54+26*i,'ButtonText');cr.restore()
                 for key,rect,label in buttons:draw_command_button(p,label,rect,default=key=='ok',focused=focus[0]==key,pressed=pressed[0]==key)
                 return False
             def activate(action):
@@ -479,6 +480,8 @@ def build_window(assets=None):
                     elif ctrl or len(entry.text)<64 or entry.selection[0]!=entry.selection[1] or name in('BackSpace','Delete','Home','End','Left','Right'):entry.key(name,event.string,ctrl,bool(event.state&Gdk.ModifierType.SHIFT_MASK))
                 area.queue_draw();return True
             area.add_events(Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK);area.connect('draw',draw);area.connect('button-press-event',press);area.connect('button-release-event',release);dialog.connect('key-press-event',key)
+            from win95lx.apps.gtk_controls import watch_system_appearance
+            watch_system_appearance(area)
             dialog.connect('delete-event',lambda *_:(dialog.response(Gtk.ResponseType.CANCEL),True)[1])
             x,y=self.get_position();dialog.move(max(0,min(x+27,self.get_screen().get_width()-width)),max(0,min(y+68,self.get_screen().get_height()-height-28)))
             dialog.show_all();area.grab_focus()

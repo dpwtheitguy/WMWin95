@@ -4,6 +4,8 @@ Colors are semantic system roles. Attach to the root before showing descendants;
 remove provider/listener on destroy. Actual pixels/states need consumer tests.
 """
 import json
+import gi
+gi.require_version('Gtk','3.0')
 from gi.repository import Gtk
 from win95lx.control_panel.theme_appearance import appearance
 
@@ -44,7 +46,7 @@ class SystemDialog(Gtk.Dialog):
 
 class TextPromptDialog(SystemDialog):
     """Reusable name-entry prompt; caller owns validation and result handling."""
-    def __init__(self,parent,title,original=''):
+    def __init__(self,parent,title,original='',*,accept_label='_OK'):
         super().__init__(title=title,transient_for=parent,modal=True)
         self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT);self.set_decorated(False)
         content=self.get_content_area();content.set_border_width(4)
@@ -52,7 +54,7 @@ class TextPromptDialog(SystemDialog):
         content.pack_start(self.caption,False,False,0)
         self.entry=Gtk.Entry(text=original,activates_default=True,margin=10)
         content.pack_start(self.entry,False,False,0)
-        self.add_buttons('_OK',Gtk.ResponseType.OK,'_Cancel',Gtk.ResponseType.CANCEL)
+        self.add_buttons(accept_label,Gtk.ResponseType.OK,'_Cancel',Gtk.ResponseType.CANCEL)
         self.set_default_response(Gtk.ResponseType.OK)
         content.show_all();self.entry.grab_focus();self.entry.select_region(0,-1)
 
@@ -72,3 +74,18 @@ class NoticeDialog(SystemDialog):
         content.pack_start(row,True,True,0)
         for label,response in buttons:self.add_button(label,response).set_size_request(72,-1)
         self.set_default_response(default);content.show_all()
+
+
+def watch_system_appearance(widget,callback=None):
+    """Redraw a role-painted widget on live changes; detach with its lifetime."""
+    listener=callback if callback is not None else widget.queue_draw
+    if not callable(listener):raise TypeError('An appearance callback must be callable.')
+    watchers=getattr(widget,'_win95_appearance_watchers',None)
+    if watchers is None:watchers=[];widget._win95_appearance_watchers=watchers
+    if listener in watchers:return listener
+    watchers.append(listener);appearance.listeners.append(listener)
+    def close(*_):
+        if listener in appearance.listeners:appearance.listeners.remove(listener)
+        if listener in watchers:watchers.remove(listener)
+    widget.connect('destroy',close)
+    return listener

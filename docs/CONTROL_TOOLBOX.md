@@ -707,3 +707,14 @@ sites or removal of a valid justification. Staged code, not unstaged repairs, is
 authoritative. Test/development findings stay separate from runtime findings.
 Shared controls remain the default; an exception comment is documentation for
 review and never proves native pixels or correct application effects.
+
+Role-painted child surfaces use `apps.gtk_controls.watch_system_appearance` to
+request repaint on live changes and detach at widget destruction. Re-registering
+the same callback is idempotent; it must not reset pending state. Shared name
+entry uses TextPromptDialog with optional accept_label, including Notepad's
+Find Next action. These helpers have scoped tests, not automatic native parity.
+
+Use the owned GUI helper with private0700 XDG_RUNTIME_DIR and dbus-run-session,
+not merely a temporary HOME. Its actual Xvfb-parent check recognizes the owned
+bus wrapper ancestry. Record the resulting environment in acceptance evidence;
+legacy fixtures that inherit session runtime/bus need independent requalification.

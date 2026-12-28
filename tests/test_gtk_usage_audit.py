@@ -45,6 +45,9 @@ class AuditTests(unittest.TestCase):
  def test_geometry_tuple_is_not_color_binding(self):self.assertEqual(rows('bounds=(0,0,200,100)'),[])
  def test_gdk_rgba_literal_requires_reason(self):self.assertEqual(rows('color=Gdk.RGBA(0,0,0,1)')[0]['kind'],'color')
 
+ def test_conditional_legacy_color_aliases_are_not_hidden(self):
+  value=rows('from win95lx.shell.widgets import BLACK,LIGHT\np.text("Row",3,1,LIGHT if selected else BLACK)');self.assertEqual(value[0]['symbol'],'legacy-color-alias')
+
 class IndexAuditTests(unittest.TestCase):
  def test_index_color_not_masked_by_unstaged_exception_or_missing_worktree_file(self):
   import tempfile,subprocess,json,io

@@ -387,16 +387,13 @@ class NotepadWindow(Gtk.Window):
         about_dialog(self, "Notepad")
 
     def find(self):
-        dialog = Gtk.Dialog(title="Find", transient_for=self, modal=True)
-        dialog.add_buttons("_Cancel", Gtk.ResponseType.CANCEL, "_Find Next", Gtk.ResponseType.OK)
-        dialog.set_default_response(Gtk.ResponseType.OK)
-        entry = Gtk.Entry(text=self.find_text, activates_default=True, margin=8)
-        dialog.get_content_area().add(entry)
-        entry.show()
-        entry.grab_focus()
-        response = run_dialog(dialog)
-        query = entry.get_text()
-        dialog.destroy()
+        from win95lx.apps.gtk_controls import TextPromptDialog
+        dialog = TextPromptDialog(self,"Find",self.find_text,accept_label="_Find Next")
+        try:
+            response = run_dialog(dialog)
+            query = dialog.entry.get_text()
+        finally:
+            dialog.destroy()
         if response == Gtk.ResponseType.OK and query:
             self.find_text = query
             self.find_next()

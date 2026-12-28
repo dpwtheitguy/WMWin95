@@ -356,15 +356,21 @@
         "xvfb",
         "xauth",
         "libxtst6",
-        "python3-gi-cairo"
+        "python3-gi-cairo",
+        "dbus-daemon"
       ],
       "checks": [
         "make check-focus with a prepared Python/GTK runtime",
         "make check-focus-extended for larger and125% input cases",
         "Timeout case fails and stops owned process group; no VM reset",
-        "dev/gui_capture_context.py uses existing GTK3/GDK X11/libX11 and standard-library ctypes;collect outside painting,bind PNG/source/asset identities,and wait for a confirmed first draw before modal captures. No additional runtime dependency."
+        "dev/gui_capture_context.py uses existing GTK3/GDK X11/libX11 and standard-library ctypes;collect outside painting,bind PNG/source/asset identities,and wait for a confirmed first draw before modal captures. No additional runtime dependency.",
+        "Owned GUI helper requires dbus-run-session, private0700 XDG_RUNTIME_DIR and separate session bus; no inherited real-session runtime"
       ],
-      "installation": "Development setup only. Native visual inputs remain private; package presence does not accept focus behavior."
+      "installation": "Development setup only. Native visual inputs remain private; package presence does not accept focus behavior.",
+      "validated_versions": {
+        "dbus-daemon": "1.14.10-4ubuntu4.2 amd64"
+      },
+      "version_evidence": "private/clock-vm-20261220/ten-fixes-prompts-private.log"
     },
     "optional-diagnostics": {
       "purpose": "Windows Setup pilot: optional Event Viewer UI; core logging and stored event data remain installed independently",

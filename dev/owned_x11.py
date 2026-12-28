@@ -17,7 +17,13 @@ def owns_display(display, server_pid):
         command = (process / 'cmdline').read_bytes().split(b'\0')
         parent = next(line.split()[1] for line in (process / 'status').read_text().splitlines()
                       if line.startswith('PPid:'))
-        return (process.stat().st_uid == os.geteuid() and int(parent) == os.getppid()
+        expected_parent=os.getppid()
+        wrapper=Path('/proc')/str(expected_parent)
+        wrapper_command=(wrapper/'cmdline').read_bytes().split(b'\0')
+        if Path(os.fsdecode(wrapper_command[0])).name=='dbus-run-session':
+            if wrapper.stat().st_uid!=os.geteuid():return False
+            expected_parent=int(next(line.split()[1]for line in(wrapper/'status').read_text().splitlines()if line.startswith('PPid:')))
+        return (process.stat().st_uid == os.geteuid() and int(parent) == expected_parent
                 and Path(os.fsdecode(command[0])).name == 'Xvfb'
                 and b'-displayfd' in command and b'-nolisten' in command and b'tcp' in command)
     except (OSError, ValueError, IndexError, StopIteration):
@@ -57,6 +63,8 @@ def run(script, arguments, size='800x600', timeout=55):
     executable = shutil.which('Xvfb')
     if executable is None:
         raise RuntimeError('Xvfb is required by the development dependency profile.')
+    session=shutil.which('dbus-run-session')
+    if session is None:raise RuntimeError('dbus-run-session is required for private GUI fixture buses.')
     with tempfile.TemporaryDirectory(prefix='win95lx-owned-x11-') as fixture_home:
         read, write = os.pipe()
         server = subprocess.Popen(
@@ -68,13 +76,13 @@ def run(script, arguments, size='800x600', timeout=55):
             if not select.select([read], [], [], 10)[0]:
                 raise RuntimeError('Owned Xvfb did not provide its display number.')
             env = os.environ.copy()
-            env.pop('WAYLAND_DISPLAY', None)
+            for name in ('WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','DBUS_SESSION_BUS_PID','DBUS_SESSION_BUS_WINDOWID','DBUS_STARTER_ADDRESS','DBUS_STARTER_BUS_TYPE','SESSION_MANAGER'):env.pop(name,None)
             env.update(DISPLAY=':' + os.read(read, 32).decode().strip(), GDK_BACKEND='x11')
-            for name in ('HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME', 'XDG_DATA_HOME'):
+            for name in ('HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME', 'XDG_DATA_HOME','XDG_RUNTIME_DIR'):
                 folder = Path(fixture_home) / name
-                folder.mkdir()
+                folder.mkdir(mode=0o700)
                 env[name] = str(folder)
-            subprocess.run([sys.executable, str(Path(script).resolve()), '--child',
+            subprocess.run([session,'--',sys.executable, str(Path(script).resolve()), '--child',
                             '--display-pid', str(server.pid), *arguments],
                            env=env, check=True, timeout=timeout)
         finally:

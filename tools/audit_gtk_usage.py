@@ -120,7 +120,7 @@ def scan(path,source,inventory):
                     if direct or numeric or tuple_color:add('color',attr,node.lineno,'.'.join(owner),ast.dump(node,include_attributes=False))
                 if attr in('fill','text','source')and node.args:
                     last=node.args[-1]
-                    if isinstance(last,ast.Name)and last.id in fixed_aliases:add('color','legacy-color-alias',node.lineno,'.'.join(owner),ast.dump(node,include_attributes=False))
+                    if any(isinstance(value,ast.Name)and value.id in fixed_aliases for value in ast.walk(last)):add('color','legacy-color-alias',node.lineno,'.'.join(owner),ast.dump(node,include_attributes=False))
                     if isinstance(last,(ast.Tuple,ast.List))and len(last.elts)in(3,4)and all(isinstance(v,ast.Constant)and isinstance(v.value,(int,float))for v in last.elts):add('color',attr,node.lineno,'.'.join(owner),ast.dump(node,include_attributes=False))
             for child in ast.iter_child_nodes(node):walk(child,owner,bound)
         walk(tree)
@@ -169,7 +169,7 @@ def main():
     if staged:paths=[s.decode()for s in git('diff','--cached','--name-only','--diff-filter=ACMR','-z').split(b'\0')if s]
     else:paths=[s.decode()for s in git('ls-files','--cached','--others','--exclude-standard','-z').split(b'\0')if s]
     paths=sorted(set(s for s in paths if Path(s).suffix in EXTENSIONS and (staged or (ROOT/s).is_file())))
-    all_rows=[];regressions=[];inputs={}
+    all_rows=[];regressions=[];inputs={};baseline_unreviewed=0
     for path in paths:
         source=read(path,staged);inputs[path]=hashlib.sha256(source.encode()).hexdigest();rows=scan(path,source,inv)
         for row in rows:row['scope']='production'if path.startswith('src/')else'test-fixture'if path.startswith('tests/')else'development'
@@ -177,10 +177,11 @@ def main():
         if (staged or a.new)and path.startswith('src/'):
             try:old=git('show','HEAD:'+path).decode()
             except subprocess.CalledProcessError:old=''
-            regressions+=new_findings(scan(path,old,baseline),rows)
+            old_rows=scan(path,old,baseline);baseline_unreviewed+=sum(r['status']in('unreviewed','invalid_exception')for r in old_rows)
+            regressions+=new_findings(old_rows,rows)
     unreviewed=[r for r in all_rows if r['status']in('unreviewed','invalid_exception')and r['scope']=='production']
     failures=regressions if staged or a.new else unreviewed
-    summary=dict(passed=not failures,mode='staged-new'if staged else'new'if a.new else'full-repository',files=len(paths),findings=len(all_rows),production_unreviewed=len(unreviewed),new_unreviewed=len(regressions)if staged or a.new else None,statuses=dict(Counter(r['status']for r in all_rows)),scope='Authored repository code per Git ignore rules; static risk audit, not rendered defect or acceptance. Production regressions block; tests/dev are reported separately.')
+    summary=dict(passed=not failures,mode='staged-new'if staged else'new'if a.new else'full-repository',files=len(paths),findings=len(all_rows),production_unreviewed=len(unreviewed),baseline_production_unreviewed=baseline_unreviewed if staged or a.new else None,new_unreviewed=len(regressions)if staged or a.new else None,statuses=dict(Counter(r['status']for r in all_rows)),scope='Authored repository code per Git ignore rules; static risk audit, not rendered defect or acceptance. Production regressions block; tests/dev are reported separately.')
     if a.output:
         a.output.parent.mkdir(parents=True,exist_ok=True)
         with a.output.open('x')as f:json.dump(dict(summary=summary,baseline_commit=git('rev-parse','HEAD').decode().strip(),inventory_sha256=hashlib.sha256(json.dumps(inv,sort_keys=True).encode()).hexdigest(),input_sha256=inputs,findings=all_rows,regressions=regressions),f,indent=2);f.write('\n')

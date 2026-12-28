@@ -1034,3 +1034,18 @@ Failed/full audit:740 authored code files yield818 undocumented production revie
 sites(165 GTK,653 color). No blanket exceptions added; two genuine shared-base/
 coverage-mask reasons documented in code. Comments are not native acceptance.
 See [audit and remaining queue](GTK_EXCEPTION_AUDIT_2026-12-27.md).
+
+## Ten targeted theme fixes —27 December2026
+
+Passed:431 unit/regressions;234 guest XTest/color/lifetime checks at two sizes
+and four schemes;6 stock Linux before/after crops exact0 pixels. Ten targets
+cover shared choice colors,Minesweeper modal colors and shared Notepad Find.
+Main not deployed; native full-control/profile parity not claimed. Expanded
+conditional-color detection reports861 current review sites vs878 on prior source.
+[Target list and evidence](TEN_THEME_FIXES_2026-12-27.md).
+
+Final ten-fix acceptance supersedes the initial harness evidence:441 units,238
+private-runtime/private-bus guest checks and110 shared-prompt checks pass.6 stock
+comparisons remain exact against an equally isolated baseline. The inherited
+session runtime/bus gap in owned_x11 was corrected; prior runs remain diagnostics.
+No main/browser release or native-Windows whole-control acceptance implied.
