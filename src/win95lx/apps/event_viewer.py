@@ -13,6 +13,7 @@ gi.require_version('Gdk','3.0')
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, Pango
 from win95lx.apps.choice_dialog import ChoicePopup
 from win95lx.apps.gtk_controls import SystemWindow,SystemDialog,watch_system_appearance
+from win95lx.apps.gtk_background import bind_entry_background,bind_text_background
 from win95lx.apps.dialogs import choose_file, message_box, run_dialog
 from win95lx.logging.events import DEFAULT_PATH, ReadResult, read_events
 from win95lx.logging.model import EventIndex
@@ -172,6 +173,7 @@ def details_book():
     for name in ('General', 'Details'):
         view = Gtk.TextView(editable=False, wrap_mode=Gtk.WrapMode.WORD_CHAR, left_margin=6, right_margin=6,
                             top_margin=5, bottom_margin=5)
+        bind_text_background(view)
         if name == 'General':
             tabs = Pango.TabArray.new(1, True)
             tabs.set_tab(0, Pango.TabAlign.LEFT, 87)
@@ -293,6 +295,7 @@ class EventViewer(SystemWindow):
     def build_toolbar(self):
         toolbar = styled(Gtk.Box(spacing=5), 'bar')
         self.query = Gtk.Entry(max_length=512, width_chars=12)
+        bind_entry_background(self.query)
         self.query.set_tooltip_text('Filter the loaded records. Press Enter for the next match or Escape to clear the text.')
         self.query.connect('changed', self.schedule_filter)
         self.query.connect('activate', lambda *_: self.navigate(1))

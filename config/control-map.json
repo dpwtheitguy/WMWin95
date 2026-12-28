@@ -2,7 +2,8 @@
   "schema": 1,
   "scope": "All GTK symbols currently observed by the project AST audit are catalogued bidirectionally, with adapter gaps explicit. Not a complete GTK API implementation or pixel-parity certificate.",
   "shared_implementations": [
-    "src/win95lx/apps/gtk_controls.py"
+    "src/win95lx/apps/gtk_controls.py",
+    "src/win95lx/apps/gtk_background.py"
   ],
   "controls": [
     {
@@ -52,7 +53,8 @@
         "shell.text_entry.SingleLineEdit",
         "shell.text_entry.ClassicEdit",
         "SystemDialog scoped GTK entry adapter",
-        "apps.gtk_controls.TextPromptDialog"
+        "apps.gtk_controls.TextPromptDialog",
+        "apps.gtk_background.bind_entry_background (plain role gaps only)"
       ],
       "kind": "control",
       "system_dialog_adapter": true,
@@ -64,7 +66,8 @@
         "Gtk.TextBuffer"
       ],
       "win95lx": [
-        "Notepad/WordPad editor adapters; review consumer before reuse"
+        "Notepad/WordPad editor adapters; review consumer before reuse",
+        "apps.gtk_background.bind_text_background (plain read-only role gaps only)"
       ],
       "kind": "control",
       "system_dialog_adapter": false,

@@ -737,3 +737,27 @@ not accept framebuffer RGB. Do not exempt whole GTK widgets from palette
 conversion or preserve pixels by RGB matching to hide this discrepancy. Native
 font/geometry qualification, and scrollbar stipple fidelity, remain separate.
 See `reports/EVENT_VIEWER_TEN_FIXES_2026-12-27.md` for scope and failures.
+
+### Operation-owned GTK background gaps in 256-color mode
+
+For a plain Entry or plain read-only TextView in a palette-filtered accessory,
+`apps.gtk_background.bind_entry_background` / `bind_text_background` can paint
+otherwise empty background gaps with the existing system-role Painter. This is
+opt-in; CSS binding alone does not qualify GTK pixels. It is first integrated
+with Event Viewer's search and General/Details fields. These helpers do not
+accept every GTK control, all text glyphs or whole-app/native pixel parity.
+
+The painter excludes ink/layout/caret rectangles, selected TextView lines and
+visible child allocations. Icons, progress, hidden input, tagged/rich text,
+embedded pictures/anchors and replaced buffers keep their conservative ordinary
+path where ownership is unknown. Buffer content checks run on changes, not warm
+painting. Destroying the view disconnects its buffer handler. Damage and device
+origins bound each actual fill's coverage allocation; no RGB classification,
+whole-widget exemption or disabled palette conversion is used. Other palette
+modes and non-qualified transforms keep existing behavior.
+
+Regression fixtures must force greater-than256 source colors before expecting
+an ordinary RGB twin to quantize. A source frame with172 colors legitimately
+skips conversion; that observation cannot establish mask leakage. Test both the
+ordinary image and the role operation, and image insertion/removal across frames.
+Record actual source color count and raw/converted/final samples when debugging.

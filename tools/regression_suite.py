@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools'),str(ROOT/'tests'),str(ROOT)]
 SUITES={
  'gtk-controls':('test_appearance_watch','test_minesweeper','test_file_dialog_close_key','test_control_reuse','test_theme_consumer_audit'),
+ 'palette':('test_paint_gaps','test_gtk_background_palette','test_gtk_caption_palette','test_palette_damage','test_native_palette'),
  'event-viewer':('test_event_console','test_event_routes','test_events','test_gtk_theme_css'),
  'network':('test_wireless','test_network_preferences','test_network_service','test_network_registration','test_network_capabilities','test_network_secondary_qa'),
  'lifecycle':('test_window_lifecycle_contract',),

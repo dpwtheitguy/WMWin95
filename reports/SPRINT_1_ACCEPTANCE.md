@@ -1059,3 +1059,13 @@ Failed:256-color final-frame rounding and pre-existing scrollbar stipple
 expectation. Stock Linux crops differ4387 pixels; native period-console parity
 remains unaccepted. Main not promoted. See
 [targets, evidence and remaining gates](EVENT_VIEWER_TEN_FIXES_2026-12-27.md).
+
+## 256-color role-background correction —27 December2026
+
+Passed:the named Event Viewer search/Details background failure is corrected
+through operation-owned gap painting.511 host tests pass (one optional module
+skipped),62 guest units,455 two-size256-color GUI assertions, ordinary RGB-twin
+picture tests and two exact stock crops pass. The same new regression fails on
+older source. Added measured median repaint CPU0.27–0.53ms. Native glyphs/whole
+controls and scrollbar stippling remain unaccepted; main not promoted. See
+[correction, limits and evidence](GTK_PALETTE_ROLE_GAPS_2026-12-27.md).

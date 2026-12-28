@@ -215,9 +215,11 @@
       ],
       "evidence": [
         "reports/THEME_ACCESSORY_CAPTION_2026-12-19.md",
-        "reports/EVENT_VIEWER_TEN_FIXES_2026-12-27.md"
+        "reports/EVENT_VIEWER_TEN_FIXES_2026-12-27.md",
+        "reports/GTK_PALETTE_ROLE_GAPS_2026-12-27.md"
       ],
-      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted."
+      "caption_scope": "V31:authenticated13 color-only presets,live active/inactive/fresh and teardown at two sizes. Body/font/metric/whole-app parity unaccepted.",
+      "body_scope": "Named plain search/General/Details role gaps:256-color root pixels/all13 presets/two sizes; ordinary picture ownership and stock baseline tested. Not whole-app/native/font parity."
     },
     {
       "id": "fonts",
