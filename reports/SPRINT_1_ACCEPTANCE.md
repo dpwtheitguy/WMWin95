@@ -1069,3 +1069,13 @@ picture tests and two exact stock crops pass. The same new regression fails on
 older source. Added measured median repaint CPU0.27–0.53ms. Native glyphs/whole
 controls and scrollbar stippling remain unaccepted; main not promoted. See
 [correction, limits and evidence](GTK_PALETTE_ROLE_GAPS_2026-12-27.md).
+
+## Wireless Refresh increment —28 December2026
+
+Passed:525 host checks (one optional UI module skipped),45 guest units,100 new
+and44 existing two-size GUI assertions. Refresh now waits for completed scans,
+preserves selection, supports retry/F5 and leaves the sheet responsive. Real
+hwsim/NetworkManager completion measured10.031s under a guarded root fixture;
+normal desktop authorization and physical radios remain unaccepted. No main
+promotion or whole-Network parity claim. See
+[behavior, evidence and remaining limits](WIRELESS_REFRESH_2026-12-28.md).

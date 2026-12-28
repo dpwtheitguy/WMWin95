@@ -761,3 +761,11 @@ an ordinary RGB twin to quantize. A source frame with172 colors legitimately
 skips conversion; that observation cannot establish mask leakage. Test both the
 ordinary image and the role operation, and image insertion/removal across frames.
 Record actual source color count and raw/converted/final samples when debugging.
+
+For asynchronous inventory refreshes, distinguish request acknowledgement from
+completion. Wireless uses a bounded worker wait for LastScan advancement before
+publishing AP results, never an idle GTK scanner. Preserve row identity and row
+focus across reordered results, keep prior data on timeout, and test retry and
+closing while waiting. Cancelling the local wait does not undo an operation
+already accepted by a service. A saved-profile refresh needs no radio scan.
+See `reports/WIRELESS_REFRESH_2026-12-28.md` for the scope and real/synthetic gates.

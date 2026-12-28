@@ -8,6 +8,7 @@ import getpass
 import re
 import uuid
 import time
+from threading import Event
 from win95lx.control_panel.network_preferences import NetworkError
 
 NM='org.freedesktop.NetworkManager'
@@ -101,7 +102,7 @@ def retain_selection(rows,previous):
 class DBusWireless:
     def __init__(self,bus=None):
         import dbus
-        self.dbus=dbus;self.bus=bus or dbus.SystemBus(private=True);self.deadline=time.monotonic()+45
+        self.dbus=dbus;self.bus=bus or dbus.SystemBus(private=True);self.deadline=time.monotonic()+45;self.cancel_event=Event()
     def close(self):self.bus.close()
     def interface(self,path,interface):return self.dbus.Interface(self.bus.get_object(NM,path),interface)
     def call(self,path,interface,method,*args):
@@ -121,12 +122,17 @@ class DBusWireless:
             if int(props.get('DeviceType',0))==2 and bool(props.get('Managed',True)):result.append(str(path))
         return tuple(result)
     def snapshot(self,scan=False):
+        cancel=getattr(self,'cancel_event',None)
+        if scan and cancel is not None and cancel.is_set():raise NetworkError('The wireless search was cancelled.')
         manager=self.properties(ROOT,NM);devices=self.devices();points=[]
-        for device in devices:
-            if scan and manager.get('WirelessEnabled')and manager.get('WirelessHardwareEnabled'):
-                # RequestScan starts asynchronously. Later Refresh observes completion.
-                self.require(NM+'.wifi.scan')
+        if scan and devices and manager.get('WirelessEnabled')and manager.get('WirelessHardwareEnabled'):
+            self.require(NM+'.wifi.scan')
+            previous={device:int(self.properties(device,NM+'.Device.Wireless').get('LastScan',-1))for device in devices}
+            for device in devices:
                 self.call(device,NM+'.Device.Wireless','RequestScan',self.dbus.Dictionary({},signature='sv'))
+            self.wait_for_scans(previous)
+            manager=self.properties(ROOT,NM);devices=self.devices()
+        for device in devices:
             wireless=self.properties(device,NM+'.Device.Wireless')
             for path in tuple(self.call(device,NM+'.Device.Wireless','GetAllAccessPoints'))[:256]:
                 p=self.properties(path,NM+'.AccessPoint')
@@ -140,6 +146,31 @@ class DBusWireless:
             saved.append(SavedWireless(str(path),str(c['uuid']),str(c['id']),bytes(w.get('ssid',b'')),mode,bool(c.get('autoconnect',True)),tuple(map(str,c.get('permissions',())))))
         names={device:str(self.properties(device,NM+'.Device').get('Interface',device))for device in devices}
         return WirelessState(devices,visible_points(points),tuple(sorted(saved,key=lambda s:s.name.casefold())),bool(manager.get('WirelessEnabled')),bool(manager.get('WirelessHardwareEnabled')),self.permissions(),names)
+    def wait_for_scans(self,previous):
+        """Bounded worker-only wait for each requested radio's LastScan advance.
+
+        No persistent polling, GTK timer or extra scan request is installed.
+        LastScan is a boot-clock timestamp; compare values, not wall-clock time.
+        """
+        deadline=getattr(self,'deadline',time.monotonic()+45)
+        self.deadline=min(deadline,time.monotonic()+15)
+        pending=set(previous)
+        try:
+            while pending:
+                cancel=getattr(self,'cancel_event',None)
+                if cancel is not None and cancel.is_set():raise NetworkError('The wireless search was cancelled.')
+                if time.monotonic()>=self.deadline:raise NetworkError('The wireless search timed out. Choose Refresh to try again.')
+                manager=self.properties(ROOT,NM)
+                if not manager.get('WirelessEnabled')or not manager.get('WirelessHardwareEnabled'):return
+                if not pending.issubset(self.devices()):raise NetworkError('The wireless adapter was removed. Choose Refresh to try again.')
+                for device in tuple(pending):
+                    value=int(self.properties(device,NM+'.Device.Wireless').get('LastScan',-1))
+                    if value>previous[device]:pending.remove(device)
+                if pending:
+                    if cancel is not None:cancel.wait(.2)
+                    else:time.sleep(.2)
+        finally:self.deadline=deadline
+
     def set_radio(self,enabled):
         if type(enabled)is not bool:raise ValueError('Invalid wireless radio setting.')
         self.require(RADIO)

@@ -135,7 +135,8 @@
         "Disposable profile apply/readback/rollback; preserve active connection",
         "Wireless permission=yes without elevation; private D-Bus connection closes after each operation",
         "Actual adapter scan/connect/saved-profile readback; no secret argv or logs",
-        "No-adapter and hardware-block states; setup supplies dependencies, never click handlers"
+        "No-adapter and hardware-block states; setup supplies dependencies, never click handlers",
+        "Refresh observes LastScan advancement before publishing AP results; bounded wait/cancel and retry"
       ],
       "validated_versions": {
         "network-manager": "1.46.0-1ubuntu2.9 amd64",
@@ -143,7 +144,9 @@
         "python3-gi": "3.48.2-1 amd64"
       },
       "version_evidence": "private/clock-vm-20261220/network-wireless-v3-final.log",
-      "new_services": "None; existing NetworkManager D-Bus, no new daemon or private artwork"
+      "new_services": "None; existing NetworkManager D-Bus, no new daemon or private artwork",
+      "refresh_api_requirement": "NetworkManager >=1.12: Device.Wireless.LastScan completion timestamp",
+      "refresh_evidence": "reports/WIRELESS_REFRESH_2026-12-28.md"
     },
     "development": {
       "purpose": "Build, asset extraction and isolated regression checks; excluded from runtime profile",

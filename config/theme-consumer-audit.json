@@ -359,7 +359,9 @@
         "scrollbars",
         "dialogs"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/WIRELESS_REFRESH_2026-12-28.md"
+      ]
     },
     {
       "id": "notepad",

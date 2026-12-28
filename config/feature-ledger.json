@@ -2481,10 +2481,10 @@
       "id": "NETWORK-WIRELESS",
       "title": "XP-inspired Wireless tab in Windows95 Network sheet",
       "owner": "root",
-      "implementation": "Candidate available/saved lists, personal WPA/WPA2/WPA3/hidden requests, reveal, radio/disconnect/forget/autoconnect, adapter selection and optional settings tray icon default off; on-demand private D-Bus client with permission=yes gate, no secret argv/logging. Wireless child dialogs now inherit shared SystemDialog; modern Wireless page owns semantic-role background/frame.",
-      "validation": "377 combined unit/regressions pass.44 current-source XTest routing checks across800/1280.28 theme/size cases(13 presets+custom) with196 named role-color samples plus live/fresh pending-state retention pass. Actual simulated radio:8 real backend scan/WPA2/DHCP/disconnect/reconnect checks pass under privileged fixture caller; normal desktop authority not accepted.",
+      "implementation": "Candidate available/saved lists, personal WPA/WPA2/WPA3/hidden requests, reveal, radio/disconnect/forget/autoconnect, adapter selection and optional settings tray icon default off; on-demand private D-Bus client with permission=yes gate, no secret argv/logging. Wireless child dialogs now inherit shared SystemDialog; modern Wireless page owns semantic-role background/frame.; Refresh waits for LastScan completion with bounded worker cancellation, F5/retry and distinct status states; saved refresh avoids radio scans",
+      "validation": "377 combined unit/regressions pass.44 current-source XTest routing checks across800/1280.28 theme/size cases(13 presets+custom) with196 named role-color samples plus live/fresh pending-state retention pass. Actual simulated radio:8 real backend scan/WPA2/DHCP/disconnect/reconnect checks pass under privileged fixture caller; normal desktop authority not accepted.; Refresh increment:525 host tests (1 optional UI module skipped),45 targeted guest tests,100 new two-size GUI/theme assertions,44 existing GUI assertions; real hwsim scan10.031s under guarded privileged caller; old-source completion regression fails as expected",
       "delivery": "Source pushed candidate only; virtual radio/AP available in isolated clockQA for current boot. Main/browser deployment unchanged.",
-      "next_action": "Qualify scan-completion/error states, actual wireless hardware connection/disconnect/remember/forget and saved-key behavior. Complete enterprise/IPv6/properties/captive-portal UX and original Network wired/sharing workflows; integrate user-visible VM after preserving concurrent browser work.",
+      "next_action": "Qualify ordinary-desktop scan authorization and physical hardware latency; connection/saved-key/forget recovery; enterprise/IPv6/captive-portal and original wired/sharing workflows remain incomplete",
       "source_files": [
         "src/win95lx/apps/network.py",
         "src/win95lx/apps/wireless.py",
@@ -2496,7 +2496,8 @@
         "private/network-wireless-20261227/",
         "private/clock-vm-20261220/network-wireless-v3-final.log",
         "private/clock-vm-20261220/network-wireless-v4-final.log",
-        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md"
+        "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md",
+        "reports/WIRELESS_REFRESH_2026-12-28.md"
       ],
       "blockers": [
         "Physical radio, normal-desktop authorization and wider security modes remain unaccepted",
@@ -2632,6 +2633,24 @@
         "reports/GTK_PALETTE_ROLE_GAPS_2026-12-27.md",
         "private/gtk-palette-20261227/all-final-v4/result.json",
         "private/gtk-palette-20261227/evidence/gtk-palette-20261227-final-v4/summary.json"
+      ],
+      "variants": {}
+    },
+    {
+      "id": "WIRELESS-REFRESH",
+      "title": "Responsive wireless Refresh waits for completed scan",
+      "owner": "root",
+      "implementation": "Worker-only LastScan wait,15s scan budget, cancel-on-close, single snapshot and identity retention; F5/Alt+R, result/error/off/empty messages and readiness gates",
+      "validation": "525 host passed/1 optional module skipped;45 guest units;100 new and44 existing GUI assertions across two sizes; real privileged hwsim scan succeeds in10.031s; old-source freshness test fails",
+      "delivery": "isolated QA candidate only; main/browser VM unchanged",
+      "next_action": "Normal desktop policy and physical-radio scan timing; do not treat root hwsim evidence as ordinary user acceptance",
+      "source_files": [
+        "src/win95lx/apps/network.py",
+        "src/win95lx/control_panel/wireless.py"
+      ],
+      "evidence": [
+        "reports/WIRELESS_REFRESH_2026-12-28.md",
+        "private/wireless-refresh-20261228/all-v2/result.json"
       ],
       "variants": {}
     }

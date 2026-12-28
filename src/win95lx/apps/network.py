@@ -4,7 +4,7 @@ Registered for actual inventory and capability-gated existing-profile edits.
 The optional privileged service admits only installer-approved profiles.
 """
 from dataclasses import replace
-from threading import Thread
+from threading import Thread,Event
 from gi.repository import Gtk,Gdk,GLib
 from win95lx.apps.property_sheet import PropertySheet
 from win95lx.control_panel.network_preferences import NetworkManager,NetworkController,NetworkState,IPv4Entry,NetworkError,ProfileCapability,NETWORK_EDITABLE_FIELDS
@@ -58,6 +58,7 @@ class NetworkWindow(PropertySheet):
         self._frame_names=tuple(f'network-{tab}-frame.png'for tab in self.tabs[:3])+('network-configuration-frame.png',)
         return [cairo.ImageSurface.create_from_png(str(self.assets/name))for name in self._frame_names]
     def __init__(self,shell,backend=None):
+        self.wireless_cancel=Event()
         self.wireless_device='';self.wireless_state=None;self.wireless_busy=False;self.wireless_message='Choose Refresh to identify wireless adapters.';self.wireless_saved=False;self.wireless_selected=0;self.wireless_top=0
         self.loading=self.busy=True;self.closed=False;self.load_error=None;self.list_top=0;self.list_drag=None;self.selected=0;self.capabilities=None;self.display_names={}
         super().__init__(shell)
@@ -65,7 +66,8 @@ class NetworkWindow(PropertySheet):
             from win95lx.control_panel.network_service import installed_backend
             backend=installed_backend()
         self.controller=NetworkController(backend,NetworkState('localhost'))
-        self.connect('destroy',lambda *_:setattr(self,'closed',True))
+        def closed(*_):self.closed=True;self.wireless_cancel.set()
+        self.connect('destroy',closed)
         self.connect('delete-event',lambda *_:self.busy and not self.loading)
         self.area.connect('scroll-event',self.scroll_connections)
         def load():
@@ -199,6 +201,8 @@ class NetworkWindow(PropertySheet):
         return order
     def key(self,window,event):
         name=Gdk.keyval_name(event.keyval)or''
+        if self.tab==3 and name=='F5':self.wireless_action(('wifi-refresh',));return True
+        if self.tab==3 and self.wireless_busy and self.focus_action and self.focus_action[0]=='wifi-row'and name in('Up','Down','Home','End','Page_Up','Page_Down'):return True
         if self.tab==3 and self.focus_action and self.focus_action[0]=='wifi-row'and name in('Up','Down','Home','End','Page_Up','Page_Down'):
             rows=self.wireless_rows();self.wireless_selected=0 if name=='Home'else max(0,len(rows)-1)if name=='End'else max(0,min(len(rows)-1,self.wireless_selected+{'Up':-1,'Down':1,'Page_Up':-7,'Page_Down':7}[name]));self.wireless_top=max(0,min(self.wireless_selected,max(self.wireless_top,self.wireless_selected-6)));self.focus_action=('wifi-row',self.wireless_selected);self.area.queue_draw();return True
         if self.busy:
@@ -258,9 +262,10 @@ class NetworkWindow(PropertySheet):
         self.button(p,'Up',(267,240,33,23),('wifi-scroll',-7),available and self.wireless_top>0)
         self.button(p,'Down',(304,240,39,23),('wifi-scroll',7),available and self.wireless_top+7<len(rows))
         state=self.wireless_state;devices=state.devices if state else()
-        self.button(p,'&Connect...',(28,271,94,23),('wifi-connect',),available and bool(rows)and bool(devices),'Select a network and an available wireless adapter.')
-        self.button(p,'&Hidden...',(128,271,94,23),('wifi-hidden',),available and bool(devices),'No wireless adapter was found.')
-        self.button(p,'&Disconnect',(228,271,111,23),('wifi-disconnect',),available and bool(devices),'No wireless adapter was found.')
+        ready=available and bool(devices)and state.enabled and state.hardware_enabled
+        self.button(p,'&Connect...',(28,271,94,23),('wifi-connect',),ready and bool(rows),'Select a network and turn wireless on before connecting.')
+        self.button(p,'&Hidden...',(128,271,94,23),('wifi-hidden',),ready,'Turn wireless on before connecting.')
+        self.button(p,'&Disconnect',(228,271,111,23),('wifi-disconnect',),ready,'Turn wireless on to manage the connection.')
         self.button(p,'&Forget...',(28,302,94,23),('wifi-forget',),available and bool(rows)and self.wireless_saved,'Choose a saved network first.')
         self.button(p,'Automatic',(128,302,94,23),('wifi-auto',),available and bool(rows)and self.wireless_saved,'Choose a saved network first.')
         self.button(p,'Radio Off'if state and state.enabled else'Radio On',(228,302,111,23),('wifi-radio',),available and bool(devices),'No wireless adapter was found.')
@@ -271,12 +276,15 @@ class NetworkWindow(PropertySheet):
         if self.wireless_busy:return
         from win95lx.control_panel.wireless import row_identity
         rows=self.wireless_rows();self.wireless_selection_key=row_identity(rows[min(self.wireless_selected,len(rows)-1)])if rows else None
-        self.wireless_busy=True;self.wireless_message='Please wait...';self.area.queue_draw()
+        self.wireless_busy=True;self.wireless_message='Searching for wireless networks...'if method=='snapshot'and args and args[0]else'Please wait...';self.area.queue_draw()
         def work():
+            if self.closed:return
             backend=None;state=None;error=None
             try:
                 from win95lx.control_panel.wireless import DBusWireless
-                backend=DBusWireless();getattr(backend,method)(*args);state=backend.snapshot()
+                backend=DBusWireless();backend.cancel_event=self.wireless_cancel
+                if method=='snapshot':state=backend.snapshot(*args)
+                else:getattr(backend,method)(*args);state=backend.snapshot()
             except (OSError,ValueError,RuntimeError)as caught:error=str(caught)
             except Exception:error='Wireless service unavailable. NetworkManager and its session policy must be prepared during installation.'
             finally:
@@ -294,11 +302,16 @@ class NetworkWindow(PropertySheet):
             from win95lx.control_panel.wireless import retain_selection
             self.wireless_selected=retain_selection(self.wireless_rows(),getattr(self,'wireless_selection_key',None))
             self.wireless_top=max(0,min(self.wireless_selected,max(self.wireless_top,self.wireless_selected-6)))
+            if self.tab==3 and self.focus_action and self.focus_action[0]=='wifi-row':self.focus_action=('wifi-row',self.wireless_selected)
         if error:self.wireless_message=error
-        elif not state.devices:self.wireless_message='No wireless adapter was found. A VM normally exposes only its wired adapter; pass through a Wi-Fi adapter for hardware testing.'
+        elif not state.devices:self.wireless_message='No wireless adapter was found.'
         elif not state.hardware_enabled:self.wireless_message='Wireless is blocked by a hardware switch or firmware. Enable the adapter before connecting.'
         elif method in('connect','activate_saved'):self.wireless_message='Connection requested. Choose Refresh to check actual connection status.'
-        else:self.wireless_message=('Wireless is on.'if state.enabled else'Wireless is off.')+' Select a network to connect. Refresh again after a scan completes.'
+        elif not state.enabled:self.wireless_message='Wireless is off. Choose Radio On to search for networks.'
+        elif not self.wireless_rows():self.wireless_message='No saved wireless networks.'if self.wireless_saved else'No wireless networks found. Choose Refresh to search again.'
+        else:
+            count=len(self.wireless_rows());plural='s'if count!=1 else''
+            self.wireless_message=str(count)+(' saved network'+plural+'.'if self.wireless_saved else' wireless network'+plural+' found.')
         self.area.queue_draw();return False
     def wireless_action(self,action):
         kind=action[0]
@@ -306,7 +319,7 @@ class NetworkWindow(PropertySheet):
         if kind=='wifi-row':self.wireless_selected=action[1]
         elif kind=='wifi-scroll':self.wireless_top=max(0,min(max(0,len(self.wireless_rows())-7),self.wireless_top+action[1]))
         elif kind=='wifi-view':self.wireless_saved=not self.wireless_saved;self.wireless_selected=self.wireless_top=0
-        elif kind=='wifi-refresh':self.wireless_operation('snapshot',True)
+        elif kind=='wifi-refresh':self.wireless_operation('snapshot',not self.wireless_saved)
         elif kind=='wifi-options':
             from win95lx.apps.wireless import WirelessOptionsDialog
             from win95lx.control_panel.network_ui import save_tray
