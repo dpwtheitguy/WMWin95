@@ -2484,7 +2484,7 @@
       "implementation": "Candidate available/saved lists, personal WPA/WPA2/WPA3/hidden requests, reveal, radio/disconnect/forget/autoconnect, adapter selection and optional settings tray icon default off; on-demand private D-Bus client with permission=yes gate, no secret argv/logging. Wireless child dialogs now inherit shared SystemDialog; modern Wireless page owns semantic-role background/frame.; Refresh waits for LastScan completion with bounded worker cancellation, F5/retry and distinct status states; saved refresh avoids radio scans",
       "validation": "377 combined unit/regressions pass.44 current-source XTest routing checks across800/1280.28 theme/size cases(13 presets+custom) with196 named role-color samples plus live/fresh pending-state retention pass. Actual simulated radio:8 real backend scan/WPA2/DHCP/disconnect/reconnect checks pass under privileged fixture caller; normal desktop authority not accepted.; Refresh increment:525 host tests (1 optional UI module skipped),45 targeted guest tests,100 new two-size GUI/theme assertions,44 existing GUI assertions; real hwsim scan10.031s under guarded privileged caller; old-source completion regression fails as expected",
       "delivery": "Source pushed candidate only; virtual radio/AP available in isolated clockQA for current boot. Main/browser deployment unchanged.",
-      "next_action": "Qualify ordinary-desktop scan authorization and physical hardware latency; connection/saved-key/forget recovery; enterprise/IPv6/captive-portal and original wired/sharing workflows remain incomplete",
+      "next_action": "Practical Network1.0: ordinary-user Ethernet/IPv4 DHCP/static/gateway/DNS with real readback/recovery; then wireless connect/bad-key/reconnect/remember/forget. Legacy protocol parity does not block release.",
       "source_files": [
         "src/win95lx/apps/network.py",
         "src/win95lx/apps/wireless.py",
@@ -2497,11 +2497,13 @@
         "private/clock-vm-20261220/network-wireless-v3-final.log",
         "private/clock-vm-20261220/network-wireless-v4-final.log",
         "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md",
-        "reports/WIRELESS_REFRESH_2026-12-28.md"
+        "reports/WIRELESS_REFRESH_2026-12-28.md",
+        "docs/NETWORK_1_0_SCOPE.md"
       ],
       "blockers": [
-        "Physical radio, normal-desktop authorization and wider security modes remain unaccepted",
-        "Original Network/TCPIP static-frame theming, enterprise/certificate setup and full applet remain incomplete"
+        "Ordinary-desktop Ethernet/DHCP/gateway/DNS and primary-profile provisioning remain incomplete/unaccepted",
+        "Ordinary-desktop wireless authority and saved-key/error recovery remain unaccepted; physical adapters need separate qualification",
+        "Network/TCPIP body/frame theme parity remains partial; obsolete protocols are outside Network1.0 scope"
       ],
       "variants": {}
     },
