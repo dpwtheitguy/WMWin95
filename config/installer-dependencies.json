@@ -136,7 +136,8 @@
         "Wireless permission=yes without elevation; private D-Bus connection closes after each operation",
         "Actual adapter scan/connect/saved-profile readback; no secret argv or logs",
         "No-adapter and hardware-block states; setup supplies dependencies, never click handlers",
-        "Refresh observes LastScan advancement before publishing AP results; bounded wait/cancel and retry"
+        "Refresh observes LastScan advancement before publishing AP results; bounded wait/cancel and retry",
+        "Active IPv4 effect readback and restored-runtime verification; root-owned network_runtime.py ships with service modules"
       ],
       "validated_versions": {
         "network-manager": "1.46.0-1ubuntu2.9 amd64",
@@ -162,7 +163,8 @@
         "x11-utils",
         "x11-xserver-utils",
         "openssh-server",
-        "openssh-sftp-server"
+        "openssh-sftp-server",
+        "iproute2"
       ],
       "checks": [
         "Owned Xvfb test surfaces",
@@ -189,7 +191,16 @@
           "binary_sha256": "b7ec44e5cf5a31d0181a6e21408cec4d140048ea6b4d573ef5e7cb5d9044034b",
           "scope": "Protocol1 unique32-hex session namespace,152x112 off-screen NOACTIVATE/TOOLWINDOW, atomic ready publication,5-second heartbeat watchdog; no applet-click build/install."
         }
-      ]
+      ],
+      "validated_versions": {
+        "iproute2": "6.1.0-1ubuntu6.4 amd64"
+      },
+      "network_readback_tools": {
+        "kernel": "iproute2 address/route JSON,read-only QA collector",
+        "resolver": "resolvectl when systemd-resolved is already active; no resolver replacement or activation",
+        "optional_resolver_version": "systemd-resolved255.4-1ubuntu8.18 amd64",
+        "evidence": "private/clock-vm-20261220/network-core-versions.log"
+      }
     },
     "addremove": {
       "purpose": "Registered application inventory and scoped guest package transactions; service setup occurs before applet use",

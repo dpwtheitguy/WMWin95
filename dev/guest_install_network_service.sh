@@ -6,7 +6,7 @@ set -eu
 test "$(id -u)" = 0
 test -f /etc/win95lx/guest-id
 root=/opt/win95lx/current
-for module in network_service.py network_preferences.py; do
+for module in network_service.py network_preferences.py network_runtime.py; do
     test "$(stat -c %U "$root/src/win95lx/control_panel/$module")" = root
     test "$(stat -c %a "$root/src/win95lx/control_panel/$module")" = 644
 done

@@ -163,6 +163,18 @@ class GuestNetworkManager(NetworkManager):
     def _write(self,connection):
         self.profile_guard(connection)
         return super()._write(connection)
+    def verify_runtime(self,connection):
+        from win95lx.control_panel.network_runtime import read_runtime,verify_runtime,RuntimeMismatch
+        previous=self.deadline
+        self.deadline=min(previous if previous is not None else time.monotonic()+10,time.monotonic()+10)
+        try:
+            while True:
+                try:return verify_runtime(connection,read_runtime(self.run,connection.device))
+                except RuntimeMismatch as error:
+                    if not error.pending or time.monotonic()+.2>=self.deadline:raise
+                    time.sleep(.2)
+        finally:self.deadline=previous
+
     def _restore_connections(self,connections):
         previous=self.deadline;self.deadline=time.monotonic()+35
         try:return super()._restore_connections(connections)
@@ -297,8 +309,12 @@ class NetworkService:
                 try:
                     if hasattr(self.manager,'deadline'):self.manager.deadline=time.monotonic()+10
                     recovered={c.uuid:c for c in self.manager.preferences().connections}
-                    if all(recovered.get(c.uuid)==c for c in baseline.connections) and self.journal is not None:
-                        self.journal.unlink(missing_ok=True)
+                    if all(recovered.get(c.uuid)==c for c in baseline.connections):
+                        verify=getattr(self.manager,'verify_runtime',None)
+                        if verify is not None:
+                            for connection in baseline.connections:
+                                if connection.active:verify(connection)
+                        if self.journal is not None:self.journal.unlink(missing_ok=True)
                 except Exception:pass
                 raise
             if self.journal is not None:self.journal.unlink(missing_ok=True)

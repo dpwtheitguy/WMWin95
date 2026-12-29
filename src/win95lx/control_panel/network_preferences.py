@@ -320,13 +320,22 @@ class NetworkController:
                     observed=actual.get(expected.uuid)
                     if observed is None or observed.ipv4!=expected.ipv4 or observed.autoconnect!=expected.autoconnect:
                         raise NetworkError('The network service did not retain the requested settings.')
+                    verify=getattr(self.backend,'verify_runtime',None)
+                    if verify is not None and expected.active:verify(expected)
             if self.pending.hostname!=before.hostname and current.hostname!=self.pending.hostname:
                 raise NetworkError('The network service did not retain the requested computer name.')
         except (NetworkError,ValueError,OSError) as error:
-            try:self.backend.restore(rollback)
+            try:
+                self.backend.restore(rollback)
+                verify=getattr(self.backend,'verify_runtime',None)
+                if verify is not None:
+                    for connection in rollback.connections:
+                        if connection.active:verify(connection)
             except (NetworkError,ValueError,OSError) as rollback:
                 raise NetworkError('The changed network settings could not be verified or fully restored. Reopen Network to check the current connection.') from rollback
-            raise NetworkError('The changed network settings could not be verified. The previous connection settings were restored.') from error
+            from win95lx.control_panel.network_runtime import RuntimeMismatch
+            detail=(str(error)+' ')if isinstance(error,RuntimeMismatch)else''
+            raise NetworkError(detail+'The changed network settings could not be verified. The previous connection settings were restored.') from error
         self.applied=self.pending=current
 
 class IPv4Entry:

@@ -1079,3 +1079,16 @@ hwsim/NetworkManager completion measured10.031s under a guarded root fixture;
 normal desktop authorization and physical radios remain unaccepted. No main
 promotion or whole-Network parity claim. See
 [behavior, evidence and remaining limits](WIRELESS_REFRESH_2026-12-28.md).
+
+## Network core plan and live-readback foundation —28 December2026
+
+Passed:581 host checks (one optional UI module skipped),55 initial guest tests,42 final runtime guest cases,14
+recovery/error/retry XTest assertions and a real unprivileged NM/kernel address
+readback. Active changes and rollback now have a live-state verification hook;
+a protected hardware-bound policy candidate is prepared,not installed. The
+ordinary-user Ethernet/DHCP/DNS change fixture,provisioning,wireless recovery and
+native visual closure remain unaccepted. Main not promoted. See
+[implementation plan](../docs/NETWORK_1_0_IMPLEMENTATION_PLAN.md) and
+[foundation evidence](NETWORK_CORE_FOUNDATION_2026-12-28.md).
+
+Network core real-effect follow-up:actual owned dummy address/DNS apply and restore pass with live verification,cleanup and primary unchanged. Fixed connected-before-address convergence,covered missing/old/current address sequence. Maintenance-root proof only;ordinary-user Ethernet/DHCP/DNS remains incomplete. See NETWORK_CORE_FOUNDATION_2026-12-28.md.

@@ -11,7 +11,7 @@ SUITES={
  'gtk-controls':('test_appearance_watch','test_minesweeper','test_file_dialog_close_key','test_control_reuse','test_theme_consumer_audit'),
  'palette':('test_paint_gaps','test_gtk_background_palette','test_gtk_caption_palette','test_palette_damage','test_native_palette'),
  'event-viewer':('test_event_console','test_event_routes','test_events','test_gtk_theme_css'),
- 'network':('test_wireless','test_wireless_refresh','test_network_preferences','test_network_service','test_network_registration','test_network_capabilities','test_network_secondary_qa'),
+ 'network':('test_qa_identity_bootstrap','test_network_runtime','test_network_policy_preparation','test_wireless','test_wireless_refresh','test_network_preferences','test_network_service','test_network_registration','test_network_capabilities','test_network_secondary_qa'),
  'lifecycle':('test_window_lifecycle_contract',),
  'tooling':('test_owned_x11','test_regression_summary','test_gtk_usage_audit','test_control_reuse','test_theme_consumer_audit'),
  'installer':('test_local_installer','test_local_component_boundary','test_package_service','test_component_set_contract','test_component_recovery_inventory','test_local_apt_repair'),

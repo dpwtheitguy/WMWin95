@@ -2498,7 +2498,9 @@
         "private/clock-vm-20261220/network-wireless-v4-final.log",
         "reports/NETWORK_WIFI_SIM_PLUS_2026-12-27.md",
         "reports/WIRELESS_REFRESH_2026-12-28.md",
-        "docs/NETWORK_1_0_SCOPE.md"
+        "docs/NETWORK_1_0_SCOPE.md",
+        "docs/NETWORK_1_0_IMPLEMENTATION_PLAN.md",
+        "reports/NETWORK_CORE_FOUNDATION_2026-12-28.md"
       ],
       "blockers": [
         "Ordinary-desktop Ethernet/DHCP/gateway/DNS and primary-profile provisioning remain incomplete/unaccepted",
@@ -2653,6 +2655,28 @@
       "evidence": [
         "reports/WIRELESS_REFRESH_2026-12-28.md",
         "private/wireless-refresh-20261228/all-v2/result.json"
+      ],
+      "variants": {}
+    },
+    {
+      "id": "NETWORK-CORE-LIVE-VERIFICATION",
+      "title": "Network1.0 live IPv4 verification and setup foundation",
+      "owner": "root",
+      "implementation": "Typed active IPv4 readback,scoped service post-write and restored-runtime verification; protected hardware-bound policy candidate builder and fenced QA identity setup",
+      "validation": "581 host passed/1 optional module skipped;240 Networking;55 initial guest tests,42 final runtime guest;14 two-size fixture error/retry checks;real unprivileged NM/kernel match in0.037s;actual root dummy address/DNS apply+restore with live verification and exact cleanup/primary unchanged. Fixed connected-before-address convergence. No normal-user Ethernet/DHCP/DNS or whole-app acceptance",
+      "delivery": "isolated frozen candidate;QA identity provisioned and policy candidate prepared only;main/browser and live network policy unchanged",
+      "next_action": "Controlled secondary Ethernet DHCP/DNS fixture and actual local graphical-peer provisioning/apply/recovery/reboot; then wireless and native visual closure",
+      "source_files": [
+        "src/win95lx/control_panel/network_runtime.py",
+        "src/win95lx/control_panel/network_preferences.py",
+        "src/win95lx/control_panel/network_service.py",
+        "src/win95lx/control_panel/network_policy.py"
+      ],
+      "evidence": [
+        "docs/NETWORK_1_0_IMPLEMENTATION_PLAN.md",
+        "reports/NETWORK_CORE_FOUNDATION_2026-12-28.md",
+        "private/network-core-20261228/all-final/result.json",
+        "private/network-core-20261228/evidence/network-core-20261228-live-effect-v4/report.json"
       ],
       "variants": {}
     }
